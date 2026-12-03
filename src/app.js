@@ -993,6 +993,7 @@ function klasseDialog(kl){
         for(let y=x+1;y<stunden.length;y++)if(ueber(a,stunden[y]))return zeigen(`Zwei Stunden am ${TAGNAME[a.tag]} überschneiden sich (${a.von} und ${stunden[y].von}).`);
         const b=STUNDENPLAN.find(o=>o.klasse!==name&&ueber(a,o));
         if(b)return zeigen(`${TAGNAME[a.tag]} ${a.von} überschneidet sich mit deiner Klasse ${b.klasse} (${b.von}–${uhr(hm(b.von)+b.min)}).`)}
+      if(neu&&!MEINE_KLASSE(name))return zeigen("Kurse in Informatik 7 beginnen mit WP, zum Beispiel WP7 oder WP7B.");
       $("#kok").disabled=true;
       let erg;try{erg=await db.lKlasseSpeichern(name,{modus:r.modus,start:r.start,stunden},neu)}catch(e){return zeigen("Das hat nicht geklappt: "+(e.message||e))}
       if(erg?.fehler==="vergeben")return zeigen(`Die Klasse ${name} gibt es schon. Wenn sie einer anderen Lehrkraft gehört, sprecht euch ab.`);

@@ -8,6 +8,10 @@
 /* Nach dem Okay der Schule hier eintragen (Supabase → Project Settings → API). Nur der anon-Schlüssel! */
 const ONLINE={url:"https://dqopymysowroicfdwwhv.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxb3B5bXlzb3dyb2ljZmR3d2h2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNTk5NzMsImV4cCI6MjEwOTgzNTk3M30.-0X9oc6t_ezyPQLW-t6u6EWM02ETB8crrlHkb1RpJqs"};
 
+/* Info 5 und Info 7 teilen sich eine Datenbank. Info 7 sieht und ändert nur Klassen, die mit „WP“ beginnen. */
+const MEINE_KLASSE=k=>/^WP/i.test(k||"");
+const nurMeine=p=>({...p,klassen:(p.klassen||[]).filter(k=>MEINE_KLASSE(k.klasse)),plan:(p.plan||[]).filter(k=>MEINE_KLASSE(k.klasse))});
+
 const CLOUD=!!(ONLINE.url&&ONLINE.key&&/github\.io$/.test(location.hostname)&&window.supabase);
 const sb=CLOUD?window.supabase.createClient(ONLINE.url,ONLINE.key):null;
 
@@ -98,7 +102,7 @@ const db={
   },
   /* Klassen (mit Regel „Stationen öffnen“) und Stundenplan aller Klassen – ohne Namen, für die Anmeldeseite der Kinder */
   async plan(){
-    if(CLOUD){const {data,error}=await sb.rpc("plan_alle");if(error)throw error;return data}
+    if(CLOUD){const {data,error}=await sb.rpc("plan_alle");if(error)throw error;return nurMeine(data||{})}
     const d=vdb.lesen();return{klassen:Object.entries(d.klassen).map(([klasse,r])=>({klasse,...r})),plan:d.plan};
   },
   /* Lebenszeichen (jede Minute, solange die Seite offen ist): hält das Tier besetzt */
@@ -130,25 +134,25 @@ const db={
   /* Verschlüsselte Namensliste der Lehrkraft holen / sichern (nur online) */
   async lGeheimLaden(){
     if(!CLOUD)return null;const key=await this._key();if(!key)return null;
-    const {data,error}=await sb.from("lehrer_daten").select("inhalt").maybeSingle();if(error)throw error;if(!data)return null;
+    const {data,error}=await sb.from("lehrer_daten7").select("inhalt").maybeSingle();if(error)throw error;if(!data)return null;
     const roh=Uint8Array.from(atob(data.inhalt),c=>c.charCodeAt(0));
     const klar=await crypto.subtle.decrypt({name:"AES-GCM",iv:roh.slice(0,12)},key,roh.slice(12));
     return JSON.parse(new TextDecoder().decode(klar));
   },
   /* Einmalige Übergabe: vorbereitete Namen-Zuordnung abholen; sie wird danach verschlüsselt gesichert und hier gelöscht */
-  async lUebergabeHolen(){if(!CLOUD)return null;const {data,error}=await sb.from("lehrer_uebergabe").select("inhalt").maybeSingle();if(error)throw error;return data?data.inhalt:null},
-  async lUebergabeLoeschen(){if(CLOUD)await sb.from("lehrer_uebergabe").delete().eq("id",1)},
+  async lUebergabeHolen(){return null;const {data,error}=await sb.from("lehrer_uebergabe").select("inhalt").maybeSingle();if(error)throw error;return data?data.inhalt:null},
+  async lUebergabeLoeschen(){if(false)await sb.from("lehrer_uebergabe").delete().eq("id",1)},
   async lGeheimSpeichern(obj){
     if(!CLOUD)return false;const key=await this._key();if(!key)return false;
     const {data:u}=await sb.auth.getUser();if(!u?.user)return false;
     const iv=crypto.getRandomValues(new Uint8Array(12)),geh=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj))));
     const alles=new Uint8Array(12+geh.length);alles.set(iv);alles.set(geh,12);let s="";alles.forEach(b=>s+=String.fromCharCode(b));
-    const {error}=await sb.from("lehrer_daten").upsert({user_id:u.user.id,inhalt:btoa(s),geaendert:new Date().toISOString()});if(error)throw error;return true;
+    const {error}=await sb.from("lehrer_daten7").upsert({user_id:u.user.id,inhalt:btoa(s),geaendert:new Date().toISOString()});if(error)throw error;return true;
   },
   async lAbmelden(){if(CLOUD)await sb.auth.signOut();localStorage.removeItem("if7-schluessel")},
   /* Ferien aus src/app.js zum Server bringen (beim Öffnen der Lehrer-Ansicht). Den Stundenplan pflegt jede Lehrkraft selbst. */
   async lPlanUebertragen(){
-    if(!CLOUD)return;
+    return;  /* Die Ferien pflegt Info 5 in der gemeinsamen Datenbank */
     const r3=await sb.from("ferien").delete().gte("von","1900-01-01");if(r3.error)throw r3.error;
     const r4=await sb.from("ferien").insert(FERIEN.map(([von,bis])=>({von,bis})));if(r4.error)throw r4.error;
   },
@@ -157,6 +161,9 @@ const db={
       const [k,s,f,a,rg]=await Promise.all([sb.from("kinder").select("*").order("erstellt"),sb.from("staende").select("kind_id,station,prog"),sb.from("freigaben").select("*"),sb.from("abschluesse").select("*").order("fertig_am"),sb.from("klassen").select("klasse,modus,start,stationen")]);
       const sp=await sb.from("stundenplan").select("klasse,tag,von,min,gruppe");
       if(rg.error)throw rg.error;if(sp.error)throw sp.error;
+      k.data=(k.data||[]).filter(r=>MEINE_KLASSE(r.klasse));rg.data=rg.data.filter(r=>MEINE_KLASSE(r.klasse));sp.data=sp.data.filter(r=>MEINE_KLASSE(r.klasse));
+      if(f.data)f.data=f.data.filter(r=>MEINE_KLASSE(r.klasse));if(a.data)a.data=a.data.filter(r=>MEINE_KLASSE(r.klasse));
+      const meineKinder=new Set(k.data.map(r=>r.id));if(s.data)s.data=s.data.filter(r=>meineKinder.has(r.kind_id));
       const regeln={};rg.data.forEach(r=>regeln[r.klasse]={modus:r.modus,start:r.start,stationen:r.stationen||{}});
       const plan={klassen:rg.data,plan:sp.data};
       for(const r of [k,s,f])if(r.error)throw r.error;
