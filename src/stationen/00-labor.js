@@ -9,6 +9,15 @@
 const LB_ASSETS={
   "bild.png":"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360"><defs><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#d8f1ff"/></linearGradient></defs><rect width="600" height="360" fill="url(#h)"/><circle cx="480" cy="80" r="44" fill="#ffd23f"/><path d="M0 260 Q150 180 300 250 T600 230 V360 H0Z" fill="#46c37b"/><path d="M0 300 Q200 240 380 300 T600 290 V360 H0Z" fill="#2fa865"/><rect x="250" y="150" width="34" height="120" rx="6" fill="#ff6b5b"/><circle cx="267" cy="130" r="38" fill="#ff8a4c"/><text x="40" y="70" font-family="Verdana" font-size="34" font-weight="bold" fill="#1b1f3b">bild.png</text></svg>`)
 };
+/* Weitere Bilder für das Projekt (Stunde 21): einfache, freundliche Zeichnungen */
+{const sv=(bg,inh)=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><rect width="480" height="320" rx="0" fill="${bg}"/>${inh}</svg>`);
+ Object.assign(LB_ASSETS,{
+  "ball.png":sv("#d9f3e4",`<rect y="230" width="480" height="90" fill="#46c37b"/><circle cx="240" cy="170" r="80" fill="#fff" stroke="#1b1f3b" stroke-width="6"/><path d="M240 130l30 22-12 36h-36l-12-36z" fill="#1b1f3b"/><path d="M240 90v40M270 152l55-15M258 188l30 45M222 188l-30 45M210 152l-55-15" stroke="#1b1f3b" stroke-width="5"/>`),
+  "gitarre.png":sv("#ffe7d6",`<g transform="rotate(-30 240 170)"><rect x="228" y="20" width="24" height="170" rx="6" fill="#8a5a33"/><rect x="220" y="6" width="40" height="34" rx="8" fill="#5b3a20"/><ellipse cx="240" cy="230" rx="78" ry="70" fill="#f2643b"/><ellipse cx="240" cy="170" rx="56" ry="50" fill="#f2643b"/><circle cx="240" cy="205" r="20" fill="#1b1f3b"/><path d="M234 30v230M246 30v230" stroke="#fff" stroke-width="2"/></g>`),
+  "controller.png":sv("#e6e0ff",`<path d="M120 130q20-40 70-30h100q50-10 70 30l30 110q8 40-30 40-25 0-45-40h-150q-20 40-45 40-38 0-30-40z" fill="#1f2340"/><rect x="160" y="150" width="50" height="16" rx="4" fill="#fff"/><rect x="177" y="133" width="16" height="50" rx="4" fill="#fff"/><circle cx="310" cy="145" r="12" fill="#ff6b5b"/><circle cx="340" cy="170" r="12" fill="#19b48f"/><circle cx="280" cy="170" r="12" fill="#2f9bff"/><circle cx="310" cy="195" r="12" fill="#ffd23f"/>`),
+  "katze.png":sv("#fff3c4",`<path d="M150 120l20-80 50 50h40l50-50 20 80q30 40 10 100-30 70-100 70t-100-70q-20-60 10-100z" fill="#f0a04b"/><circle cx="205" cy="170" r="14" fill="#1b1f3b"/><circle cx="275" cy="170" r="14" fill="#1b1f3b"/><path d="M228 205l12 10 12-10z" fill="#ff6b8a"/><path d="M240 215q-10 18-28 12M240 215q10 18 28 12M170 205h-50M170 215l-45 15M310 205h50M310 215l45 15" stroke="#1b1f3b" stroke-width="4" fill="none"/>`),
+  "auto.png":sv("#d6ecff",`<rect y="250" width="480" height="70" fill="#9aa3b5"/><path d="M60 230v-50q0-20 20-25l60-15 50-50h120l60 55 50 10q20 5 20 25v50z" fill="#ff6b5b"/><path d="M200 100h70l45 45h-145z" fill="#bfe6ff"/><circle cx="140" cy="235" r="35" fill="#1f2340"/><circle cx="340" cy="235" r="35" fill="#1f2340"/><circle cx="140" cy="235" r="14" fill="#ddd"/><circle cx="340" cy="235" r="14" fill="#ddd"/>`),
+  "erde.png":sv("#14162a",`<circle cx="70" cy="60" r="3" fill="#fff"/><circle cx="400" cy="80" r="2" fill="#fff"/><circle cx="420" cy="260" r="3" fill="#fff"/><circle cx="240" cy="160" r="110" fill="#2f9bff"/><path d="M170 90q40-20 60 10t-20 50 10 60-60 20q-30-30-10-80t20-60zM280 120q40 0 50 40t-30 60-40-20 20-80z" fill="#46c37b"/>`)})}
 const lbKopf=o=>`<div class="lp-auftrag lb-auftrag"><span class="lp-tier">${tierInfo(agentTier()).emoji}</span><div class="lb-at"><b>${lbEsc(o.titel)}</b><p>${lbCode(o.auftrag||"")}</p></div><span class="lp-reakt"></span></div>`;
 /* Dateinamen und Tags im Auftrag als Code zeigen */
 const lbCode=t=>lbEsc(t).split(/`([^`]+)`/).map((x,k)=>k%2?`<code>${x}</code>`:x.replace(/\b([a-z0-9-]+\.(html|png))\b/g,"<code>$1</code>").replace(/\b(body|head|href|src|alt|style|title|img)\b/g,"<code>$1</code>")).join("");
@@ -55,6 +64,7 @@ function lbWeb(start){const p=laufend.prog;
   if(!p.web){let f=null;
     if(start.erbe){const alt=meineStaende()[start.erbe];if(alt?.web?.files&&Object.keys(alt.web.files).length)f=JSON.parse(JSON.stringify(alt.web.files))}
     p.web={files:f||JSON.parse(JSON.stringify((typeof start.files==='function'?start.files():start.files)||{}))}}
+  else if(!start.erbe&&start.files&&typeof start.files!=='function')for(const k in start.files)if(p.web.files[k]==null)p.web.files[k]=start.files[k];
   return p.web}
 
 /* ---------- labor ----------
@@ -68,14 +78,14 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
   const fertig=()=>ctx.geloest;
-  el.innerHTML=lbKopf(o)+`<div class="lb${o.geraet?" mit-geraet":""}">
+  el.innerHTML=lbKopf(o)+`<div class="lb${o.geraet?" mit-geraet":""}${o.pflicht?" mit-pf":""}">
     <div class="lb-fenster lb-editor"><div class="lb-tabs" id="lbtabs"></div>
       <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
-      <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?Object.keys(LB_ASSETS).map(n=>`<span>🖼️ ${n}</span>`).join(""):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
+      <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?(Array.isArray(o.assets)?`<button class="lb-bilder" id="lbbild">🖼️ ${o.assets.length} Bilder im Ordner</button>`:`<span>🖼️ bild.png</span>`):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
     <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button><div class="lb-adr" id="lbadr"></div>
       ${o.geraet?`<div class="lb-geraet"><button data-g="pc">💻 PC</button><button data-g="handy">📱 Handy</button></div>`:""}</div>
       <div class="lb-bbody" id="lbbb"><div class="lb-handy" id="lbhandy"><iframe id="lbifr" sandbox="allow-scripts" title="Vorschau"></iframe></div><div class="lb-warn" id="lbwarn"></div></div></div>
-  </div><div class="lb-hinweis" id="lbh"></div>`;
+  </div>${o.pflicht?`<div class="lb-pflicht" id="lbpf"></div>`:""}<div class="lb-hinweis" id="lbh"></div>`;
   const ta=el.querySelector("#lbta");
   const hinweis=(t,k="")=>{const h=el.querySelector("#lbh");h.className="lb-hinweis "+k;h.innerHTML=t||""};
   const tabs=neu=>{const darf=o.neueDatei&&!fertig();
@@ -113,7 +123,8 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     warnung()};
   const warnung=()=>{const w=el.querySelector("#lbwarn");if(!w)return;
     w.textContent=geraet==="handy"&&mass&&mass.breit>mass.sicht+2?"↔ Die Seite ist breiter als das Handy!":"";w.classList.toggle("an",!!w.textContent)};
-  const pruefen=()=>{if(fertig())return;
+  const pflichtZeigen=()=>{const e=el.querySelector("#lbpf");if(!e)return;const L=lbPflicht(F);e.innerHTML=`<b>Pflichtliste ${L.filter(x=>x[1]).length}/${L.length}</b>`+L.map(([t,ok])=>`<span class="${ok?"ok":""}">${ok?"✓":"○"} ${t}</span>`).join("")};
+  const pruefen=()=>{pflichtZeigen();if(fertig())return;
     if(o.pruef(F,{geraet,mass,hatViewport})){
       if(o.frage&&o.frageSofort){setTimeout(frage,700);return}
       if(!o.klick&&!o.tour&&!o.frage){ctx.geschafft(o.punkte||10);hinweis(o.gut||"Stark. Genau so.","gut");tabs();return}
@@ -126,6 +137,9 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}});
   el.querySelector("#lbzur").onclick=()=>{if(verlauf.length>1){verlauf.pop();ansicht=verlauf[verlauf.length-1];lade(true)}};
   el.querySelector("#lbneu").onclick=()=>lade(true);
+  const bb=el.querySelector("#lbbild");if(bb)bb.onclick=()=>{if(el.querySelector(".lb-galerie"))return el.querySelector(".lb-galerie").remove();
+    el.querySelector(".lb-editor").insertAdjacentHTML("beforeend",`<div class="lb-galerie"><div class="lb-gk"><b>Bilder im Ordner meine-seite</b><button class="lb-pf" id="lbgz">✕</button></div><div class="lb-gg">${o.assets.map(n=>`<figure><img src="${LB_ASSETS[n]}" alt=""><figcaption>${n}</figcaption></figure>`).join("")}</div></div>`);
+    el.querySelector("#lbgz").onclick=()=>el.querySelector(".lb-galerie").remove()};
   el.querySelectorAll(".lb-geraet button").forEach(b=>b.onclick=()=>{geraet=b.dataset.g;d.geraet=geraet;lade(true);setTimeout(pruefen,450)});
   const frage=()=>{const q=o.frage;if(el.querySelector(".lb-karte"))return;let f=0;
     el.querySelector(".lb-editor").insertAdjacentHTML("beforeend",`<div class="lb-karte"><div class="bz-q">${q.q}</div><div class="bz-ant">${q.a.map((x,k)=>`<button data-k="${k}">${x}</button>`).join("")}</div></div>`);
@@ -182,7 +196,7 @@ function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Qu
   const ende=()=>{el.querySelector("#bzq").innerHTML=`${d.ohne} von ${F.length} ohne Fehler!`;el.querySelector("#bza").innerHTML="";el.querySelector("#bzn").textContent=d.bonus?`⚡ ${d.bonus}× Blitz-Bonus`:"";el.querySelector(".bz-uhr").style.visibility="hidden"};
   const zeig=()=>{if(d.i>=F.length)return ende();const [q,a,r]=F[d.i];f=0;t0=Date.now();
     el.querySelector("#bzn").textContent=`Frage ${d.i+1} von ${F.length} · schnell = ⚡ Bonus`;el.querySelector("#bzq").innerHTML=q;
-    el.querySelector("#bza").innerHTML=a.map((x,k)=>`<button data-k="${k}">${x}</button>`).join("");
+    el.querySelector("#bza").innerHTML=a.map((x,k)=>`<button data-k="${k}">${x}</button>`).join("");el.querySelector("#bza").style.gridTemplateColumns=`repeat(${a.length},1fr)`;
     an&&an.cancel();an=el.querySelector("#bzu").animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:8000,fill:"forwards"});
     el.querySelectorAll("#bza button").forEach(b=>b.onclick=()=>{if(b.classList.contains("richtig")||b.classList.contains("falsch"))return;
       if(+b.dataset.k===r){b.classList.add("richtig");an.pause();
@@ -196,3 +210,18 @@ function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Qu
   ctx.pruefer=()=>{if(ctx.geloest)return true;toast("Beantworte erst alle Fragen.");return false};
   ctx.loesung=()=>{const b=el.querySelectorAll("#bza button")[F[d.i]?.[2]];b&&b.click()};
 }}}
+
+/* ---------- Pflichtliste des Projekts (Blatt 19–21) ---------- */
+function lbPflicht(F){
+  const n=Object.keys(F),docs=n.map(k=>lbDoc(F[k]));
+  const alle=sel=>docs.reduce((a,d)=>a+d.querySelectorAll(sel).length,0);
+  const css=docs.map(d=>[...d.querySelectorAll("style")].map(x=>x.textContent).join("\n")).join("\n");
+  return[
+    ["3 Seiten verlinkt",n.length>=3&&n.every(d=>n.every(z=>lbLink(F,d,z)))],
+    ["h1 auf jeder Seite",n.length>0&&docs.every(d=>[...d.querySelectorAll("h1")].some(h=>h.textContent.trim()))],
+    ["3 Absätze",[...docs].reduce((a,d)=>a+[...d.querySelectorAll("p")].filter(p=>!p.querySelector("a")&&p.textContent.trim().length>=10).length,0)>=3],
+    ["Liste",docs.some(d=>[...d.querySelectorAll("ul,ol")].some(l=>l.querySelectorAll("li").length>=2))],
+    ["Bild mit alt",docs.some(d=>[...d.querySelectorAll("img")].some(i=>(i.getAttribute("alt")||"").trim()&&LB_ASSETS[(i.getAttribute("src")||"").trim()]))],
+    ["Farbe + Schrift",/(^|[^-])color\s*:/.test(css)&&/font-family\s*:/.test(css)],
+    ["Link ins Internet",docs.some(d=>[...d.querySelectorAll("a")].some(a=>/^https?:\/\/\S+\.\S+/.test((a.getAttribute("href")||"").trim())))],
+  ]}
