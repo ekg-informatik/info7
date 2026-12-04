@@ -1,7 +1,7 @@
 # Baut index.html und version.txt aus src/. Nach jeder Änderung: python3 build.py, dann beides committen.
 # Stationen: jede Datei in src/stationen/*.js wird in Dateinamen-Reihenfolge eingebaut.
 import hashlib, glob
-base=open('src/base.css').read(); stc=open('src/stationen.css').read()+open('src/agent.css').read()+open('src/labor.css').read()
+base=open('src/base.css').read(); stc=open('src/stationen.css').read()+open('src/agent.css').read()+open('src/labor.css').read()+open('src/wp7.css').read()
 js=open('src/app.js').read().replace('/*@@DATEN@@*/',open('src/daten.js').read())
 teile=js.split('/* ---------- Start ---------- */')
 stat=''.join(open(f).read()+'\n' for f in sorted(glob.glob('src/stationen/*.js')))+open('src/agent.js').read()+'\n'

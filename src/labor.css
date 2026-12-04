@@ -64,7 +64,7 @@ body.lb-weit .aha.merke{display:none}
 .lb-karte .bz-q{font-size:1.5rem}.lb-karte .bz-ant{grid-template-columns:1fr}
 .lb-karte .bz-ant button{padding:16px 10px;font-size:1.05rem}
 /* Bug-Jagd */
-.bj{--ed:#1b1e33;background:var(--ed);border-radius:16px;padding:26px 40px;display:flex;align-items:center;gap:40px;box-shadow:0 14px 34px rgba(31,35,64,.14);min-height:max(340px,calc(100vh - 360px))}
+.lbj{--ed:#1b1e33;background:var(--ed);border-radius:16px;padding:26px 40px;display:flex;align-items:center;gap:40px;box-shadow:0 14px 34px rgba(31,35,64,.14);min-height:max(340px,calc(100vh - 360px))}
 .bj-code{flex:1;font:500 22px/2.1 "Hyperlegible Mono",ui-monospace,monospace;color:#e6e8ff;white-space:pre;overflow:auto}
 .bj-tok{border-radius:6px;padding:2px 1px;cursor:pointer;transition:background .15s}
 .bj-tok:hover{background:rgba(255,255,255,.12)}
@@ -96,7 +96,7 @@ body.lb-weit .aha.merke{display:none}
 .bz-blitz{position:absolute;top:-14px;right:-8px;font-size:1.6rem;animation:ag-hops .5s}
 .bz-uhr{width:min(860px,100%);height:10px;border-radius:9px;background:#2c3058;overflow:hidden}
 .bz-uhr i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffc531,#f2643b);border-radius:9px;transform-origin:left}
-@media (max-width:900px){.lb{grid-template-columns:1fr;height:auto}.lb-fenster{min-height:340px}.bj{flex-direction:column;padding:20px}.bj-code{font-size:16px;max-width:100%}.bj-seite{width:100%}.bz-ant{grid-template-columns:1fr}.bz-q{font-size:1.5rem}}
+@media (max-width:900px){.lb{grid-template-columns:1fr;height:auto}.lb-fenster{min-height:340px}.lbj{flex-direction:column;padding:20px}.bj-code{font-size:16px;max-width:100%}.bj-seite{width:100%}.bz-ant{grid-template-columns:1fr}.bz-q{font-size:1.5rem}}
 body.agent.wp7-bunt{background:radial-gradient(900px 520px at 6% -6%,#cfeaff 0,transparent 62%),radial-gradient(800px 520px at 104% 4%,#ffdced 0,transparent 60%),radial-gradient(1000px 520px at 50% 112%,#ffeccb 0,transparent 62%),
   radial-gradient(#ffffff 1.2px,transparent 1.6px) 0 0/26px 26px,#f3efff;background-attachment:fixed}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body.agent.wp7-bunt{background:radial-gradient(900px 520px at 6% -6%,#22305e 0,transparent 62%),radial-gradient(800px 520px at 104% 4%,#3a2550 0,transparent 60%),radial-gradient(#2a2d50 1.2px,transparent 1.6px) 0 0/26px 26px,#171a30;background-attachment:fixed}}
