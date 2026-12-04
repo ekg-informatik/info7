@@ -13,88 +13,97 @@ function wsFarbe(t){const e=wsEsc(t);
   if(/^&quot;.*&quot;$/.test(e))return `<span class="c-s">${e}</span>`;
   return `<span class="c-x">${e}</span>`}
 
-/* ===== 1. Web-Surfer: Website im Laptop. Missionen: {ziel:"datei.html", text, max} oder {kaputt:true, text} ===== */
+/* ===== 1. Website-Rallye: links die Mission (Bild + Ziel + Fußspuren), rechts ein großer Browser.
+   Missionen: {ziel:"datei.html", max} oder {kaputt:true}. Zeigt man auf einen Link, sagt eine Sprechblase, wohin er führt. ===== */
 function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",missionen:M_,art="Surfen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
-  const M=weniger(M_,.7,2),d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false;
+  const M=M_,d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false;
   const fertig=()=>d.m>=M.length;
+  const mission=(ok=false)=>{if(fertig())return`<div class="ws-mission ok"><span class="ws-mi-ico">🏁</span><b>Alle Missionen geschafft!</b></div>`;
+    const m=M[d.m],z=seiten[m.ziel]||{};
+    return`<div class="ws-mission${m.kaputt?" kaputt":""}${ok?" ok":""}"><small>Mission ${d.m+1} von ${M.length}</small><span class="ws-mi-ico">${ok?"✅":m.kaputt?"🔧":z.emoji}</span>
+      <b>${ok?"Geschafft!":m.kaputt?"Finde den kaputten Link!":"Finde die Seite<br><u>"+esc(z.titel)+"</u>"}</b>
+      ${m.max&&!ok?`<div class="ws-spuren">${Array.from({length:m.max},(_,k)=>`<i class="${k<klicks?"weg":""}">👣</i>`).join("")}</div><em>Du hast ${m.max} Klick${m.max>1?"s":""}.</em>`:""}
+      ${m.kaputt&&!ok?`<em>Ein Link führt zu einer Seite, die es nicht gibt.</em>`:""}</div>`};
   const seite=n=>{const s=seiten[n];
-    if(!s)return`<div class="ws-404"><b>404</b><p>Seite nicht gefunden</p><small>Die Datei <code>${wsEsc(n)}</code> gibt es nicht im Ordner.</small></div>`;
-    return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}"><nav class="ws-menue">${(s.menue||[]).map(([t,z])=>`<a data-z="${wsEsc(z)}">${esc(t)}</a>`).join("")}</nav>
+    if(!s)return`<div class="ws-404"><span>🤖💥</span><b>404</b><p>Seite nicht gefunden</p><small>Die Datei <code>${wsEsc(n)}</code> gibt es nicht.</small></div>`;
+    return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}">${s.menue?`<nav class="ws-menue">${s.menue.map(([t,z])=>`<a data-z="${wsEsc(z)}">${esc(t)}</a>`).join("")}</nav>`:""}
       <div class="ws-hero"><span>${s.emoji||"📄"}</span><h3>${esc(s.titel)}</h3></div><p>${s.text||""}</p>
       ${s.links?.length?`<div class="ws-links">${s.links.map(([t,z])=>`<a data-z="${wsEsc(z)}">${esc(t)}</a>`).join("")}</div>`:""}</div>`};
-  const zeichne=()=>{const m=M[Math.min(d.m,M.length-1)];
-    el.innerHTML=laptop(`<div class="kb-feld ws">
-      <div class="ws-ziel">${fertig()?"🏁 Alles gefunden!":m.kaputt?"🔍 Finde den <b>kaputten Link</b>":`🎯 Ziel: <b>${esc(seiten[m.ziel]?.emoji||"")} ${esc(m.ziel)}</b>`}${!fertig()&&m.max?`<span class="ws-kl" id="wskl">Klicks: <b>${klicks}</b> / ${m.max}</span>`:""}</div>
-      <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">📄 meine-seite/<b id="wsadr">${wsEsc(akt)}</b></div></div>
-        <div class="ws-inhalt" id="wsin">${seite(akt)}</div><div class="ws-status" id="wsst"></div></div></div>`,{leiste:"Browser",fort:[d.m,M.length]});
+  const zeichne=()=>{
+    el.innerHTML=laptop(`<div class="kb-feld ws"><div id="wsm">${mission()}</div>
+      <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">🔒 <b id="wsadr">${wsEsc(akt)}</b></div></div>
+        <div class="ws-inhalt" id="wsin">${seite(akt)}</div><div class="ws-tipp" id="wstipp"></div></div></div>`,{leiste:"Browser",fort:[d.m,M.length]});
     if(fertig()){tfFertig(el,"Alle Missionen geschafft! 🏁");return}
     binde()};
-  const binde=()=>{const fx=lpFx(el),st=el.querySelector("#wsst");
+  const binde=()=>{const tp=el.querySelector("#wstipp"),br=el.querySelector(".ws-browser");
     el.querySelectorAll(".ws-inhalt a").forEach(a=>{
-      a.onmouseenter=()=>{st.textContent="→ "+a.dataset.z;st.classList.add("an")};a.onmouseleave=()=>st.classList.remove("an");
-      a.onclick=()=>{if(warte)return;geh(a.dataset.z,a)}});
-    el.querySelector("#wszur").onclick=()=>{if(verlauf.length<2||warte)return;verlauf.pop();akt=verlauf[verlauf.length-1];klicks++;neu()};
-  };
+      a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`🚪 führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=(r.bottom-b.top+6)+"px";tp.classList.add("an")};
+      a.onmouseleave=()=>tp.classList.remove("an");
+      a.onclick=()=>{if(warte)return;tp.classList.remove("an");akt=a.dataset.z;verlauf.push(akt);klicks++;neu()}});
+    el.querySelector("#wszur").onclick=()=>{if(verlauf.length<2||warte)return;verlauf.pop();akt=verlauf[verlauf.length-1];klicks++;neu()}};
   const neu=()=>{const i=el.querySelector("#wsin");i.innerHTML=seite(akt);i.classList.remove("rein");void i.offsetWidth;i.classList.add("rein");
-    el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;const k=el.querySelector("#wskl b");if(k)k.textContent=klicks;binde();pruef()};
-  const geh=(z,a)=>{akt=z;verlauf.push(z);klicks++;neu()};
-  const pruef=()=>{const m=M[d.m];const fx=lpFx(el);
-    if(m.kaputt&&!seiten[akt]){warte=true;lpSchrei(el,"404 GEFUNDEN!",`${akt} gibt es nicht`,"#f2643b");weiter();return}
-    if(m.kaputt)return;
-    if(akt===m.ziel){warte=true;lpSchrei(el,"ZIEL ERREICHT!",m.max&&klicks<=m.max?`in ${klicks} Klick${klicks===1?"":"s"}`:"","#19b48f");
-      if(m.max&&klicks>m.max){d.f++;ctx.speichern()}weiter();return}
-    if(!seiten[akt]){agentSag("Hoppla, 404! Diese Seite gibt es nicht. Geh zurück.","oops")}
-    if(m.max&&klicks===m.max+1)agentSag("Das geht auch mit weniger Klicks. Schau dir die Links genau an.","oops")};
-  const weiter=()=>{d.m++;ctx.speichern();setTimeout(()=>{if(aus)return;warte=false;akt=start;verlauf=[start];klicks=0;zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))},1500)};
+    el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;el.querySelector("#wsm").innerHTML=mission();binde();pruef()};
+  const pruef=()=>{const m=M[d.m];
+    if(m.kaputt?!seiten[akt]:akt===m.ziel){warte=true;if(m.max&&klicks>m.max){d.f++}
+      el.querySelector("#wsm").innerHTML=mission(true);lpSchrei(el,m.kaputt?"KAPUTTEN LINK GEFUNDEN!":"GEFUNDEN!",m.kaputt?"So sieht ein Fehler 404 aus.":"","#19b48f",true);
+      d.m++;ctx.speichern();setTimeout(()=>{if(aus)return;warte=false;akt=start;verlauf=[start];klicks=0;zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))},1900);return}
+    if(!seiten[akt])agentSag("Hoppla, 404! Diese Seite gibt es nicht. Geh mit ← zurück.","oops");
+    else if(m.max&&klicks===m.max+1)agentSag("Das geht mit weniger Klicks. Zeig mit der Maus auf einen Link – dann siehst du, wohin er führt.","oops")};
   ctx.beimVerlassen(()=>{aus=true});
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Schaff zuerst alle Missionen im Browser.");return false};
   ctx.loesung=()=>{d.m=M.length;ctx.speichern();zeichne()};
 }}}
 
-/* ===== 2. Code-Klick: Code-Zeile aus Stücken [text, schlüssel]. Fragen [frage, schlüssel, etikett] → aufs richtige Stück klicken ===== */
+/* ===== 2. Code-Röntgen: links der Code, rechts was der Browser daraus macht. Eine Frage → aufs richtige Code-Stück klicken.
+   runden:[{teile:[[text,schlüssel]], vorschau:"HTML mit data-k=…", fragen:[[frage, schlüssel, etikett, tipp?]]}] ===== */
 function codeKlick({titel,punkte=10,merke,auftrag,runden:R_,art="Code lesen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const R=R_,d=ctx.daten.lp||(ctx.daten.lp={});d.r=d.r||0;d.q=d.q||0;d.f=d.f||0;let warte=false;
   const fertig=()=>d.r>=R.length;
-  const zeichne=()=>{const r=R[Math.min(d.r,R.length-1)];
-    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld ck"></div>`,{leiste:"Code-Leser",fort:[R.length,R.length]});tfFertig(el,"Code gelesen wie ein Profi! 🧠");return}
-    const q=r.fragen[d.q],gezeigt=r.fragen.slice(0,d.q);
-    el.innerHTML=laptop(`<div class="kb-feld ck"><div class="ck-frage rein" id="ckf">${q[0]}</div>
-      <div class="ck-editor"><div class="ck-kopf"><i></i><i></i><i></i><span>${esc(r.datei||"index.html")}</span></div>
-      <div class="ck-zeile">${r.teile.map(([t,k],i)=>{const g=gezeigt.find(x=>x[1]===k);return`<button class="ck-t${g?" ok":""}" data-k="${k}" data-i="${i}">${wsFarbe(t)}${g?`<em>${g[2]||""}</em>`:""}</button>`}).join("")}</div></div>
-      ${r.zeigt?`<div class="ck-vorschau"><small>Im Browser:</small><div>${r.zeigt}</div></div>`:""}</div>`,{leiste:"Code-Leser",fort:[d.r,R.length]});
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld ck2"></div>`,{leiste:"Code-Röntgen",fort:[R.length,R.length]});tfFertig(el,"Code durchschaut! 🔍");return}
+    const r=R[d.r],q=r.fragen[d.q],gezeigt=r.fragen.slice(0,d.q);
+    el.innerHTML=laptop(`<div class="kb-feld ck2"><div class="ck2-frage" id="ckf"><span class="ck2-nr">Frage ${d.q+1} von ${r.fragen.length}</span><b>${q[0]}</b></div>
+      <div class="ck2-paar"><div class="ck2-code"><div class="ck2-titel">📝 Das schreibst du</div>
+        <div class="ck-zeile">${r.teile.map(([t,k])=>{const g=gezeigt.find(x=>x[1]===k);return`<button class="ck-t${g?" ok":""}" data-k="${k}">${wsFarbe(t)}${g?`<em>${g[2]||""}</em>`:""}</button>`}).join("")}</div></div>
+        <div class="ck2-pfeil">➜</div>
+        <div class="ck2-browser"><div class="ck2-titel">👀 Das sieht man</div><div class="ck2-seite">${r.vorschau||""}</div></div></div></div>`,{leiste:"Code-Röntgen",fort:[d.r,R.length]});
+    gezeigt.forEach(x=>el.querySelectorAll(`.ck2-seite [data-k="${x[1]}"]`).forEach(e=>e.classList.add("an")));
     const fx=lpFx(el);
     el.querySelectorAll(".ck-t").forEach(b=>b.onclick=()=>{if(warte||b.classList.contains("ok"))return;
       if(b.dataset.k===q[1]){warte=true;el.querySelectorAll(`.ck-t[data-k="${q[1]}"]`).forEach(x=>{x.classList.add("ok");x.insertAdjacentHTML("beforeend",`<em>${q[2]||""}</em>`)});
+        el.querySelectorAll(`.ck2-seite [data-k="${q[1]}"]`).forEach(e=>e.classList.add("an","neu"));
         fx.jubel(b,lpZuf(["Genau!","Richtig!","Stark!"]));const m=fx.rel(b);lpFunken(el,m.x,m.y,8);d.q++;
-        if(d.q>=r.fragen.length){d.q=0;d.r++;ctx.speichern();setTimeout(()=>{warte=false;if(d.r>=R.length){lpSchrei(el,"CODE GEKNACKT!","","#19b48f");zeichne();ctx.geschafft(tfStrafe(punkte,d.f))}else{lpSchrei(el,"NÄCHSTE ZEILE!","","#7a5af5",true);zeichne()}},900)}
-        else{ctx.speichern();setTimeout(()=>{warte=false;zeichne()},650)}}
-      else{d.f++;ctx.speichern();ctx.fehler();fx.nein(b,"Nicht das!");if(q[3])agentSag(q[3],"oops")}})};
+        if(d.q>=r.fragen.length){d.q=0;d.r++;ctx.speichern();setTimeout(()=>{warte=false;if(d.r>=R.length){lpSchrei(el,"DURCHSCHAUT!","","#19b48f");zeichne();ctx.geschafft(tfStrafe(punkte,d.f))}else{lpSchrei(el,"NÄCHSTER CODE!","","#7a5af5",true);zeichne()}},1500)}
+        else{ctx.speichern();setTimeout(()=>{warte=false;zeichne()},1100)}}
+      else{d.f++;ctx.speichern();ctx.fehler();fx.nein(b,"Nicht das!");agentSag(q[3]||"Lies die Frage noch einmal genau.","oops")}})};
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Beantworte zuerst alle Fragen zum Code.");return false};
   ctx.loesung=()=>{d.r=R.length;ctx.speichern();zeichne()};
 }}}
 
-/* ===== 3. Code-Puzzle: Stücke in der richtigen Reihenfolge anklicken. runden:[{text, teile:[...], extra:[...], zeigt:"HTML fürs Ergebnis"}] ===== */
+/* ===== 3. Code-Baukasten: nummerierte Plätze wie Waggons. Stücke der Reihe nach anklicken (Fallen sind dabei).
+   runden:[{ziel:[[ico,was,wert]], teile:[...], extra:[...], warum, vorschau:"HTML"}] ===== */
 function codePuzzle({titel,punkte=10,merke,auftrag,runden:R_,art="Code bauen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const R=R_,d=ctx.daten.lp||(ctx.daten.lp={});d.r=d.r||0;d.f=d.f||0;let gelegt=[],warte=false,mix=null;
   const fertig=()=>d.r>=R.length;
-  const zeichne=()=>{const r=R[Math.min(d.r,R.length-1)];
-    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld cp"></div>`,{leiste:"Code-Baukasten",fort:[R.length,R.length]});tfFertig(el,"Alles gebaut! 🧩");return}
-    if(!mix)mix=lpMisch([...r.teile.map((t,i)=>({t,i})),...(r.extra||[]).map(t=>({t,i:-1}))]);
-    el.innerHTML=laptop(`<div class="kb-feld cp"><div class="cp-auftrag">${r.text}</div>
-      <div class="cp-zeile" id="cpz">${gelegt.length?gelegt.map((m,k)=>`<button class="cp-t gelegt" data-g="${k}">${wsFarbe(mix[m].t)}</button>`).join(""):`<span class="cp-leer">Klick die Stücke unten der Reihe nach an …</span>`}<i class="cp-cursor"></i></div>
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld cp2"></div>`,{leiste:"Code-Baukasten",fort:[R.length,R.length]});tfFertig(el,"Alles gebaut! 🧩");return}
+    const r=R[d.r];if(!mix)mix=lpMisch([...r.teile.map((t,i)=>({t,i})),...(r.extra||[]).map(t=>({t,i:-1}))]);
+    el.innerHTML=laptop(`<div class="kb-feld cp2"><div class="cp2-ziel"><span class="cp2-was">Bau:</span>${r.ziel.map(([i,w,v])=>`<span class="cp2-chip"><i>${i}</i><small>${w}</small><b>${v}</b></span>`).join("")}</div>
+      <div class="cp2-gleis" id="cpz">${r.teile.map((_,k)=>k<gelegt.length?`<button class="cp2-slot voll" data-g="${k}">${wsFarbe(mix[gelegt[k]].t)}</button>`:`<span class="cp2-slot${k===gelegt.length?" jetzt":""}">${k+1}</span>`).join("")}</div>
       <div class="cp-vorrat">${mix.map((m,k)=>`<button class="cp-t${gelegt.includes(k)?" weg":""}" data-m="${k}">${wsFarbe(m.t)}</button>`).join("")}</div>
-      <div class="cp-ergebnis" id="cpe"></div></div>`,{leiste:"Code-Baukasten",fort:[d.r,R.length]});
+      <div class="cp2-ergebnis" id="cpe"></div></div>`,{leiste:"Code-Baukasten",fort:[d.r,R.length]});
     const fx=lpFx(el);
     el.querySelectorAll(".cp-vorrat .cp-t").forEach(b=>b.onclick=()=>{if(warte||b.classList.contains("weg"))return;const k=+b.dataset.m,soll=gelegt.length;
-      if(mix[k].i===soll||(mix[k].i>=0&&r.teile[mix[k].i]===r.teile[soll])){gelegt.push(k);
-        if(gelegt.length===r.teile.length){warte=true;zeichne();const z=el.querySelector("#cpz");z.classList.add("fertig");const e=el.querySelector("#cpe");
-          e.innerHTML=`<small>Im Browser:</small><div class="cp-zeigt">${r.zeigt||""}</div>`;e.classList.add("an");lpSchrei(el,"PASST!","","#19b48f",true);
-          d.r++;ctx.speichern();setTimeout(()=>{gelegt=[];mix=null;warte=false;zeichne();if(fertig()){lpSchrei(el,"BAUMEISTER!","","#19b48f");ctx.geschafft(tfStrafe(punkte,d.f))}},1900)}
-        else{zeichne();const g=el.querySelectorAll(".cp-zeile .cp-t");const n=g[g.length-1];n?.classList.add("plopp")}}
-      else{d.f++;ctx.speichern();ctx.fehler();fx.nein(b,mix[k].i<0?"Das gehört nicht rein!":"Noch nicht dran!");if(mix[k].i<0&&r.warum)agentSag(r.warum,"oops")}});
-    el.querySelectorAll(".cp-zeile .cp-t").forEach(b=>b.onclick=()=>{if(warte)return;gelegt=gelegt.slice(0,+b.dataset.g);zeichne()})};
+      if(mix[k].i>=0&&r.teile[mix[k].i]===r.teile[soll]){gelegt.push(k);
+        if(gelegt.length===r.teile.length){warte=true;zeichne();el.querySelector("#cpz").classList.add("fertig");const e=el.querySelector("#cpe");
+          e.innerHTML=`<div class="cp2-fenster"><div class="cp2-fk"><i></i><i></i><i></i><span>👀 So sieht es im Browser aus</span></div><div class="cp2-fi">${r.vorschau||""}</div></div>`;e.classList.add("an");
+          lpSchrei(el,"PASST!","","#19b48f",true);d.r++;ctx.speichern();
+          setTimeout(()=>{gelegt=[];mix=null;warte=false;zeichne();if(fertig()){lpSchrei(el,"BAUMEISTER!","","#19b48f");ctx.geschafft(tfStrafe(punkte,d.f))}},2600)}
+        else{zeichne();el.querySelectorAll(".cp2-slot.voll")[gelegt.length-1]?.classList.add("plopp")}}
+      else{d.f++;ctx.speichern();ctx.fehler();fx.nein(b,mix[k].i<0?"Falle!":"Noch nicht dran!");agentSag(mix[k].i<0?(r.warum||"Das gehört nicht in diesen Code."):`Platz ${soll+1} ist dran. Was kommt da hin?`,"oops")}});
+    el.querySelectorAll(".cp2-slot.voll").forEach(b=>b.onclick=()=>{if(warte)return;gelegt=gelegt.slice(0,+b.dataset.g);zeichne()})};
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Bau zuerst alle Code-Zeilen.");return false};
   ctx.loesung=()=>{d.r=R.length;ctx.speichern();zeichne()};
