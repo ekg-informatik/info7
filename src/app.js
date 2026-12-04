@@ -399,7 +399,7 @@ PIX.lampen=["0011100","0111110","0111110","0111110","0011100","0011100","0001000
 const pix=(id,px=28,kl="")=>{const m=PIX[id]||PIX.pixel;
   return`<svg class="pix ${kl}" width="${px}" height="${px}" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges">${m.map((r,y)=>[...r].map((c,x)=>c==="1"?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="currentColor"/>`:"").join("")).join("")}</svg>`};
 const LOGO=pix("logo",26,"blau");
-const ich=()=>{if(VS)return"Lehrkraft";const t=tierInfo(sitzung.tier);return`${t.emoji} ${esc(t.name)}`};
+const ich=()=>{if(VS)return"Lehrkraft";const t=tierInfo(sitzung.tier);return`<span class="fig-mini">${t.bild}</span> ${esc(t.name)}`};
 const kopf=()=>`<div class="top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>${VS?`<div class="row"><span class="who">Vorschau für Lehrkräfte</span><a class="link" href="#lehrer">Zur Lehrer-Ansicht</a></div>`:sitzung?`<div class="row"><span class="who">${ich()}, ${esc(sitzung.klasse)}</span><button class="link" id="raus">Abmelden</button></div>`:""}</div>`;
 function kopfAktiv(){const b=$("#raus");if(b)b.onclick=async()=>{
   if(!confirm("Abmelden? Dein Stand ist gespeichert."))return;
@@ -445,7 +445,7 @@ async function seiteKlasse(direkt=true){
 async function seiteTier(klasse){
   document.body.dataset.seite="kind";
   $("#app").innerHTML=kopf()+`<button class="link" id="zur">Andere Klasse</button>
-  <div class="plate"><p class="eyebrow">Klasse ${esc(klasse)}</p><h1>Welches Tier bist du?</h1></div><div id="liste"><p class="muted">Einen Moment …</p></div>`;
+  <div class="plate"><p class="eyebrow">Klasse ${esc(klasse)}</p><h1>Welche Figur bist du?</h1></div><div id="liste"><p class="muted">Einen Moment …</p></div>`;
   $("#zur").onclick=()=>seiteKlasse(false);
   let r;try{r=await db.tiere(klasse)}catch(e){$("#liste").innerHTML=`<div class="msg no">Keine Verbindung. Versuch es gleich noch mal.</div><button class="btn ghost" id="neu" style="margin-top:12px">Noch mal</button>`;$("#neu").onclick=()=>seiteTier(klasse);return}
   if(!r.offen){document.body.dataset.seite="kompakt";
@@ -459,11 +459,11 @@ async function seiteTier(klasse){
     $("#neu").onclick=()=>seiteTier(klasse);return}
   /* Auf diesem PC war zuletzt dieses Tier angemeldet: groß vorschlagen (die meisten sitzen am selben Platz) */
   const zl=lsGet("if7-zuletzt"),zt=zl&&zl.klasse===klasse&&r.liste.find(x=>x.tier===zl.tier&&!x.besetzt);
-  $("#liste").innerHTML=(zt?`<div class="block vorschlag"><span class="e">${tierInfo(zt.tier).emoji}</span><div><p class="eyebrow">Letztes Mal an diesem Platz</p><h2 style="margin:0">Bist du ${artikel(zt.tier)} ${esc(zt.tier)}?</h2></div><button class="btn" id="dasbinich">Ja, das bin ich</button></div><p class="muted" style="margin:6px 2px 10px">Nein? Dann tippe auf dein Tier:</p>`:"")+
+  $("#liste").innerHTML=(zt?`<div class="block vorschlag"><span class="e">${tierInfo(zt.tier).bild}</span><div><p class="eyebrow">Letztes Mal an diesem Platz</p><h2 style="margin:0">Bist du ${artikel(zt.tier)} ${esc(zt.tier)}?</h2></div><button class="btn" id="dasbinich">Ja, das bin ich</button></div><p class="muted" style="margin:6px 2px 10px">Nein? Dann tippe auf deine Figur:</p>`:"")+
     (r.liste.length?`<div class="tiere">${r.liste.map(x=>{const t=tierInfo(x.tier);
-    return`<button class="tier${x.besetzt?" zu":""}" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}><span class="e">${t.emoji}</span><span>${esc(t.name)}</span>${x.besetzt?`<span class="chip">besetzt</span>`:""}</button>`}).join("")}</div>
-    <p class="muted small" style="margin-top:12px">Dein Tier ist grau? Dann sag sofort deiner Lehrkraft Bescheid.</p>`:`<p class="muted">In dieser Klasse gibt es noch keine Tiere.</p>`)+
-    `<p class="muted" style="margin-top:16px">Du hast noch kein Tier oder weißt es nicht mehr? Frag deine Lehrkraft.</p><div id="m"></div>`;
+    return`<button class="tier${x.besetzt?" zu":""}" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}><span class="e">${t.bild}</span><span>${esc(t.name)}</span>${x.besetzt?`<span class="chip">besetzt</span>`:""}</button>`}).join("")}</div>
+    <p class="muted small" style="margin-top:12px">Deine Figur ist grau? Dann sag sofort deiner Lehrkraft Bescheid.</p>`:`<p class="muted">In dieser Klasse gibt es noch keine Figuren.</p>`)+
+    `<p class="muted" style="margin-top:16px">Du hast noch keine Figur oder weißt es nicht mehr? Frag deine Lehrkraft.</p><div id="m"></div>`;
   const rein=async tier=>{document.querySelectorAll("#app button").forEach(x=>x.disabled=true);
     let r;try{r=await db.anmelden(klasse,tier)}catch(e){r={fehler:"netz"}}
     anmeldeErgebnis(klasse,tier,r,()=>seiteTier(klasse))};
@@ -472,8 +472,8 @@ async function seiteTier(klasse){
   document.querySelectorAll(".tier[data-t]:not([disabled])").forEach(b=>b.onclick=()=>{
     if(zt&&b.dataset.t===zt.tier)return rein(zt.tier);
     const t=tierInfo(b.dataset.t);
-    $("#app").innerHTML=kopf()+`<div class="plate gross-tier"><span class="e">${t.emoji}</span><h1>Bist du ${artikel(t.name)} ${esc(t.name)}?</h1>
-      <p>Tippe nur auf „Ja“, wenn das <b>dein</b> Tier ist. Mit einem fremden Tier sammelst du Punkte für jemand anderen.</p></div>
+    $("#app").innerHTML=kopf()+`<div class="plate gross-tier"><span class="e">${t.bild}</span><h1>Bist du ${artikel(t.name)} ${esc(t.name)}?</h1>
+      <p>Tippe nur auf „Ja“, wenn das <b>deine</b> Figur ist. Mit einer fremden Figur sammelst du Punkte für jemand anderen.</p></div>
       <div class="row"><button class="btn" id="ja">Ja, das bin ich</button><button class="btn ghost" id="nein">Nein, zurück</button></div><div id="m"></div>`;
     $("#nein").onclick=()=>seiteTier(klasse);$("#ja").onclick=()=>rein(b.dataset.t)});
 }
@@ -481,13 +481,13 @@ async function seiteTier(klasse){
 /* Neu: eigenes Tier aussuchen (in der Klasse noch frei) */
 function seiteNeuTier(klasse,vergeben){
   $("#app").innerHTML=kopf()+`<button class="link" id="zur">Zurück</button>
-  <div class="plate"><p class="eyebrow">Neu · Klasse ${esc(klasse)}</p><h1>Such dir dein Tier aus</h1><p>Das ist ab jetzt dein Name hier. Graue Tiere sind schon vergeben.</p></div>
-  <div class="msg no" style="margin:0 0 14px">Nur wenn du <b>zum ersten Mal</b> hier bist! Hast du schon ein Tier? Dann tippe oben auf „Zurück“.</div>
-  <div class="tiere klein">${TIERE.map(([e,n])=>`<button class="tier${vergeben.has(n)?" zu":""}" data-w="${esc(n)}" ${vergeben.has(n)?"disabled":""}><span class="e">${e}</span><span>${esc(n)}</span></button>`).join("")}</div><div id="m"></div>`;
+  <div class="plate"><p class="eyebrow">Neu · Klasse ${esc(klasse)}</p><h1>Such dir deine Figur aus</h1><p>Das ist ab jetzt dein Name hier. Graue Figuren sind schon vergeben.</p></div>
+  <div class="msg no" style="margin:0 0 14px">Nur wenn du <b>zum ersten Mal</b> hier bist! Hast du schon eine Figur? Dann tippe oben auf „Zurück“.</div>
+  <div class="tiere klein">${TIERE.map(([e,n])=>`<button class="tier${vergeben.has(n)?" zu":""}" data-w="${esc(n)}" ${vergeben.has(n)?"disabled":""}><span class="e">${tierInfo(n).bild}</span><span>${esc(n)}</span></button>`).join("")}</div><div id="m"></div>`;
   $("#zur").onclick=()=>seiteTier(klasse);
   document.querySelectorAll("[data-w]:not([disabled])").forEach(b=>b.onclick=()=>{const t=tierInfo(b.dataset.w);
-    $("#app").innerHTML=kopf()+`<div class="plate"><p class="eyebrow">Merk dir gut</p><h1>Du bist ab jetzt: ${t.emoji} ${esc(t.name)}</h1><p>Merk es dir gut! Nächstes Mal tippst du einfach auf dein Tier.</p></div>
-      <div class="row"><button class="btn" id="ok">Ja, das bin ich!</button><button class="btn ghost" id="nein">Anderes Tier</button></div><div id="m"></div>`;
+    $("#app").innerHTML=kopf()+`<div class="plate"><p class="eyebrow">Merk dir gut</p><h1>Du bist ab jetzt: <span class="fig-mini">${t.bild}</span> ${esc(t.name)}</h1><p>Merk es dir gut! Nächstes Mal tippst du einfach auf deine Figur.</p></div>
+      <div class="row"><button class="btn" id="ok">Ja, das bin ich!</button><button class="btn ghost" id="nein">Andere Figur</button></div><div id="m"></div>`;
     $("#nein").onclick=()=>seiteNeuTier(klasse,vergeben);
     $("#ok").onclick=async()=>{$("#ok").disabled=true;let r;try{r=await db.neu(klasse,b.dataset.w)}catch(e){r={fehler:"netz"}}
       anmeldeErgebnis(klasse,b.dataset.w,r,()=>{$("#ok").disabled=false})};
@@ -497,13 +497,13 @@ function seiteNeuTier(klasse,vergeben){
 function anmeldeErgebnis(klasse,tier,r,nochmal){
   const t=tierInfo(tier);
   if(r.token){sitzung={klasse,tier,token:r.token};ssSet("if7-sitzung",sitzung);lsSet("if7-zuletzt",{klasse,tier});staende=r.staende||{};
-    /* Liegt auf diesem PC noch ein nicht gesendeter Stand von diesem Tier? Dann jetzt nachreichen. */
+    /* Liegt auf diesem PC noch ein nicht gesendeter Stand von dieser Figur? Dann jetzt nachreichen. */
     const un=(lsGet("if7-ungesendet")||[]).find(x=>x.klasse===klasse&&x.tier===tier);
     if(un){Object.entries(un.staende).forEach(([id,p])=>{if(weiterAls(p,staende[id])){staende[id]=p;pushWarte.add(id)}});
       lsSet("if7-ungesendet",(lsGet("if7-ungesendet")||[]).filter(x=>x!==un&&!(x.klasse===klasse&&x.tier===tier)));setTimeout(hochladen,500)}
     staendeLokal();toast(`Hallo ${t.name}!`);ssSet("if7-lz-erinnern",1);location.hash="";render();planLaden();return}
-  const T={besetzt:"Dieses Tier ist schon an einem anderen Platz angemeldet. Sag deiner Lehrkraft Bescheid.",zu:"Die Klasse ist gerade geschlossen.",
-    unbekannt:"Dieses Tier gibt es nicht mehr.",vergeben:"Dieses Tier hat sich gerade jemand anderes genommen. Such dir ein anderes aus.",voll:"Die Klasse ist voll. Sag deiner Lehrkraft Bescheid.",netz:"Keine Verbindung. Versuch es noch mal."};
+  const T={besetzt:"Diese Figur ist schon an einem anderen Platz angemeldet. Sag deiner Lehrkraft Bescheid.",zu:"Die Klasse ist gerade geschlossen.",
+    unbekannt:"Diese Figur gibt es nicht mehr.",vergeben:"Diese Figur hat sich gerade jemand anderes genommen. Such dir ein anderes aus.",voll:"Die Klasse ist voll. Sag deiner Lehrkraft Bescheid.",netz:"Keine Verbindung. Versuch es noch mal."};
   const m=$("#m");m.className="msg no";m.textContent=T[r.fehler]||"Das hat nicht geklappt.";m.scrollIntoView({block:"center",behavior:"smooth"});
   if(r.fehler==="netz")nochmal();else if(r.fehler==="vergeben"||r.fehler==="besetzt")setTimeout(nochmal,2500);
 }
@@ -693,7 +693,7 @@ function seiteStation(st){
   };
   window._ctx=ctx;   // für automatische Tests
   /* Auftrag steht bei Laptop-Spielen IM Bildschirm (Talib: das Tier links und die Überschrift gehen unter) */
-  window.LP_AUFTRAG=AG&&sch.auftrag?{text:sch.auftrag,tier:tierInfo(agentTier()).emoji}:null;
+  window.LP_AUFTRAG=AG&&sch.auftrag?{text:sch.auftrag,tier:tierInfo(agentTier()).bild}:null;
   sch.zeige($("#body"),ctx);
   rundenBeobachten($("#body"));
   if(VS&&ctx.loesung){{const pts=document.querySelector(".leiste .pts");if(pts)pts.insertAdjacentHTML("beforebegin",`<button class="btn ghost noprint lsg-klein" id="loesung">Lösung zeigen</button>`);else $("#body").insertAdjacentHTML("beforebegin",`<button class="btn ghost noprint" id="loesung" style="margin:0 0 14px;min-height:40px;padding:6px 14px">Lösung zeigen (nur Vorschau)</button>`)}
@@ -1023,7 +1023,7 @@ function lehrerZeigen(){
       return`<td class="c" title="${esc(st.titel)}: ${pz} %${p.fertig?"":" · Teil "+((p.schritt||0)+1)}">${!unfertig(p)||p.lnote?(()=>{const b=bewertung(st,p);return`<button class="chip ${zeichenKlasse(b.z)} gross-z nchip${b.lehrer?" lehrer":""}" data-ln="${k.id}|${st.id}" title="${b.lehrer?"Von dir festgelegt. ":""}Klicken: Note selbst festlegen">${b.note}${b.stern?"⭐":""}${b.lehrer?" ✎":""}</button><span class="pzk">${pz} %${p.gestoppt?" · Zeit um":""}</span>`})():offen?`<button class="nchip offen muted small" data-ln="${k.id}|${st.id}" title="Noch nicht fertig. Klicken: Note selbst festlegen">…${pz}%</button>`
         :(()=>{const b=bewertung(st,p);return`<button class="chip ${zeichenKlasse(b.z)} gross-z nchip${b.lehrer?" lehrer":""}" data-ln="${k.id}|${st.id}" title="Nicht fertig: Note nach demselben Maßstab wie alle (höchstens 2−; mit mind. 30 Min. Arbeit nicht schlechter als 4). Das Kind sieht sie nicht. Klicken: Note selbst festlegen">${b.note}${b.stern?"⭐":""}</button><span class="pzk">${inWoche(regelDerKlasse(k.klasse),PFAD().indexOf(st))?"vorl.":"n. f."}</span>`})()}</td>`}).join("");
     const gv=gruppeVon(k);
-    return`<tr><td class="t"><span class="e">${t.emoji}</span>${esc(t.name)}</td>
+    return`<tr><td class="t"><span class="e">${t.bild}</span>${esc(t.name)}</td>
       <td><input type="text" class="vn" data-id="${k.id}" value="${esc(namen[k.id]||"")}" placeholder="Wer ist das?" list="dl-${esc(kl)}"></td><td><select class="grw" data-id="${k.id}" title="${gv.erkannt?"Automatisch erkannt. Auswählen, um es festzulegen.":"Halbgruppe"}"><option value="">–</option><option value="1" ${gv.g===1?"selected":""}>1${gv.erkannt&&gv.g===1?" ?":""}</option><option value="2" ${gv.g===2?"selected":""}>2${gv.erkannt&&gv.g===2?" ?":""}</option></select></td><td>${status}</td>${zellen}
       <td class="small">${(()=>{const lk=(s.lernzeit||{}).karten||{},ab=Object.keys(lk).filter(n=>lk[n].am).sort();return ab.length?ab.map(n=>`<span class="lz-chip" title="abgegeben am ${new Date(lk[n].am).toLocaleDateString("de-DE")}">${n}</span>`).join(" "):`<span class="muted">–</span>`})()}</td>
       <td class="nw"><button class="link lm${s.profil?.leicht?" an":""}" data-a="leicht" data-id="${k.id}" title="${s.profil?.leicht?"Leichter Modus ist AN (weniger Runden, mehr Zeit, mehr Hilfe). Klicken zum Ausschalten.":"Leichter Modus einschalten – das Kind merkt davon nichts"}">🌱</button> <button class="link" data-a="mehr" data-id="${k.id}" aria-label="Mehr">⋯</button></td></tr>`};
