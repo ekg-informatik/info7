@@ -114,6 +114,9 @@ function codePuzzle({titel,punkte=10,merke,auftrag,runden:R_,art="Code bauen"}){
 const wwText=h=>String(h).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
 const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen",oben=""})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",fertigText:"Alles geprüft! 🔍",kls:"ww-karte",stapelCls:"ww-stapel",
   links,rechts,html:k=>`${k[3]?`<div class="ww-oben bild"><span class="ww-bild">${k[3]}</span><em>Das zeigt das Bild</em></div>`:oben?`<div class="ww-oben">${typeof oben==="function"?oben(k):oben}</div>`:""}<div class="ww-box"><small>${klein}</small><code class="ww-code">${lbFarbe(wwText(k[0])).replace(/\n$/,"")}</code></div>`,istRechts:k=>k[1],grund:k=>k[2],
+  nachWahl:(el,k,ok,w)=>{const st=el.querySelector(".dc");if(!st)return;st.querySelector(".ww-erkl")?.remove();const e=document.createElement("div");
+    e.className="ww-erkl "+(ok?"gut":"bad");e.innerHTML=ok?`<b>${k[1]?(rechts[0]+" "+rechts[1]):(links[0]+" "+links[1])}</b><span>${k[2]||""}</span>`:`<b>🤔 Nicht ganz</b><span>Schau noch mal genau auf den Code.</span>`;
+    st.append(e);requestAnimationFrame(()=>e.classList.add("an"));setTimeout(()=>{e.classList.remove("an");setTimeout(()=>e.remove(),300)},ok?2300:1600)},
   okText:w=>w?lpZuf(["Klappt! ✅","Richtig!"]):lpZuf(["Erwischt! 💥","Kaputt erkannt!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Schau noch mal genau hin."});
 
 /* ===== 5. Code-Invasion: UFOs tragen Code-Stücke. Abtippen = Laser. Übt die Sonderzeichen < > / = " ===== */

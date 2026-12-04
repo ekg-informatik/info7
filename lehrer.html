@@ -3322,6 +3322,16 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 .pm-rechts{display:flex;flex-direction:column;align-items:center;gap:10px}
 .pm-rechts .pm-weiter:disabled{opacity:1;background:#fff;color:#6b6880;box-shadow:0 3px 0 #d5d9e6;border:2px solid #d5d9e6}
 .pm.verb{justify-content:center}
+/* Code-Check: Erklärung schwebt unter der Karte, statt den Code zu verdecken */
+.ww-karte .dc-grund{display:none!important}
+.dc{position:relative}
+.ww-erkl{position:absolute;left:50%;bottom:8px;transform:translate(-50%,14px) scale(.9);opacity:0;transition:opacity .2s,transform .3s cubic-bezier(.2,1.5,.5,1);z-index:6;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border-radius:16px;padding:8px 18px;box-shadow:0 12px 26px -10px rgba(20,30,60,.45);border:3px solid #19b48f;max-width:min(520px,90%);text-align:center}
+.ww-erkl.an{opacity:1;transform:translate(-50%,0)}
+.ww-erkl b{font:400 1.05rem "Lilita One",sans-serif;color:#0f7a5f}
+.ww-erkl span{font:600 .9rem/1.3 var(--sans);color:#1f2340}
+.ww-erkl.bad{border-color:#ff6b6b}.ww-erkl.bad b{color:#c23b2e}
+.dc-reihe:has(.ww-stapel) .dc-knopf.hell,.dc-reihe:has(.ww-stapel) .dc-knopf:active{filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -3336,7 +3346,7 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="2086155bd5";
+const VERSION="b21da395c6";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -7240,7 +7250,7 @@ function wischSpiel(o){const {titel,punkte=10,merke,auftrag,art}=o;return{titel,
   if(fertig()){tfFertig(el,o.fertigText);return}
   const fx=lpFx(el),stapel=el.querySelector(".dc-stapel"),kn=[...el.querySelectorAll(".dc-knopf")];
   const vorn=()=>stapel.querySelector(".dc-karte.vorn");
-  const wahl=w=>{if(warte||fertig())return;const k=karten[d.i],c=vorn(),ok=(w===1)===o.istRechts(k);c.querySelector(".dc-grund").innerHTML=o.grund(k)||"";
+  const wahl=w=>{if(warte||fertig())return;const k=karten[d.i],c=vorn(),ok=(w===1)===o.istRechts(k);if(!o.nachWahl)c.querySelector(".dc-grund").innerHTML=o.grund(k)||"";if(o.nachWahl)o.nachWahl(el,k,ok,w);
     el.querySelector(".dc-tipp")?.classList.add("weg");
     if(ok){warte=true;c.style.transition="transform .5s cubic-bezier(.45,0,.55,1),opacity .5s";c.style.transform=`translateX(${w?170:-170}%) rotate(${w?22:-22}deg)`;c.style.opacity="0";
       fx.popAn(kn[w],o.okText(w),w?"#0f7a5f":"#c23b2e",0,-50);fx.hopp(kn[w]);d.i++;ctx.speichern();
@@ -8675,6 +8685,9 @@ function codePuzzle({titel,punkte=10,merke,auftrag,runden:R_,art="Code bauen"}){
 const wwText=h=>String(h).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
 const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen",oben=""})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",fertigText:"Alles geprüft! 🔍",kls:"ww-karte",stapelCls:"ww-stapel",
   links,rechts,html:k=>`${k[3]?`<div class="ww-oben bild"><span class="ww-bild">${k[3]}</span><em>Das zeigt das Bild</em></div>`:oben?`<div class="ww-oben">${typeof oben==="function"?oben(k):oben}</div>`:""}<div class="ww-box"><small>${klein}</small><code class="ww-code">${lbFarbe(wwText(k[0])).replace(/\n$/,"")}</code></div>`,istRechts:k=>k[1],grund:k=>k[2],
+  nachWahl:(el,k,ok,w)=>{const st=el.querySelector(".dc");if(!st)return;st.querySelector(".ww-erkl")?.remove();const e=document.createElement("div");
+    e.className="ww-erkl "+(ok?"gut":"bad");e.innerHTML=ok?`<b>${k[1]?(rechts[0]+" "+rechts[1]):(links[0]+" "+links[1])}</b><span>${k[2]||""}</span>`:`<b>🤔 Nicht ganz</b><span>Schau noch mal genau auf den Code.</span>`;
+    st.append(e);requestAnimationFrame(()=>e.classList.add("an"));setTimeout(()=>{e.classList.remove("an");setTimeout(()=>e.remove(),300)},ok?2300:1600)},
   okText:w=>w?lpZuf(["Klappt! ✅","Richtig!"]):lpZuf(["Erwischt! 💥","Kaputt erkannt!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Schau noch mal genau hin."});
 
 /* ===== 5. Code-Invasion: UFOs tragen Code-Stücke. Abtippen = Laser. Übt die Sonderzeichen < > / = " ===== */
@@ -8862,7 +8875,7 @@ station({
         {s:"WELLE 2!",sub:"Jetzt mit href!",woerter:["href=","index.html","hobbys.html","</h1>","<ul>"],n:6}],
       boss:'<a href="index.html">Start</a>',
       merke:"<b>&lt;</b> ist links neben dem Y. Mit <b>⇧</b> bekommst du <b>&gt;</b>, <b>/</b> (⇧ + 7), <b>=</b> (⇧ + 0) und <b>\"</b> (⇧ + 2)."}),
-    webWisch({titel:"Klappt der Link?",punkte:10,oben:'<span class="ww-chip">📁 Im Ordner: <b>index.html</b> · <b>hobbys.html</b> · <b>fotos.html</b></span>',auftrag:"Im Ordner liegen <b>index.html</b>, <b>hobbys.html</b> und <b>fotos.html</b>. Klappt der Link – oder ist er kaputt?",
+    webWisch({titel:"Klappt der Link?",punkte:10,oben:'<span class="ww-chip">📁 Im Ordner: <b>index.html</b> · <b>hobbys.html</b> · <b>fotos.html</b></span>',auftrag:"Klappt der Link – oder ist er kaputt? Schau, welche Dateien im Ordner liegen.",
       karten:[['&lt;a href="fotos.html"&gt;Fotos&lt;/a&gt;',true,"Alles richtig."],['&lt;a href="Fotos.html"&gt;Fotos&lt;/a&gt;',false,"Großes F – die Datei heißt fotos.html."],
         ['&lt;a href="hobby.html"&gt;Hobbys&lt;/a&gt;',false,"Da fehlt das s: hobbys.html."],['&lt;a href="index.html"&gt;Start&lt;/a&gt;',true,"Alles richtig."],
         ['&lt;a href="fotos"&gt;Fotos&lt;/a&gt;',false,"Da fehlt .html am Ende."],['&lt;a href="hobbys.html"&gt;Was ich mag&lt;/a&gt;',true,"Der Linktext ist egal – das Ziel stimmt."],

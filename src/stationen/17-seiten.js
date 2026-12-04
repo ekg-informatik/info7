@@ -87,7 +87,7 @@ station({
         {s:"WELLE 2!",sub:"Jetzt mit href!",woerter:["href=","index.html","hobbys.html","</h1>","<ul>"],n:6}],
       boss:'<a href="index.html">Start</a>',
       merke:"<b>&lt;</b> ist links neben dem Y. Mit <b>⇧</b> bekommst du <b>&gt;</b>, <b>/</b> (⇧ + 7), <b>=</b> (⇧ + 0) und <b>\"</b> (⇧ + 2)."}),
-    webWisch({titel:"Klappt der Link?",punkte:10,oben:'<span class="ww-chip">📁 Im Ordner: <b>index.html</b> · <b>hobbys.html</b> · <b>fotos.html</b></span>',auftrag:"Im Ordner liegen <b>index.html</b>, <b>hobbys.html</b> und <b>fotos.html</b>. Klappt der Link – oder ist er kaputt?",
+    webWisch({titel:"Klappt der Link?",punkte:10,oben:'<span class="ww-chip">📁 Im Ordner: <b>index.html</b> · <b>hobbys.html</b> · <b>fotos.html</b></span>',auftrag:"Klappt der Link – oder ist er kaputt? Schau, welche Dateien im Ordner liegen.",
       karten:[['&lt;a href="fotos.html"&gt;Fotos&lt;/a&gt;',true,"Alles richtig."],['&lt;a href="Fotos.html"&gt;Fotos&lt;/a&gt;',false,"Großes F – die Datei heißt fotos.html."],
         ['&lt;a href="hobby.html"&gt;Hobbys&lt;/a&gt;',false,"Da fehlt das s: hobbys.html."],['&lt;a href="index.html"&gt;Start&lt;/a&gt;',true,"Alles richtig."],
         ['&lt;a href="fotos"&gt;Fotos&lt;/a&gt;',false,"Da fehlt .html am Ende."],['&lt;a href="hobbys.html"&gt;Was ich mag&lt;/a&gt;',true,"Der Linktext ist egal – das Ziel stimmt."],
