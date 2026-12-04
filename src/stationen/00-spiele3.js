@@ -22,7 +22,7 @@ const tfSpans=(t,p,ohneLeer)=>[...t].map((x,i)=>`<span class="${i<p?"ok":i===p?"
 
 /* Bildschirm-Tastatur (klein). opt: naechst, sonder (Rücktaste/Enter zeigen), neutral (ohne Farben) */
 function tfTastatur({naechst="",sonder=false,neutral=false,cls=""}={}){
-  const fa=f=>neutral?"#eef1f7":TF_FARBE[f];
+  const fa=f=>neutral?"#f6f5fb":TF_FARBE[f];
   const taste=c=>`<span class="tk${c==="f"||c==="j"?" huegel":""}" data-c="${esc(c)}" style="--f:${fa(FINGER[c])}">${c==="ß"?"ß":c.toUpperCase()}</span>`;
   const so=k=>sonder?`<span class="tk so" data-c="${k}" style="--f:${fa(7)}">${TF_SONDER[k]}${k==="Enter"?" Enter":""}</span>`:"";
   const h=`<div class="tf-tast ${cls}">
@@ -152,7 +152,7 @@ function maulwurf({titel,punkte=15,merke,auftrag,buchstaben,ziel:ZIEL_=20,art="T
 }}}
 
 /* ===== 4. Wort-Spiele: ein Wort nach dem anderen – Zug (Wagen koppeln), Namensschilder, Tresor-Codes ===== */
-const ZG_LOK=`<svg viewBox="0 0 96 70"><rect x="8" y="26" width="58" height="28" rx="6" fill="#f2643b" stroke="#1f2340" stroke-width="2.5"/><rect x="50" y="8" width="34" height="46" rx="6" fill="#4a8fe6" stroke="#1f2340" stroke-width="2.5"/><rect x="57" y="15" width="20" height="14" rx="3" fill="#dff1ff" stroke="#1f2340" stroke-width="2"/><rect x="16" y="12" width="12" height="16" rx="2" fill="#1f2340"/><path d="M84 46 L94 54 L84 54Z" fill="#ffe07a" stroke="#1f2340" stroke-width="2"/><circle cx="24" cy="58" r="9" fill="#fff" stroke="#1f2340" stroke-width="2.5"/><circle cx="62" cy="58" r="9" fill="#fff" stroke="#1f2340" stroke-width="2.5"/><circle cx="24" cy="58" r="3" fill="#1f2340"/><circle cx="62" cy="58" r="3" fill="#1f2340"/></svg>`;
+const ZG_LOK=`<svg viewBox="0 0 96 70"><rect x="8" y="26" width="58" height="28" rx="6" fill="#f2643b" stroke="#1f2340" stroke-width="2.5"/><rect x="50" y="8" width="34" height="46" rx="6" fill="#4a8fe6" stroke="#1f2340" stroke-width="2.5"/><rect x="57" y="15" width="20" height="14" rx="3" fill="#e6efff" stroke="#1f2340" stroke-width="2"/><rect x="16" y="12" width="12" height="16" rx="2" fill="#1f2340"/><path d="M84 46 L94 54 L84 54Z" fill="#ffe07a" stroke="#1f2340" stroke-width="2"/><circle cx="24" cy="58" r="9" fill="#fff" stroke="#1f2340" stroke-width="2.5"/><circle cx="62" cy="58" r="9" fill="#fff" stroke="#1f2340" stroke-width="2.5"/><circle cx="24" cy="58" r="3" fill="#1f2340"/><circle cx="62" cy="58" r="3" fill="#1f2340"/></svg>`;
 const NM_KIND=["👧","👦","🧒","👩‍🦱","👦🏽","👧🏻"],NM_FARBE=["#ffd6e3","#d8ecff","#e3f6d8","#fff1c4","#ece2ff","#ffe1cc"];
 function wortSpiel({titel,punkte=15,merke,auftrag,skin="zug",woerter:WOERTER_,art="Tippen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const woerter=weniger(WOERTER_);

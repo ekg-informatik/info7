@@ -19,8 +19,8 @@ function ordnerBild(art){const [hell,dunkel]=ORDNER_FARBE[art]||ORDNER_FARBE.x;
 /* Datei als echtes Symbol: weißes Blatt mit Eselsohr, unten ein farbiges Band mit der Endung */
 const ENDUNG_FARBE={jpg:"#e8668a",png:"#e8668a",mp4:"#e5743f",mp3:"#8566e6",docx:"#4a8fe6",pdf:"#d9463b",txt:"#6b7280",exe:"#374151"};
 function dateiBild(name,{gesicht=true}={}){const e=name.split(".").pop().toLowerCase(),f=ENDUNG_FARBE[e]||"#6b7280";
-  return`<svg viewBox="0 0 64 76" aria-hidden="true"><path d="M8 4 H42 L58 20 V70 Q58 74 54 74 H10 Q6 74 6 70 V8 Q6 4 10 4Z" fill="#fff" stroke="#c9cfdd" stroke-width="1.5"/>
-    <path d="M42 4 V16 Q42 20 46 20 H58" fill="#e6eaf2" stroke="#c9cfdd" stroke-width="1.5"/>
+  return`<svg viewBox="0 0 64 76" aria-hidden="true"><path d="M8 4 H42 L58 20 V70 Q58 74 54 74 H10 Q6 74 6 70 V8 Q6 4 10 4Z" fill="#fff" stroke="#d5d9e6" stroke-width="1.5"/>
+    <path d="M42 4 V16 Q42 20 46 20 H58" fill="#e6eaf2" stroke="#d5d9e6" stroke-width="1.5"/>
     ${gesicht?`<circle cx="24" cy="31" r="2.8" fill="#1f2340"/><circle cx="40" cy="31" r="2.8" fill="#1f2340"/><circle cx="25" cy="30" r=".9" fill="#fff"/><circle cx="41" cy="30" r=".9" fill="#fff"/>
     <circle cx="18" cy="37" r="3" fill="${f}" opacity=".28"/><circle cx="46" cy="37" r="3" fill="${f}" opacity=".28"/><path d="M27 36.5 Q32 41 37 36.5" fill="none" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/>`:""}
     <rect x="6" y="47" width="52" height="17" rx="2" fill="${f}"/><text x="32" y="59.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Fredoka,system-ui,sans-serif" fill="#fff">.${e}</text></svg>`}

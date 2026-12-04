@@ -107,7 +107,7 @@ function geheimMaschine({titel,punkte=15,merke,auftrag,runden:R_,wort=false,art=
   const zeichne=()=>{if(fertig()){el.innerHTML=laptop(`<div class="kb-feld gm"></div>`,{leiste:"Geheime Maschine",fort:[runden.length,runden.length]});tfFertig(el,"Maschine durchschaut! 🔍");return}
     const R=runden[d.r];R.mix??=lpMisch([R.regel,...R.falsch]);
     el.innerHTML=laptop(`<div class="kb-feld gm"><div class="gm-oben"><div class="gm-steine">${EIN.map(v=>`<button class="gm-stein" data-v="${v}">${v}</button>`).join("")}</div></div>
-      <div class="gm-mitte"><div class="gm-trichter" id="gmt">REIN ⬇️</div><div class="gm-box" id="gmb"><span>?</span>${ZAHNRAD("#ffd54a")}${ZAHNRAD("#8fb8ff")}<i class="gm-licht"></i></div><div class="gm-raus" id="gmr">RAUS ➡️</div>
+      <div class="gm-mitte"><div class="gm-trichter" id="gmt">REIN ⬇️</div><div class="gm-box" id="gmb"><span>?</span>${ZAHNRAD("#ffd23f")}${ZAHNRAD("#8fb8ff")}<i class="gm-licht"></i></div><div class="gm-raus" id="gmr">RAUS ➡️</div>
         <div class="gm-log" id="gml">${log.length?log.map(([a,b])=>`<p><span>${esc(String(a))}</span> → <b>${esc(String(b))}</b></p>`).join(""):"<em>Wirf etwas hinein!</em>"}</div></div>
       <div class="gm-unten">${geloest?`<div class="em-ok">🔍 Richtig: Die Maschine <b>${esc(R.regel)}</b>! ${weiterKnopf(d.r+1<runden.length?"Nächste Maschine ▶":"Fertig ▶")}</div>`:log.length>=(wort?2:3)?`<b class="gm-frage">Was macht die Maschine?</b><div class="gm-regeln">${R.mix.map(r=>`<button class="aw-blase gm-regel" data-r="${r===R.regel?1:0}">${esc(r)}</button>`).join("")}</div>`:`<b class="gm-frage">Probier ${(wort?2:3)-log.length} Mal aus!</b>`}</div></div>`,
       {leiste:"Geheime Maschine",fort:[d.r,runden.length]});
@@ -319,7 +319,7 @@ function signalWeg({titel,punkte=10,merke,auftrag,knoten,art="Reihenfolge"}){ret
     const fx=lpFx(el);
     el.querySelectorAll(".sw7-k:not(.an)").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
       if(k!==d.n){d.f++;ctx.speichern();fx.nein(b,d.n===0?"Wo fängt es an?":"Kommt später!");return}
-      d.n++;ctx.speichern();const m=fx.rel(b);lpFunken(el,m.x,m.y,8,"#ffd54a");zeichne();puls(d.n-2,d.n-1);
+      d.n++;ctx.speichern();const m=fx.rel(b);lpFunken(el,m.x,m.y,8,"#ffd23f");zeichne();puls(d.n-2,d.n-1);
       if(fertig()){setTimeout(()=>lpSchrei(el,"SIGNAL ANGEKOMMEN!","","#19b48f"),300);ctx.geschafft(tfStrafe(punkte,d.f))}})};
   const mitte=k=>{const B=el.querySelector("#swb"),b=B.querySelector(`[data-k="${k}"]`),r=B.getBoundingClientRect(),q=b.getBoundingClientRect();return[q.left-r.left+q.width/2,q.top-r.top+q.height/2]};
   const linien=()=>{const s=el.querySelector("#sws");let h="";for(let k=1;k<d.n;k++){const [a,b]=mitte(k-1),[c,e]=mitte(k);h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}"/>`}s.innerHTML=h};

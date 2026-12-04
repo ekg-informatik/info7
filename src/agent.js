@@ -4,7 +4,7 @@
    Bewusst NICHT übernommen: Countdown, Blitz-Timer, Bestzeiten (kein zusätzlicher Zeitdruck, kein Vergleich).
    Welche Stationen den Stil haben, steht in AGENT_STATIONEN. Alles hängt an der Klasse body.agent (src/agent.css). */
 const agentAn=st=>!!st;   // WP7: alle Stationen im bunten Stil
-const AO="#1b1f3b";
+const AO="#1f2340";
 /* Info5-Tiername → gezeichnete Agenten-Figur. Tiere ohne eigene Zeichnung bekommen Kopf mit Emoji, Hut und Mantel. */
 const AGENT_FIGUR={Fuchs:"fuchs",Panda:"panda","Löwe":"loewe",Tiger:"tiger",Koala:"koala",Pinguin:"pinguin",Eule:"eule",Papagei:"papagei",
   Wolf:"wolf","Bär":"baer",Igel:"igel",Zebra:"zebra","Eichhörnchen":"hoernchen","Waschbär":"waschbaer"};
@@ -14,14 +14,14 @@ const AGENT_TIERE={
  panda:{fur:"#ffffff",ear:"round",earc:AO,in:AO,lid:AO},
  pinguin:{fur:"#2b3350",ear:"none",lid:"#2b3350"},
  tiger:{fur:"#ff9a2e",ear:"round",earc:"#ff9a2e",in:"#ffe2c4",lid:"#ff9a2e"},
- koala:{fur:"#9aa3b5",ear:"fluff",in:"#eef0f6",lid:"#9aa3b5"},
- waschbaer:{fur:"#8e939e",ear:"point",in:"#f1f2f5",lid:AO},
+ koala:{fur:"#9aa3b5",ear:"fluff",in:"#f6f5fb",lid:"#9aa3b5"},
+ waschbaer:{fur:"#8e939e",ear:"point",in:"#f6f5fb",lid:AO},
  loewe:{fur:"#f6b33c",ear:"mane",mane:"#c9711c",lid:"#f6b33c"},
  baer:{fur:"#9a6a3f",ear:"round",earc:"#9a6a3f",in:"#d9a877",lid:"#9a6a3f"},
- zebra:{fur:"#ffffff",ear:"point",in:"#cfd3dc",lid:"#ffffff"},
+ zebra:{fur:"#ffffff",ear:"point",in:"#d5d9e6",lid:"#ffffff"},
  igel:{fur:"#ecd1a8",ear:"spikes",mane:"#7a5634",lid:"#ecd1a8"},
  hoernchen:{fur:"#c8642b",ear:"point",in:"#ffd9b8",lid:"#c8642b"},
- wolf:{fur:"#6f7d99",ear:"point",in:"#d9deea",lid:"#6f7d99"},
+ wolf:{fur:"#6f7d99",ear:"point",in:"#d5d9e6",lid:"#6f7d99"},
  papagei:{fur:"#e8463c",ear:"none",lid:"#fff"}};
 function agentAuge(x,y,lid,r=12){return `<ellipse cx="${x}" cy="${y}" rx="${r+1}" ry="${r}" fill="#fff" stroke="${AO}" stroke-width="3"/><circle cx="${x+3}" cy="${y+2}" r="${r*.5}" fill="${AO}"/><circle cx="${x+5}" cy="${y}" r="2" fill="#fff"/>
  <path d="M${x-r-3} ${y-r-3}H${x+r+3}V${y-2}Q${x} ${y-6} ${x-r-3} ${y-2}Z" fill="${lid}"/><path d="M${x-r} ${y-2}Q${x} ${y-7} ${x+r} ${y-2}" stroke="${AO}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`}
@@ -98,11 +98,11 @@ function agentRunde(){agentSag(agZufall(AG_LOB),"gut")}
 
 /* Symbol für die Art des Teils (gelbe Auftrags-Leiste statt kleinem blauen Punkt) */
 const AG_ICO={
- ziehen:'<svg viewBox="0 0 48 48"><rect x="4" y="4" width="26" height="38" rx="13" fill="#fff" stroke="#1b1f3b" stroke-width="3"/><path d="M17 4 V19 H4 V17 A13 13 0 0 1 17 4Z" fill="#ff6b5b" stroke="#1b1f3b" stroke-width="3"/><path d="M34 24 h10 m-4 -4 l4 4 -4 4" stroke="#1b1f3b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
- klick:'<svg viewBox="0 0 40 48"><rect x="6" y="4" width="28" height="40" rx="14" fill="#fff" stroke="#1b1f3b" stroke-width="3"/><path d="M20 4 V20 H6 V18 A14 14 0 0 1 20 4Z" fill="#ff6b5b" stroke="#1b1f3b" stroke-width="3"/><path d="M20 4V20M6 20H34" stroke="#1b1f3b" stroke-width="3"/></svg>',
- tasten:'<svg viewBox="0 0 56 40"><rect x="3" y="5" width="50" height="30" rx="6" fill="#fff" stroke="#1b1f3b" stroke-width="3"/><path d="M11 14h4M21 14h4M31 14h4M41 14h4M11 22h4M21 22h4M31 22h4M41 22h4M17 29h22" stroke="#1b1f3b" stroke-width="3" stroke-linecap="round"/></svg>',
- lupe:'<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="13" fill="#fff" stroke="#1b1f3b" stroke-width="4"/><path d="M30 30 L43 43" stroke="#1b1f3b" stroke-width="6" stroke-linecap="round"/></svg>',
- stift:'<svg viewBox="0 0 48 48"><path d="M8 40 L12 28 L34 6 L42 14 L20 36Z" fill="#ffd23f" stroke="#1b1f3b" stroke-width="3" stroke-linejoin="round"/><path d="M8 40 L12 28 L20 36Z" fill="#fff" stroke="#1b1f3b" stroke-width="3" stroke-linejoin="round"/></svg>'};
+ ziehen:'<svg viewBox="0 0 48 48"><rect x="4" y="4" width="26" height="38" rx="13" fill="#fff" stroke="#1f2340" stroke-width="3"/><path d="M17 4 V19 H4 V17 A13 13 0 0 1 17 4Z" fill="#ff6b5b" stroke="#1f2340" stroke-width="3"/><path d="M34 24 h10 m-4 -4 l4 4 -4 4" stroke="#1f2340" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+ klick:'<svg viewBox="0 0 40 48"><rect x="6" y="4" width="28" height="40" rx="14" fill="#fff" stroke="#1f2340" stroke-width="3"/><path d="M20 4 V20 H6 V18 A14 14 0 0 1 20 4Z" fill="#ff6b5b" stroke="#1f2340" stroke-width="3"/><path d="M20 4V20M6 20H34" stroke="#1f2340" stroke-width="3"/></svg>',
+ tasten:'<svg viewBox="0 0 56 40"><rect x="3" y="5" width="50" height="30" rx="6" fill="#fff" stroke="#1f2340" stroke-width="3"/><path d="M11 14h4M21 14h4M31 14h4M41 14h4M11 22h4M21 22h4M31 22h4M41 22h4M17 29h22" stroke="#1f2340" stroke-width="3" stroke-linecap="round"/></svg>',
+ lupe:'<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="13" fill="#fff" stroke="#1f2340" stroke-width="4"/><path d="M30 30 L43 43" stroke="#1f2340" stroke-width="6" stroke-linecap="round"/></svg>',
+ stift:'<svg viewBox="0 0 48 48"><path d="M8 40 L12 28 L34 6 L42 14 L20 36Z" fill="#ffd23f" stroke="#1f2340" stroke-width="3" stroke-linejoin="round"/><path d="M8 40 L12 28 L20 36Z" fill="#fff" stroke="#1f2340" stroke-width="3" stroke-linejoin="round"/></svg>'};
 function agentArtIcon(art){const a=String(art||"").toLowerCase();
   const k=/sortier|zieh|ordnen|reihenfolge|paar/.test(a)?"ziehen":/tipp|text|feld|schreib|eingabe/.test(a)?"tasten":/fehler|such|find/.test(a)?"lupe":/probier|klick|wähl|quiz|antwort/.test(a)?"klick":"stift";
   return `<span class="ag-ico" aria-hidden="true">${AG_ICO[k]}</span>`}

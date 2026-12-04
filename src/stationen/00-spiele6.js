@@ -10,7 +10,7 @@ function lpLos(el,fertig,aus=()=>false){const s=el.querySelector("#oss");const c
   ["3","2","1","LOS!"].forEach((n,i)=>setTimeout(()=>{if(aus()){c.remove();return}c.textContent=n;c.classList.toggle("los",n==="LOS!");c.classList.remove("an");void c.offsetWidth;c.classList.add("an")},i*550));
   setTimeout(()=>{c.remove();if(!aus())fertig()},4*550+150)}
 /* Funken an einer Stelle */
-function lpFunken(el,x,y,n=8,farbe="#ffd54a"){const s=el.querySelector("#oss");for(let k=0;k<n;k++){const f=document.createElement("i");f.className="lp-funke";f.style.cssText=`left:${x}px;top:${y}px;--a:${k*(360/n)+Math.random()*30}deg;background:${farbe}`;s.append(f);setTimeout(()=>f.remove(),550)}}
+function lpFunken(el,x,y,n=8,farbe="#ffd23f"){const s=el.querySelector("#oss");for(let k=0;k<n;k++){const f=document.createElement("i");f.className="lp-funke";f.style.cssText=`left:${x}px;top:${y}px;--a:${k*(360/n)+Math.random()*30}deg;background:${farbe}`;s.append(f);setTimeout(()=>f.remove(),550)}}
 /* Rechtsklick ODER lange drücken (Finger) */
 function lpRechts(e,fn){let t=0;e.addEventListener("contextmenu",ev=>{ev.preventDefault();fn(ev)});
   e.addEventListener("pointerdown",ev=>{if(ev.pointerType==="mouse")return;t=setTimeout(()=>fn(ev),550)});["pointerup","pointerleave","pointercancel"].forEach(n=>e.addEventListener(n,()=>clearTimeout(t)))}
@@ -179,7 +179,7 @@ function scrollSuche({titel,punkte=10,merke,auftrag,art="Scrollen"}){return{tite
   const FUELL=["🌲","🏠","🚗","🌳","🏫","🚲","⛲","🌻","🏪","🚌","🌲","🏠"];
   const zeilen=Array.from({length:22},(_,k)=>{const t=[4,11,19].indexOf(k);return t>=0?`<div class="ss-z"><button class="ss-code${d.ok.includes(t)?" gefunden":""}" data-t="${t}">${TEILE[t]}</button></div>`:`<div class="ss-z">${Array.from({length:5},(_,j)=>FUELL[(k*3+j)%FUELL.length]).join(" ")}</div>`}).join("");
   el.innerHTML=laptop(`<div class="kb-feld ss">${lpFenster("Stadtplan","🗺️",`<div class="ss-scroll" id="sss">${zeilen}<div class="ss-ende">🏁 Ende der Karte</div></div>`,{cls:"auf ss-fenster",farbe:"#19b48f"})}
-    <div class="ss-rechts"><div class="ss-maus"><svg viewBox="0 0 60 90"><rect x="5" y="5" width="50" height="80" rx="25" fill="#fff" stroke="#1f2340" stroke-width="3"/><path d="M30 5 V38 M5 38 H55" stroke="#1f2340" stroke-width="3"/><rect x="25" y="14" width="10" height="18" rx="5" fill="#ffd54a" stroke="#1f2340" stroke-width="2.5" class="ss-rad"/></svg><small>Mausrad drehen<br>oder wischen</small></div>
+    <div class="ss-rechts"><div class="ss-maus"><svg viewBox="0 0 60 90"><rect x="5" y="5" width="50" height="80" rx="25" fill="#fff" stroke="#1f2340" stroke-width="3"/><path d="M30 5 V38 M5 38 H55" stroke="#1f2340" stroke-width="3"/><rect x="25" y="14" width="10" height="18" rx="5" fill="#ffd23f" stroke="#1f2340" stroke-width="2.5" class="ss-rad"/></svg><small>Mausrad drehen<br>oder wischen</small></div>
       <div class="ss-fund">${TEILE.map((t,i)=>`<span class="${d.ok.includes(i)?"ok":""}">${d.ok.includes(i)?t:"?"}</span>`).join("")}</div></div></div>`,{leiste:"Geheime Karte"});
   const fx=lpFx(el);if(d.ok.length>=TEILE.length)tfFertig(el,"Code komplett! 🔐");
   el.querySelectorAll(".ss-code").forEach(b=>b.onclick=()=>{const t=+b.dataset.t;if(d.ok.includes(t))return;d.ok.push(t);ctx.speichern();b.classList.add("gefunden");fx.popAn(b,"Gefunden!","#0f7a5f",0,-30);
@@ -369,7 +369,7 @@ function agentenParcours({titel,punkte=10,merke,auftrag,aufgaben:A_,art="Maus"})
 function laserGang({titel,punkte=15,merke,auftrag,gaenge:G_,art="Maus"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const L=leicht(),gaenge=G_.map(g=>({...g,b:g.b+(L?14:0)})),d=ctx.daten.lp||(ctx.daten.lp={});d.g=d.g||0;let aktiv=false;
   const zeichne=()=>{const fertig=d.g>=gaenge.length,g=gaenge[d.g]||{};
-    el.innerHTML=laptop(`<div class="kb-feld lg6">${fertig?"":`<svg class="lg6-svg" viewBox="0 0 600 300" id="lgs"><rect width="600" height="300" rx="16" fill="#1b1e36"/>
+    el.innerHTML=laptop(`<div class="kb-feld lg6">${fertig?"":`<svg class="lg6-svg" viewBox="0 0 600 300" id="lgs"><rect width="600" height="300" rx="16" fill="#1b1e33"/>
       <path d="${g.d}" class="lg6-laser" stroke-width="${g.b+10}"/><path d="${g.d}" id="lgp" class="lg6-gang" stroke-width="${g.b}"/>
       <g class="lg6-start" id="lgst"><circle cx="${g.start[0]}" cy="${g.start[1]}" r="${g.b/2-2}"/><text x="${g.start[0]}" y="${g.start[1]+5}">START</text></g>
       <g class="lg6-ziel" id="lgzi"><circle cx="${g.ziel[0]}" cy="${g.ziel[1]}" r="${g.b/2-2}"/><text x="${g.ziel[0]}" y="${g.ziel[1]+6}">🏁</text></g></svg>

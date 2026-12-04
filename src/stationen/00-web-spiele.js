@@ -161,7 +161,7 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
     if(!u||u.t[u.i]!==k){d.f++;ctx.speichern();fx.blitz();fehlerZ=k;setTimeout(()=>{fehlerZ="";},900);const soll=u?u.t[u.i]:null;agentSag(soll?`Gesucht: ${soll===" "?"Leertaste":soll}`:`Kein UFO fängt mit ${k} an.`,"oops");return}
     u.i++;laser(u);u.el.querySelector(".ci-wort").innerHTML=wort(u.t,u.i);
     if(W0.boss)z.innerHTML=`🛸 <b>${u.i}</b> / ${u.t.length} Zeichen`;
-    if(u.i>=u.t.length){const m=fx.rel(u.el);lock=null;us=us.filter(x=>x!==u);u.el.classList.add("platzt");setTimeout(()=>u.el.remove(),300);lpFunken(el,m.x,m.y,u.boss?24:10,u.boss?"#ff4d4d":"#ffd54a");
+    if(u.i>=u.t.length){const m=fx.rel(u.el);lock=null;us=us.filter(x=>x!==u);u.el.classList.add("platzt");setTimeout(()=>u.el.remove(),300);lpFunken(el,m.x,m.y,u.boss?24:10,u.boss?"#ff4d4d":"#ffd23f");
       fx.pop(m.x,m.y-40,lpZuf(["Treffer!","ZAP!","Weg!","BÄM!"]),"#0f7a5f");
       if(W0.boss){weiter();return}treffer++;z.innerHTML=`🛸 <b>${treffer}</b> / ${W0.n}`;if(treffer>=W0.n)weiter()}};
   document.addEventListener("keydown",tipp);
