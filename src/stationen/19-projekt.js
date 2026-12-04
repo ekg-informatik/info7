@@ -110,14 +110,8 @@ station({id:"projekt2",nr:20,ico:"🏗️",titel:"Projekt II: Bauen",kapitel:"pr
       pruef:F=>pf(F,"Link ins Internet"),klickExtern:true,
       gut:"Dein Link führt ins Internet.",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="https://de.wikipedia.org">Mehr auf Wikipedia</a></p>\n  </body>')}}),
-    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Projektseite hat fünf Fehler. Klick sie an!",ordner:["index.html","regeln.html","teams.html"],
-      zeilen:[
-        [["<h1>Basketball</h2>","<h1>Basketball</h1>","h1 auf, h2 zu – das passt nicht."]],
-        [["<p>"],["<a href=\"index.html\">"],["Start"],["</a>"],[" | "],["<a href=\"Regeln.html\">","<a href=\"regeln.html\">","Dateinamen klein: regeln.html."],["Regeln"],["</a>"],["</p>"]],
-        [["<p>Basketball ist ein Teamsport.<p>","<p>Basketball ist ein Teamsport.</p>","Der Absatz wird nie geschlossen: </p>."]],
-        [["<ul>"]],[["  "],["<li>Ball</li>"]],[["  "],["<li>Korb</li>"]],
-        [["</ol>","</ul>","Die Liste fängt mit <ul> an, also endet sie mit </ul>."]],
-        [["<a href=\"www.nba.com\">","<a href=\"https://www.nba.com\">","Ein Link ins Internet braucht https:// vorne."],["NBA"],["</a>"]]]}),
+    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Projektseite hat fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","regeln.html","teams.html"],
+      code:['<h1>Basketball[[</h2>|</h1>|h1 auf, h2 zu – das passt nicht.]]','<p><a href="index.html">Start</a> | <a href=[["Regeln.html"|"regeln.html"|Dateinamen klein: regeln.html.]]>Regeln</a></p>','<p>Basketball ist ein Teamsport.[[<p>|</p>|Der Absatz wird nie geschlossen: </p>.]]','<ul>','  <li>Ball</li>','  <li>Korb</li>','[[</ol>|</ul>|Die Liste fängt mit <ul> an, also endet sie mit </ul>.]]','<a href=[["www.nba.com"|"https://www.nba.com"|Ein Link ins Internet braucht https:// vorne.]]>NBA</a>']}),
   ]});
 
 station({id:"projekt3",nr:21,ico:"🎨",titel:"Projekt III: Fertig und zeigen",kapitel:"projekt",

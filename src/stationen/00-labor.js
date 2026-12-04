@@ -18,8 +18,8 @@ const LB_ASSETS={
   "katze.png":sv("#fff3c4",`<path d="M150 120l20-80 50 50h40l50-50 20 80q30 40 10 100-30 70-100 70t-100-70q-20-60 10-100z" fill="#f0a04b"/><circle cx="205" cy="170" r="14" fill="#1b1f3b"/><circle cx="275" cy="170" r="14" fill="#1b1f3b"/><path d="M228 205l12 10 12-10z" fill="#ff6b8a"/><path d="M240 215q-10 18-28 12M240 215q10 18 28 12M170 205h-50M170 215l-45 15M310 205h50M310 215l45 15" stroke="#1b1f3b" stroke-width="4" fill="none"/>`),
   "auto.png":sv("#d6ecff",`<rect y="250" width="480" height="70" fill="#9aa3b5"/><path d="M60 230v-50q0-20 20-25l60-15 50-50h120l60 55 50 10q20 5 20 25v50z" fill="#ff6b5b"/><path d="M200 100h70l45 45h-145z" fill="#bfe6ff"/><circle cx="140" cy="235" r="35" fill="#1f2340"/><circle cx="340" cy="235" r="35" fill="#1f2340"/><circle cx="140" cy="235" r="14" fill="#ddd"/><circle cx="340" cy="235" r="14" fill="#ddd"/>`),
   "erde.png":sv("#14162a",`<circle cx="70" cy="60" r="3" fill="#fff"/><circle cx="400" cy="80" r="2" fill="#fff"/><circle cx="420" cy="260" r="3" fill="#fff"/><circle cx="240" cy="160" r="110" fill="#2f9bff"/><path d="M170 90q40-20 60 10t-20 50 10 60-60 20q-30-30-10-80t20-60zM280 120q40 0 50 40t-30 60-40-20 20-80z" fill="#46c37b"/>`)})}
-const lbRahmen=h=>`<div class="lp-szene lb-szene"><div class="os-buehne"><div class="os-kamera"></div><div class="os-schirm lb-schirm">${h}</div></div>${LP_TISCH}</div>`;
-const lbKopf=o=>`<div class="lp-auftrag lb-auftrag"><span class="lp-tier">${tierInfo(agentTier()).emoji}</span><div class="lb-at"><b>${lbEsc(o.titel)}</b><p>${lbCode(o.auftrag||"")}</p></div><span class="lp-reakt"></span></div>`;
+const lbRahmen=h=>`<div class="lp-szene lb-szene"><div class="os-buehne"><div class="os-kamera"></div><div class="os-schirm lb-schirm" id="oss">${h}</div></div>${LP_TISCH}</div>`;
+const lbKopf=o=>`<div class="lp-auftrag lb-auftrag"><span class="lp-tier">${tierInfo(agentTier()).emoji}</span><div class="lb-at"><b>${wortMarken(lbEsc(o.titel))}</b><p>${wortMarken(lbCode(o.auftrag||""))}</p></div><span class="lp-reakt"></span></div>`;
 /* Dateinamen und Tags im Auftrag als Code zeigen */
 const lbCode=t=>lbEsc(t).split(/`([^`]+)`/).map((x,k)=>k%2?`<code>${x}</code>`:x.replace(/\b([a-z0-9-]+\.(html|png))\b/g,"<code>$1</code>").replace(/\b(body|head|href|src|alt|style|title|img)\b/g,"<code>$1</code>")).join("");
 const lbEsc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -81,7 +81,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   const fertig=()=>ctx.geloest;
   el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lb${o.geraet?" mit-geraet":""}${o.pflicht?" mit-pf":""}">
     <div class="lb-fenster lb-editor"><div class="lb-tabs" id="lbtabs"></div>
-      <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
+      <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><div class="lb-mess" id="lbmess" aria-hidden="true"></div><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
       <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?(Array.isArray(o.assets)?`<button class="lb-bilder" id="lbbild">🖼️ ${o.assets.length} Bilder im Ordner</button>`:`<span>🖼️ bild.png</span>`):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
     <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button><div class="lb-adr" id="lbadr"></div>
       ${o.geraet?`<div class="lb-geraet"><button data-g="pc">💻 PC</button><button data-g="handy">📱 Handy</button></div>`:""}</div>
@@ -113,14 +113,23 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
         if(Object.keys(F).length>=6)return hinweis("Mehr Dateien brauchst du nicht.","bad");
         F[v]=(F[offen]||"").replace(/<title>[\s\S]*?<\/title>/i,"<title>Neue Seite</title>");offen=v;ansicht=v;verlauf.push(v);ctx.speichern();tabs(v);oeffne(v);lade(true);
         agentSag("Neue Datei: eine Kopie deiner Seite.","gut");hinweis(`Neue Datei <code>${lbEsc(v)}</code> – eine Kopie deiner Seite. Ändere jetzt <code>title</code> und <code>h1</code>.`,"gut")}}};
-  const zeichne=()=>{const v=F[offen]||"";el.querySelector("#lbpre").innerHTML=lbFarbe(v);el.querySelector("#lbz").textContent=v.split("\n").map((_,k)=>k+1).join("\n");
+  let hoehen=[];
+  const zeichne=()=>{const v=F[offen]||"";el.querySelector("#lbpre").innerHTML=lbFarbe(v);/* Zeilen brechen um (kein Seitwärts-Scrollen): Höhe jeder Zeile messen, Zeilennummern passend setzen */
+    const ms=el.querySelector("#lbmess");ms.innerHTML=v.split("\n").map(z=>`<div>${lbEsc(z)||"\u200b"}</div>`).join("");hoehen=[...ms.children].map(x=>x.getBoundingClientRect().height);
+    el.querySelector("#lbz").innerHTML=hoehen.map((h,k)=>`<div style="height:${h}px">${k+1}</div>`).join("");
     ta.style.height="0";const hh=Math.max(ta.scrollHeight,el.querySelector("#lbbody").clientHeight);ta.style.height=hh+"px";ta.parentNode.style.minHeight=hh+"px"};
-  const oeffne=n=>{offen=n;tabs();ta.value=F[n];zeichne();schritteZeigen();marke()};
+  /* Beim Öffnen automatisch dorthin scrollen, wo gearbeitet wird (Schreib-Zeile, sonst <body>) – Kinder müssen nicht selbst suchen */
+  const hinScrollen=()=>{const b=el.querySelector("#lbbody");if(!b||b.scrollHeight<=b.clientHeight+2)return;const z=(F[offen]||"").split("\n");
+    let ziel=!markeAus&&o.zeile&&offen===(o.offen||offen)?o.zeile-1:z.findIndex(x=>/<body/i.test(x));if(ziel<0)ziel=0;
+    const y=hoehen.slice(0,Math.max(0,ziel-2)).reduce((x,y)=>x+y,0);b.scrollTop=y};
+  const oeffne=n=>{offen=n;tabs();ta.value=F[n];zeichne();schritteZeigen();marke();requestAnimationFrame(hinScrollen)};
+  {let bw=0;const lc=el.querySelector(".lb-code");if(lc&&window.ResizeObserver){const ro=new ResizeObserver(()=>{const w=lc.clientWidth;if(w===bw)return;bw=w;zeichne();marke()});ro.observe(lc);ctx.beimVerlassen(()=>ro.disconnect())}}
   /* Hier-schreiben-Marke: zeile:n (in der Datei o.offen), verschwindet beim ersten Tippen */
   let markeAus=!o.zeile||!!d.init2;
   const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(o.offen||offen))return;
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
-    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+(o.zeile-1)*lh}px;height:${lh}px"><span>✍️ Hier schreiben</span></div>`)};
+    const top=hoehen.length>=o.zeile?hoehen.slice(0,o.zeile-1).reduce((x,y)=>x+y,0):(o.zeile-1)*lh,hz=hoehen[o.zeile-1]||lh;
+    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><span>✍️ Hier schreiben</span></div>`)};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}
@@ -148,6 +157,9 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   ta.addEventListener("input",()=>{if(!markeAus){markeAus=true;d.init2=1;el.querySelector(".lb-marke")?.remove()}F[offen]=ta.value;zeichne();el.querySelector("#lbst").innerHTML="<b>●</b> gespeichert";
     if(offen===ansicht){clearTimeout(lade.t);lade.t=setTimeout(()=>lade(false),250)}
     clearTimeout(sp);sp=setTimeout(()=>ctx.speichern(),1500);pruefen()});
+  /* iPad: Zeichen-Leiste über dem Code, weil die Bildschirm-Tastatur < > / = " gut versteckt */
+  if(typeof CI_TOUCH!=="undefined"&&CI_TOUCH){const ed=el.querySelector(".lb-editor .lb-body");ed.insertAdjacentHTML("beforebegin",`<div class="lb-symbole">${["<",">","/","=",'"',"#","</","\u21b5"].map(c=>`<button data-c="${lbEsc(c)}">${c==="\u21b5"?"↵":lbEsc(c)}</button>`).join("")}</div>`);
+    el.querySelectorAll(".lb-symbole button").forEach(b=>b.onpointerdown=e=>{e.preventDefault();const c=b.dataset.c==="\u21b5"?"\n":b.dataset.c;ta.focus();ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))})}
   ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}});
   el.querySelector("#lbzur").onclick=()=>{if(verlauf.length>1){verlauf.pop();ansicht=verlauf[verlauf.length-1];lade(true)}};
   el.querySelector("#lbneu").onclick=()=>lade(true);
@@ -177,7 +189,37 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
 
 /* ---------- Bug-Jagd ----------
    bugJagd({titel,punkte,auftrag,ordner:[Dateinamen],zeilen:[[["text"],["falsch","richtig","Erklärung"],…],…]}) */
-function bugJagd(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
+/* Bug-Jagd v2 (04.12. abends): Code als Zeilen mit Markierung [[falsch|richtig|warum]]. Jedes Wort ist einzeln anklickbar,
+   nur die genaue Fehlerstelle zählt. Treffer: Käfer krabbelt in die Sammelleiste, die Stelle wird repariert. */
+function bjZerlege(z){const out=[];let r=/\[\[([\s\S]*?)\|([\s\S]*?)\|([\s\S]*?)\]\]/g,m,last=0;
+  const teile=t=>{const re=/(\s+)|(<\/?[a-zA-Z0-9!]+)|([a-zA-Z-]+(?==))|(=)|("[^"]*")|(>)|([^\s<>="]+|")/g;let x;while((x=re.exec(t)))out.push({t:x[0],leer:!!x[1]})};
+  while((m=r.exec(z))){teile(z.slice(last,m.index));out.push({t:m[1],fix:m[2],warum:m[3]});last=r.lastIndex}teile(z.slice(last));return out}
+function bugJagd2(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
+  const d=ctx.daten;d.weg=d.weg||[];const Z=o.code.map(bjZerlege);let id=0;Z.forEach(z=>z.forEach(t=>{if(!t.leer)t.k=id++}));
+  const fehler=Z.flat().filter(t=>t.fix!=null),N=fehler.length;
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj bj2"><div class="bj-code" id="bjc"></div><div class="bj-seite">
+    ${o.ordner?`<div class="bj-ordner"><div class="k">📁 Im Ordner liegen:</div>${o.ordner.map(n=>`<div>${n}</div>`).join("")}</div>`:""}
+    <div class="bj-fang"><small>Gefangene Käfer</small><div class="bj-kaefer" id="bjk">${fehler.map((t,k)=>`<span class="${d.weg.includes(t.k)?"weg":""}">🐞</span>`).join("")}</div></div>
+    <div class="bj-erkl" id="bjerkl"><b>👆 Klick genau auf die falsche Stelle</b><span>Nicht die ganze Zeile – nur das Stück, das falsch ist.</span></div></div></div>`);
+  const tokHTML=t=>{if(t.leer)return t.t;const g=t.fix!=null&&d.weg.includes(t.k);return`<span class="bj-tok${g?" gefixt":""}" data-k="${t.k}">${lbFarbe(g?t.fix:t.t).replace(/\n$/,"")}</span>`};
+  el.querySelector("#bjc").innerHTML=Z.map(z=>`<div class="bj-zeile">${z.map(tokHTML).join("")}</div>`).join("");
+  const alle=Object.fromEntries(Z.flat().filter(t=>!t.leer).map(t=>[t.k,t])),erkl=el.querySelector("#bjerkl"),fx=lpFx(el);
+  const zeigErkl=(kopf,text,art)=>{erkl.className="bj-erkl "+art;erkl.innerHTML=`<b>${kopf}</b><span>${text}</span>`;erkl.classList.remove("neu");void erkl.offsetWidth;erkl.classList.add("neu")};
+  el.querySelectorAll(".bj-tok").forEach(s=>s.onclick=()=>{const t=alle[s.dataset.k];if(s.classList.contains("gefixt")||ctx.geloest)return;
+    if(t.fix!=null){d.weg.push(t.k);ctx.speichern();s.classList.add("gefixt","plopp");s.innerHTML=lbFarbe(t.fix).replace(/\n$/,"");
+      const ziel=el.querySelector("#bjk").children[fehler.indexOf(t)];
+      const kf=document.createElement("b");kf.className="bj-flieg";kf.textContent="🐞";const a=fx.rel(s),z=fx.rel(ziel);kf.style.left=a.x+"px";kf.style.top=a.y+"px";fx.schirm.append(kf);
+      requestAnimationFrame(()=>{kf.style.transform=`translate(${z.x-a.x}px,${z.y-a.y}px) rotate(540deg) scale(.8)`});
+      setTimeout(()=>{kf.remove();ziel.classList.add("weg")},650);
+      zeigErkl(`🐞 Käfer ${d.weg.length} von ${N} gefangen!`,lbEsc(t.warum||""),"gut");
+      if(d.weg.length>=N){setTimeout(()=>{lpSchrei(el,"ALLE KÄFER GEFANGEN!","","#19b48f",true);ctx.geschafft(o.punkte||15)},700)}}
+    else{s.classList.remove("falsch");void s.offsetWidth;s.classList.add("falsch");setTimeout(()=>s.classList.remove("falsch"),450);ctx.fehler();
+      zeigErkl("❌ Das stimmt so","Schau dir die anderen Stücke genau an.","bad")}});
+  if(ctx.geloest)zeigErkl("✅ Alle Käfer gefangen","","gut");
+  ctx.pruefer=()=>{if(ctx.geloest)return true;toast(`Noch ${N-d.weg.length} Käfer versteckt.`);return false};
+  ctx.loesung=()=>{fehler.forEach(t=>{if(!d.weg.includes(t.k))el.querySelector(`.bj-tok[data-k="${t.k}"]`)?.click()})};
+}}}
+function bugJagd(o){if(o.code)return bugJagd2(o);return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
   const d=ctx.daten;d.weg=d.weg||[];
   const N=o.zeilen.flat().filter(t=>t[1]).length;let combo=0;
   el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj"><div class="bj-code" id="bjc"></div><div class="bj-seite">

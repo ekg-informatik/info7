@@ -25,7 +25,7 @@ function dateiBild(name,{gesicht=true}={}){const e=name.split(".").pop().toLower
     <circle cx="18" cy="37" r="3" fill="${f}" opacity=".28"/><circle cx="46" cy="37" r="3" fill="${f}" opacity=".28"/><path d="M27 36.5 Q32 41 37 36.5" fill="none" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/>`:""}
     <rect x="6" y="47" width="52" height="17" rx="2" fill="${f}"/><text x="32" y="59.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Fredoka,system-ui,sans-serif" fill="#fff">.${e}</text></svg>`}
 /* Auftragsleiste oben im Bildschirm: das Tier des Kindes + ein Satz. Gesetzt von seiteStation (window.LP_AUFTRAG). */
-const lpAuftrag=()=>{const a=window.LP_AUFTRAG;return a?`<div class="lp-auftrag"><span class="lp-tier">${a.tier}</span><p>${a.text}</p><span class="lp-reakt"></span></div>`:""};
+const lpAuftrag=()=>{const a=window.LP_AUFTRAG;return a?`<div class="lp-auftrag"><span class="lp-tier">${a.tier}</span><p>${typeof wortMarken==="function"?wortMarken(a.text):a.text}</p><span class="lp-reakt"></span></div>`:""};
 const lpMitAuftrag=()=>window.LP_AUFTRAG?" mit-auftrag":"";
 /* Deko für den Bildschirm-Hintergrund und den Schreibtisch unter dem Laptop */
 const LP_HIMMEL=`<div class="os-himmel" aria-hidden="true"><div class="os-sonne"></div><div class="os-wolke w1"></div><div class="os-wolke w2"></div><i class="os-vogel v1"></i><i class="os-vogel v2"></i></div>`;

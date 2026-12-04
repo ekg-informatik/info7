@@ -98,8 +98,6 @@
 .ci-wort span.ok{color:#2ecc71}.ci-wort span.jetzt{background:#ffd23f;color:#1b1e33;border-radius:3px}
 .ci-ufo.lock .ci-wort{outline:2px solid #ffd23f}
 .ci-boss{min-width:380px}.ci-boss .ci-wort{font-size:1.05rem}
-.ci-hilfe{position:absolute;left:0;right:0;bottom:-2px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font:600 .72rem var(--sans);color:#e9e6ff}
-.ci-hilfe span{background:rgba(20,18,50,.7);padding:3px 8px;border-radius:999px}.ci-hilfe kbd{font:700 .8rem var(--mono,ui-monospace,monospace);background:#fff;color:#1f2340;border-radius:4px;padding:0 5px;margin-right:3px}
 .ci .ar-zahl{z-index:3}
 
 /* ===== Code-Labor: Schritt-Begleiter, Hier-schreiben-Marke, rufender Tab ===== */
@@ -164,7 +162,7 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 .ww-karte{padding-left:22px;padding-right:22px}
 /* Memory bleibt im Rahmen */
 .mm6-gitter{grid-template-columns:repeat(var(--n),minmax(0,128px));max-width:100%}
-.dc-stapel:has(.ww-karte){width:440px;max-width:100%}
+
 
 /* Schritt-Begleiter: nur der aktuelle Schritt mit Text, die anderen als kleine Nummern – eine Zeile, mehr Platz für den Code */
 .lb-schritte{flex-wrap:nowrap;align-items:center}
@@ -179,3 +177,112 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 .ws-hier b{font:700 1rem var(--sans);color:#1f2340}
 .ws-hier.falsch{background:#fdecea}.ws-hier.falsch b{color:#c23b2e}
 .ws-hier span{font:600 .8rem/1.3 var(--sans);color:#c23b2e}
+
+/* ===== Code-Labor ohne Scrollen (Talib 04.12. abends) ===== */
+.lb-code pre,.lb-code textarea,.lb-mess{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 12px 10px 6px!important}
+.lb-mess{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;color:transparent}
+.lb-mess>div{min-height:1.5em}
+.lb-zeilen{white-space:normal!important;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 8px 10px 10px!important;min-width:2.2em}
+.lb-body{overflow-x:hidden!important}
+.lb-schirm .lb{grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;gap:12px}
+.lb-schirm .lb-ampel{display:none}
+.lb-schirm .lb-tabs{flex-wrap:nowrap;overflow:hidden;padding:6px 8px 0}
+.lb-schirm .lb-tab{padding:6px 10px 7px;font-size:.82rem;flex:0 1 auto;min-width:0;white-space:nowrap}
+.lb-schirm .lb-plus{padding:2px 10px 6px}
+.lb-schirm .lb-fuss{padding:4px 12px}
+/* Hinweis schwebt über dem Browser statt Platz zu nehmen */
+.lb-schirm{position:relative}
+.lb-schirm .lb-hinweis:not(:empty){position:absolute;right:26px;bottom:22px;z-index:8;max-width:min(40%,460px);margin:0;box-shadow:0 10px 24px -8px rgba(20,30,60,.45)!important;font-size:.95rem!important}
+/* Kopf kompakter: Titel und Auftrag in einer Zeile */
+.lb-schirm .lb-auftrag{padding:6px 14px!important;margin-bottom:8px;min-height:0}
+.lb-schirm .lb-auftrag .lp-tier{font-size:1.6rem}
+.lb-schirm .lb-at{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+.lb-schirm .lb-at p{margin:0;font-size:1rem!important}
+.lb-schirm .lb-schritte{margin:0 0 8px}
+:root{--feld:clamp(450px,calc(100vh - 290px),680px)}
+
+/* ===== Wort-Karten ===== */
+.fw{position:relative;display:inline;font:inherit;padding:0;cursor:help;border-bottom:2.5px dotted #7a5af5;color:inherit;outline:none;border-radius:3px;transition:background .2s}
+.fw:hover,.fw:focus,.fw.zeig{background:#efeaff}
+.fw-def{position:absolute;left:-8px;top:calc(100% + 10px);z-index:30;width:270px;background:#fff;color:#1f2340;border:3px solid #7a5af5;border-radius:16px;padding:10px 13px;
+  font:500 .92rem/1.4 var(--sans);text-align:left;text-transform:none;letter-spacing:0;box-shadow:0 14px 30px -10px rgba(60,40,140,.45);opacity:0;transform:translateY(-4px) scale(.96);transform-origin:20px 0;pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.2,1.5,.5,1);white-space:normal}
+.fw-def::before{content:"";position:absolute;left:18px;top:-10px;border:8px solid transparent;border-bottom-color:#7a5af5;border-top:0}
+.fw-def b{display:block;font:400 1.05rem "Lilita One",sans-serif;color:#5a3fd6;margin-bottom:3px}
+.fw:hover .fw-def,.fw:focus .fw-def,.fw.zeig .fw-def{opacity:1;transform:none}
+.fw.zeig{animation:wort-puls 1.2s ease-in-out 2}
+@keyframes wort-puls{50%{background:#ddd2ff}}
+.lp-auftrag,.lb-auftrag{overflow:visible!important}
+
+/* ===== Code-Invasion: Tasten-Tipp (PC) und Code-Tastatur (iPad) ===== */
+.ci-tt{position:absolute;left:50%;bottom:62px;transform:translate(-50%,8px) scale(.9);display:flex;align-items:center;gap:7px;background:#fff;color:#1f2340;border-radius:16px;padding:7px 14px;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.5);opacity:0;transition:opacity .15s,transform .2s cubic-bezier(.2,1.5,.5,1);pointer-events:none;z-index:4;font:600 .9rem var(--sans)}
+.ci-tt.an{opacity:1;transform:translate(-50%,0)}
+.ci-tt.fehler{animation:ag-wackel .35s;box-shadow:0 0 0 3px #ff6b6b,0 10px 24px -8px rgba(0,0,0,.5)}
+.ci-tt-was{font:700 1.5rem/1 "Hyperlegible Mono",monospace;color:#7a5af5;min-width:1ch;text-align:center}
+.ci-tt-gleich{color:#9a98b0;font-weight:700}
+.ci-tt kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:linear-gradient(#fff,#eef0f7);border:1px solid #cfd3e3;box-shadow:0 3px 0 #b8bdd3;font:700 1rem "Hyperlegible Mono",monospace;color:#1f2340}
+.ci-tt kbd.breit{font:700 .8rem var(--sans)}
+.ci-tt i{font-style:normal;color:#9a98b0;font-weight:800}
+.ci-tt small{color:#6b6880;font-size:.78rem;margin-left:2px}
+.ci-pad{position:absolute;left:8px;right:8px;bottom:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;z-index:5}
+.ci-key{min-width:42px;height:44px;padding:0 8px;border:0;border-radius:10px;background:linear-gradient(#fff,#eef0f7);box-shadow:0 4px 0 #b8bdd3;font:700 1.1rem "Hyperlegible Mono",monospace;color:#1f2340;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ci-key.sonder{background:linear-gradient(#efeaff,#ddd2ff);box-shadow:0 4px 0 #a996f0;color:#5a3fd6}
+.ci-key.druck{animation:ci-druck .15s}
+@keyframes ci-druck{50%{transform:translateY(3px);box-shadow:0 1px 0 #b8bdd3}}
+.ci.touch .ti-kanone{bottom:112px}
+/* iPad: Zeichen-Leiste im Editor */
+.lb-symbole{display:flex;gap:6px;padding:6px 8px;background:#14162a;border-bottom:1px solid #2a2e52;overflow-x:auto}
+.lb-symbole button{min-width:40px;height:36px;border:0;border-radius:8px;background:#2c3058;color:#fff;font:700 1.05rem "Hyperlegible Mono",monospace;box-shadow:0 3px 0 #1b1e3a;touch-action:manipulation}
+.lb-symbole button:active{transform:translateY(2px);box-shadow:0 1px 0 #1b1e3a}
+/* Beispiel-Zeile nach richtiger Antwort */
+.lp-bsp{position:fixed;z-index:60;transform:translate(-50%,10px);opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.5,1);pointer-events:none;
+  background:#1b1e33;color:#e6e8ff;border-radius:14px;padding:7px 16px 9px;box-shadow:0 14px 30px -12px rgba(10,10,40,.6);text-align:center;max-width:90vw}
+.lp-bsp.an{opacity:1;transform:translate(-50%,0)}
+.lp-bsp small{display:block;font:600 .68rem var(--sans,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#8f95c9;margin-bottom:2px}
+.lp-bsp code{font:600 1.05rem "Hyperlegible Mono",ui-monospace,monospace;white-space:nowrap;background:none;color:#e6e8ff}
+/* „Noch ein Hinweis“ immer lesbar */
+.lp-szene .bq-mehr,.lp-szene .bq-mehr:hover{background:#fff!important;color:#1f2340!important;border:2px solid #1f2340!important;box-shadow:0 3px 0 #1f2340!important}
+/* Rückmeldung im Labor-Kopf: kleine Pille unten rechts (nicht strecken) */
+.lb-auftrag .lp-reakt{top:auto!important;bottom:-13px!important;right:18px!important;height:auto;line-height:1.3;padding:3px 12px!important;font-size:.85rem!important}
+/* ===== Bug-Jagd v2 ===== */
+.bj2 .bj-code{font:500 19px/1.9 "Hyperlegible Mono",ui-monospace,monospace;white-space:normal;overflow:visible}
+.bj2 .bj-zeile{white-space:pre-wrap;overflow-wrap:anywhere}
+.bj2 .bj-tok{padding:1px 2px;margin:0 -1px;border-radius:5px}
+.bj2 .bj-tok:hover{background:rgba(255,213,74,.22);box-shadow:inset 0 -2px 0 #ffd54a}
+.bj2 .bj-tok.gefixt{background:rgba(25,209,143,.18);outline:2px solid #19d18f}
+.bj2 .bj-tok.plopp{animation:bj-plopp .45s cubic-bezier(.2,1.6,.5,1)}
+@keyframes bj-plopp{40%{transform:scale(1.25)}}
+.bj2 .bj-seite{width:270px;gap:12px}
+.bj-fang{background:#24284a;border-radius:12px;padding:10px 14px}
+.bj-fang small{display:block;font:600 .8rem Fredoka,sans-serif;color:#7d82b3;margin-bottom:4px}
+.bj2 .bj-kaefer{font-size:1.7rem;gap:8px}
+.bj-erkl{background:#fff;color:#1f2340;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;border:3px solid #ffd23f}
+.bj-erkl b{font:400 1.05rem "Lilita One",sans-serif}
+.bj-erkl span{font:500 .9rem/1.35 var(--sans)}
+.bj-erkl.gut{border-color:#19b48f}.bj-erkl.gut b{color:#0f7a5f}
+.bj-erkl.bad{border-color:#ff6b6b}.bj-erkl.bad b{color:#c23b2e}
+.bj-erkl.neu{animation:bj-plopp .35s}
+.bj-flieg{position:absolute;z-index:9;font-size:1.8rem;margin:-18px 0 0 -18px;transition:transform .6s cubic-bezier(.5,-.3,.5,1);pointer-events:none}
+.lb-schirm .bj2{padding:18px 26px;gap:26px}
+
+/* ===== Code-Check-Karten (Talib: unästhetisch → neu) ===== */
+.dc-stapel.ww-stapel{width:440px;max-width:52vw;height:236px;flex:none}
+.dc-karte.ww-karte{padding:0;overflow:hidden;justify-content:flex-start;gap:0;border:3px solid #1f2340;border-radius:22px}
+.ww-oben{width:100%;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#eaf4ff,#f4ecff);padding:10px 14px;box-sizing:border-box}
+.ww-oben.bild{flex-direction:column;gap:0}
+.ww-bild{font-size:3.2rem;line-height:1.05}
+.ww-oben em{font:600 .7rem var(--sans);font-style:normal;color:#8a86a6;text-transform:uppercase;letter-spacing:.06em}
+.ww-chip{font:600 .88rem var(--sans);color:#4a4f7a;background:#fff;border-radius:99px;padding:6px 14px;box-shadow:0 2px 0 #d9dcef}
+.ww-chip b{font:600 .85rem "Hyperlegible Mono",monospace;color:#1f2340}
+.ww-box{width:100%;background:#1b1e33;padding:12px 20px 14px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ww-box small{color:#7d82b3!important}
+.ww-karte .ww-code{font:600 1.08rem/1.4 "Hyperlegible Mono",monospace!important;color:#e6e8ff!important;background:none;white-space:normal;overflow-wrap:normal;text-align:center}
+.ww-karte .dc-grund{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:6px 12px;color:#4a4f7a}
+.ww-karte .dc-grund:empty{display:none}
+.dc-reihe:has(.ww-stapel) .dc-knopf{width:122px;height:108px;padding:0;justify-content:center;flex:none}
+.ww-mass{width:100%;display:flex;flex-direction:column;gap:6px;font:700 .8rem var(--sans)}
+.ww-handy{height:26px;border:2.5px dashed #7a5af5;border-radius:8px;display:flex;align-items:center;padding:0 8px;color:#5a3fd6;box-sizing:border-box;white-space:nowrap}
+.ww-teil{height:26px;border-radius:8px;background:#19b48f;color:#fff;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;white-space:nowrap;min-width:fit-content}
+.ww-teil.zu{background:#ff6b5e}
+.ww-phone{font-size:2.6rem}
+.bj2 .bj-zeile{padding-left:2.2ch;text-indent:-2.2ch}

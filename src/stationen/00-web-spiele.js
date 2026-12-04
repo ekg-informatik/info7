@@ -111,16 +111,21 @@ function codePuzzle({titel,punkte=10,merke,auftrag,runden:R_,art="Code bauen"}){
 }}}
 
 /* ===== 4. Web-Wisch: Karte mit Code oder Dateiname → links / rechts. karten:[[anzeige(HTML), rechts?, grund]] ===== */
-const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen"})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",fertigText:"Alles geprüft! 🔍",kls:"ww-karte",
-  links,rechts,html:k=>`<small>${klein}</small><b class="ww-code">${k[0]}</b>`,istRechts:k=>k[1],grund:k=>k[2],
+const wwText=h=>String(h).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
+const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen",oben=""})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",fertigText:"Alles geprüft! 🔍",kls:"ww-karte",stapelCls:"ww-stapel",
+  links,rechts,html:k=>`${k[3]?`<div class="ww-oben bild"><span class="ww-bild">${k[3]}</span><em>Das zeigt das Bild</em></div>`:oben?`<div class="ww-oben">${typeof oben==="function"?oben(k):oben}</div>`:""}<div class="ww-box"><small>${klein}</small><code class="ww-code">${lbFarbe(wwText(k[0])).replace(/\n$/,"")}</code></div>`,istRechts:k=>k[1],grund:k=>k[2],
   okText:w=>w?lpZuf(["Klappt! ✅","Richtig!"]):lpZuf(["Erwischt! 💥","Kaputt erkannt!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Schau noch mal genau hin."});
 
 /* ===== 5. Code-Invasion: UFOs tragen Code-Stücke. Abtippen = Laser. Übt die Sonderzeichen < > / = " ===== */
-const CI_HILFE=`<div class="ci-hilfe"><span><kbd>&lt;</kbd> Taste links neben Y</span><span><kbd>&gt;</kbd> ⇧ + &lt;</span><span><kbd>/</kbd> ⇧ + 7</span><span><kbd>=</kbd> ⇧ + 0</span><span><kbd>"</kbd> ⇧ + 2</span></div>`;
+/* Tasten-Tipp: nur die nächste schwierige Taste, als kleine Tasten-Bilder (PC). Auf dem iPad gibt es stattdessen eine Code-Tastatur. */
+const CI_TOUCH=(()=>{try{return matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>1}catch(e){return false}})();
+const CI_TASTEN={"<":[["&lt;"],"links neben Y"],">":[["⇧","&lt;"]],"/":[["⇧","7"]],"=":[["⇧","0"]],'"':[["⇧","2"]],"#":[["#"],"neben Ä"],"_":[["⇧","-"]],":":[["⇧","."]],"!":[["⇧","1"]],"?":[["⇧","ß"]],"%":[["⇧","5"]],";":[["⇧",","]]," ":[["Leertaste"]]};
+const ciTaste=c=>{let t=CI_TASTEN[c];if(!t&&c&&c!==c.toLowerCase()&&/\p{L}/u.test(c))t=[["⇧",c.toLowerCase()]];if(!t)return"";
+  return`<span class="ci-tt-was">${c===" "?"␣":wsEsc(c)}</span><span class="ci-tt-gleich">=</span>${t[0].map(k=>`<kbd${k.length>2?' class="breit"':""}>${k}</kbd>`).join('<i>+</i>')}${t[1]?`<small>${t[1]}</small>`:""}`};
 function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const L=leicht(),W=[...W_.map(w=>({...w,n:L?Math.ceil(w.n*.6):w.n})),...(boss?[{s:"MUTTERSCHIFF!",sub:"Tipp die ganze Zeile!",boss}]:[])];
   const d=ctx.daten.lp||(ctx.daten.lp={});d.f=d.f||0;let w=-1,treffer=0,us=[],raf=0,letzt=performance.now(),live=false,aus=false,lock=null;const tims=[];
-  el.innerHTML=laptop(`<div class="kb-feld ti ci"><div class="ti-feld" id="tif">${Array.from({length:40},(_,i)=>`<i class="ti-stern" style="left:${(i*53)%100}%;top:${(i*37)%92}%;--v:${(i%7)*.3}s"></i>`).join("")}<div class="ti-kanone" id="tik">🚀</div></div><div class="ar-zahl" id="tiz">🛸 bereit</div>${CI_HILFE}</div>`,{leiste:"Code-Invasion"});
+  el.innerHTML=laptop(`<div class="kb-feld ti ci${CI_TOUCH?" touch":""}"><div class="ti-feld" id="tif">${Array.from({length:40},(_,i)=>`<i class="ti-stern" style="left:${(i*53)%100}%;top:${(i*37)%92}%;--v:${(i%7)*.3}s"></i>`).join("")}<div class="ti-kanone" id="tik">🚀</div></div><div class="ar-zahl" id="tiz">🛸 bereit</div><div class="ci-tt" id="citt"></div>${CI_TOUCH?'<div class="ci-pad" id="cipad"></div>':""}</div>`,{leiste:"Code-Invasion"});
   const F=el.querySelector("#tif"),fx=lpFx(el),z=el.querySelector("#tiz"),FARB=["#ff9fb8","#8fe0a8","#ffbf7a","#c3a6ff","#8fb8ff"];
   if(d.fertig){tfFertig(el,"Code-Invasion abgewehrt! 🌍");ctx.pruefer=()=>{ctx.geschafft(punkte);return true};return}
   const wort=(t,i)=>[...t].map((c,k)=>`<span class="${k<i?"ok":k===i?"jetzt":""}">${c===" "?"&nbsp;":wsEsc(c)}</span>`).join("");
@@ -133,16 +138,24 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
     if(w===W.length-1){lpSchrei(el,"INVASION GESTOPPT!","Du tippst Code wie ein Profi!","#19b48f");d.fertig=true;ctx.speichern();tims.push(setTimeout(()=>{tfFertig(el,"Code-Invasion abgewehrt! 🌍");ctx.geschafft(tfStrafe(punkte,d.f))},1500));return}
     if(w>=0)lpSchrei(el,"WELLE GESCHAFFT!","","#19b48f",true);tims.push(setTimeout(welle,w>=0?1100:0))};
   const welle=()=>{if(aus)return;w++;treffer=0;const W0=W[w];lpSchrei(el,W0.s,W0.sub);
-    tims.push(setTimeout(()=>{live=true;if(W0.boss){const b=document.createElement("div");b.className="ti-ufo ci-ufo boss ci-boss";b.innerHTML=UFO("#7a5af5")+`<b class="ci-wort">${wort(W0.boss,0)}</b>`;
+    tims.push(setTimeout(()=>{live=true;pad();if(W0.boss){const b=document.createElement("div");b.className="ti-ufo ci-ufo boss ci-boss";b.innerHTML=UFO("#7a5af5")+`<b class="ci-wort">${wort(W0.boss,0)}</b>`;
       const u={el:b,t:W0.boss,i:0,x:Math.max(10,F.clientWidth/2-200),y:24,boss:true};F.append(b);us.push(u);lock=u;z.innerHTML=`🛸 <b>0</b> / ${W0.boss.length} Zeichen`}else z.innerHTML=`🛸 <b>0</b> / ${W0.n}`},1500))};
   const schleife=t=>{if(aus)return;const dt=Math.min(.05,(t-letzt)/1000);letzt=t;
     if(live&&!W[w].boss&&us.length<2&&treffer+us.length<W[w].n)neu();
-    const H=F.clientHeight;for(const u of us.slice()){if(!u.boss){u.y+=(L?12:17+w*5)*dt;if(u.y>H-70){u.el.classList.add("weg");us=us.filter(x=>x!==u);if(lock===u)lock=null;setTimeout(()=>u.el.remove(),300);agentSag("Eins ist durch! Weiter so!","oops")}}
+    const H=F.clientHeight-(CI_TOUCH?(el.querySelector("#cipad")?.offsetHeight||0)+10:0);for(const u of us.slice()){if(!u.boss){u.y+=(L?12:17+w*5)*dt;if(u.y>H-70){u.el.classList.add("weg");us=us.filter(x=>x!==u);if(lock===u)lock=null;setTimeout(()=>u.el.remove(),300);agentSag("Eins ist durch! Weiter so!","oops")}}
       u.el.style.transform=`translate(${u.x}px,${u.y}px)`}
-    raf=requestAnimationFrame(schleife)};
+    tippHilfe();raf=requestAnimationFrame(schleife)};
+  let ttAlt=null,fehlerZ="";const tt=el.querySelector("#citt");
+  const tippHilfe=()=>{const u=lock||us.filter(x=>!x.boss||true).sort((a,b)=>b.y-a.y)[0];const c=live&&u?u.t[u.i]:null;const k=(c||"")+"|"+fehlerZ;if(k===ttAlt)return;ttAlt=k;
+    const h=c&&!CI_TOUCH?ciTaste(c):"";tt.innerHTML=h;tt.classList.toggle("an",!!h);tt.classList.toggle("fehler",!!fehlerZ&&!!h)};
+  /* iPad: Code-Tastatur mit allen Zeichen der aktuellen Welle */
+  const pad=()=>{const p=el.querySelector("#cipad");if(!p||w<0)return;const W0=W[w],z=[...new Set([...(W0.boss?[W0.boss]:W0.woerter)].join(""))];
+    const sorte=c=>/[a-zäöüß]/i.test(c)?0:/[0-9]/.test(c)?1:2;z.sort((a,b)=>sorte(a)-sorte(b)||a.localeCompare(b));
+    p.innerHTML=z.map(c=>`<button class="ci-key${sorte(c)===2?" sonder":""}" data-c="${wsEsc(c)}">${c===" "?"␣":wsEsc(c)}</button>`).join("");
+    p.querySelectorAll(".ci-key").forEach(b=>b.onpointerdown=e=>{e.preventDefault();b.classList.remove("druck");void b.offsetWidth;b.classList.add("druck");tipp({key:b.dataset.c,preventDefault(){}})})};
   const tipp=e=>{if(!live||aus)return;if(e.ctrlKey||e.metaKey||e.key.length!==1)return;if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;e.preventDefault();const k=e.key,W0=W[w];
     let u=lock;if(!u){u=us.filter(x=>x.t[0]===k).sort((a,b)=>b.y-a.y)[0];if(u){lock=u;u.el.classList.add("lock")}}
-    if(!u||u.t[u.i]!==k){d.f++;ctx.speichern();fx.blitz();const soll=u?u.t[u.i]:null;agentSag(soll?`Gesucht: ${soll===" "?"Leertaste":soll}`:`Kein UFO fängt mit ${k} an.`,"oops");return}
+    if(!u||u.t[u.i]!==k){d.f++;ctx.speichern();fx.blitz();fehlerZ=k;setTimeout(()=>{fehlerZ="";},900);const soll=u?u.t[u.i]:null;agentSag(soll?`Gesucht: ${soll===" "?"Leertaste":soll}`:`Kein UFO fängt mit ${k} an.`,"oops");return}
     u.i++;laser(u);u.el.querySelector(".ci-wort").innerHTML=wort(u.t,u.i);
     if(W0.boss)z.innerHTML=`🛸 <b>${u.i}</b> / ${u.t.length} Zeichen`;
     if(u.i>=u.t.length){const m=fx.rel(u.el);lock=null;us=us.filter(x=>x!==u);u.el.classList.add("platzt");setTimeout(()=>u.el.remove(),300);lpFunken(el,m.x,m.y,u.boss?24:10,u.boss?"#ff4d4d":"#ffd54a");
@@ -154,3 +167,10 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
   ctx.pruefer=()=>{if(d.fertig){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Wehr zuerst alle Wellen ab.");return false};
   ctx.loesung=()=>{d.fertig=true;ctx.speichern()};
 }}}
+
+/* ===== Beispiel-Zeile: nach einer richtigen Antwort erscheint kurz echter Code (Talib 04.12.) ===== */
+function lpBeispiel(el,code){const s=el.querySelector("#oss");if(!s||!code)return;const r=s.getBoundingClientRect();
+  document.querySelectorAll(".lp-bsp").forEach(x=>x.remove());const b=document.createElement("div");b.className="lp-bsp";
+  b.innerHTML=`<small>So sieht das im Code aus</small><code>${lbFarbe(code).replace(/\n$/,"")}</code>`;
+  b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.bottom-74)+"px";document.body.append(b);
+  requestAnimationFrame(()=>b.classList.add("an"));setTimeout(()=>{b.classList.remove("an");setTimeout(()=>b.remove(),300)},2200)}

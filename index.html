@@ -3084,8 +3084,6 @@ body.agent.wp7-bunt{background:radial-gradient(900px 520px at 6% -6%,#cfeaff 0,t
 .ci-wort span.ok{color:#2ecc71}.ci-wort span.jetzt{background:#ffd23f;color:#1b1e33;border-radius:3px}
 .ci-ufo.lock .ci-wort{outline:2px solid #ffd23f}
 .ci-boss{min-width:380px}.ci-boss .ci-wort{font-size:1.05rem}
-.ci-hilfe{position:absolute;left:0;right:0;bottom:-2px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font:600 .72rem var(--sans);color:#e9e6ff}
-.ci-hilfe span{background:rgba(20,18,50,.7);padding:3px 8px;border-radius:999px}.ci-hilfe kbd{font:700 .8rem var(--mono,ui-monospace,monospace);background:#fff;color:#1f2340;border-radius:4px;padding:0 5px;margin-right:3px}
 .ci .ar-zahl{z-index:3}
 
 /* ===== Code-Labor: Schritt-Begleiter, Hier-schreiben-Marke, rufender Tab ===== */
@@ -3150,7 +3148,7 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 .ww-karte{padding-left:22px;padding-right:22px}
 /* Memory bleibt im Rahmen */
 .mm6-gitter{grid-template-columns:repeat(var(--n),minmax(0,128px));max-width:100%}
-.dc-stapel:has(.ww-karte){width:440px;max-width:100%}
+
 
 /* Schritt-Begleiter: nur der aktuelle Schritt mit Text, die anderen als kleine Nummern – eine Zeile, mehr Platz für den Code */
 .lb-schritte{flex-wrap:nowrap;align-items:center}
@@ -3165,6 +3163,115 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 .ws-hier b{font:700 1rem var(--sans);color:#1f2340}
 .ws-hier.falsch{background:#fdecea}.ws-hier.falsch b{color:#c23b2e}
 .ws-hier span{font:600 .8rem/1.3 var(--sans);color:#c23b2e}
+
+/* ===== Code-Labor ohne Scrollen (Talib 04.12. abends) ===== */
+.lb-code pre,.lb-code textarea,.lb-mess{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 12px 10px 6px!important}
+.lb-mess{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;color:transparent}
+.lb-mess>div{min-height:1.5em}
+.lb-zeilen{white-space:normal!important;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 8px 10px 10px!important;min-width:2.2em}
+.lb-body{overflow-x:hidden!important}
+.lb-schirm .lb{grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;gap:12px}
+.lb-schirm .lb-ampel{display:none}
+.lb-schirm .lb-tabs{flex-wrap:nowrap;overflow:hidden;padding:6px 8px 0}
+.lb-schirm .lb-tab{padding:6px 10px 7px;font-size:.82rem;flex:0 1 auto;min-width:0;white-space:nowrap}
+.lb-schirm .lb-plus{padding:2px 10px 6px}
+.lb-schirm .lb-fuss{padding:4px 12px}
+/* Hinweis schwebt über dem Browser statt Platz zu nehmen */
+.lb-schirm{position:relative}
+.lb-schirm .lb-hinweis:not(:empty){position:absolute;right:26px;bottom:22px;z-index:8;max-width:min(40%,460px);margin:0;box-shadow:0 10px 24px -8px rgba(20,30,60,.45)!important;font-size:.95rem!important}
+/* Kopf kompakter: Titel und Auftrag in einer Zeile */
+.lb-schirm .lb-auftrag{padding:6px 14px!important;margin-bottom:8px;min-height:0}
+.lb-schirm .lb-auftrag .lp-tier{font-size:1.6rem}
+.lb-schirm .lb-at{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+.lb-schirm .lb-at p{margin:0;font-size:1rem!important}
+.lb-schirm .lb-schritte{margin:0 0 8px}
+:root{--feld:clamp(450px,calc(100vh - 290px),680px)}
+
+/* ===== Wort-Karten ===== */
+.fw{position:relative;display:inline;font:inherit;padding:0;cursor:help;border-bottom:2.5px dotted #7a5af5;color:inherit;outline:none;border-radius:3px;transition:background .2s}
+.fw:hover,.fw:focus,.fw.zeig{background:#efeaff}
+.fw-def{position:absolute;left:-8px;top:calc(100% + 10px);z-index:30;width:270px;background:#fff;color:#1f2340;border:3px solid #7a5af5;border-radius:16px;padding:10px 13px;
+  font:500 .92rem/1.4 var(--sans);text-align:left;text-transform:none;letter-spacing:0;box-shadow:0 14px 30px -10px rgba(60,40,140,.45);opacity:0;transform:translateY(-4px) scale(.96);transform-origin:20px 0;pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.2,1.5,.5,1);white-space:normal}
+.fw-def::before{content:"";position:absolute;left:18px;top:-10px;border:8px solid transparent;border-bottom-color:#7a5af5;border-top:0}
+.fw-def b{display:block;font:400 1.05rem "Lilita One",sans-serif;color:#5a3fd6;margin-bottom:3px}
+.fw:hover .fw-def,.fw:focus .fw-def,.fw.zeig .fw-def{opacity:1;transform:none}
+.fw.zeig{animation:wort-puls 1.2s ease-in-out 2}
+@keyframes wort-puls{50%{background:#ddd2ff}}
+.lp-auftrag,.lb-auftrag{overflow:visible!important}
+
+/* ===== Code-Invasion: Tasten-Tipp (PC) und Code-Tastatur (iPad) ===== */
+.ci-tt{position:absolute;left:50%;bottom:62px;transform:translate(-50%,8px) scale(.9);display:flex;align-items:center;gap:7px;background:#fff;color:#1f2340;border-radius:16px;padding:7px 14px;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.5);opacity:0;transition:opacity .15s,transform .2s cubic-bezier(.2,1.5,.5,1);pointer-events:none;z-index:4;font:600 .9rem var(--sans)}
+.ci-tt.an{opacity:1;transform:translate(-50%,0)}
+.ci-tt.fehler{animation:ag-wackel .35s;box-shadow:0 0 0 3px #ff6b6b,0 10px 24px -8px rgba(0,0,0,.5)}
+.ci-tt-was{font:700 1.5rem/1 "Hyperlegible Mono",monospace;color:#7a5af5;min-width:1ch;text-align:center}
+.ci-tt-gleich{color:#9a98b0;font-weight:700}
+.ci-tt kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:linear-gradient(#fff,#eef0f7);border:1px solid #cfd3e3;box-shadow:0 3px 0 #b8bdd3;font:700 1rem "Hyperlegible Mono",monospace;color:#1f2340}
+.ci-tt kbd.breit{font:700 .8rem var(--sans)}
+.ci-tt i{font-style:normal;color:#9a98b0;font-weight:800}
+.ci-tt small{color:#6b6880;font-size:.78rem;margin-left:2px}
+.ci-pad{position:absolute;left:8px;right:8px;bottom:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;z-index:5}
+.ci-key{min-width:42px;height:44px;padding:0 8px;border:0;border-radius:10px;background:linear-gradient(#fff,#eef0f7);box-shadow:0 4px 0 #b8bdd3;font:700 1.1rem "Hyperlegible Mono",monospace;color:#1f2340;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ci-key.sonder{background:linear-gradient(#efeaff,#ddd2ff);box-shadow:0 4px 0 #a996f0;color:#5a3fd6}
+.ci-key.druck{animation:ci-druck .15s}
+@keyframes ci-druck{50%{transform:translateY(3px);box-shadow:0 1px 0 #b8bdd3}}
+.ci.touch .ti-kanone{bottom:112px}
+/* iPad: Zeichen-Leiste im Editor */
+.lb-symbole{display:flex;gap:6px;padding:6px 8px;background:#14162a;border-bottom:1px solid #2a2e52;overflow-x:auto}
+.lb-symbole button{min-width:40px;height:36px;border:0;border-radius:8px;background:#2c3058;color:#fff;font:700 1.05rem "Hyperlegible Mono",monospace;box-shadow:0 3px 0 #1b1e3a;touch-action:manipulation}
+.lb-symbole button:active{transform:translateY(2px);box-shadow:0 1px 0 #1b1e3a}
+/* Beispiel-Zeile nach richtiger Antwort */
+.lp-bsp{position:fixed;z-index:60;transform:translate(-50%,10px);opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.5,1);pointer-events:none;
+  background:#1b1e33;color:#e6e8ff;border-radius:14px;padding:7px 16px 9px;box-shadow:0 14px 30px -12px rgba(10,10,40,.6);text-align:center;max-width:90vw}
+.lp-bsp.an{opacity:1;transform:translate(-50%,0)}
+.lp-bsp small{display:block;font:600 .68rem var(--sans,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#8f95c9;margin-bottom:2px}
+.lp-bsp code{font:600 1.05rem "Hyperlegible Mono",ui-monospace,monospace;white-space:nowrap;background:none;color:#e6e8ff}
+/* „Noch ein Hinweis“ immer lesbar */
+.lp-szene .bq-mehr,.lp-szene .bq-mehr:hover{background:#fff!important;color:#1f2340!important;border:2px solid #1f2340!important;box-shadow:0 3px 0 #1f2340!important}
+/* Rückmeldung im Labor-Kopf: kleine Pille unten rechts (nicht strecken) */
+.lb-auftrag .lp-reakt{top:auto!important;bottom:-13px!important;right:18px!important;height:auto;line-height:1.3;padding:3px 12px!important;font-size:.85rem!important}
+/* ===== Bug-Jagd v2 ===== */
+.bj2 .bj-code{font:500 19px/1.9 "Hyperlegible Mono",ui-monospace,monospace;white-space:normal;overflow:visible}
+.bj2 .bj-zeile{white-space:pre-wrap;overflow-wrap:anywhere}
+.bj2 .bj-tok{padding:1px 2px;margin:0 -1px;border-radius:5px}
+.bj2 .bj-tok:hover{background:rgba(255,213,74,.22);box-shadow:inset 0 -2px 0 #ffd54a}
+.bj2 .bj-tok.gefixt{background:rgba(25,209,143,.18);outline:2px solid #19d18f}
+.bj2 .bj-tok.plopp{animation:bj-plopp .45s cubic-bezier(.2,1.6,.5,1)}
+@keyframes bj-plopp{40%{transform:scale(1.25)}}
+.bj2 .bj-seite{width:270px;gap:12px}
+.bj-fang{background:#24284a;border-radius:12px;padding:10px 14px}
+.bj-fang small{display:block;font:600 .8rem Fredoka,sans-serif;color:#7d82b3;margin-bottom:4px}
+.bj2 .bj-kaefer{font-size:1.7rem;gap:8px}
+.bj-erkl{background:#fff;color:#1f2340;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;border:3px solid #ffd23f}
+.bj-erkl b{font:400 1.05rem "Lilita One",sans-serif}
+.bj-erkl span{font:500 .9rem/1.35 var(--sans)}
+.bj-erkl.gut{border-color:#19b48f}.bj-erkl.gut b{color:#0f7a5f}
+.bj-erkl.bad{border-color:#ff6b6b}.bj-erkl.bad b{color:#c23b2e}
+.bj-erkl.neu{animation:bj-plopp .35s}
+.bj-flieg{position:absolute;z-index:9;font-size:1.8rem;margin:-18px 0 0 -18px;transition:transform .6s cubic-bezier(.5,-.3,.5,1);pointer-events:none}
+.lb-schirm .bj2{padding:18px 26px;gap:26px}
+
+/* ===== Code-Check-Karten (Talib: unästhetisch → neu) ===== */
+.dc-stapel.ww-stapel{width:440px;max-width:52vw;height:236px;flex:none}
+.dc-karte.ww-karte{padding:0;overflow:hidden;justify-content:flex-start;gap:0;border:3px solid #1f2340;border-radius:22px}
+.ww-oben{width:100%;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#eaf4ff,#f4ecff);padding:10px 14px;box-sizing:border-box}
+.ww-oben.bild{flex-direction:column;gap:0}
+.ww-bild{font-size:3.2rem;line-height:1.05}
+.ww-oben em{font:600 .7rem var(--sans);font-style:normal;color:#8a86a6;text-transform:uppercase;letter-spacing:.06em}
+.ww-chip{font:600 .88rem var(--sans);color:#4a4f7a;background:#fff;border-radius:99px;padding:6px 14px;box-shadow:0 2px 0 #d9dcef}
+.ww-chip b{font:600 .85rem "Hyperlegible Mono",monospace;color:#1f2340}
+.ww-box{width:100%;background:#1b1e33;padding:12px 20px 14px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ww-box small{color:#7d82b3!important}
+.ww-karte .ww-code{font:600 1.08rem/1.4 "Hyperlegible Mono",monospace!important;color:#e6e8ff!important;background:none;white-space:normal;overflow-wrap:normal;text-align:center}
+.ww-karte .dc-grund{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:6px 12px;color:#4a4f7a}
+.ww-karte .dc-grund:empty{display:none}
+.dc-reihe:has(.ww-stapel) .dc-knopf{width:122px;height:108px;padding:0;justify-content:center;flex:none}
+.ww-mass{width:100%;display:flex;flex-direction:column;gap:6px;font:700 .8rem var(--sans)}
+.ww-handy{height:26px;border:2.5px dashed #7a5af5;border-radius:8px;display:flex;align-items:center;padding:0 8px;color:#5a3fd6;box-sizing:border-box;white-space:nowrap}
+.ww-teil{height:26px;border-radius:8px;background:#19b48f;color:#fff;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;white-space:nowrap;min-width:fit-content}
+.ww-teil.zu{background:#ff6b5e}
+.ww-phone{font-size:2.6rem}
+.bj2 .bj-zeile{padding-left:2.2ch;text-indent:-2.2ch}
 </style>
 </head>
 <body>
@@ -3179,7 +3286,7 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="6705ca09e2";
+const VERSION="956f51b16f";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5334,8 +5441,8 @@ const LB_ASSETS={
   "katze.png":sv("#fff3c4",`<path d="M150 120l20-80 50 50h40l50-50 20 80q30 40 10 100-30 70-100 70t-100-70q-20-60 10-100z" fill="#f0a04b"/><circle cx="205" cy="170" r="14" fill="#1b1f3b"/><circle cx="275" cy="170" r="14" fill="#1b1f3b"/><path d="M228 205l12 10 12-10z" fill="#ff6b8a"/><path d="M240 215q-10 18-28 12M240 215q10 18 28 12M170 205h-50M170 215l-45 15M310 205h50M310 215l45 15" stroke="#1b1f3b" stroke-width="4" fill="none"/>`),
   "auto.png":sv("#d6ecff",`<rect y="250" width="480" height="70" fill="#9aa3b5"/><path d="M60 230v-50q0-20 20-25l60-15 50-50h120l60 55 50 10q20 5 20 25v50z" fill="#ff6b5b"/><path d="M200 100h70l45 45h-145z" fill="#bfe6ff"/><circle cx="140" cy="235" r="35" fill="#1f2340"/><circle cx="340" cy="235" r="35" fill="#1f2340"/><circle cx="140" cy="235" r="14" fill="#ddd"/><circle cx="340" cy="235" r="14" fill="#ddd"/>`),
   "erde.png":sv("#14162a",`<circle cx="70" cy="60" r="3" fill="#fff"/><circle cx="400" cy="80" r="2" fill="#fff"/><circle cx="420" cy="260" r="3" fill="#fff"/><circle cx="240" cy="160" r="110" fill="#2f9bff"/><path d="M170 90q40-20 60 10t-20 50 10 60-60 20q-30-30-10-80t20-60zM280 120q40 0 50 40t-30 60-40-20 20-80z" fill="#46c37b"/>`)})}
-const lbRahmen=h=>`<div class="lp-szene lb-szene"><div class="os-buehne"><div class="os-kamera"></div><div class="os-schirm lb-schirm">${h}</div></div>${LP_TISCH}</div>`;
-const lbKopf=o=>`<div class="lp-auftrag lb-auftrag"><span class="lp-tier">${tierInfo(agentTier()).emoji}</span><div class="lb-at"><b>${lbEsc(o.titel)}</b><p>${lbCode(o.auftrag||"")}</p></div><span class="lp-reakt"></span></div>`;
+const lbRahmen=h=>`<div class="lp-szene lb-szene"><div class="os-buehne"><div class="os-kamera"></div><div class="os-schirm lb-schirm" id="oss">${h}</div></div>${LP_TISCH}</div>`;
+const lbKopf=o=>`<div class="lp-auftrag lb-auftrag"><span class="lp-tier">${tierInfo(agentTier()).emoji}</span><div class="lb-at"><b>${wortMarken(lbEsc(o.titel))}</b><p>${wortMarken(lbCode(o.auftrag||""))}</p></div><span class="lp-reakt"></span></div>`;
 /* Dateinamen und Tags im Auftrag als Code zeigen */
 const lbCode=t=>lbEsc(t).split(/`([^`]+)`/).map((x,k)=>k%2?`<code>${x}</code>`:x.replace(/\b([a-z0-9-]+\.(html|png))\b/g,"<code>$1</code>").replace(/\b(body|head|href|src|alt|style|title|img)\b/g,"<code>$1</code>")).join("");
 const lbEsc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -5397,7 +5504,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   const fertig=()=>ctx.geloest;
   el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lb${o.geraet?" mit-geraet":""}${o.pflicht?" mit-pf":""}">
     <div class="lb-fenster lb-editor"><div class="lb-tabs" id="lbtabs"></div>
-      <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
+      <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><div class="lb-mess" id="lbmess" aria-hidden="true"></div><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
       <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?(Array.isArray(o.assets)?`<button class="lb-bilder" id="lbbild">🖼️ ${o.assets.length} Bilder im Ordner</button>`:`<span>🖼️ bild.png</span>`):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
     <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button><div class="lb-adr" id="lbadr"></div>
       ${o.geraet?`<div class="lb-geraet"><button data-g="pc">💻 PC</button><button data-g="handy">📱 Handy</button></div>`:""}</div>
@@ -5429,14 +5536,23 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
         if(Object.keys(F).length>=6)return hinweis("Mehr Dateien brauchst du nicht.","bad");
         F[v]=(F[offen]||"").replace(/<title>[\s\S]*?<\/title>/i,"<title>Neue Seite</title>");offen=v;ansicht=v;verlauf.push(v);ctx.speichern();tabs(v);oeffne(v);lade(true);
         agentSag("Neue Datei: eine Kopie deiner Seite.","gut");hinweis(`Neue Datei <code>${lbEsc(v)}</code> – eine Kopie deiner Seite. Ändere jetzt <code>title</code> und <code>h1</code>.`,"gut")}}};
-  const zeichne=()=>{const v=F[offen]||"";el.querySelector("#lbpre").innerHTML=lbFarbe(v);el.querySelector("#lbz").textContent=v.split("\n").map((_,k)=>k+1).join("\n");
+  let hoehen=[];
+  const zeichne=()=>{const v=F[offen]||"";el.querySelector("#lbpre").innerHTML=lbFarbe(v);/* Zeilen brechen um (kein Seitwärts-Scrollen): Höhe jeder Zeile messen, Zeilennummern passend setzen */
+    const ms=el.querySelector("#lbmess");ms.innerHTML=v.split("\n").map(z=>`<div>${lbEsc(z)||"\u200b"}</div>`).join("");hoehen=[...ms.children].map(x=>x.getBoundingClientRect().height);
+    el.querySelector("#lbz").innerHTML=hoehen.map((h,k)=>`<div style="height:${h}px">${k+1}</div>`).join("");
     ta.style.height="0";const hh=Math.max(ta.scrollHeight,el.querySelector("#lbbody").clientHeight);ta.style.height=hh+"px";ta.parentNode.style.minHeight=hh+"px"};
-  const oeffne=n=>{offen=n;tabs();ta.value=F[n];zeichne();schritteZeigen();marke()};
+  /* Beim Öffnen automatisch dorthin scrollen, wo gearbeitet wird (Schreib-Zeile, sonst <body>) – Kinder müssen nicht selbst suchen */
+  const hinScrollen=()=>{const b=el.querySelector("#lbbody");if(!b||b.scrollHeight<=b.clientHeight+2)return;const z=(F[offen]||"").split("\n");
+    let ziel=!markeAus&&o.zeile&&offen===(o.offen||offen)?o.zeile-1:z.findIndex(x=>/<body/i.test(x));if(ziel<0)ziel=0;
+    const y=hoehen.slice(0,Math.max(0,ziel-2)).reduce((x,y)=>x+y,0);b.scrollTop=y};
+  const oeffne=n=>{offen=n;tabs();ta.value=F[n];zeichne();schritteZeigen();marke();requestAnimationFrame(hinScrollen)};
+  {let bw=0;const lc=el.querySelector(".lb-code");if(lc&&window.ResizeObserver){const ro=new ResizeObserver(()=>{const w=lc.clientWidth;if(w===bw)return;bw=w;zeichne();marke()});ro.observe(lc);ctx.beimVerlassen(()=>ro.disconnect())}}
   /* Hier-schreiben-Marke: zeile:n (in der Datei o.offen), verschwindet beim ersten Tippen */
   let markeAus=!o.zeile||!!d.init2;
   const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(o.offen||offen))return;
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
-    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+(o.zeile-1)*lh}px;height:${lh}px"><span>✍️ Hier schreiben</span></div>`)};
+    const top=hoehen.length>=o.zeile?hoehen.slice(0,o.zeile-1).reduce((x,y)=>x+y,0):(o.zeile-1)*lh,hz=hoehen[o.zeile-1]||lh;
+    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><span>✍️ Hier schreiben</span></div>`)};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}
@@ -5464,6 +5580,9 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   ta.addEventListener("input",()=>{if(!markeAus){markeAus=true;d.init2=1;el.querySelector(".lb-marke")?.remove()}F[offen]=ta.value;zeichne();el.querySelector("#lbst").innerHTML="<b>●</b> gespeichert";
     if(offen===ansicht){clearTimeout(lade.t);lade.t=setTimeout(()=>lade(false),250)}
     clearTimeout(sp);sp=setTimeout(()=>ctx.speichern(),1500);pruefen()});
+  /* iPad: Zeichen-Leiste über dem Code, weil die Bildschirm-Tastatur < > / = " gut versteckt */
+  if(typeof CI_TOUCH!=="undefined"&&CI_TOUCH){const ed=el.querySelector(".lb-editor .lb-body");ed.insertAdjacentHTML("beforebegin",`<div class="lb-symbole">${["<",">","/","=",'"',"#","</","\u21b5"].map(c=>`<button data-c="${lbEsc(c)}">${c==="\u21b5"?"↵":lbEsc(c)}</button>`).join("")}</div>`);
+    el.querySelectorAll(".lb-symbole button").forEach(b=>b.onpointerdown=e=>{e.preventDefault();const c=b.dataset.c==="\u21b5"?"\n":b.dataset.c;ta.focus();ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))})}
   ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}});
   el.querySelector("#lbzur").onclick=()=>{if(verlauf.length>1){verlauf.pop();ansicht=verlauf[verlauf.length-1];lade(true)}};
   el.querySelector("#lbneu").onclick=()=>lade(true);
@@ -5493,7 +5612,37 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
 
 /* ---------- Bug-Jagd ----------
    bugJagd({titel,punkte,auftrag,ordner:[Dateinamen],zeilen:[[["text"],["falsch","richtig","Erklärung"],…],…]}) */
-function bugJagd(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
+/* Bug-Jagd v2 (04.12. abends): Code als Zeilen mit Markierung [[falsch|richtig|warum]]. Jedes Wort ist einzeln anklickbar,
+   nur die genaue Fehlerstelle zählt. Treffer: Käfer krabbelt in die Sammelleiste, die Stelle wird repariert. */
+function bjZerlege(z){const out=[];let r=/\[\[([\s\S]*?)\|([\s\S]*?)\|([\s\S]*?)\]\]/g,m,last=0;
+  const teile=t=>{const re=/(\s+)|(<\/?[a-zA-Z0-9!]+)|([a-zA-Z-]+(?==))|(=)|("[^"]*")|(>)|([^\s<>="]+|")/g;let x;while((x=re.exec(t)))out.push({t:x[0],leer:!!x[1]})};
+  while((m=r.exec(z))){teile(z.slice(last,m.index));out.push({t:m[1],fix:m[2],warum:m[3]});last=r.lastIndex}teile(z.slice(last));return out}
+function bugJagd2(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
+  const d=ctx.daten;d.weg=d.weg||[];const Z=o.code.map(bjZerlege);let id=0;Z.forEach(z=>z.forEach(t=>{if(!t.leer)t.k=id++}));
+  const fehler=Z.flat().filter(t=>t.fix!=null),N=fehler.length;
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj bj2"><div class="bj-code" id="bjc"></div><div class="bj-seite">
+    ${o.ordner?`<div class="bj-ordner"><div class="k">📁 Im Ordner liegen:</div>${o.ordner.map(n=>`<div>${n}</div>`).join("")}</div>`:""}
+    <div class="bj-fang"><small>Gefangene Käfer</small><div class="bj-kaefer" id="bjk">${fehler.map((t,k)=>`<span class="${d.weg.includes(t.k)?"weg":""}">🐞</span>`).join("")}</div></div>
+    <div class="bj-erkl" id="bjerkl"><b>👆 Klick genau auf die falsche Stelle</b><span>Nicht die ganze Zeile – nur das Stück, das falsch ist.</span></div></div></div>`);
+  const tokHTML=t=>{if(t.leer)return t.t;const g=t.fix!=null&&d.weg.includes(t.k);return`<span class="bj-tok${g?" gefixt":""}" data-k="${t.k}">${lbFarbe(g?t.fix:t.t).replace(/\n$/,"")}</span>`};
+  el.querySelector("#bjc").innerHTML=Z.map(z=>`<div class="bj-zeile">${z.map(tokHTML).join("")}</div>`).join("");
+  const alle=Object.fromEntries(Z.flat().filter(t=>!t.leer).map(t=>[t.k,t])),erkl=el.querySelector("#bjerkl"),fx=lpFx(el);
+  const zeigErkl=(kopf,text,art)=>{erkl.className="bj-erkl "+art;erkl.innerHTML=`<b>${kopf}</b><span>${text}</span>`;erkl.classList.remove("neu");void erkl.offsetWidth;erkl.classList.add("neu")};
+  el.querySelectorAll(".bj-tok").forEach(s=>s.onclick=()=>{const t=alle[s.dataset.k];if(s.classList.contains("gefixt")||ctx.geloest)return;
+    if(t.fix!=null){d.weg.push(t.k);ctx.speichern();s.classList.add("gefixt","plopp");s.innerHTML=lbFarbe(t.fix).replace(/\n$/,"");
+      const ziel=el.querySelector("#bjk").children[fehler.indexOf(t)];
+      const kf=document.createElement("b");kf.className="bj-flieg";kf.textContent="🐞";const a=fx.rel(s),z=fx.rel(ziel);kf.style.left=a.x+"px";kf.style.top=a.y+"px";fx.schirm.append(kf);
+      requestAnimationFrame(()=>{kf.style.transform=`translate(${z.x-a.x}px,${z.y-a.y}px) rotate(540deg) scale(.8)`});
+      setTimeout(()=>{kf.remove();ziel.classList.add("weg")},650);
+      zeigErkl(`🐞 Käfer ${d.weg.length} von ${N} gefangen!`,lbEsc(t.warum||""),"gut");
+      if(d.weg.length>=N){setTimeout(()=>{lpSchrei(el,"ALLE KÄFER GEFANGEN!","","#19b48f",true);ctx.geschafft(o.punkte||15)},700)}}
+    else{s.classList.remove("falsch");void s.offsetWidth;s.classList.add("falsch");setTimeout(()=>s.classList.remove("falsch"),450);ctx.fehler();
+      zeigErkl("❌ Das stimmt so","Schau dir die anderen Stücke genau an.","bad")}});
+  if(ctx.geloest)zeigErkl("✅ Alle Käfer gefangen","","gut");
+  ctx.pruefer=()=>{if(ctx.geloest)return true;toast(`Noch ${N-d.weg.length} Käfer versteckt.`);return false};
+  ctx.loesung=()=>{fehler.forEach(t=>{if(!d.weg.includes(t.k))el.querySelector(`.bj-tok[data-k="${t.k}"]`)?.click()})};
+}}}
+function bugJagd(o){if(o.code)return bugJagd2(o);return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
   const d=ctx.daten;d.weg=d.weg||[];
   const N=o.zeilen.flat().filter(t=>t[1]).length;let combo=0;
   el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj"><div class="bj-code" id="bjc"></div><div class="bj-seite">
@@ -6040,7 +6189,7 @@ function dateiBild(name,{gesicht=true}={}){const e=name.split(".").pop().toLower
     <circle cx="18" cy="37" r="3" fill="${f}" opacity=".28"/><circle cx="46" cy="37" r="3" fill="${f}" opacity=".28"/><path d="M27 36.5 Q32 41 37 36.5" fill="none" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/>`:""}
     <rect x="6" y="47" width="52" height="17" rx="2" fill="${f}"/><text x="32" y="59.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Fredoka,system-ui,sans-serif" fill="#fff">.${e}</text></svg>`}
 /* Auftragsleiste oben im Bildschirm: das Tier des Kindes + ein Satz. Gesetzt von seiteStation (window.LP_AUFTRAG). */
-const lpAuftrag=()=>{const a=window.LP_AUFTRAG;return a?`<div class="lp-auftrag"><span class="lp-tier">${a.tier}</span><p>${a.text}</p><span class="lp-reakt"></span></div>`:""};
+const lpAuftrag=()=>{const a=window.LP_AUFTRAG;return a?`<div class="lp-auftrag"><span class="lp-tier">${a.tier}</span><p>${typeof wortMarken==="function"?wortMarken(a.text):a.text}</p><span class="lp-reakt"></span></div>`:""};
 const lpMitAuftrag=()=>window.LP_AUFTRAG?" mit-auftrag":"";
 /* Deko für den Bildschirm-Hintergrund und den Schreibtisch unter dem Laptop */
 const LP_HIMMEL=`<div class="os-himmel" aria-hidden="true"><div class="os-sonne"></div><div class="os-wolke w1"></div><div class="os-wolke w2"></div><i class="os-vogel v1"></i><i class="os-vogel v2"></i></div>`;
@@ -7956,8 +8105,8 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
       <div class="aw-blasen">${antw.map((a,i)=>`<button class="aw-blase" style="--f:${FARB[i%4]};--v:${i*70}ms" data-r="${a===q.richtig?1:0}">${esc(a)}</button>`).join("")}</div></div></div>`,{leiste:"Quiz",fort:[d.i,fragen.length]});
     const fx=lpFx(el);el.querySelector("#bqm")?.addEventListener("click",()=>{h++;zeichne()});
     el.querySelectorAll(".aw-blase").forEach(b=>b.onclick=()=>{if(warte)return;
-      if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");fx.popAn(b,lpZuf(["Richtig!","Genau!","Stark!"]),"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();
-        setTimeout(()=>{const bu=el.querySelector(".aw-buehne");bu.classList.remove("rein");bu.classList.add("raus");setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},220)},650)}
+      if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");fx.popAn(b,lpZuf(["Richtig!","Genau!","Stark!"]),"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();const bsp=q.code&&typeof lpBeispiel==="function";if(bsp)lpBeispiel(el,q.code);
+        setTimeout(()=>{const bu=el.querySelector(".aw-buehne");bu.classList.remove("rein");bu.classList.add("raus");setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},220)},bsp?1700:650)}
       else{ctx.fehler();b.classList.add("falsch");b.disabled=true}})};
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(punkte);return true}meldung(el,false,"Beantworte zuerst alle Fragen.");return false};
@@ -7978,10 +8127,10 @@ const ZAHNRAD=(c="#8a93b3")=>`<svg class="pf-rad" viewBox="0 0 40 40"><path fill
 const weiterKnopf=(text="Weiter ▶")=>`<button class="btn pf-weiter" id="pfw">${text}</button>`;
 
 /* ===== 1. Fließband: Karten fahren übers Band – klick die richtige Kiste (oder zieh die Karte hinein) ===== */
-function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const L=leicht(),karten=weniger(K_,.7,4),d=ctx.daten.lp||(ctx.daten.lp={});d.f=d.f||0;
   if(!d.reihe||d.reihe.length!==karten.length){d.reihe=lpMisch(karten.map((k,i)=>i));d.ok=[];ctx.speichern()}
-  let aus=false,raf=0,live=false,akt=null,x=0,letzt=0,combo=0,tempo=L?38:50;
+  let aus=false,raf=0,live=false,akt=null,x=0,letzt=0,combo=0,tempo=L?Math.round(T0*.76):T0;
   const fertig=()=>d.ok.length>=karten.length;
   el.innerHTML=laptop(`<div class="kb-feld fb"><div class="fb-band"><div class="fb-rollen"></div><div class="fb-bahn" id="fbb"></div><div class="fb-ende">🕳️</div></div>
     <div class="fb-kisten">${toepfe.map(([k,t,ico],i)=>`<button class="fb-kiste" data-k="${k}" style="--h:${[200,25,145][i%3]}"><span class="fb-ico">${ico}</span><b>${t}</b><i class="fb-zahl">0</i></button>`).join("")}</div>
@@ -7994,7 +8143,7 @@ function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortier
     const zb=lpZiehbar(c,{ziele:()=>kisten,beimLoslassen:t=>{wirf(t);return"halten"}});akt.zb=zb};
   const wirf=kiste=>{if(!live||!akt)return;const {i,el:c}=akt;
     if(kiste.dataset.k!==karten[i][2]){d.f++;combo=0;ctx.speichern();fx.nein(kiste,"Falsche Kiste!");akt.zb?.zurueck();return}
-    akt=null;d.ok.push(i);ctx.speichern();lpFlug(el,c,kiste,{cls:"pf-flug fb-flieg"});c.remove();fx.hopp(kiste);const m=fx.rel(kiste);lpFunken(el,m.x,m.y-20,8);zaehl();
+    akt=null;d.ok.push(i);ctx.speichern();if(karten[i][3]&&typeof lpBeispiel==="function")lpBeispiel(el,karten[i][3]);lpFlug(el,c,kiste,{cls:"pf-flug fb-flieg"});c.remove();fx.hopp(kiste);const m=fx.rel(kiste);lpFunken(el,m.x,m.y-20,8);zaehl();
     combo++;if(combo===3||combo===5||combo===8)lpSchrei(el,`${combo}er-COMBO!`,"","#f2a20c",true);else fx.pop(m.x,m.y-60,lpZuf(["Rein damit!","Passt!","Zack!","Genau!"]),"#0f7a5f");
     z.innerHTML=`📦 <b>${d.ok.length}</b> / ${karten.length}`;tempo+=L?1.5:3;
     if(fertig()){live=false;lpSchrei(el,"BAND LEER!","Alles sortiert!","#19b48f");setTimeout(()=>{if(aus)return;tfFertig(el,"Alles sortiert! ✅");ctx.geschafft(tfStrafe(punkte,d.f))},1300)}
@@ -8430,16 +8579,21 @@ function codePuzzle({titel,punkte=10,merke,auftrag,runden:R_,art="Code bauen"}){
 }}}
 
 /* ===== 4. Web-Wisch: Karte mit Code oder Dateiname → links / rechts. karten:[[anzeige(HTML), rechts?, grund]] ===== */
-const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen"})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",fertigText:"Alles geprüft! 🔍",kls:"ww-karte",
-  links,rechts,html:k=>`<small>${klein}</small><b class="ww-code">${k[0]}</b>`,istRechts:k=>k[1],grund:k=>k[2],
+const wwText=h=>String(h).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
+const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen",oben=""})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",fertigText:"Alles geprüft! 🔍",kls:"ww-karte",stapelCls:"ww-stapel",
+  links,rechts,html:k=>`${k[3]?`<div class="ww-oben bild"><span class="ww-bild">${k[3]}</span><em>Das zeigt das Bild</em></div>`:oben?`<div class="ww-oben">${typeof oben==="function"?oben(k):oben}</div>`:""}<div class="ww-box"><small>${klein}</small><code class="ww-code">${lbFarbe(wwText(k[0])).replace(/\n$/,"")}</code></div>`,istRechts:k=>k[1],grund:k=>k[2],
   okText:w=>w?lpZuf(["Klappt! ✅","Richtig!"]):lpZuf(["Erwischt! 💥","Kaputt erkannt!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Schau noch mal genau hin."});
 
 /* ===== 5. Code-Invasion: UFOs tragen Code-Stücke. Abtippen = Laser. Übt die Sonderzeichen < > / = " ===== */
-const CI_HILFE=`<div class="ci-hilfe"><span><kbd>&lt;</kbd> Taste links neben Y</span><span><kbd>&gt;</kbd> ⇧ + &lt;</span><span><kbd>/</kbd> ⇧ + 7</span><span><kbd>=</kbd> ⇧ + 0</span><span><kbd>"</kbd> ⇧ + 2</span></div>`;
+/* Tasten-Tipp: nur die nächste schwierige Taste, als kleine Tasten-Bilder (PC). Auf dem iPad gibt es stattdessen eine Code-Tastatur. */
+const CI_TOUCH=(()=>{try{return matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>1}catch(e){return false}})();
+const CI_TASTEN={"<":[["&lt;"],"links neben Y"],">":[["⇧","&lt;"]],"/":[["⇧","7"]],"=":[["⇧","0"]],'"':[["⇧","2"]],"#":[["#"],"neben Ä"],"_":[["⇧","-"]],":":[["⇧","."]],"!":[["⇧","1"]],"?":[["⇧","ß"]],"%":[["⇧","5"]],";":[["⇧",","]]," ":[["Leertaste"]]};
+const ciTaste=c=>{let t=CI_TASTEN[c];if(!t&&c&&c!==c.toLowerCase()&&/\p{L}/u.test(c))t=[["⇧",c.toLowerCase()]];if(!t)return"";
+  return`<span class="ci-tt-was">${c===" "?"␣":wsEsc(c)}</span><span class="ci-tt-gleich">=</span>${t[0].map(k=>`<kbd${k.length>2?' class="breit"':""}>${k}</kbd>`).join('<i>+</i>')}${t[1]?`<small>${t[1]}</small>`:""}`};
 function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const L=leicht(),W=[...W_.map(w=>({...w,n:L?Math.ceil(w.n*.6):w.n})),...(boss?[{s:"MUTTERSCHIFF!",sub:"Tipp die ganze Zeile!",boss}]:[])];
   const d=ctx.daten.lp||(ctx.daten.lp={});d.f=d.f||0;let w=-1,treffer=0,us=[],raf=0,letzt=performance.now(),live=false,aus=false,lock=null;const tims=[];
-  el.innerHTML=laptop(`<div class="kb-feld ti ci"><div class="ti-feld" id="tif">${Array.from({length:40},(_,i)=>`<i class="ti-stern" style="left:${(i*53)%100}%;top:${(i*37)%92}%;--v:${(i%7)*.3}s"></i>`).join("")}<div class="ti-kanone" id="tik">🚀</div></div><div class="ar-zahl" id="tiz">🛸 bereit</div>${CI_HILFE}</div>`,{leiste:"Code-Invasion"});
+  el.innerHTML=laptop(`<div class="kb-feld ti ci${CI_TOUCH?" touch":""}"><div class="ti-feld" id="tif">${Array.from({length:40},(_,i)=>`<i class="ti-stern" style="left:${(i*53)%100}%;top:${(i*37)%92}%;--v:${(i%7)*.3}s"></i>`).join("")}<div class="ti-kanone" id="tik">🚀</div></div><div class="ar-zahl" id="tiz">🛸 bereit</div><div class="ci-tt" id="citt"></div>${CI_TOUCH?'<div class="ci-pad" id="cipad"></div>':""}</div>`,{leiste:"Code-Invasion"});
   const F=el.querySelector("#tif"),fx=lpFx(el),z=el.querySelector("#tiz"),FARB=["#ff9fb8","#8fe0a8","#ffbf7a","#c3a6ff","#8fb8ff"];
   if(d.fertig){tfFertig(el,"Code-Invasion abgewehrt! 🌍");ctx.pruefer=()=>{ctx.geschafft(punkte);return true};return}
   const wort=(t,i)=>[...t].map((c,k)=>`<span class="${k<i?"ok":k===i?"jetzt":""}">${c===" "?"&nbsp;":wsEsc(c)}</span>`).join("");
@@ -8452,16 +8606,24 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
     if(w===W.length-1){lpSchrei(el,"INVASION GESTOPPT!","Du tippst Code wie ein Profi!","#19b48f");d.fertig=true;ctx.speichern();tims.push(setTimeout(()=>{tfFertig(el,"Code-Invasion abgewehrt! 🌍");ctx.geschafft(tfStrafe(punkte,d.f))},1500));return}
     if(w>=0)lpSchrei(el,"WELLE GESCHAFFT!","","#19b48f",true);tims.push(setTimeout(welle,w>=0?1100:0))};
   const welle=()=>{if(aus)return;w++;treffer=0;const W0=W[w];lpSchrei(el,W0.s,W0.sub);
-    tims.push(setTimeout(()=>{live=true;if(W0.boss){const b=document.createElement("div");b.className="ti-ufo ci-ufo boss ci-boss";b.innerHTML=UFO("#7a5af5")+`<b class="ci-wort">${wort(W0.boss,0)}</b>`;
+    tims.push(setTimeout(()=>{live=true;pad();if(W0.boss){const b=document.createElement("div");b.className="ti-ufo ci-ufo boss ci-boss";b.innerHTML=UFO("#7a5af5")+`<b class="ci-wort">${wort(W0.boss,0)}</b>`;
       const u={el:b,t:W0.boss,i:0,x:Math.max(10,F.clientWidth/2-200),y:24,boss:true};F.append(b);us.push(u);lock=u;z.innerHTML=`🛸 <b>0</b> / ${W0.boss.length} Zeichen`}else z.innerHTML=`🛸 <b>0</b> / ${W0.n}`},1500))};
   const schleife=t=>{if(aus)return;const dt=Math.min(.05,(t-letzt)/1000);letzt=t;
     if(live&&!W[w].boss&&us.length<2&&treffer+us.length<W[w].n)neu();
-    const H=F.clientHeight;for(const u of us.slice()){if(!u.boss){u.y+=(L?12:17+w*5)*dt;if(u.y>H-70){u.el.classList.add("weg");us=us.filter(x=>x!==u);if(lock===u)lock=null;setTimeout(()=>u.el.remove(),300);agentSag("Eins ist durch! Weiter so!","oops")}}
+    const H=F.clientHeight-(CI_TOUCH?(el.querySelector("#cipad")?.offsetHeight||0)+10:0);for(const u of us.slice()){if(!u.boss){u.y+=(L?12:17+w*5)*dt;if(u.y>H-70){u.el.classList.add("weg");us=us.filter(x=>x!==u);if(lock===u)lock=null;setTimeout(()=>u.el.remove(),300);agentSag("Eins ist durch! Weiter so!","oops")}}
       u.el.style.transform=`translate(${u.x}px,${u.y}px)`}
-    raf=requestAnimationFrame(schleife)};
+    tippHilfe();raf=requestAnimationFrame(schleife)};
+  let ttAlt=null,fehlerZ="";const tt=el.querySelector("#citt");
+  const tippHilfe=()=>{const u=lock||us.filter(x=>!x.boss||true).sort((a,b)=>b.y-a.y)[0];const c=live&&u?u.t[u.i]:null;const k=(c||"")+"|"+fehlerZ;if(k===ttAlt)return;ttAlt=k;
+    const h=c&&!CI_TOUCH?ciTaste(c):"";tt.innerHTML=h;tt.classList.toggle("an",!!h);tt.classList.toggle("fehler",!!fehlerZ&&!!h)};
+  /* iPad: Code-Tastatur mit allen Zeichen der aktuellen Welle */
+  const pad=()=>{const p=el.querySelector("#cipad");if(!p||w<0)return;const W0=W[w],z=[...new Set([...(W0.boss?[W0.boss]:W0.woerter)].join(""))];
+    const sorte=c=>/[a-zäöüß]/i.test(c)?0:/[0-9]/.test(c)?1:2;z.sort((a,b)=>sorte(a)-sorte(b)||a.localeCompare(b));
+    p.innerHTML=z.map(c=>`<button class="ci-key${sorte(c)===2?" sonder":""}" data-c="${wsEsc(c)}">${c===" "?"␣":wsEsc(c)}</button>`).join("");
+    p.querySelectorAll(".ci-key").forEach(b=>b.onpointerdown=e=>{e.preventDefault();b.classList.remove("druck");void b.offsetWidth;b.classList.add("druck");tipp({key:b.dataset.c,preventDefault(){}})})};
   const tipp=e=>{if(!live||aus)return;if(e.ctrlKey||e.metaKey||e.key.length!==1)return;if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;e.preventDefault();const k=e.key,W0=W[w];
     let u=lock;if(!u){u=us.filter(x=>x.t[0]===k).sort((a,b)=>b.y-a.y)[0];if(u){lock=u;u.el.classList.add("lock")}}
-    if(!u||u.t[u.i]!==k){d.f++;ctx.speichern();fx.blitz();const soll=u?u.t[u.i]:null;agentSag(soll?`Gesucht: ${soll===" "?"Leertaste":soll}`:`Kein UFO fängt mit ${k} an.`,"oops");return}
+    if(!u||u.t[u.i]!==k){d.f++;ctx.speichern();fx.blitz();fehlerZ=k;setTimeout(()=>{fehlerZ="";},900);const soll=u?u.t[u.i]:null;agentSag(soll?`Gesucht: ${soll===" "?"Leertaste":soll}`:`Kein UFO fängt mit ${k} an.`,"oops");return}
     u.i++;laser(u);u.el.querySelector(".ci-wort").innerHTML=wort(u.t,u.i);
     if(W0.boss)z.innerHTML=`🛸 <b>${u.i}</b> / ${u.t.length} Zeichen`;
     if(u.i>=u.t.length){const m=fx.rel(u.el);lock=null;us=us.filter(x=>x!==u);u.el.classList.add("platzt");setTimeout(()=>u.el.remove(),300);lpFunken(el,m.x,m.y,u.boss?24:10,u.boss?"#ff4d4d":"#ffd54a");
@@ -8473,6 +8635,50 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
   ctx.pruefer=()=>{if(d.fertig){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Wehr zuerst alle Wellen ab.");return false};
   ctx.loesung=()=>{d.fertig=true;ctx.speichern()};
 }}}
+
+/* ===== Beispiel-Zeile: nach einer richtigen Antwort erscheint kurz echter Code (Talib 04.12.) ===== */
+function lpBeispiel(el,code){const s=el.querySelector("#oss");if(!s||!code)return;const r=s.getBoundingClientRect();
+  document.querySelectorAll(".lp-bsp").forEach(x=>x.remove());const b=document.createElement("div");b.className="lp-bsp";
+  b.innerHTML=`<small>So sieht das im Code aus</small><code>${lbFarbe(code).replace(/\n$/,"")}</code>`;
+  b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.bottom-74)+"px";document.body.append(b);
+  requestAnimationFrame(()=>b.classList.add("an"));setTimeout(()=>{b.classList.remove("an");setTimeout(()=>b.remove(),300)},2200)}
+
+/* WP7 · Wort-Karten (Talib 04.12.2026): Fachwörter im Auftrag werden markiert. Zeigen oder Tippen erklärt sie.
+   Beim ersten Mal öffnet sich die Erklärung von selbst. */
+const WP7_WOERTER=[
+  [["Bug","Bugs"],"🐞","Ein Fehler im Code. Der Name kommt von 1947: Damals saß eine echte Motte im Computer und hat ihn gestört."],
+  [["Link","Links"],"🔗","Ein Text oder Bild zum Anklicken. Ein Klick bringt dich zu einer anderen Seite, wie eine Tür."],
+  [["Tag","Tags"],"🏷️","Ein Befehl in spitzen Klammern, zum Beispiel &lt;h1&gt;. Meist gibt es ein Start-Tag und ein End-Tag mit /."],
+  [["Datei","Dateien","Dateiname","Dateinamen"],"📄","Ein gespeichertes Dokument mit Namen, zum Beispiel hobbys.html. Jede Webseite ist eine eigene Datei."],
+  [["Browser"],"🌐","Das Programm, das Webseiten anzeigt: Chrome, Firefox, Safari oder Edge."],
+  [["Menü"],"🧭","Eine Reihe von Links oben auf jeder Seite. Damit kommt man überall hin."],
+  [["HTML"],"📝","Die Sprache, in der Webseiten geschrieben werden. Sie besteht aus Tags."],
+  [["Code"],"⌨️","Text, den ein Computer versteht. Bei Webseiten ist das HTML."],
+  [["Startseite"],"🏠","Die erste Seite einer Website. Sie heißt fast immer index.html."],
+  [["Website","Websites"],"🗺️","Alle Seiten zusammen, die über Links verbunden sind. Eine einzelne Seite heißt Webseite."],
+  [["Tab","Tabs"],"🗂️","Ein Reiter oben. Jeder Tab zeigt eine andere Datei oder Seite."],
+  [["Ordner"],"📁","Ein Behälter für Dateien. Alle Seiten deiner Website liegen im selben Ordner."],
+  [["alt-Text"],"💬","Eine kurze Beschreibung des Bildes. Sie wird vorgelesen oder angezeigt, wenn das Bild fehlt."],
+  [["Pixel"],"🔲","Ein winziger Bildpunkt. Ein Handy ist etwa 400 Pixel breit, ein PC-Bildschirm etwa 1900."],
+  [["Zauber-Zeile"],"✨","Die viewport-Zeile im head. Sie sagt dem Handy: Nimm deine echte Breite."],
+  [["CSS"],"🎨","Die Sprache für das Aussehen: Farben, Größen, Abstände."],
+  [["Sprungmarke","Sprungmarken"],"📍","Ein Ziel auf derselben Seite. Man setzt es mit id und springt mit href=\"#…\" dorthin."],
+  [["404"],"🤖","Fehler 404 heißt: Diese Seite wurde nicht gefunden."],
+  [["Vorlese-Programm"],"🔊","Ein Programm, das blinden Menschen vorliest, was auf dem Bildschirm steht."]];
+const WP7_W={};WP7_WOERTER.forEach(([f,ico,t])=>f.forEach(x=>WP7_W[x]={ico,t,haupt:f[0]}));
+const WP7_W_RE=new RegExp("(^|[^\\wÄÖÜäöüß-])("+Object.keys(WP7_W).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[-.]/g,"\\$&")).join("|")+")(?![\\wÄÖÜäöüß])","g");
+/* markiert jedes Fachwort einmal (nicht in Tags und nicht in <code>) */
+function wortMarken(html){if(!html)return html;const schon=new Set();let inCode=0;
+  return String(html).split(/(<[^>]+>)/).map(t=>{if(t.startsWith("<")){if(/^<code\b/i.test(t))inCode++;else if(/^<\/code/i.test(t))inCode=Math.max(0,inCode-1);return t}
+    if(inCode)return t;
+    return t.replace(WP7_W_RE,(alles,vor,m)=>{const w=WP7_W[m];if(!w||schon.has(w.haupt))return alles;schon.add(w.haupt);
+      return vor+`<span class="fw" tabindex="0" data-w="${w.haupt}">${m}<span class="fw-def" role="tooltip"><b>${w.ico} ${w.haupt}</b>${w.t}</span></span>`})}).join("")}
+/* Neue Wörter beim ersten Mal von selbst erklären (pro Gerät einmal) */
+(()=>{let gesehen=[];try{gesehen=JSON.parse(localStorage.getItem("if7-woerter")||"[]")}catch(e){}
+  const pruef=()=>{const w=[...document.querySelectorAll(".fw:not(.geprueft)")];w.forEach(x=>x.classList.add("geprueft"));
+    const neu=w.find(x=>!gesehen.includes(x.dataset.w));if(!neu)return;gesehen.push(neu.dataset.w);try{localStorage.setItem("if7-woerter",JSON.stringify(gesehen))}catch(e){}
+    setTimeout(()=>{neu.classList.add("zeig");setTimeout(()=>neu.classList.remove("zeig"),4000)},700)};
+  new MutationObserver(()=>{clearTimeout(pruef.t);pruef.t=setTimeout(pruef,120)}).observe(document.documentElement,{childList:true,subtree:true})})();
 
 /* WP7 Stunde 17 · Seiten verbinden (Blatt 17, seit 04.12.2026 als Spiele + geführtes Code-Labor) */
 {
@@ -8558,12 +8764,12 @@ station({
       tipp:"Schau dir deinen ersten Link an. Was muss jetzt hinter <code>href=</code> stehen?",
       pruef:F=>lbLink(F,"hobbys.html","index.html"),klick:"index.html",ok:"Jetzt klick deinen Link im Browser an!",
       loesung:F=>{F["hobbys.html"]=F["hobbys.html"].replace("</ul>",'</ul>\n    <p><a href="index.html">Zurück</a></p>')}}),
-    codeInvasion({titel:"Code-Invasion",punkte:15,auftrag:"Tipp den Code auf den UFOs ab – dann feuert dein Laser! Unten stehen die Sonderzeichen.",
+    codeInvasion({titel:"Code-Invasion",punkte:15,auftrag:"Tipp den Code auf den UFOs ab – dann feuert dein Laser! Bei schweren Zeichen zeigt dir ein Tipp die Tasten.",
       wellen:[{s:"ANGRIFF!",sub:"Tipp die Tags!",woerter:["<a>","</a>","<p>","</p>","<h1>"],n:6},
         {s:"WELLE 2!",sub:"Jetzt mit href!",woerter:["href=","index.html","hobbys.html","</h1>","<ul>"],n:6}],
       boss:'<a href="index.html">Start</a>',
       merke:"<b>&lt;</b> ist links neben dem Y. Mit <b>⇧</b> bekommst du <b>&gt;</b>, <b>/</b> (⇧ + 7), <b>=</b> (⇧ + 0) und <b>\"</b> (⇧ + 2)."}),
-    webWisch({titel:"Klappt der Link?",punkte:10,auftrag:"Im Ordner liegen <b>index.html</b>, <b>hobbys.html</b> und <b>fotos.html</b>. Klappt der Link – oder ist er kaputt?",
+    webWisch({titel:"Klappt der Link?",punkte:10,oben:'<span class="ww-chip">📁 Im Ordner: <b>index.html</b> · <b>hobbys.html</b> · <b>fotos.html</b></span>',auftrag:"Im Ordner liegen <b>index.html</b>, <b>hobbys.html</b> und <b>fotos.html</b>. Klappt der Link – oder ist er kaputt?",
       karten:[['&lt;a href="fotos.html"&gt;Fotos&lt;/a&gt;',true,"Alles richtig."],['&lt;a href="Fotos.html"&gt;Fotos&lt;/a&gt;',false,"Großes F – die Datei heißt fotos.html."],
         ['&lt;a href="hobby.html"&gt;Hobbys&lt;/a&gt;',false,"Da fehlt das s: hobbys.html."],['&lt;a href="index.html"&gt;Start&lt;/a&gt;',true,"Alles richtig."],
         ['&lt;a href="fotos"&gt;Fotos&lt;/a&gt;',false,"Da fehlt .html am Ende."],['&lt;a href="hobbys.html"&gt;Was ich mag&lt;/a&gt;',true,"Der Linktext ist egal – das Ziel stimmt."],
@@ -8597,12 +8803,8 @@ station({
       pruef:()=>true,frage:{q:"Was zeigt der Browser, wenn der Dateiname falsch ist?",a:["Die Seite wird leer, bleibt aber da","Eine Fehlerseite: „nicht gefunden“","Er findet die Datei trotzdem"],r:1,
         danach:"Genau: Der Browser sucht die Datei und findet sie nicht. Mach den Fehler jetzt wieder rückgängig."},
       ok:"Klick den kaputten Link an!"}),
-    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"In diesem Menü stecken drei Fehler. Klick sie an!",ordner:["index.html","hobbys.html","fotos.html"],
-      zeilen:[[["<p>"]],
-        [["  "],['<a href="index.html">'],["Start"],["</a>"],[" |"]],
-        [["  "],['<a href="hobby.html">','<a href="hobbys.html">',"Die Datei heißt hobbys.html – mit s."],["Hobbys"],["</a>"],[" |"]],
-        [["  "],['<a href=fotos.html">','<a href="fotos.html">',"Vor fotos.html fehlt ein Anführungszeichen."],["Fotos"],["</a>"]],
-        [["</a>","</p>","Das Menü fängt mit <p> an – also endet es mit </p>."]]]}),
+    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Im Menü stecken drei Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","hobbys.html","fotos.html"],
+      code:['<p>','  <a href="index.html">Start</a> |','  <a href=[["hobby.html"|"hobbys.html"|Die Datei heißt hobbys.html – mit s.]]>Hobbys</a> |','  <a href=[[fotos.html"|"fotos.html"|Vor fotos.html fehlt ein Anführungszeichen.]]>Fotos</a>','[[</a>|</p>|Das Menü fängt mit <p> an – also endet es mit </p>.]]']}),
     labor({titel:"Profi: Ein Link ins Internet",punkte:15,files:START,offen:"index.html",ansicht:"index.html",
       auftrag:"Links können auch zu fremden Websites führen. Dann brauchst du die ganze Adresse.",
       schritte:[["Schreib in `index.html` einen Link zu `https://www.wikipedia.de` mit dem Text Wikipedia",F=>[...lbDoc(F["index.html"]).querySelectorAll("a")].some(a=>/^https:\/\/(www\.)?wikipedia\.de\/?$/i.test((a.getAttribute("href")||"").trim())&&a.textContent.trim())],["Klick ihn im Browser an",(F,s)=>s.geklickt.some(h=>/^https?:/i.test(h))]],
@@ -8718,10 +8920,12 @@ station({
       teil:F=>{const i=bild(F["index.html"]);if(!i)return"";if(!(i.getAttribute("alt")||"").trim())return"Das Bild ist da. Es fehlt noch der <code>alt</code>-Text.";return'Fast. Gib dem Bild noch <code>width="600"</code>.'},
       gut:"Dein Bild ist da. Am PC sieht alles gut aus …",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <img src="bild.png" alt="Landschaft" width="600">\n  </body>')}}),
-    fliessband({titel:"Link oder Bild?",punkte:10,auftrag:"Gehört das zu einem <b>Link</b> oder zu einem <b>Bild</b>? Klick die Kiste, bevor die Karte runterfällt!",leiste:"Code-Band",
-      toepfe:[["l","Link","🔗"],["b","Bild","🖼️"]],
-      karten:[["&lt;a&gt;","🔗","l"],["href","🎯","l"],["&lt;/a&gt;","🔚","l"],["Linktext","👆","l"],["&lt;img&gt;","🖼️","b"],["src","📁","b"],["alt","💬","b"],["width","↔️","b"]],
-      merke:"Links: <b>&lt;a href=…&gt;</b>. Bilder: <b>&lt;img src=… alt=…&gt;</b>. Nicht verwechseln: <b>href</b> beim Link, <b>src</b> beim Bild."}),
+    fliessband({titel:"Link, Bild oder Handy?",punkte:10,tempo:72,auftrag:"Wohin gehört das Code-Stück: <b>Link</b>, <b>Bild</b> oder <b>Handy</b>? Klick die Kiste, bevor die Karte runterfällt!",leiste:"Code-Band",
+      toepfe:[["l","Link","🔗"],["b","Bild","🖼️"],["h","Handy","📱"]],
+      karten:[["&lt;a&gt;","🔗","l",'<a href="team.html">Team</a>'],["href","🎯","l",'<a href="fotos.html">Fotos</a>'],["&lt;/a&gt;","🔚","l",'<a href="index.html">Start</a>'],["Linktext","👆","l",'<a href="hobbys.html">Linktext</a>'],["target","🪟","l",'<a href="https://www.wikipedia.de" target="_blank">Wiki</a>'],
+        ["&lt;img&gt;","🖼️","b",'<img src="ball.png" alt="Ball">'],["src","📁","b",'<img src="katze.png" alt="Katze">'],["alt","💬","b",'<img src="hund.png" alt="Mein Hund">'],["width","↔️","b",'<img src="ball.png" alt="Ball" width="300">'],
+        ["viewport","📐","h",'<meta name="viewport" content="width=device-width">'],["max-width","📏","h","img { max-width: 100%; }"],["device-width","📱","h",'content="width=device-width"']],
+      merke:"Links: <b>&lt;a href=…&gt;</b>. Bilder: <b>&lt;img src=… alt=…&gt;</b>. Handy: die <b>viewport</b>-Zeile und <b>max-width: 100%</b>."}),
     labor({titel:"Der Handy-Test",punkte:10,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",geraet:true,assets:true,
       auftrag:"Viele schauen Websites auf dem Handy an. Teste deine Seite!",
       schritte:[["Klick oben im Browser auf 📱 Handy",(F,s)=>s.geraet==="handy"],["Schau genau hin und beantworte die Frage",()=>false]],
@@ -8741,7 +8945,7 @@ station({
       wellen:[{s:"ANGRIFF!",sub:"Bild-Wörter!",woerter:["<img","src=","alt=",".png","width="],n:6},{s:"WELLE 2!",sub:"Jetzt schwerer!",woerter:["<meta>","<style>","max-width","100%","katze.png"],n:6}],
       boss:'<img src="katze.png" alt="Katze">',
       merke:"Je sicherer du die Sonderzeichen findest, desto schneller baust du Websites."}),
-    webWisch({titel:"Passt aufs Handy?",punkte:10,auftrag:"Das Handy ist etwa <b>400 Pixel</b> breit. Passt das – oder ist es zu breit?",links:["📵","zu breit"],rechts:["📱","passt"],
+    webWisch({titel:"Passt aufs Handy?",punkte:10,auftrag:"Das Handy ist etwa <b>400 Pixel</b> breit. Passt das – oder ist es zu breit?",links:["📵","zu breit"],rechts:["📱","passt"],oben:'<span class="ww-phone">📱</span><span class="ww-chip">Handy-Breite: <b>400 Pixel</b></span>',
       karten:[['&lt;img src="ball.png" width="900"&gt;',false,"900 Pixel – viel breiter als das Handy."],['&lt;img src="ball.png" width="200"&gt;',true,"200 Pixel passen locker."],
         ['img { max-width: 100%; }',true,"So ist ein Bild nie breiter als der Platz."],['&lt;p&gt;Ein ganz langer Text …&lt;/p&gt;',true,"Text bricht von selbst um."],
         ['&lt;div style="width:1200px"&gt;',false,"1200 Pixel – zu breit für jedes Handy."],['&lt;img src="auto.png" width="600"&gt;',false,"600 Pixel – breiter als 400."]],
@@ -8766,17 +8970,12 @@ station({
       gut:"Alle Seiten passen jetzt aufs Handy.",
       loesung:F=>Object.keys(F).forEach(n=>{if(!vp(F[n]))F[n]=F[n].replace("</title>","</title>\n    "+VP)})}),
     blitzQuiz({titel:"Was bin ich?",punkte:10,auftrag:"Lies die Hinweise. Was bin ich?",
-      fragen:[{hinweise:["Ich stehe im img-Tag.","Blinde Menschen hören mich.","Ich erscheine, wenn das Bild fehlt."],richtig:"alt",falsch:["src","href"]},
-        {hinweise:["Ich stehe im head.","Ohne mich ist auf dem Handy alles winzig.","Ich beginne mit <meta."],richtig:"die viewport-Zeile",falsch:["der title","das img"]},
-        {hinweise:["Ich bin eine Regel im style-Bereich.","Ich passe Bilder an jeden Bildschirm an.","Ich ende mit 100%."],richtig:"max-width",falsch:["width","color"]},
-        {hinweise:["Ich stehe im img-Tag.","In mir steht ein Dateiname.","Ich bin nicht href!"],richtig:"src",falsch:["alt","width"]}]}),
-    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Hier stecken vier Fehler. Klick sie an!",ordner:["index.html","bild.png","foto.png","urlaub.png"],
-      zeilen:[
-        [['<meta name="viewport" content="width=300">','<meta name="viewport" content="width=device-width">',"Das Handy soll seine echte Breite nehmen: device-width."]],
-        [['<img src=bild.png" alt="Mein Hund">','<img src="bild.png" alt="Mein Hund">',"Vor bild.png fehlt ein Anführungszeichen."]],
-        [['<img scr="foto.png" alt="Mein Foto">','<img src="foto.png" alt="Mein Foto">',"Es heißt src, nicht scr."]],
-        [['<img src="urlaub.png">','<img src="urlaub.png" alt="Urlaub am Meer">',"Jedes Bild braucht einen alt-Text."]],
-        [['<p>Das ist mein Hund.</p>']]]}),
+      fragen:[{hinweise:["Ich stehe im img-Tag.","Blinde Menschen hören mich.","Ich erscheine, wenn das Bild fehlt."],richtig:"alt",falsch:["src","href"],code:'<img src="hund.png" alt="Mein Hund">'},
+        {hinweise:["Ich stehe im head.","Ohne mich ist auf dem Handy alles winzig.","Ich beginne mit <meta."],richtig:"die viewport-Zeile",falsch:["der title","das img"],code:'<meta name="viewport" content="width=device-width">'},
+        {hinweise:["Ich bin eine Regel im style-Bereich.","Ich passe Bilder an jeden Bildschirm an.","Ich ende mit 100%."],richtig:"max-width",falsch:["width","color"],code:"img { max-width: 100%; }"},
+        {hinweise:["Ich stehe im img-Tag.","In mir steht ein Dateiname.","Ich bin nicht href!"],richtig:"src",falsch:["alt","width"],code:'<img src="ball.png" alt="Ball">'}]}),
+    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Hier stecken vier Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","bild.png","foto.png","urlaub.png"],
+      code:['<meta name="viewport" content=[["width=300"|"width=device-width"|Das Handy soll seine echte Breite nehmen: device-width.]]>','<img src=[[bild.png"|"bild.png"|Vor bild.png fehlt ein Anführungszeichen.]] alt="Mein Hund">','<img [[scr|src|Es heißt src (source = Quelle), nicht scr.]]="foto.png" alt="Mein Foto">','<img src="urlaub.png" [[alt=""|alt="Urlaub am Meer"|Ein leerer alt-Text hilft niemandem. Schreib hinein, was man sieht.]]>','<p>Das ist mein Hund.</p>']}),
     labor({titel:"Profi: Deine Bildergalerie",punkte:20,files:START,erbe:"seiten",offen:"hobbys.html",ansicht:"hobbys.html",geraet:true,assets:["ball.png","gitarre.png","controller.png","katze.png","auto.png","erde.png"],
       auftrag:"Mach aus deiner Hobby-Seite eine kleine Galerie. Klick unten auf 🖼️, um die Bilder zu sehen.",
       schritte:[["Bau in `hobbys.html` drei Bilder aus dem Ordner ein",F=>bilderMitAlt(F["hobbys.html"],false)>=3,"hobbys.html"],["Jedes Bild bekommt einen passenden alt-Text",F=>bilderMitAlt(F["hobbys.html"],true)>=3],["Prüf auf dem 📱 Handy: nichts ist zu breit",(F,s)=>bilderMitAlt(F["hobbys.html"],true)>=3&&s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2]],
@@ -8816,9 +9015,9 @@ station({
         {ziel:[["🎨","CSS-Regel","für alle Bilder"],["📏","Breite","höchstens 100%"]],teile:["<style>","img","{","max-width:","100%;","}","</style>"],extra:["width:","100px;"],warum:"width macht das Bild immer gleich breit. Für das Handy brauchst du max-width.",vorschau:'<div class="cp2-hin">📱 Kein Bild ist mehr breiter als das Handy.</div>'},
         {ziel:[["📱","Zeile für","das Handy"],["↔️","Breite","device-width"]],teile:["<meta",'name="viewport"','content="width=device-width"',">"],extra:['content="width=300"','name="handy"'],warum:"Das Handy soll seine echte Breite nehmen: device-width. Und der Name ist viewport.",vorschau:'<div class="cp2-hin">📱 Die Seite nimmt die Breite des Handys.</div>'}]}),
     webWisch({titel:"Profi: Guter alt-Text?",punkte:10,auftrag:"Ein blinder Mensch hört nur den alt-Text. Hilft er ihm – oder nicht?",links:["👎","hilft nicht"],rechts:["👍","hilft"],klein:"alt-Text",
-      karten:[['alt="Ein roter Fußball auf dem Rasen"',true,"Man weiß genau, was zu sehen ist."],['alt="Bild"',false,"Dass es ein Bild ist, weiß man schon."],['alt="IMG_2034.png"',false,"Ein Dateiname sagt nichts über das Bild."],
-        ['alt="Zwei Kinder skaten im Park"',true,"Kurz und genau."],['alt="Klick hier"',false,"Sagt nicht, was zu sehen ist."],['alt="Logo der Schülerzeitung"',true,"Man weiß, wofür das Bild steht."],
-        ['alt="bild bild bild"',false,"Das hilft niemandem."],['alt="Meine Katze schläft auf dem Sofa"',true,"Sehr gut beschrieben."]],
+      karten:[['alt="Ein roter Fußball auf dem Rasen"',true,"Man weiß genau, was zu sehen ist.","⚽"],['alt="Bild"',false,"Dass es ein Bild ist, weiß man schon.","🐶"],['alt="IMG_2034.png"',false,"Ein Dateiname sagt nichts über das Bild.","🏖️"],
+        ['alt="Zwei Kinder skaten im Park"',true,"Kurz und genau.","🛹"],['alt="Klick hier"',false,"Sagt nicht, was zu sehen ist.","🦁"],['alt="Logo der Schülerzeitung"',true,"Man weiß, wofür das Bild steht.","📰"],
+        ['alt="bild bild bild"',false,"Das hilft niemandem.","🌋"],['alt="Meine Katze schläft auf dem Sofa"',true,"Sehr gut beschrieben.","🐱"]],
       merke:"Ein guter alt-Text beschreibt in wenigen Wörtern, was <b>auf dem Bild zu sehen ist</b>."}),
     labor({titel:"Profi-Projekt: Dein Steckbrief",punkte:30,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",neueDatei:true,geraet:true,assets:true,handyPruef:true,
       auftrag:"Bau eine ganz neue Seite: einen Steckbrief über dich, ein Tier oder einen Star. Sie muss auf das Handy passen.",
@@ -8945,14 +9144,8 @@ station({id:"projekt2",nr:20,ico:"🏗️",titel:"Projekt II: Bauen",kapitel:"pr
       pruef:F=>pf(F,"Link ins Internet"),klickExtern:true,
       gut:"Dein Link führt ins Internet.",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="https://de.wikipedia.org">Mehr auf Wikipedia</a></p>\n  </body>')}}),
-    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Projektseite hat fünf Fehler. Klick sie an!",ordner:["index.html","regeln.html","teams.html"],
-      zeilen:[
-        [["<h1>Basketball</h2>","<h1>Basketball</h1>","h1 auf, h2 zu – das passt nicht."]],
-        [["<p>"],["<a href=\"index.html\">"],["Start"],["</a>"],[" | "],["<a href=\"Regeln.html\">","<a href=\"regeln.html\">","Dateinamen klein: regeln.html."],["Regeln"],["</a>"],["</p>"]],
-        [["<p>Basketball ist ein Teamsport.<p>","<p>Basketball ist ein Teamsport.</p>","Der Absatz wird nie geschlossen: </p>."]],
-        [["<ul>"]],[["  "],["<li>Ball</li>"]],[["  "],["<li>Korb</li>"]],
-        [["</ol>","</ul>","Die Liste fängt mit <ul> an, also endet sie mit </ul>."]],
-        [["<a href=\"www.nba.com\">","<a href=\"https://www.nba.com\">","Ein Link ins Internet braucht https:// vorne."],["NBA"],["</a>"]]]}),
+    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Projektseite hat fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","regeln.html","teams.html"],
+      code:['<h1>Basketball[[</h2>|</h1>|h1 auf, h2 zu – das passt nicht.]]','<p><a href="index.html">Start</a> | <a href=[["Regeln.html"|"regeln.html"|Dateinamen klein: regeln.html.]]>Regeln</a></p>','<p>Basketball ist ein Teamsport.[[<p>|</p>|Der Absatz wird nie geschlossen: </p>.]]','<ul>','  <li>Ball</li>','  <li>Korb</li>','[[</ol>|</ul>|Die Liste fängt mit <ul> an, also endet sie mit </ul>.]]','<a href=[["www.nba.com"|"https://www.nba.com"|Ein Link ins Internet braucht https:// vorne.]]>NBA</a>']}),
   ]});
 
 station({id:"projekt3",nr:21,ico:"🎨",titel:"Projekt III: Fertig und zeigen",kapitel:"projekt",
@@ -9036,14 +9229,8 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
       teil:F=>{const n=(F["geruest.html"].match(/____/g)||[]).length;return n?`Noch ${n} Lücken.`:"Prüf die Reihenfolge: html, head, /head, body, /body, /html."},
       gut:"Grundgerüst komplett.",
       loesung:F=>{const t=["html","head","head","body","body","html"];let k=0;F["geruest.html"]=F["geruest.html"].replace(/____/g,()=>t[k++])}}),
-    bugJagd({titel:"Fehlersuche",punkte:15,auftrag:"Fünf Fehler – wie in der Arbeit. Klick sie an!",
-      zeilen:[
-        [["<h2>Meine Hobbys</h3>","<h2>Meine Hobbys</h2>","h2 auf, also h2 zu."]],
-        [["<p>Ich spiele gern Basketball.<p>","<p>Ich spiele gern Basketball.</p>","Der schließende Tag braucht einen Schrägstrich: </p>."]],
-        [["<ul>"]],[["  "],["<li>Training</li>"]],[["  "],["<li>Spiele</li>"]],
-        [["</ol>","</ul>","Die Liste fängt mit <ul> an – also </ul>."]],
-        [["<img scr=\"ball.png\">","<img src=\"ball.png\" alt=\"Ball\">","Es heißt src – und ein alt-Text gehört dazu."]],
-        [["<a href=https://wikipedia.de\">","<a href=\"https://wikipedia.de\">","Vor https fehlt das Anführungszeichen."],["Mehr dazu"],["</a>"]]]}),
+    bugJagd({titel:"Fehlersuche",punkte:15,auftrag:"Fünf Bugs – wie in der Arbeit. Klick genau auf die falsche Stelle!",
+      code:['<h2>Meine Hobbys[[</h3>|</h2>|h2 auf, also h2 zu.]]','<p>Ich spiele gern Basketball.[[<p>|</p>|Der schließende Tag braucht einen Schrägstrich: </p>.]]','<ul>','  <li>Training</li>','  <li>Spiele</li>','[[</ol>|</ul>|Die Liste fängt mit <ul> an – also </ul>.]]','<img [[scr|src|Es heißt src (source = Quelle), nicht scr.]]="ball.png" alt="Ball">','<a href=[[https://wikipedia.de"|"https://wikipedia.de"|Vor https fehlt das Anführungszeichen.]]>Mehr dazu</a>']}),
     blitz({titel:"HTML oder CSS?",punkte:10,auftrag:"Was macht man mit HTML (was auf der Seite ist), was mit CSS (wie es aussieht)?",fragen:[
       ["ein Bild einfügen",["HTML","CSS"],0],["den Hintergrund färben",["HTML","CSS"],1],["eine Liste bauen",["HTML","CSS"],0],
       ["die Schriftart bestimmen",["HTML","CSS"],1],["einen Link setzen",["HTML","CSS"],0],["die Textfarbe ändern",["HTML","CSS"],1],
