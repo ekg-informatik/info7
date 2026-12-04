@@ -15,14 +15,15 @@ const nurMeine=p=>({...p,klassen:(p.klassen||[]).filter(k=>MEINE_KLASSE(k.klasse
 const CLOUD=!!(ONLINE.url&&ONLINE.key&&/github\.io$/.test(location.hostname)&&window.supabase);
 const sb=CLOUD?window.supabase.createClient(ONLINE.url,ONLINE.key):null;
 
-/* Tiere: Jedes Kind sucht sich beim ersten Mal ein Tier aus (in der Klasse einmalig) */
-/* Tiere: bewusst nur solche, die kein Schimpfwort und keine Angriffsfläche sind (kein Schwein, Hund, Esel, Affe, Schnecke …) */
-const TIERE=[["🦊","Fuchs"],["🐼","Panda"],["🦁","Löwe"],["🐯","Tiger"],["🐨","Koala"],["🐧","Pinguin"],["🦉","Eule"],["🦈","Hai"],
-  ["🐬","Delfin"],["🦜","Papagei"],["🦅","Adler"],["🐺","Wolf"],["🐻","Bär"],["🦔","Igel"],["🦦","Otter"],["🐆","Leopard"],
-  ["🦌","Hirsch"],["🦎","Gecko"],["🐊","Krokodil"],["🦘","Känguru"],["🦖","Dino"],["🐉","Drache"],["🦓","Zebra"],["🐿️","Eichhörnchen"],
-  ["🦇","Fledermaus"],["🦢","Schwan"],["🐙","Krake"],["🦂","Skorpion"],["🐴","Pferd"],["🦡","Dachs"],["🦝","Waschbär"],["🦞","Hummer"],["🦀","Krabbe"]];
+/* Figuren für WP7 (Talib 04.12.2026): nur Jungs, 12–13 Jahre → coole Tiere und Fantasy-Figuren.
+   Bewusst nichts, was zum Schimpfwort oder Witz taugt (kein Schwein, Esel, Kuh, Huhn, Hund, Affe, nichts Niedliches).
+   Die Lehrkraft teilt die Figur zu; der Name steht in kinder.tier (max. 20 Zeichen). */
+const TIERE=[["🐉","Drache"],["🧙","Zauberer"],["🛡️","Ritter"],["🔥","Phönix"],["🏴‍☠️","Pirat"],["⚔️","Krieger"],["🤖","Roboter"],["👨‍🚀","Astronaut"],
+  ["💻","Hacker"],["🦾","Cyborg"],["🧛","Vampir"],["🦅","Adler"],["🐺","Wolf"],["🦁","Löwe"],["🐯","Tiger"],["🦈","Hai"],
+  ["🐆","Panther"],["🐻","Grizzly"],["🦂","Skorpion"],["🐊","Krokodil"],["🦖","T-Rex"],["🦉","Eule"],["🐙","Krake"],["🦌","Hirsch"],
+  ["☄️","Komet"],["⚡","Blitz"],["🌋","Vulkan"],["🦊","Fuchs"]];
 const tierInfo=n=>{const t=TIERE.find(x=>x[1]===n);return t?{emoji:t[0],name:t[1]}:{emoji:"❓",name:n}};
-const WEIBLICH=new Set(["Eule","Krake","Fledermaus","Krabbe"]),SAECHLICH=new Set(["Zebra","Känguru","Eichhörnchen","Krokodil","Pferd"]);
+const WEIBLICH=new Set(["Eule","Fledermaus","Krabbe"]),SAECHLICH=new Set(["Zebra","Känguru","Eichhörnchen","Krokodil","Pferd"]);
 const artikel=n=>WEIBLICH.has(n)?"die":SAECHLICH.has(n)?"das":"der";
 
 /* Gerätekennung (für „besetzt“): bleibt auf dem PC, auch nach dem Abmelden */
