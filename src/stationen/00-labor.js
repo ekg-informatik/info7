@@ -114,21 +114,34 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
         F[v]=(F[offen]||"").replace(/<title>[\s\S]*?<\/title>/i,"<title>Neue Seite</title>");offen=v;ansicht=v;verlauf.push(v);ctx.speichern();tabs(v);oeffne(v);lade(true);
         agentSag("Neue Datei: eine Kopie deiner Seite.","gut");hinweis(`Neue Datei <code>${lbEsc(v)}</code> – eine Kopie deiner Seite. Ändere jetzt <code>title</code> und <code>h1</code>.`,"gut")}}};
   let hoehen=[];
-  const zeichne=()=>{const v=F[offen]||"";el.querySelector("#lbpre").innerHTML=lbFarbe(v);/* Zeilen brechen um (kein Seitwärts-Scrollen): Höhe jeder Zeile messen, Zeilennummern passend setzen */
+  /* Kopf einklappen: Wenn der Code nicht ins Fenster passt und die Aufgabe nichts im <head> verlangt, werden die Zeilen zwischen <head> und </head> versteckt – kein Scrollen. */
+  const kopfThema=/title|meta|<head|viewport|charset|<style/i.test(JSON.stringify([o.auftrag,o.titel,(o.schritte||[]).map(x=>x[0])]));
+  let zu=null;/* {a: Index der <head>-Zeile, h:[versteckte Zeilen]} */
+  const zeigText=v=>{if(!zu)return v;const z=v.split("\n");return z.slice(0,zu.a+1).concat(z.slice(zu.a+1+zu.h.length)).join("\n")};
+  const vollText=v=>{if(!zu)return v;const z=v.split("\n");let a=z.findIndex(x=>/<head[\s>]/i.test(x));if(a<0)a=Math.min(zu.a,z.length-1);zu.a=a;z.splice(a+1,0,...zu.h);return z.join("\n")};
+  const einklappen=()=>{zu=null;if(kopfThema)return false;const z=(F[offen]||"").split("\n"),a=z.findIndex(x=>/<head[\s>]/i.test(x)),b=z.findIndex(x=>/<\/head>/i.test(x));
+    if(a<0||b-a<2)return false;zu={a,h:z.slice(a+1,b)};return true};
+  const zeilenNr=k=>zu&&k>zu.a?k+1+zu.h.length:k+1;
+  const zeichne=()=>{const v=zeigText(F[offen]||"");el.querySelector("#lbpre").innerHTML=lbFarbe(v).split("\n").map((x,k)=>zu&&k===zu.a?x+`<span class="lb-zu">▸ ${zu.h.length} ${zu.h.length===1?"Zeile":"Zeilen"} versteckt</span>`:x).join("\n");/* Zeilen brechen um (kein Seitwärts-Scrollen): Höhe jeder Zeile messen, Zeilennummern passend setzen */
     const ms=el.querySelector("#lbmess");ms.innerHTML=v.split("\n").map(z=>`<div>${lbEsc(z)||"\u200b"}</div>`).join("");hoehen=[...ms.children].map(x=>x.getBoundingClientRect().height);
-    el.querySelector("#lbz").innerHTML=hoehen.map((h,k)=>`<div style="height:${h}px">${k+1}</div>`).join("");
+    el.querySelector("#lbz").innerHTML=hoehen.map((h,k)=>`<div style="height:${h}px">${zeilenNr(k)}</div>`).join("");
     ta.style.height="0";const hh=Math.max(ta.scrollHeight,el.querySelector("#lbbody").clientHeight);ta.style.height=hh+"px";ta.parentNode.style.minHeight=hh+"px"};
   /* Beim Öffnen automatisch dorthin scrollen, wo gearbeitet wird (Schreib-Zeile, sonst <body>) – Kinder müssen nicht selbst suchen */
   const hinScrollen=()=>{const b=el.querySelector("#lbbody");if(!b||b.scrollHeight<=b.clientHeight+2)return;const z=(F[offen]||"").split("\n");
-    let ziel=!markeAus&&o.zeile&&offen===(o.offen||offen)?o.zeile-1:z.findIndex(x=>/<body/i.test(x));if(ziel<0)ziel=0;
+    let ziel=!markeAus&&o.zeile&&offen===(o.offen||offen)?o.zeile-1:z.findIndex(x=>/<body/i.test(x));if(ziel<0)ziel=0;if(zu&&ziel>zu.a)ziel=Math.max(zu.a,ziel-zu.h.length);
+    const unten=hoehen.slice(0,ziel+1).reduce((x,y)=>x+y,0)+20;if(unten<=b.clientHeight)return;/* Ziel-Zeile schon sichtbar: oben bleiben */
     const y=hoehen.slice(0,Math.max(0,ziel-2)).reduce((x,y)=>x+y,0);b.scrollTop=y};
-  const oeffne=n=>{offen=n;tabs();ta.value=F[n];zeichne();schritteZeigen();marke();requestAnimationFrame(hinScrollen)};
+  const oeffne=n=>{offen=n;tabs();zu=null;ta.value=F[n];zeichne();{const b=el.querySelector("#lbbody"),lc=el.querySelector(".lb-editor"),zuviel=()=>b&&b.scrollHeight>b.clientHeight+2;lc.classList.remove("eng","enger");
+      if(zuviel()&&einklappen()){ta.value=zeigText(F[n]);zeichne()}
+      /* passt es immer noch nicht: Schrift etwas kleiner statt Scrollen */
+      if(zuviel()){lc.classList.add("eng");zeichne()}if(zuviel()){lc.classList.add("enger");zeichne()}}schritteZeigen();marke();requestAnimationFrame(hinScrollen)};
   {let bw=0;const lc=el.querySelector(".lb-code");if(lc&&window.ResizeObserver){const ro=new ResizeObserver(()=>{const w=lc.clientWidth;if(w===bw)return;bw=w;zeichne();marke()});ro.observe(lc);ctx.beimVerlassen(()=>ro.disconnect())}}
   /* Hier-schreiben-Marke: zeile:n (in der Datei o.offen), verschwindet beim ersten Tippen */
   let markeAus=!o.zeile||!!d.init2;
   const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(o.offen||offen))return;
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
-    const top=hoehen.length>=o.zeile?hoehen.slice(0,o.zeile-1).reduce((x,y)=>x+y,0):(o.zeile-1)*lh,hz=hoehen[o.zeile-1]||lh;
+    const zl=zu&&o.zeile-1>zu.a?o.zeile-zu.h.length:o.zeile;
+    const top=hoehen.length>=zl?hoehen.slice(0,zl-1).reduce((x,y)=>x+y,0):(zl-1)*lh,hz=hoehen[zl-1]||lh;
     pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><span>✍️ Hier schreiben</span></div>`)};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
@@ -154,7 +167,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
       hinweis(o.ok||"Der Code stimmt. Jetzt klick ihn im Browser an!","gut")}
     else hinweis(o.teil?o.teil(F,{geraet,mass,hatViewport})||"":"")};
   let sp=null;
-  ta.addEventListener("input",()=>{if(!markeAus){markeAus=true;d.init2=1;el.querySelector(".lb-marke")?.remove()}F[offen]=ta.value;zeichne();el.querySelector("#lbst").innerHTML="<b>●</b> gespeichert";
+  ta.addEventListener("input",()=>{if(!markeAus){markeAus=true;d.init2=1;el.querySelector(".lb-marke")?.remove()}F[offen]=vollText(ta.value);zeichne();el.querySelector("#lbst").innerHTML="<b>●</b> gespeichert";
     if(offen===ansicht){clearTimeout(lade.t);lade.t=setTimeout(()=>lade(false),250)}
     clearTimeout(sp);sp=setTimeout(()=>ctx.speichern(),1500);pruefen()});
   /* iPad: Zeichen-Leiste über dem Code, weil die Bildschirm-Tastatur < > / = " gut versteckt */

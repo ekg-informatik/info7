@@ -137,7 +137,7 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
   const laser=u=>{const k=el.querySelector("#tik"),a=fx.rel(k),b=fx.rel(u.el),s=document.createElement("i");s.className="ti-laser";
     const len=Math.hypot(b.x-a.x,b.y-a.y),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;s.style.cssText=`left:${a.x}px;top:${a.y}px;width:${len}px;transform:rotate(${ang}deg)`;fx.schirm.append(s);setTimeout(()=>s.remove(),180);
     k.style.transform=`rotate(${ang+45}deg)`};
-  const weiter=()=>{live=false;lock=null;us.forEach(u=>u.el.remove());us=[];
+  const weiter=()=>{live=false;lock=null;buf="";us.forEach(u=>u.el.remove());us=[];
     if(w===W.length-1){lpSchrei(el,"INVASION GESTOPPT!","Du tippst Code wie ein Profi!","#19b48f");d.fertig=true;ctx.speichern();tims.push(setTimeout(()=>{tfFertig(el,"Code-Invasion abgewehrt! 🌍");ctx.geschafft(tfStrafe(punkte,d.f))},1500));return}
     if(w>=0)lpSchrei(el,"WELLE GESCHAFFT!","","#19b48f",true);tims.push(setTimeout(welle,w>=0?1100:0))};
   const welle=()=>{if(aus)return;w++;treffer=0;const W0=W[w];lpSchrei(el,W0.s,W0.sub);
@@ -145,7 +145,7 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
       const u={el:b,t:W0.boss,i:0,x:Math.max(10,F.clientWidth/2-200),y:24,boss:true};F.append(b);us.push(u);lock=u;z.innerHTML=`🛸 <b>0</b> / ${W0.boss.length} Zeichen`}else z.innerHTML=`🛸 <b>0</b> / ${W0.n}`},1500))};
   const schleife=t=>{if(aus)return;const dt=Math.min(.05,(t-letzt)/1000);letzt=t;
     if(live&&!W[w].boss&&us.length<2&&treffer+us.length<W[w].n)neu();
-    const H=F.clientHeight-(CI_TOUCH?(el.querySelector("#cipad")?.offsetHeight||0)+10:0);for(const u of us.slice()){if(!u.boss){u.y+=(L?12:17+w*5)*dt;if(u.y>H-70){u.el.classList.add("weg");us=us.filter(x=>x!==u);if(lock===u)lock=null;setTimeout(()=>u.el.remove(),300);agentSag("Eins ist durch! Weiter so!","oops")}}
+    const H=F.clientHeight-(CI_TOUCH?(el.querySelector("#cipad")?.offsetHeight||0)+10:0);for(const u of us.slice()){if(!u.boss){u.y+=(L?12:17+w*5)*dt;if(u.y>H-70){u.el.classList.add("weg");us=us.filter(x=>x!==u);if(lock===u)lock=null;if(!us.some(x=>buf&&x.t.startsWith(buf)))buf="";setTimeout(()=>u.el.remove(),300);agentSag("Eins ist durch! Weiter so!","oops")}}
       u.el.style.transform=`translate(${u.x}px,${u.y}px)`}
     tippHilfe();raf=requestAnimationFrame(schleife)};
   let ttAlt=null,fehlerZ="";const tt=el.querySelector("#citt");
@@ -156,12 +156,22 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
     const sorte=c=>/[a-zäöüß]/i.test(c)?0:/[0-9]/.test(c)?1:2;z.sort((a,b)=>sorte(a)-sorte(b)||a.localeCompare(b));
     p.innerHTML=z.map(c=>`<button class="ci-key${sorte(c)===2?" sonder":""}" data-c="${wsEsc(c)}">${c===" "?"␣":wsEsc(c)}</button>`).join("");
     p.querySelectorAll(".ci-key").forEach(b=>b.onpointerdown=e=>{e.preventDefault();b.classList.remove("druck");void b.offsetWidth;b.classList.add("druck");tipp({key:b.dataset.c,preventDefault(){}})})};
-  const tipp=e=>{if(!live||aus)return;if(e.ctrlKey||e.metaKey||e.key.length!==1)return;if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;e.preventDefault();const k=e.key,W0=W[w];
-    let u=lock;if(!u){u=us.filter(x=>x.t[0]===k).sort((a,b)=>b.y-a.y)[0];if(u){lock=u;u.el.classList.add("lock")}}
-    if(!u||u.t[u.i]!==k){d.f++;ctx.speichern();fx.blitz();fehlerZ=k;setTimeout(()=>{fehlerZ="";},900);const soll=u?u.t[u.i]:null;agentSag(soll?`Gesucht: ${soll===" "?"Leertaste":soll}`:`Kein UFO fängt mit ${k} an.`,"oops");return}
-    u.i++;laser(u);u.el.querySelector(".ci-wort").innerHTML=wort(u.t,u.i);
+  /* Tippen: Alle UFOs, deren Anfang zum Getippten passt, bleiben Kandidaten (viele Wörter beginnen mit „<“).
+     Fehler nur, wenn KEIN UFO mehr passt – so wird nie das falsche UFO „festgehalten“ (Talib 04.12.). */
+  let buf="";
+  const tipp=e=>{if(!live||aus)return;if(e.key.length!==1||(e.ctrlKey||e.metaKey)&&!e.altKey)return;if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;e.preventDefault();const k=e.key,W0=W[w];
+    us=us.filter(x=>x.el.isConnected&&!x.el.classList.contains("weg"));
+    const neuBuf=buf+k,kand=us.filter(x=>x.t.startsWith(neuBuf)).sort((a,b)=>b.y-a.y);
+    if(!kand.length){d.f++;ctx.speichern();fx.blitz();fehlerZ=k;setTimeout(()=>{fehlerZ="";},900);
+      const alt=us.filter(x=>buf&&x.t.startsWith(buf)).sort((a,b)=>b.y-a.y)[0];const soll=alt?alt.t[buf.length]:null;
+      agentSag(soll?`Gesucht: ${soll===" "?"Leertaste":soll}`:`Kein UFO fängt mit ${k} an.`,"oops");return}
+    buf=neuBuf;
+    us.forEach(x=>{const an=kand.includes(x);x.i=an?buf.length:0;x.el.classList.toggle("lock",an&&x===kand[0]);x.el.querySelector(".ci-wort").innerHTML=wort(x.t,x.i)});
+    const u=kand[0];lock=u;laser(u);
     if(W0.boss)z.innerHTML=`🛸 <b>${u.i}</b> / ${u.t.length} Zeichen`;
-    if(u.i>=u.t.length){const m=fx.rel(u.el);lock=null;us=us.filter(x=>x!==u);u.el.classList.add("platzt");setTimeout(()=>u.el.remove(),300);lpFunken(el,m.x,m.y,u.boss?24:10,u.boss?"#ff4d4d":"#ffd23f");
+    const fertig=kand.find(x=>x.i>=x.t.length);
+    if(fertig){const u=fertig;const m=fx.rel(u.el);lock=null;buf="";us=us.filter(x=>x!==u);us.forEach(x=>{x.i=0;x.el.classList.remove("lock");x.el.querySelector(".ci-wort").innerHTML=wort(x.t,0)});
+      u.el.classList.add("platzt");setTimeout(()=>u.el.remove(),300);lpFunken(el,m.x,m.y,u.boss?24:10,u.boss?"#ff5a4f":"#ffd23f");
       fx.pop(m.x,m.y-40,lpZuf(["Treffer!","ZAP!","Weg!","BÄM!"]),"#0f7a5f");
       if(W0.boss){weiter();return}treffer++;z.innerHTML=`🛸 <b>${treffer}</b> / ${W0.n}`;if(treffer>=W0.n)weiter()}};
   document.addEventListener("keydown",tipp);
