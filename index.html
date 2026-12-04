@@ -3158,6 +3158,13 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 .lb-schritte li:not(.jetzt)>span:last-child{display:none}
 .lb-schritte li.jetzt{flex:0 1 auto;min-width:0}
 .lb-schritte li.jetzt>span:last-child{overflow:hidden;text-overflow:ellipsis}
+
+/* Website-Rallye: Ziel und aktueller Ort klar getrennt */
+.ws-hier{margin-top:10px;width:100%;border-radius:14px;background:#eef3ff;padding:8px 10px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.ws-hier small{font:700 .7rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#6b6880}
+.ws-hier b{font:700 1rem var(--sans);color:#1f2340}
+.ws-hier.falsch{background:#fdecea}.ws-hier.falsch b{color:#c23b2e}
+.ws-hier span{font:600 .8rem/1.3 var(--sans);color:#c23b2e}
 </style>
 </head>
 <body>
@@ -3172,7 +3179,7 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="49e6fe434d";
+const VERSION="6705ca09e2";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8335,7 +8342,8 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
     return`<div class="ws-mission${m.kaputt?" kaputt":""}${ok?" ok":""}"><small>Mission ${d.m+1} von ${M.length}</small><span class="ws-mi-ico">${ok?"✅":m.kaputt?"🔧":z.emoji}</span>
       <b>${ok?"Geschafft!":m.kaputt?"Finde den kaputten Link!":"Finde die Seite<br><u>"+esc(z.titel)+"</u>"}</b>
       ${m.max&&!ok?`<div class="ws-spuren">${Array.from({length:m.max},(_,k)=>`<i class="${k<klicks?"weg":""}">👣</i>`).join("")}</div><em>Du hast ${m.max} Klick${m.max>1?"s":""}.</em>`:""}
-      ${m.kaputt&&!ok?`<em>Ein Link führt zu einer Seite, die es nicht gibt.</em>`:""}</div>`};
+      ${m.kaputt&&!ok?`<em>Ein Link führt zu einer Seite, die es nicht gibt.</em>`:""}
+      ${!ok?(()=>{const h=seiten[akt],falsch=akt!==start&&!m.kaputt;return`<div class="ws-hier${falsch?" falsch":""}"><small>📍 Du bist gerade auf</small><b>${h?h.emoji+" "+esc(h.titel):"404"}</b>${falsch?`<span>Das ist nicht das Ziel. Klick weiter oder geh mit ← zurück.</span>`:""}</div>`})():""}</div>`};
   const seite=n=>{const s=seiten[n];
     if(!s)return`<div class="ws-404"><span>🤖💥</span><b>404</b><p>Seite nicht gefunden</p><small>Die Datei <code>${wsEsc(n)}</code> gibt es nicht.</small></div>`;
     return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}">${s.menue?`<nav class="ws-menue">${s.menue.map(([t,z])=>`<a data-z="${wsEsc(z)}">${esc(t)}</a>`).join("")}</nav>`:""}

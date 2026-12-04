@@ -172,3 +172,10 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 .lb-schritte li:not(.jetzt)>span:last-child{display:none}
 .lb-schritte li.jetzt{flex:0 1 auto;min-width:0}
 .lb-schritte li.jetzt>span:last-child{overflow:hidden;text-overflow:ellipsis}
+
+/* Website-Rallye: Ziel und aktueller Ort klar getrennt */
+.ws-hier{margin-top:10px;width:100%;border-radius:14px;background:#eef3ff;padding:8px 10px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.ws-hier small{font:700 .7rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#6b6880}
+.ws-hier b{font:700 1rem var(--sans);color:#1f2340}
+.ws-hier.falsch{background:#fdecea}.ws-hier.falsch b{color:#c23b2e}
+.ws-hier span{font:600 .8rem/1.3 var(--sans);color:#c23b2e}

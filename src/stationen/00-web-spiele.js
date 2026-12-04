@@ -23,7 +23,8 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
     return`<div class="ws-mission${m.kaputt?" kaputt":""}${ok?" ok":""}"><small>Mission ${d.m+1} von ${M.length}</small><span class="ws-mi-ico">${ok?"✅":m.kaputt?"🔧":z.emoji}</span>
       <b>${ok?"Geschafft!":m.kaputt?"Finde den kaputten Link!":"Finde die Seite<br><u>"+esc(z.titel)+"</u>"}</b>
       ${m.max&&!ok?`<div class="ws-spuren">${Array.from({length:m.max},(_,k)=>`<i class="${k<klicks?"weg":""}">👣</i>`).join("")}</div><em>Du hast ${m.max} Klick${m.max>1?"s":""}.</em>`:""}
-      ${m.kaputt&&!ok?`<em>Ein Link führt zu einer Seite, die es nicht gibt.</em>`:""}</div>`};
+      ${m.kaputt&&!ok?`<em>Ein Link führt zu einer Seite, die es nicht gibt.</em>`:""}
+      ${!ok?(()=>{const h=seiten[akt],falsch=akt!==start&&!m.kaputt;return`<div class="ws-hier${falsch?" falsch":""}"><small>📍 Du bist gerade auf</small><b>${h?h.emoji+" "+esc(h.titel):"404"}</b>${falsch?`<span>Das ist nicht das Ziel. Klick weiter oder geh mit ← zurück.</span>`:""}</div>`})():""}</div>`};
   const seite=n=>{const s=seiten[n];
     if(!s)return`<div class="ws-404"><span>🤖💥</span><b>404</b><p>Seite nicht gefunden</p><small>Die Datei <code>${wsEsc(n)}</code> gibt es nicht.</small></div>`;
     return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}">${s.menue?`<nav class="ws-menue">${s.menue.map(([t,z])=>`<a data-z="${wsEsc(z)}">${esc(t)}</a>`).join("")}</nav>`:""}
