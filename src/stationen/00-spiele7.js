@@ -12,35 +12,59 @@ const ZAHNRAD=(c="#8a93b3")=>`<svg class="pf-rad" viewBox="0 0 40 40"><path fill
 const weiterKnopf=(text="Weiter ▶")=>`<button class="btn pf-weiter" id="pfw">${text}</button>`;
 
 /* ===== 1. Fließband: Karten fahren übers Band – klick die richtige Kiste (oder zieh die Karte hinein) ===== */
-function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+/* Code-Stück einfärben (Tags, Attribute, Werte, CSS-Eigenschaft) */
+const fbCode=t=>{let e=wsEsc(t);
+  e=e.replace(/(&lt;\/?)([a-z]+)/g,'$1<span class="c-t">$2</span>').replace(/([a-z-]+)=(&quot;[^&]*&quot;)/g,'<span class="c-a">$1</span>=<span class="c-s">$2</span>');
+  return e.replace(/^([a-z-]+)(:)/,'<span class="c-a">$1</span>$2')};
+/* Mini-Vorschau: was das Code-Stück im Browser macht */
+const fbVorschau=(k,code)=>{code=code||"";
+  if(k==="l"){const h=(code.match(/href="([^"]*)"/)||[])[1]||"seite.html",t=(code.match(/>([^<]+)</)||[])[1]||"Link";return`<div class="fbv-l"><u>${wsEsc(t)}</u><small>klick → ${wsEsc(h)}</small></div>`}
+  if(k==="b"){const al=(code.match(/alt="([^"]*)"/)||[])[1]||"Bild",w=(code.match(/width="(\d+)"/)||[])[1];return`<div class="fbv-b"><svg viewBox="0 0 60 40"><rect x="1" y="1" width="58" height="38" rx="5" fill="#bfe3ff" stroke="#1f2340" stroke-width="2"/><circle cx="44" cy="12" r="5" fill="#ffd23f"/><path d="M2 36l16-18 12 12 8-7 20 15z" fill="#19b48f" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/></svg><small>${w?w+" px breit":wsEsc(al)}</small></div>`}
+  return`<div class="fbv-h"><span></span><small>passt aufs Handy</small></div>`};
+const FB_ZAHN=`<svg viewBox="0 0 40 40"><path d="M20 3l3 5 5-2 1 5 5 1-2 5 5 3-5 3 2 5-5 1-1 5-5-2-3 5-3-5-5 2-1-5-5-1 2-5-5-3 5-3-2-5 5-1 1-5 5 2z" fill="currentColor" stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#fff" stroke="#1f2340" stroke-width="1.6"/></svg>`;
+function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50,welle:WN=4}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const L=leicht(),karten=weniger(K_,.7,4),d=ctx.daten.lp||(ctx.daten.lp={});d.f=d.f||0;
   if(!d.reihe||d.reihe.length!==karten.length){d.reihe=lpMisch(karten.map((k,i)=>i));d.ok=[];ctx.speichern()}
-  let aus=false,raf=0,live=false,akt=null,x=0,letzt=0,combo=0,tempo=L?Math.round(T0*.76):T0;
+  const FARBEN=["#2f6fd6","#19b48f","#f2643b","#7a5af5"];
+  let aus=false,raf=0,live=false,akt=null,x=0,letzt=0,combo=0,basis=L?Math.round(T0*.76):T0;
+  const welle=()=>Math.floor(d.ok.length/WN)+1,tempo=()=>basis+(welle()-1)*(L?8:14);
   const fertig=()=>d.ok.length>=karten.length;
-  el.innerHTML=laptop(`<div class="kb-feld fb"><div class="fb-band"><div class="fb-rollen"></div><div class="fb-bahn" id="fbb"></div><div class="fb-ende">🕳️</div></div>
-    <div class="fb-kisten">${toepfe.map(([k,t,ico],i)=>`<button class="fb-kiste" data-k="${k}" style="--h:${[200,25,145][i%3]}"><span class="fb-ico">${ico}</span><b>${t}</b><i class="fb-zahl">0</i></button>`).join("")}</div>
-    <div class="ar-zahl" id="fbz">📦 <b>${d.ok.length}</b> / ${karten.length}</div></div>`,{leiste});
-  const B=el.querySelector("#fbb"),fx=lpFx(el),z=el.querySelector("#fbz"),kisten=[...el.querySelectorAll(".fb-kiste")];
-  const zaehl=()=>kisten.forEach(k=>k.querySelector(".fb-zahl").textContent=d.ok.filter(i=>karten[i][2]===k.dataset.k).length);zaehl();
+  el.innerHTML=laptop(`<div class="kb-feld fb2"><div class="fb2-wand">
+      <div class="fb2-schild"><span class="fb2-z z1">${FB_ZAHN}</span><b>CODE-FABRIK</b><span class="fb2-z z2">${FB_ZAHN}</span></div>
+      <div class="fb2-hud"><div class="fb2-welle" id="fbw">Welle <b>1</b></div><div class="fb2-zahl" id="fbz">${i7Ico("haken","mini")} <b>${d.ok.length}</b> / ${karten.length}</div></div>
+      <div class="fb2-schirm"><small>Vorschau</small><div id="fbv"><em>Sortier ein Code-Stück!</em></div></div></div>
+    <div class="fb2-band"><div class="fb2-start"></div><div class="fb2-bahn" id="fbb"></div><div class="fb2-rollen" id="fbr"></div><div class="fb2-ende"><span></span></div></div>
+    <div class="fb2-kisten">${toepfe.map(([k,t,ico],i)=>`<button class="fb2-kiste" data-k="${k}" style="--kf:${FARBEN[i%4]}"><span class="fb2-deckel"></span><span class="fb2-front">${i7Medaille(ico,FARBEN[i%4],"fb2-med")}<b>${t}</b></span><i class="fb2-n">0</i></button>`).join("")}</div></div>`,{leiste});
+  const B=el.querySelector("#fbb"),R=el.querySelector("#fbr"),fx=lpFx(el),z=el.querySelector("#fbz"),W=el.querySelector("#fbw"),V=el.querySelector("#fbv"),kisten=[...el.querySelectorAll(".fb2-kiste")];
+  const zaehl=()=>kisten.forEach(k=>k.querySelector(".fb2-n").textContent=d.ok.filter(i=>karten[i][2]===k.dataset.k).length);zaehl();
+  const bandTempo=()=>{R.style.animationDuration=(36/tempo()).toFixed(2)+"s";el.querySelectorAll(".fb2-z svg").forEach(g=>g.style.animationDuration=(300/tempo()).toFixed(2)+"s");W.innerHTML=`Welle <b>${welle()}</b>`};bandTempo();
   if(fertig()){tfFertig(el,"Alles sortiert! ✅");ctx.pruefer=()=>{ctx.geschafft(punkte);return true};return}
   const naechste=()=>{const offen=d.reihe.filter(i=>!d.ok.includes(i));if(!offen.length)return;const i=offen[0];
-    const c=document.createElement("button");c.className="fb-karte";c.innerHTML=`<span>${karten[i][1]}</span><b>${karten[i][0]}</b>`;B.append(c);x=-170;akt={i,el:c};
+    const c=document.createElement("button");c.className="fb2-karte";c.innerHTML=`<code>${fbCode(karten[i][0])}</code>`;B.append(c);x=-c.offsetWidth-20;c.style.left=x+"px";akt={i,el:c};
     const zb=lpZiehbar(c,{ziele:()=>kisten,beimLoslassen:t=>{wirf(t);return"halten"}});akt.zb=zb};
   const wirf=kiste=>{if(!live||!akt)return;const {i,el:c}=akt;
-    if(kiste.dataset.k!==karten[i][2]){d.f++;combo=0;ctx.speichern();fx.nein(kiste,"Falsche Kiste!");akt.zb?.zurueck();return}
-    akt=null;d.ok.push(i);ctx.speichern();if(karten[i][3]&&typeof lpBeispiel==="function")lpBeispiel(el,karten[i][3],kiste);lpFlug(el,c,kiste,{cls:"pf-flug fb-flieg"});c.remove();fx.hopp(kiste);const m=fx.rel(kiste);lpFunken(el,m.x,m.y-20,8);zaehl();
-    combo++;if(combo===3||combo===5||combo===8)lpSchrei(el,`${combo}er-COMBO!`,"","#f2a20c",true);else fx.pop(m.x,m.y-60,lpZuf(["Rein damit!","Passt!","Zack!","Genau!"]),"#0f7a5f");
-    z.innerHTML=`📦 <b>${d.ok.length}</b> / ${karten.length}`;tempo+=L?1.5:3;
-    if(fertig()){live=false;lpSchrei(el,"BAND LEER!","Alles sortiert!","#19b48f");setTimeout(()=>{if(aus)return;tfFertig(el,"Alles sortiert! ✅");ctx.geschafft(tfStrafe(punkte,d.f))},1300)}
-    else setTimeout(()=>{if(!aus)naechste()},350)};
+    if(kiste.dataset.k!==karten[i][2]){d.f++;combo=0;ctx.speichern();kiste.classList.remove("nein");void kiste.offsetWidth;kiste.classList.add("nein");fx.nein(kiste,"Falsche Kiste!");akt.zb?.zurueck();return}
+    const w0=welle();akt=null;d.ok.push(i);ctx.speichern();
+    kiste.classList.remove("schluckt");void kiste.offsetWidth;kiste.classList.add("schluckt");
+    lpFlug(el,c,kiste.querySelector(".fb2-deckel"),{cls:"pf-flug fb2-flieg",html:c.innerHTML,ms:420});c.remove();
+    setTimeout(()=>{if(aus)return;const m=fx.rel(kiste);lpFunken(el,m.x,m.y-30,10);zaehl()},380);
+    if(karten[i][3]&&typeof lpBeispiel==="function")setTimeout(()=>{if(!aus)lpBeispiel(el,karten[i][3],kiste)},420);
+    V.innerHTML=fbVorschau(karten[i][2],karten[i][3]);V.classList.remove("neu");void V.offsetWidth;V.classList.add("neu");
+    combo++;const m=fx.rel(kiste);
+    if(combo===3||combo===5||combo===8)lpSchrei(el,`${combo}er-COMBO!`,"","#f2a20c",true);else fx.pop(m.x,m.y-70,lpZuf(["Rein damit!","Passt!","Zack!","Genau!"]),"#0f7a5f");
+    z.innerHTML=`${i7Ico("haken","mini")} <b>${d.ok.length}</b> / ${karten.length}`;
+    if(fertig()){live=false;lpSchrei(el,"BAND LEER!","Alles sortiert!","#19b48f");setTimeout(()=>{if(aus)return;tfFertig(el,"Alles sortiert! ✅");ctx.geschafft(tfStrafe(punkte,d.f))},1300);return}
+    if(welle()>w0){bandTempo();el.querySelector(".fb2-band").classList.add("schnell");setTimeout(()=>el.querySelector(".fb2-band")?.classList.remove("schnell"),1200);
+      setTimeout(()=>{if(!aus)lpSchrei(el,`WELLE ${welle()}`,"Das Band wird schneller!","#7a5af5",true)},500);setTimeout(()=>{if(!aus)naechste()},1500)}
+    else setTimeout(()=>{if(!aus)naechste()},450)};
   kisten.forEach(k=>k.addEventListener("click",()=>wirf(k)));
   const schleife=t=>{if(aus)return;const dt=Math.min(.05,(t-(letzt||t))/1000);letzt=t;
-    if(live&&akt&&!akt.el.classList.contains("zieht")){x+=tempo*dt;akt.el.style.left=x+"px";
-      if(x>B.clientWidth-30){const c=akt.el,ci=akt.i;akt=null;combo=0;c.classList.add("faellt");agentSag("Runtergefallen! Die Karte kommt gleich nochmal.","oops");
+    if(live&&akt&&!akt.el.classList.contains("zieht")){x+=tempo()*dt;akt.el.style.left=x+"px";
+      if(x>B.clientWidth-akt.el.offsetWidth*.4){const c=akt.el,ci=akt.i;akt=null;combo=0;c.classList.add("faellt");agentSag("Runtergefallen! Die Karte kommt gleich nochmal.","oops");
         d.reihe.push(d.reihe.splice(d.reihe.indexOf(ci),1)[0]);ctx.speichern();setTimeout(()=>{c.remove();if(!aus)naechste()},600)}}
     raf=requestAnimationFrame(schleife)};
   ctx.beimVerlassen(()=>{aus=true;cancelAnimationFrame(raf)});
-  lpLos(el,()=>{live=true;naechste();raf=requestAnimationFrame(schleife)},()=>aus);
+  lpLos(el,()=>{live=true;el.querySelector(".fb2-band").classList.add("laeuft");naechste();raf=requestAnimationFrame(schleife)},()=>aus);
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Sortiere zuerst alle Karten vom Band.");return false};
   ctx.loesung=()=>{d.ok=karten.map((k,i)=>i);ctx.speichern();aus=true;zaehl();tfFertig(el,"Alles sortiert! ✅")};
 }}}

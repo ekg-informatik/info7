@@ -693,3 +693,65 @@ body.lb-weit .os-schirm .kb-feld.dc:has(.ww-stapel){padding-bottom:64px!importan
 .ws2-deko b{display:block;height:8px;border-radius:4px;background:var(--i7-linie)}.ws2-deko b.k{width:60%}
 @media (max-height:720px){.ws2-tueren~.ws2-deko{display:none}}
 @media (min-height:900px){.ws2-hero{padding:22px 24px}.ws2-hero h3{font-size:2.1rem}.ws2-hero p{font-size:1.15rem}.i7-med.ws2-hm{font-size:1.7rem}.ws2-tuer{min-height:130px;font-size:1.2rem}.ws2-tuer .i7-ico{width:3.2rem;height:3.2rem}.ws2-spur{font-size:.95rem;padding:7px 14px}.i7-med.ws2-med{font-size:2rem}.ws2-ziel b{font-size:1.7rem}}
+/* ===== Code-Band v2 (04.12. abends): Code-Fabrik mit Zahnrädern, echtem Code, Kisten mit Deckel, Wellen, Vorschau ===== */
+body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:grid!important;grid-template-rows:auto minmax(110px,1fr) auto;gap:10px;padding:10px 16px 14px!important;align-items:stretch!important;justify-content:stretch!important;border-radius:18px;
+  background:linear-gradient(180deg,#e9e6f7 0,#f6f5fb 55%,#dcd8ee 100%)}
+.fb2-wand{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+.fb2-schild{display:flex;align-items:center;gap:8px;background:var(--i7-tinte);color:var(--i7-sonne);padding:8px 14px;border-radius:14px;box-shadow:0 5px 0 #0d0f22}
+.fb2-schild b{font:400 1.3rem "Lilita One",sans-serif;letter-spacing:.04em}
+.fb2-z{width:30px;height:30px;color:#9a98b0}.fb2-z svg{width:100%;height:100%;display:block;animation:fb2-dreh 4s linear infinite}.fb2-z.z2 svg{animation-direction:reverse;color:var(--i7-koralle)}.fb2-z.z2{color:var(--i7-koralle)}
+@keyframes fb2-dreh{to{transform:rotate(360deg)}}
+.fb2-hud{display:flex;gap:10px;justify-content:center}
+.fb2-welle,.fb2-zahl{background:#fff;border:2.5px solid var(--i7-tinte);border-radius:999px;padding:4px 14px;font:700 1rem var(--sans);color:var(--i7-tinte);box-shadow:0 3px 0 var(--i7-tinte)}
+.fb2-welle{background:var(--i7-lila-hell)}.fb2-welle b{color:var(--i7-lila-dunkel)}
+.fb2-schirm{width:210px;height:76px;background:var(--i7-code);border:3px solid var(--i7-tinte);border-radius:12px;position:relative;display:grid;place-items:center;color:#fff;box-shadow:0 5px 0 #0d0f22}
+.fb2-schirm>small{position:absolute;top:-10px;left:10px;background:var(--i7-sonne);color:var(--i7-tinte);font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:6px;border:2px solid var(--i7-tinte)}
+#fbv{width:100%;height:100%;display:grid;place-items:center;padding:6px;box-sizing:border-box}#fbv em{font:600 .8rem var(--sans);font-style:normal;color:#a9a6c4}
+#fbv.neu>*{animation:fb2-tv .45s ease-out}@keyframes fb2-tv{0%{transform:scaleY(.05);filter:brightness(3)}60%{transform:scaleY(1.05)}100%{transform:none}}
+#fbv small{display:block;font:600 .72rem var(--sans);color:#c9c6e6;margin-top:3px;text-align:center}
+.fbv-l{background:#fff;border-radius:8px;padding:5px 12px;text-align:center}.fbv-l u{color:var(--i7-blau);font:700 1rem var(--sans)}.fbv-l small{color:var(--i7-grau)!important}
+.fbv-b{display:flex;flex-direction:column;align-items:center}.fbv-b svg{width:62px;height:40px}
+.fbv-h{display:flex;flex-direction:column;align-items:center}.fbv-h span{width:26px;height:42px;border:3px solid #fff;border-radius:7px;background:linear-gradient(#19b48f 0 40%,#bfe3ff 40%)}
+/* Band */
+.fb2-band{position:relative;min-height:0;display:flex;align-items:flex-end}
+.fb2-rollen{position:absolute;left:24px;right:70px;bottom:6px;height:30px;border-radius:15px;border:3px solid var(--i7-tinte);background:repeating-linear-gradient(90deg,#4a4f7a 0 18px,#373b5e 18px 36px);background-size:36px 100%;box-shadow:inset 0 5px 0 rgba(255,255,255,.18),0 6px 0 #0d0f22}
+.fb2-band.laeuft .fb2-rollen{animation:fb2-roll .5s linear infinite}@keyframes fb2-roll{to{background-position:36px 0}}
+.fb2-band.schnell .fb2-rollen{box-shadow:inset 0 5px 0 rgba(255,255,255,.18),0 6px 0 #0d0f22,0 0 0 6px rgba(122,90,245,.45)}
+.fb2-start{position:absolute;left:0;bottom:0;width:46px;height:62px;background:var(--i7-tinte);border-radius:10px 10px 4px 4px;box-shadow:inset -6px 0 0 #0d0f22}
+.fb2-ende{position:absolute;right:0;bottom:0;width:78px;height:54px;border-radius:12px;background:repeating-linear-gradient(-45deg,var(--i7-sonne) 0 10px,var(--i7-tinte) 10px 20px);border:3px solid var(--i7-tinte)}
+.fb2-ende span{position:absolute;inset:8px;border-radius:8px;background:#0d0f22}
+.fb2-bahn{position:absolute;left:24px;right:70px;bottom:39px;top:0}
+.fb2-karte{position:absolute;bottom:0;left:-300px;padding:12px 18px;border:3px solid var(--i7-tinte);border-radius:14px;background:var(--i7-code);color:#fff;cursor:grab;white-space:nowrap;box-shadow:0 7px 0 #0d0f22,0 16px 20px -8px rgba(20,20,60,.5);touch-action:none}
+.fb2-karte code{font:600 1.35rem "Hyperlegible Mono",monospace}
+.fb2-karte::before{content:"";position:absolute;left:12px;right:12px;top:-14px;height:12px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,transparent 46%,var(--i7-tinte) 46% 54%,transparent 54%)}
+.fb2-karte.faellt{animation:fb2-fall .6s ease-in forwards}@keyframes fb2-fall{to{transform:translate(70px,90px) rotate(30deg) scale(.6);opacity:0}}
+.fb2-flieg{position:absolute;z-index:20;pointer-events:none;padding:10px 14px;border:3px solid var(--i7-tinte);border-radius:12px;background:var(--i7-code);color:#fff;font:600 1.1rem "Hyperlegible Mono",monospace;white-space:nowrap}
+/* Kisten */
+.fb2-kisten{display:flex;gap:22px;justify-content:center}
+.fb2-kiste{position:relative;width:min(230px,28%);height:128px;border:0;padding:0;background:none;cursor:pointer;perspective:400px}
+.fb2-front{position:absolute;inset:18px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:3px solid var(--i7-tinte);border-radius:8px 8px 18px 18px;
+  background:repeating-linear-gradient(90deg,#f0c48a 0 26px,#e5b57a 26px 28px);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08),0 6px 0 #0d0f22;transition:transform .15s}
+.fb2-front b{font:400 1.35rem "Lilita One",sans-serif;color:var(--i7-tinte);background:#fff;padding:0 12px;border-radius:8px;border:2px solid var(--i7-tinte)}
+.i7-med.fb2-med{font-size:1.05rem}
+.fb2-deckel{position:absolute;left:-4px;right:-4px;top:6px;height:18px;border:3px solid var(--i7-tinte);border-radius:8px;background:var(--kf);transform-origin:50% 100%;transition:transform .25s;z-index:2}
+.fb2-kiste:hover .fb2-front{transform:translateY(-3px)}.fb2-kiste:hover .fb2-deckel{transform:rotateX(55deg) translateY(-4px)}
+.fb2-kiste.schluckt .fb2-deckel{animation:fb2-deckel .8s ease-in-out}.fb2-kiste.schluckt .fb2-front{animation:fb2-schluck .8s ease-in-out}
+@keyframes fb2-deckel{0%{transform:none}25%,55%{transform:rotateX(110deg) translateY(-8px)}80%{transform:none}90%{transform:translateY(3px)}100%{transform:none}}
+@keyframes fb2-schluck{0%,50%{transform:none}65%{transform:scale(1.08,.9)}80%{transform:scale(.96,1.04)}100%{transform:none}}
+.fb2-kiste.nein .fb2-front{animation:fb2-nein .4s;border-color:var(--i7-rot)}@keyframes fb2-nein{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb2-n{position:absolute;top:-4px;right:-8px;z-index:3;min-width:30px;height:30px;border-radius:15px;background:var(--i7-tinte);color:#fff;font:700 1rem/30px var(--sans);font-style:normal;text-align:center;box-shadow:0 0 0 3px #fff}
+@media (max-height:720px){.kb-feld.fb2{gap:6px;padding-top:6px!important}.fb2-schirm{height:62px;width:190px}.fb2-kiste{height:108px}.fb2-karte{padding:9px 14px}.fb2-karte code{font-size:1.15rem}.fb2-schild b{font-size:1.1rem}}
+body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{overflow:hidden}
+.fb2-karte code{background:none!important;color:#fff;padding:0}
+.fb2-start{z-index:3;width:58px;height:84px;bottom:0;background:linear-gradient(90deg,#2b2f52,var(--i7-tinte));border:3px solid var(--i7-tinte);box-shadow:0 6px 0 #0d0f22}
+.fb2-start::after{content:"";position:absolute;right:-3px;top:14px;bottom:30px;width:8px;background:repeating-linear-gradient(180deg,var(--i7-sonne) 0 6px,var(--i7-tinte) 6px 12px)}
+.fb2-band{align-self:center;height:150px}
+.fb2-band{align-self:stretch;height:auto;max-height:230px;margin-top:auto}
+.kb-feld.fb2{background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 58%,#d6d1ea 58.2%,#e4e0f3 100%),repeating-linear-gradient(90deg,#ebe8f7 0 120px,#e3dff3 120px 122px),#ece9f8}
+@media (min-height:900px){.fb2-kiste{height:180px;width:min(280px,28%)}.fb2-front b{font-size:1.7rem}.i7-med.fb2-med{font-size:1.4rem}.fb2-karte code{font-size:1.8rem}.fb2-karte{padding:16px 24px}.fb2-schirm{width:250px;height:96px}.fb2-schild b{font-size:1.6rem}.fb2-z{width:38px;height:38px}.fb2-welle,.fb2-zahl{font-size:1.2rem;padding:6px 18px}}
+.fb2-start{left:-18px;width:76px}
+.fb2-band::before{content:"";position:absolute;left:40px;right:90px;top:8px;height:14px;border-radius:7px;border:3px solid var(--i7-tinte);background:linear-gradient(180deg,#c3a6ff,#7a5af5);opacity:.55}
+.fb2-band::after{content:"";position:absolute;left:30%;top:22px;width:46px;height:40px;background:radial-gradient(circle at 50% 100%,rgba(255,210,63,.55),transparent 70%);border-top:6px solid var(--i7-tinte);border-radius:0 0 24px 24px;box-shadow:calc(40vw - 46px) 0 0 -0px transparent}
+@media (max-height:720px){.fb2-band::before,.fb2-band::after{display:none}}
+.fb2-band{height:100%;max-height:200px;min-height:110px;align-self:end;margin-top:0}
+.fb2-band::after{display:none}

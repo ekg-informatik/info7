@@ -3682,6 +3682,68 @@ body.lb-weit .os-schirm .kb-feld.dc:has(.ww-stapel){padding-bottom:64px!importan
 .ws2-deko b{display:block;height:8px;border-radius:4px;background:var(--i7-linie)}.ws2-deko b.k{width:60%}
 @media (max-height:720px){.ws2-tueren~.ws2-deko{display:none}}
 @media (min-height:900px){.ws2-hero{padding:22px 24px}.ws2-hero h3{font-size:2.1rem}.ws2-hero p{font-size:1.15rem}.i7-med.ws2-hm{font-size:1.7rem}.ws2-tuer{min-height:130px;font-size:1.2rem}.ws2-tuer .i7-ico{width:3.2rem;height:3.2rem}.ws2-spur{font-size:.95rem;padding:7px 14px}.i7-med.ws2-med{font-size:2rem}.ws2-ziel b{font-size:1.7rem}}
+/* ===== Code-Band v2 (04.12. abends): Code-Fabrik mit Zahnrädern, echtem Code, Kisten mit Deckel, Wellen, Vorschau ===== */
+body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:grid!important;grid-template-rows:auto minmax(110px,1fr) auto;gap:10px;padding:10px 16px 14px!important;align-items:stretch!important;justify-content:stretch!important;border-radius:18px;
+  background:linear-gradient(180deg,#e9e6f7 0,#f6f5fb 55%,#dcd8ee 100%)}
+.fb2-wand{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+.fb2-schild{display:flex;align-items:center;gap:8px;background:var(--i7-tinte);color:var(--i7-sonne);padding:8px 14px;border-radius:14px;box-shadow:0 5px 0 #0d0f22}
+.fb2-schild b{font:400 1.3rem "Lilita One",sans-serif;letter-spacing:.04em}
+.fb2-z{width:30px;height:30px;color:#9a98b0}.fb2-z svg{width:100%;height:100%;display:block;animation:fb2-dreh 4s linear infinite}.fb2-z.z2 svg{animation-direction:reverse;color:var(--i7-koralle)}.fb2-z.z2{color:var(--i7-koralle)}
+@keyframes fb2-dreh{to{transform:rotate(360deg)}}
+.fb2-hud{display:flex;gap:10px;justify-content:center}
+.fb2-welle,.fb2-zahl{background:#fff;border:2.5px solid var(--i7-tinte);border-radius:999px;padding:4px 14px;font:700 1rem var(--sans);color:var(--i7-tinte);box-shadow:0 3px 0 var(--i7-tinte)}
+.fb2-welle{background:var(--i7-lila-hell)}.fb2-welle b{color:var(--i7-lila-dunkel)}
+.fb2-schirm{width:210px;height:76px;background:var(--i7-code);border:3px solid var(--i7-tinte);border-radius:12px;position:relative;display:grid;place-items:center;color:#fff;box-shadow:0 5px 0 #0d0f22}
+.fb2-schirm>small{position:absolute;top:-10px;left:10px;background:var(--i7-sonne);color:var(--i7-tinte);font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:6px;border:2px solid var(--i7-tinte)}
+#fbv{width:100%;height:100%;display:grid;place-items:center;padding:6px;box-sizing:border-box}#fbv em{font:600 .8rem var(--sans);font-style:normal;color:#a9a6c4}
+#fbv.neu>*{animation:fb2-tv .45s ease-out}@keyframes fb2-tv{0%{transform:scaleY(.05);filter:brightness(3)}60%{transform:scaleY(1.05)}100%{transform:none}}
+#fbv small{display:block;font:600 .72rem var(--sans);color:#c9c6e6;margin-top:3px;text-align:center}
+.fbv-l{background:#fff;border-radius:8px;padding:5px 12px;text-align:center}.fbv-l u{color:var(--i7-blau);font:700 1rem var(--sans)}.fbv-l small{color:var(--i7-grau)!important}
+.fbv-b{display:flex;flex-direction:column;align-items:center}.fbv-b svg{width:62px;height:40px}
+.fbv-h{display:flex;flex-direction:column;align-items:center}.fbv-h span{width:26px;height:42px;border:3px solid #fff;border-radius:7px;background:linear-gradient(#19b48f 0 40%,#bfe3ff 40%)}
+/* Band */
+.fb2-band{position:relative;min-height:0;display:flex;align-items:flex-end}
+.fb2-rollen{position:absolute;left:24px;right:70px;bottom:6px;height:30px;border-radius:15px;border:3px solid var(--i7-tinte);background:repeating-linear-gradient(90deg,#4a4f7a 0 18px,#373b5e 18px 36px);background-size:36px 100%;box-shadow:inset 0 5px 0 rgba(255,255,255,.18),0 6px 0 #0d0f22}
+.fb2-band.laeuft .fb2-rollen{animation:fb2-roll .5s linear infinite}@keyframes fb2-roll{to{background-position:36px 0}}
+.fb2-band.schnell .fb2-rollen{box-shadow:inset 0 5px 0 rgba(255,255,255,.18),0 6px 0 #0d0f22,0 0 0 6px rgba(122,90,245,.45)}
+.fb2-start{position:absolute;left:0;bottom:0;width:46px;height:62px;background:var(--i7-tinte);border-radius:10px 10px 4px 4px;box-shadow:inset -6px 0 0 #0d0f22}
+.fb2-ende{position:absolute;right:0;bottom:0;width:78px;height:54px;border-radius:12px;background:repeating-linear-gradient(-45deg,var(--i7-sonne) 0 10px,var(--i7-tinte) 10px 20px);border:3px solid var(--i7-tinte)}
+.fb2-ende span{position:absolute;inset:8px;border-radius:8px;background:#0d0f22}
+.fb2-bahn{position:absolute;left:24px;right:70px;bottom:39px;top:0}
+.fb2-karte{position:absolute;bottom:0;left:-300px;padding:12px 18px;border:3px solid var(--i7-tinte);border-radius:14px;background:var(--i7-code);color:#fff;cursor:grab;white-space:nowrap;box-shadow:0 7px 0 #0d0f22,0 16px 20px -8px rgba(20,20,60,.5);touch-action:none}
+.fb2-karte code{font:600 1.35rem "Hyperlegible Mono",monospace}
+.fb2-karte::before{content:"";position:absolute;left:12px;right:12px;top:-14px;height:12px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,transparent 46%,var(--i7-tinte) 46% 54%,transparent 54%)}
+.fb2-karte.faellt{animation:fb2-fall .6s ease-in forwards}@keyframes fb2-fall{to{transform:translate(70px,90px) rotate(30deg) scale(.6);opacity:0}}
+.fb2-flieg{position:absolute;z-index:20;pointer-events:none;padding:10px 14px;border:3px solid var(--i7-tinte);border-radius:12px;background:var(--i7-code);color:#fff;font:600 1.1rem "Hyperlegible Mono",monospace;white-space:nowrap}
+/* Kisten */
+.fb2-kisten{display:flex;gap:22px;justify-content:center}
+.fb2-kiste{position:relative;width:min(230px,28%);height:128px;border:0;padding:0;background:none;cursor:pointer;perspective:400px}
+.fb2-front{position:absolute;inset:18px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:3px solid var(--i7-tinte);border-radius:8px 8px 18px 18px;
+  background:repeating-linear-gradient(90deg,#f0c48a 0 26px,#e5b57a 26px 28px);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08),0 6px 0 #0d0f22;transition:transform .15s}
+.fb2-front b{font:400 1.35rem "Lilita One",sans-serif;color:var(--i7-tinte);background:#fff;padding:0 12px;border-radius:8px;border:2px solid var(--i7-tinte)}
+.i7-med.fb2-med{font-size:1.05rem}
+.fb2-deckel{position:absolute;left:-4px;right:-4px;top:6px;height:18px;border:3px solid var(--i7-tinte);border-radius:8px;background:var(--kf);transform-origin:50% 100%;transition:transform .25s;z-index:2}
+.fb2-kiste:hover .fb2-front{transform:translateY(-3px)}.fb2-kiste:hover .fb2-deckel{transform:rotateX(55deg) translateY(-4px)}
+.fb2-kiste.schluckt .fb2-deckel{animation:fb2-deckel .8s ease-in-out}.fb2-kiste.schluckt .fb2-front{animation:fb2-schluck .8s ease-in-out}
+@keyframes fb2-deckel{0%{transform:none}25%,55%{transform:rotateX(110deg) translateY(-8px)}80%{transform:none}90%{transform:translateY(3px)}100%{transform:none}}
+@keyframes fb2-schluck{0%,50%{transform:none}65%{transform:scale(1.08,.9)}80%{transform:scale(.96,1.04)}100%{transform:none}}
+.fb2-kiste.nein .fb2-front{animation:fb2-nein .4s;border-color:var(--i7-rot)}@keyframes fb2-nein{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb2-n{position:absolute;top:-4px;right:-8px;z-index:3;min-width:30px;height:30px;border-radius:15px;background:var(--i7-tinte);color:#fff;font:700 1rem/30px var(--sans);font-style:normal;text-align:center;box-shadow:0 0 0 3px #fff}
+@media (max-height:720px){.kb-feld.fb2{gap:6px;padding-top:6px!important}.fb2-schirm{height:62px;width:190px}.fb2-kiste{height:108px}.fb2-karte{padding:9px 14px}.fb2-karte code{font-size:1.15rem}.fb2-schild b{font-size:1.1rem}}
+body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{overflow:hidden}
+.fb2-karte code{background:none!important;color:#fff;padding:0}
+.fb2-start{z-index:3;width:58px;height:84px;bottom:0;background:linear-gradient(90deg,#2b2f52,var(--i7-tinte));border:3px solid var(--i7-tinte);box-shadow:0 6px 0 #0d0f22}
+.fb2-start::after{content:"";position:absolute;right:-3px;top:14px;bottom:30px;width:8px;background:repeating-linear-gradient(180deg,var(--i7-sonne) 0 6px,var(--i7-tinte) 6px 12px)}
+.fb2-band{align-self:center;height:150px}
+.fb2-band{align-self:stretch;height:auto;max-height:230px;margin-top:auto}
+.kb-feld.fb2{background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 58%,#d6d1ea 58.2%,#e4e0f3 100%),repeating-linear-gradient(90deg,#ebe8f7 0 120px,#e3dff3 120px 122px),#ece9f8}
+@media (min-height:900px){.fb2-kiste{height:180px;width:min(280px,28%)}.fb2-front b{font-size:1.7rem}.i7-med.fb2-med{font-size:1.4rem}.fb2-karte code{font-size:1.8rem}.fb2-karte{padding:16px 24px}.fb2-schirm{width:250px;height:96px}.fb2-schild b{font-size:1.6rem}.fb2-z{width:38px;height:38px}.fb2-welle,.fb2-zahl{font-size:1.2rem;padding:6px 18px}}
+.fb2-start{left:-18px;width:76px}
+.fb2-band::before{content:"";position:absolute;left:40px;right:90px;top:8px;height:14px;border-radius:7px;border:3px solid var(--i7-tinte);background:linear-gradient(180deg,#c3a6ff,#7a5af5);opacity:.55}
+.fb2-band::after{content:"";position:absolute;left:30%;top:22px;width:46px;height:40px;background:radial-gradient(circle at 50% 100%,rgba(255,210,63,.55),transparent 70%);border-top:6px solid var(--i7-tinte);border-radius:0 0 24px 24px;box-shadow:calc(40vw - 46px) 0 0 -0px transparent}
+@media (max-height:720px){.fb2-band::before,.fb2-band::after{display:none}}
+.fb2-band{height:100%;max-height:200px;min-height:110px;align-self:end;margin-top:0}
+.fb2-band::after{display:none}
 </style>
 </head>
 <body>
@@ -3696,7 +3758,7 @@ body.lb-weit .os-schirm .kb-feld.dc:has(.ww-stapel){padding-bottom:64px!importan
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="55e299b345";
+const VERSION="b585031967";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8696,35 +8758,59 @@ const ZAHNRAD=(c="#8a93b3")=>`<svg class="pf-rad" viewBox="0 0 40 40"><path fill
 const weiterKnopf=(text="Weiter ▶")=>`<button class="btn pf-weiter" id="pfw">${text}</button>`;
 
 /* ===== 1. Fließband: Karten fahren übers Band – klick die richtige Kiste (oder zieh die Karte hinein) ===== */
-function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+/* Code-Stück einfärben (Tags, Attribute, Werte, CSS-Eigenschaft) */
+const fbCode=t=>{let e=wsEsc(t);
+  e=e.replace(/(&lt;\/?)([a-z]+)/g,'$1<span class="c-t">$2</span>').replace(/([a-z-]+)=(&quot;[^&]*&quot;)/g,'<span class="c-a">$1</span>=<span class="c-s">$2</span>');
+  return e.replace(/^([a-z-]+)(:)/,'<span class="c-a">$1</span>$2')};
+/* Mini-Vorschau: was das Code-Stück im Browser macht */
+const fbVorschau=(k,code)=>{code=code||"";
+  if(k==="l"){const h=(code.match(/href="([^"]*)"/)||[])[1]||"seite.html",t=(code.match(/>([^<]+)</)||[])[1]||"Link";return`<div class="fbv-l"><u>${wsEsc(t)}</u><small>klick → ${wsEsc(h)}</small></div>`}
+  if(k==="b"){const al=(code.match(/alt="([^"]*)"/)||[])[1]||"Bild",w=(code.match(/width="(\d+)"/)||[])[1];return`<div class="fbv-b"><svg viewBox="0 0 60 40"><rect x="1" y="1" width="58" height="38" rx="5" fill="#bfe3ff" stroke="#1f2340" stroke-width="2"/><circle cx="44" cy="12" r="5" fill="#ffd23f"/><path d="M2 36l16-18 12 12 8-7 20 15z" fill="#19b48f" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/></svg><small>${w?w+" px breit":wsEsc(al)}</small></div>`}
+  return`<div class="fbv-h"><span></span><small>passt aufs Handy</small></div>`};
+const FB_ZAHN=`<svg viewBox="0 0 40 40"><path d="M20 3l3 5 5-2 1 5 5 1-2 5 5 3-5 3 2 5-5 1-1 5-5-2-3 5-3-5-5 2-1-5-5-1 2-5-5-3 5-3-2-5 5-1 1-5 5 2z" fill="currentColor" stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#fff" stroke="#1f2340" stroke-width="1.6"/></svg>`;
+function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50,welle:WN=4}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const L=leicht(),karten=weniger(K_,.7,4),d=ctx.daten.lp||(ctx.daten.lp={});d.f=d.f||0;
   if(!d.reihe||d.reihe.length!==karten.length){d.reihe=lpMisch(karten.map((k,i)=>i));d.ok=[];ctx.speichern()}
-  let aus=false,raf=0,live=false,akt=null,x=0,letzt=0,combo=0,tempo=L?Math.round(T0*.76):T0;
+  const FARBEN=["#2f6fd6","#19b48f","#f2643b","#7a5af5"];
+  let aus=false,raf=0,live=false,akt=null,x=0,letzt=0,combo=0,basis=L?Math.round(T0*.76):T0;
+  const welle=()=>Math.floor(d.ok.length/WN)+1,tempo=()=>basis+(welle()-1)*(L?8:14);
   const fertig=()=>d.ok.length>=karten.length;
-  el.innerHTML=laptop(`<div class="kb-feld fb"><div class="fb-band"><div class="fb-rollen"></div><div class="fb-bahn" id="fbb"></div><div class="fb-ende">🕳️</div></div>
-    <div class="fb-kisten">${toepfe.map(([k,t,ico],i)=>`<button class="fb-kiste" data-k="${k}" style="--h:${[200,25,145][i%3]}"><span class="fb-ico">${ico}</span><b>${t}</b><i class="fb-zahl">0</i></button>`).join("")}</div>
-    <div class="ar-zahl" id="fbz">📦 <b>${d.ok.length}</b> / ${karten.length}</div></div>`,{leiste});
-  const B=el.querySelector("#fbb"),fx=lpFx(el),z=el.querySelector("#fbz"),kisten=[...el.querySelectorAll(".fb-kiste")];
-  const zaehl=()=>kisten.forEach(k=>k.querySelector(".fb-zahl").textContent=d.ok.filter(i=>karten[i][2]===k.dataset.k).length);zaehl();
+  el.innerHTML=laptop(`<div class="kb-feld fb2"><div class="fb2-wand">
+      <div class="fb2-schild"><span class="fb2-z z1">${FB_ZAHN}</span><b>CODE-FABRIK</b><span class="fb2-z z2">${FB_ZAHN}</span></div>
+      <div class="fb2-hud"><div class="fb2-welle" id="fbw">Welle <b>1</b></div><div class="fb2-zahl" id="fbz">${i7Ico("haken","mini")} <b>${d.ok.length}</b> / ${karten.length}</div></div>
+      <div class="fb2-schirm"><small>Vorschau</small><div id="fbv"><em>Sortier ein Code-Stück!</em></div></div></div>
+    <div class="fb2-band"><div class="fb2-start"></div><div class="fb2-bahn" id="fbb"></div><div class="fb2-rollen" id="fbr"></div><div class="fb2-ende"><span></span></div></div>
+    <div class="fb2-kisten">${toepfe.map(([k,t,ico],i)=>`<button class="fb2-kiste" data-k="${k}" style="--kf:${FARBEN[i%4]}"><span class="fb2-deckel"></span><span class="fb2-front">${i7Medaille(ico,FARBEN[i%4],"fb2-med")}<b>${t}</b></span><i class="fb2-n">0</i></button>`).join("")}</div></div>`,{leiste});
+  const B=el.querySelector("#fbb"),R=el.querySelector("#fbr"),fx=lpFx(el),z=el.querySelector("#fbz"),W=el.querySelector("#fbw"),V=el.querySelector("#fbv"),kisten=[...el.querySelectorAll(".fb2-kiste")];
+  const zaehl=()=>kisten.forEach(k=>k.querySelector(".fb2-n").textContent=d.ok.filter(i=>karten[i][2]===k.dataset.k).length);zaehl();
+  const bandTempo=()=>{R.style.animationDuration=(36/tempo()).toFixed(2)+"s";el.querySelectorAll(".fb2-z svg").forEach(g=>g.style.animationDuration=(300/tempo()).toFixed(2)+"s");W.innerHTML=`Welle <b>${welle()}</b>`};bandTempo();
   if(fertig()){tfFertig(el,"Alles sortiert! ✅");ctx.pruefer=()=>{ctx.geschafft(punkte);return true};return}
   const naechste=()=>{const offen=d.reihe.filter(i=>!d.ok.includes(i));if(!offen.length)return;const i=offen[0];
-    const c=document.createElement("button");c.className="fb-karte";c.innerHTML=`<span>${karten[i][1]}</span><b>${karten[i][0]}</b>`;B.append(c);x=-170;akt={i,el:c};
+    const c=document.createElement("button");c.className="fb2-karte";c.innerHTML=`<code>${fbCode(karten[i][0])}</code>`;B.append(c);x=-c.offsetWidth-20;c.style.left=x+"px";akt={i,el:c};
     const zb=lpZiehbar(c,{ziele:()=>kisten,beimLoslassen:t=>{wirf(t);return"halten"}});akt.zb=zb};
   const wirf=kiste=>{if(!live||!akt)return;const {i,el:c}=akt;
-    if(kiste.dataset.k!==karten[i][2]){d.f++;combo=0;ctx.speichern();fx.nein(kiste,"Falsche Kiste!");akt.zb?.zurueck();return}
-    akt=null;d.ok.push(i);ctx.speichern();if(karten[i][3]&&typeof lpBeispiel==="function")lpBeispiel(el,karten[i][3],kiste);lpFlug(el,c,kiste,{cls:"pf-flug fb-flieg"});c.remove();fx.hopp(kiste);const m=fx.rel(kiste);lpFunken(el,m.x,m.y-20,8);zaehl();
-    combo++;if(combo===3||combo===5||combo===8)lpSchrei(el,`${combo}er-COMBO!`,"","#f2a20c",true);else fx.pop(m.x,m.y-60,lpZuf(["Rein damit!","Passt!","Zack!","Genau!"]),"#0f7a5f");
-    z.innerHTML=`📦 <b>${d.ok.length}</b> / ${karten.length}`;tempo+=L?1.5:3;
-    if(fertig()){live=false;lpSchrei(el,"BAND LEER!","Alles sortiert!","#19b48f");setTimeout(()=>{if(aus)return;tfFertig(el,"Alles sortiert! ✅");ctx.geschafft(tfStrafe(punkte,d.f))},1300)}
-    else setTimeout(()=>{if(!aus)naechste()},350)};
+    if(kiste.dataset.k!==karten[i][2]){d.f++;combo=0;ctx.speichern();kiste.classList.remove("nein");void kiste.offsetWidth;kiste.classList.add("nein");fx.nein(kiste,"Falsche Kiste!");akt.zb?.zurueck();return}
+    const w0=welle();akt=null;d.ok.push(i);ctx.speichern();
+    kiste.classList.remove("schluckt");void kiste.offsetWidth;kiste.classList.add("schluckt");
+    lpFlug(el,c,kiste.querySelector(".fb2-deckel"),{cls:"pf-flug fb2-flieg",html:c.innerHTML,ms:420});c.remove();
+    setTimeout(()=>{if(aus)return;const m=fx.rel(kiste);lpFunken(el,m.x,m.y-30,10);zaehl()},380);
+    if(karten[i][3]&&typeof lpBeispiel==="function")setTimeout(()=>{if(!aus)lpBeispiel(el,karten[i][3],kiste)},420);
+    V.innerHTML=fbVorschau(karten[i][2],karten[i][3]);V.classList.remove("neu");void V.offsetWidth;V.classList.add("neu");
+    combo++;const m=fx.rel(kiste);
+    if(combo===3||combo===5||combo===8)lpSchrei(el,`${combo}er-COMBO!`,"","#f2a20c",true);else fx.pop(m.x,m.y-70,lpZuf(["Rein damit!","Passt!","Zack!","Genau!"]),"#0f7a5f");
+    z.innerHTML=`${i7Ico("haken","mini")} <b>${d.ok.length}</b> / ${karten.length}`;
+    if(fertig()){live=false;lpSchrei(el,"BAND LEER!","Alles sortiert!","#19b48f");setTimeout(()=>{if(aus)return;tfFertig(el,"Alles sortiert! ✅");ctx.geschafft(tfStrafe(punkte,d.f))},1300);return}
+    if(welle()>w0){bandTempo();el.querySelector(".fb2-band").classList.add("schnell");setTimeout(()=>el.querySelector(".fb2-band")?.classList.remove("schnell"),1200);
+      setTimeout(()=>{if(!aus)lpSchrei(el,`WELLE ${welle()}`,"Das Band wird schneller!","#7a5af5",true)},500);setTimeout(()=>{if(!aus)naechste()},1500)}
+    else setTimeout(()=>{if(!aus)naechste()},450)};
   kisten.forEach(k=>k.addEventListener("click",()=>wirf(k)));
   const schleife=t=>{if(aus)return;const dt=Math.min(.05,(t-(letzt||t))/1000);letzt=t;
-    if(live&&akt&&!akt.el.classList.contains("zieht")){x+=tempo*dt;akt.el.style.left=x+"px";
-      if(x>B.clientWidth-30){const c=akt.el,ci=akt.i;akt=null;combo=0;c.classList.add("faellt");agentSag("Runtergefallen! Die Karte kommt gleich nochmal.","oops");
+    if(live&&akt&&!akt.el.classList.contains("zieht")){x+=tempo()*dt;akt.el.style.left=x+"px";
+      if(x>B.clientWidth-akt.el.offsetWidth*.4){const c=akt.el,ci=akt.i;akt=null;combo=0;c.classList.add("faellt");agentSag("Runtergefallen! Die Karte kommt gleich nochmal.","oops");
         d.reihe.push(d.reihe.splice(d.reihe.indexOf(ci),1)[0]);ctx.speichern();setTimeout(()=>{c.remove();if(!aus)naechste()},600)}}
     raf=requestAnimationFrame(schleife)};
   ctx.beimVerlassen(()=>{aus=true;cancelAnimationFrame(raf)});
-  lpLos(el,()=>{live=true;naechste();raf=requestAnimationFrame(schleife)},()=>aus);
+  lpLos(el,()=>{live=true;el.querySelector(".fb2-band").classList.add("laeuft");naechste();raf=requestAnimationFrame(schleife)},()=>aus);
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Sortiere zuerst alle Karten vom Band.");return false};
   ctx.loesung=()=>{d.ok=karten.map((k,i)=>i);ctx.speichern();aus=true;zaehl();tfFertig(el,"Alles sortiert! ✅")};
 }}}
@@ -9536,11 +9622,11 @@ station({
       teil:F=>{const i=bild(F["index.html"]);if(!i)return"";if(!(i.getAttribute("alt")||"").trim())return"Das Bild ist da. Es fehlt noch der <code>alt</code>-Text.";return'Fast. Gib dem Bild noch <code>width="600"</code>.'},
       gut:"Dein Bild ist da. Am PC sieht alles gut aus …",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <img src="bild.png" alt="Landschaft" width="600">\n  </body>')}}),
-    fliessband({titel:"Link, Bild oder Handy?",punkte:10,tempo:72,auftrag:"Wohin gehört das Code-Stück: <b>Link</b>, <b>Bild</b> oder <b>Handy</b>? Klick die Kiste, bevor die Karte runterfällt!",leiste:"Code-Band",
+    fliessband({titel:"Link, Bild oder Handy?",punkte:10,tempo:72,auftrag:"Echter Code rollt an: Gehört er zu <b>Link</b>, <b>Bild</b> oder <b>Handy</b>? Klick die richtige Kiste!",leiste:"Code-Band",
       toepfe:[["l","Link","🔗"],["b","Bild","🖼️"],["h","Handy","📱"]],
-      karten:[["&lt;a&gt;","🔗","l",'<a href="team.html">Team</a>'],["href","🎯","l",'<a href="fotos.html">Fotos</a>'],["&lt;/a&gt;","🔚","l",'<a href="index.html">Start</a>'],["Linktext","👆","l",'<a href="hobbys.html">Linktext</a>'],["target","🪟","l",'<a href="https://www.wikipedia.de" target="_blank">Wiki</a>'],
-        ["&lt;img&gt;","🖼️","b",'<img src="ball.png" alt="Ball">'],["src","📁","b",'<img src="katze.png" alt="Katze">'],["alt","💬","b",'<img src="hund.png" alt="Mein Hund">'],["width","↔️","b",'<img src="ball.png" alt="Ball" width="300">'],
-        ["viewport","📐","h",'<meta name="viewport" content="width=device-width">'],["max-width","📏","h","img { max-width: 100%; }"],["device-width","📱","h",'content="width=device-width"']],
+      karten:[['<a href="team.html">',"","l",'<a href="team.html">Team</a>'],['href="fotos.html"',"","l",'<a href="fotos.html">Fotos</a>'],["</a>","","l",'<a href="index.html">Start</a>'],['>Zu den Hobbys</a>',"","l",'<a href="hobbys.html">Zu den Hobbys</a>'],['target="_blank"',"","l",'<a href="https://www.wikipedia.de" target="_blank">Wiki</a>'],
+        ['<img src="ball.png">',"","b",'<img src="ball.png" alt="Ball">'],['src="katze.png"',"","b",'<img src="katze.png" alt="Katze">'],['alt="Mein Hund"',"","b",'<img src="hund.png" alt="Mein Hund">'],['width="300"',"","b",'<img src="ball.png" alt="Ball" width="300">'],
+        ['name="viewport"',"","h",'<meta name="viewport" content="width=device-width">'],["max-width: 100%;","","h","img { max-width: 100%; }"],["width=device-width","","h",'content="width=device-width"']],
       merke:"Links: <b>&lt;a href=…&gt;</b>. Bilder: <b>&lt;img src=… alt=…&gt;</b>. Handy: die <b>viewport</b>-Zeile und <b>max-width: 100%</b>."}),
     labor({titel:"Der Handy-Test",punkte:10,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",geraet:true,assets:true,
       auftrag:"Viele schauen Websites auf dem Handy an. Teste deine Seite!",
