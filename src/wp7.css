@@ -122,7 +122,7 @@
 
 
 /* ===== Bühne für Code-Labor, Bug-Jagd, Blitzrunde: heller Himmel wie im Laptop, feste Farben (auch im Dunkelmodus lesbar) ===== */
-body.lb-weit #body{position:relative;isolation:isolate;border-radius:26px;padding:18px 18px 16px;margin-top:6px;overflow:hidden;color:#1f2340;
+.os-schirm.lb-schirm{display:flex;flex-direction:column;padding:12px 14px 12px;overflow:hidden;color:#1f2340;border-radius:8px;
   background:radial-gradient(130% 40% at 15% 108%,#9ee0bb 0 36%,transparent 36.5%),radial-gradient(120% 36% at 88% 110%,#8fc8f5 0 42%,transparent 42.5%),linear-gradient(180deg,#9fd6ff 0%,#d6ebff 50%,#ffe4f1 100%);
   box-shadow:0 30px 60px -30px rgba(40,60,120,.55),inset 0 0 0 1px rgba(255,255,255,.4)}
 body.lb-weit .lb-auftrag{background:#fff!important;color:#1f2340!important;border:3px solid #ffd23f!important;box-shadow:0 8px 0 -3px #f2c200!important}
@@ -142,3 +142,33 @@ body.lb-weit .lb-pflicht span{background:#fff;border-color:#e3e7ef;color:#6b6880
 body.lb-weit .lb-fenster,body.lb-weit .lbj,body.lb-weit .bz{box-shadow:0 22px 40px -20px rgba(15,20,60,.55)}
 body.lb-weit .lb-karte{color:#fff}
 body.lb-weit .bj-ordner{color:#c9cdf0}
+
+
+/* ===== Ein festes Spielfeld für alle Teile (Spiele und Labor gleich groß) ===== */
+:root{--feld:clamp(440px,calc(100vh - 320px),640px)}
+body.lb-weit .lp-szene{max-width:none;margin:4px 60px 14px}
+body.lb-weit .lp-szene .os-buehne{max-width:none;margin:0 auto 0}
+body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .os-schirm.lb-schirm{height:var(--feld)!important}
+.lb-schirm .lb{flex:1;height:auto!important;min-height:0}
+.lb-schirm .lbj,.lb-schirm .bz{flex:1;min-height:0!important;overflow:auto}
+.lb-schirm .lb-auftrag{margin-bottom:10px}
+.lb-schirm .lb-hinweis{flex:none;align-self:flex-start;margin-top:8px}
+.lb-schirm .lb-hinweis:empty{display:none}
+.lb-schirm .lb-pflicht{flex:none;margin-top:8px}
+@media (max-width:900px){body.lb-weit .os-schirm.lb-schirm{height:auto;min-height:var(--feld)}body.lb-weit .lp-szene{margin:4px 10px 14px}}
+/* Reaktion („Gut gemacht“) schwebt am Rand und nimmt dem Auftrag keinen Platz weg */
+.lp-auftrag .lp-reakt{position:absolute;right:16px;bottom:-15px;z-index:6;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 10px -4px rgba(20,30,60,.35)}
+.lp-auftrag p,.lb-at{flex:1;min-width:0}
+/* Code nie mitten im Wort umbrechen */
+.ww-karte .ww-code{overflow-wrap:normal;word-break:keep-all;white-space:nowrap;font-size:clamp(.9rem,1.6vw,1.15rem)}
+.ww-karte{padding-left:22px;padding-right:22px}
+/* Memory bleibt im Rahmen */
+.mm6-gitter{grid-template-columns:repeat(var(--n),minmax(0,128px));max-width:100%}
+.dc-stapel:has(.ww-karte){width:440px;max-width:100%}
+
+/* Schritt-Begleiter: nur der aktuelle Schritt mit Text, die anderen als kleine Nummern – eine Zeile, mehr Platz für den Code */
+.lb-schritte{flex-wrap:nowrap;align-items:center}
+.lb-schritte li:not(.jetzt){padding:4px;flex:none}
+.lb-schritte li:not(.jetzt)>span:last-child{display:none}
+.lb-schritte li.jetzt{flex:0 1 auto;min-width:0}
+.lb-schritte li.jetzt>span:last-child{overflow:hidden;text-overflow:ellipsis}

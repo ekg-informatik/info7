@@ -35,6 +35,21 @@ const NEWS={
   "sport.html":{titel:"Sport",emoji:"⚽",farbe:"#2f6fd6",text:"Die 7b gewinnt das Fußball-Turnier!",menue:[["Start","index.html"],["Sport","sport.html"],["Musik","Musik.html"],["Witze","witze.html"]]},
   "musik.html":{titel:"Musik",emoji:"🎧",farbe:"#2f6fd6",text:"Die Schulband sucht einen Schlagzeuger.",menue:NEWS_M},
   "witze.html":{titel:"Witze",emoji:"😂",farbe:"#2f6fd6",text:"Was macht ein Pirat am Computer? Er drückt die Enter-Taste.",menue:NEWS_M}};
+const LABY={
+  "index.html":{titel:"Eingang",emoji:"🏰",farbe:"#7a5af5",text:"Willkommen im Link-Labyrinth. Irgendwo liegt ein Schatz.",links:[["Linker Gang","gang1.html"],["Rechter Gang","gang2.html"],["Treppe runter","keller.html"]]},
+  "gang1.html":{titel:"Linker Gang",emoji:"🕯️",farbe:"#a0522d",text:"Hier ist es dunkel. Ein Gang führt nach oben.",links:[["Zum Eingang","index.html"],["Wendeltreppe","turm.html"],["Weiter geradeaus","sackgasse.html"]]},
+  "sackgasse.html":{titel:"Sackgasse",emoji:"🧱",farbe:"#6b6880",text:"Hier geht es nicht weiter.",links:[["Zurück in den Gang","gang1.html"]]},
+  "turm.html":{titel:"Turm",emoji:"🗼",farbe:"#2f6fd6",text:"Was für eine Aussicht! An der Wand hängt ein Schild.",links:[["Treppe runter","gang1.html"],["Geheimgang","Geheimgang.html"]]},
+  "gang2.html":{titel:"Rechter Gang",emoji:"🦇",farbe:"#1f2340",text:"Fledermäuse! Schnell weiter.",links:[["Zum Eingang","index.html"],["Große Halle","halle.html"]]},
+  "halle.html":{titel:"Große Halle",emoji:"🛡️",farbe:"#c23b2e",text:"Ritter-Rüstungen stehen an den Wänden.",links:[["Durch die Goldtür","schatz.html"],["Runter in den Keller","keller.html"],["Zurück","gang2.html"]]},
+  "keller.html":{titel:"Keller",emoji:"🕸️",farbe:"#5b5f7a",text:"Spinnweben überall. Eine Falltür quietscht.",links:[["Falltür","verlies.html"],["Treppe hoch","index.html"]]},
+  "verlies.html":{titel:"Verlies",emoji:"⛓️",farbe:"#3d3f5c",text:"Brr. Hier will niemand bleiben.",links:[["Zurück in den Keller","keller.html"],["Leiter zur Halle","halle.html"]]},
+  "schatz.html":{titel:"Schatzkammer",emoji:"💎",farbe:"#e0a500",text:"Du hast den Schatz gefunden!",links:[["Zum Eingang","index.html"]]}};
+const extern=(F,mitTab)=>Object.values(F).some(h=>[...lbDoc(h).querySelectorAll("a")].some(a=>/^https?:\/\/\S+\.\S+/i.test((a.getAttribute("href")||"").trim())&&(!mitTab||(a.getAttribute("target")||"").trim()==="_blank")));
+const sprung=h=>{const D=lbDoc(h||"");return[...D.querySelectorAll('a[href^="#"]')].some(a=>{const id=(a.getAttribute("href")||"").slice(1).trim();return id&&D.getElementById(id)})};
+const mitId=h=>!!lbDoc(h||"").querySelector("[id]");
+const eigeneSeiten=F=>Object.keys(F).filter(n=>/\.html$/.test(n));
+const seiteGefuellt=h=>{const D=lbDoc(h||""),t=D.querySelector("h1");return!!t&&t.textContent.trim().length>1&&(!!D.querySelector("ul,ol,img")||[...D.querySelectorAll("p")].some(p=>!p.querySelector("a")&&p.textContent.trim().length>2))};
 
 station({
   id:"seiten",nr:17,ico:"🔗",titel:"Seiten verbinden",kapitel:"web",
@@ -129,5 +144,43 @@ station({
       ["Wie kommt man von Seite zu Seite?",["mit F5","über ein Menü aus Links","mit Strg + U"],1],
       ["Welcher Dateiname ist gut?",["Meine Fotos.html","meine-fotos.html","fotos"],1],
       ["Was sieht man im Browser von <code>&lt;a href=\"team.html\"&gt;Unser Team&lt;/a&gt;</code>?",["Unser Team","team.html","href"],0]]}),
+
+    /* ===== Profi-Zone: für alle, die schneller sind ===== */
+    labor({titel:"Profi: Neuer Tab",punkte:15,files:START,offen:"index.html",ansicht:"index.html",
+      auftrag:"Fremde Websites öffnet man in einem neuen Tab. Dann bleibt deine Seite offen.",
+      schritte:[["Such deinen Link ins Internet (oder schreib einen neuen)",F=>extern(F,false)],["Gib ihm im Start-Tag zusätzlich `target=\"_blank\"`",F=>extern(F,true)]],
+      tipp:'So sieht es aus: <code>&lt;a href="https://www.wikipedia.de" target="_blank"&gt;Wikipedia&lt;/a&gt;</code>',
+      merke:"<code>target=\"_blank\"</code> öffnet den Link in einem neuen Tab. Gut für fremde Seiten, schlecht für dein eigenes Menü.",
+      pruef:F=>extern(F,true),gut:"Profi! Jetzt bleibt deine Seite offen, wenn jemand rausklickt.",
+      loesung:F=>{if(extern(F,false))F["index.html"]=F["index.html"].replace(/<a href="(https?:[^"]+)"/,'<a href="$1" target="_blank"');if(!extern(F,true))F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="https://www.wikipedia.de" target="_blank">Wikipedia</a></p>\n  </body>')}}),
+    webSurfer({titel:"Profi: Link-Labyrinth",punkte:15,seiten:LABY,auftrag:"Finde den kürzesten Weg. Zu viele Klicks kosten Punkte!",
+      missionen:[{ziel:"schatz.html",max:3},{ziel:"turm.html",max:2},{ziel:"verlies.html",max:2},{kaputt:true}],
+      merke:"Große Websites sind wie ein Labyrinth. Ein gutes Menü sorgt dafür, dass man nie lange suchen muss."}),
+    labor({titel:"Profi: Sprung nach oben",punkte:20,files:START,offen:"hobbys.html",ansicht:"hobbys.html",
+      auftrag:"Lange Seiten brauchen einen Knopf „Nach oben“. Dafür gibt es Sprungmarken.",
+      schritte:[["Gib der Überschrift in `hobbys.html` einen Namen: `<h1 id=\"oben\">`",F=>mitId(F["hobbys.html"]),"hobbys.html"],["Schreib ganz unten einen Link mit `href=\"#oben\"`",F=>sprung(F["hobbys.html"])]],
+      tipp:'Erst <code>&lt;h1 id="oben"&gt;Meine Hobbys&lt;/h1&gt;</code>, dann unten <code>&lt;a href="#oben"&gt;Nach oben&lt;/a&gt;</code>. Das # bedeutet: auf dieser Seite.',
+      merke:"<code>id=\"name\"</code> setzt eine Marke. <code>href=\"#name\"</code> springt dorthin, ohne eine neue Datei zu laden.",
+      pruef:F=>sprung(F["hobbys.html"]),
+      teil:F=>mitId(F["hobbys.html"])?"Die Marke ist da. Jetzt fehlt der Link mit <code>#</code> und genau diesem Namen.":"",
+      gut:"Sprungmarke gesetzt! So funktionieren die Inhaltsverzeichnisse bei Wikipedia.",
+      loesung:F=>{let h=F["hobbys.html"];if(!mitId(h))h=h.replace(/<h1>/,'<h1 id="oben">');if(!sprung(h))h=h.replace("</body>",'  <p><a href="#oben">Nach oben</a></p>\n  </body>');F["hobbys.html"]=h}}),
+    codeInvasion({titel:"Profi: Mutterschiff",punkte:15,auftrag:"Die schwerste Welle: ganze Links. Tipp genau!",
+      wellen:[{s:"PROFI-WELLE!",sub:"Lange Wörter!",woerter:['href="index.html"','href="#oben"','target="_blank"',"https://","</a>",'id="oben"'],n:7},
+        {s:"LETZTE WELLE!",sub:"Ganze Links!",woerter:['<a href="fotos.html">','<a href="#oben">','<h1 id="oben">','<a href="team.html">'],n:5}],
+      boss:'<a href="https://www.wikipedia.de" target="_blank">Wiki</a>',
+      merke:"Profis tippen Code blind. Je öfter du die Sonderzeichen tippst, desto schneller wirst du."}),
+    labor({titel:"Profi-Projekt: Deine Website",punkte:30,files:START,offen:"index.html",ansicht:"index.html",neueDatei:true,
+      auftrag:"Jetzt baust du eine richtige Website mit mindestens vier Seiten. Das Thema bestimmst du.",
+      schritte:[["Leg so viele neue Seiten an, dass es mindestens 4 sind (＋ oben)",F=>eigeneSeiten(F).length>=4],["Jede Seite hat eine eigene Überschrift und Text, eine Liste oder ein Bild",F=>eigeneSeiten(F).length>=4&&eigeneSeiten(F).every(n=>seiteGefuellt(F[n]))],["Auf jeder Seite ein Menü zu allen anderen Seiten",F=>eigeneSeiten(F).length>=4&&alleVerlinkt(F)],["Irgendwo ein Link ins Internet, der in einem neuen Tab aufgeht",F=>extern(F,true)],["Klick dich im Browser durch mindestens 4 Seiten",(F,s)=>new Set(s.geklickt).size>=4]],
+      tipp:"Ideen: Lieblingsspiel, Verein, Haustier, Lieblingsserie. Fertige Seiten haben ein Menü – kopier es mit Strg + C und Strg + V.",
+      merke:"Eine gute Website: klare Seiten, jede mit Überschrift, und ein Menü, das überall gleich ist.",
+      pruef:(F,s)=>eigeneSeiten(F).length>=4&&eigeneSeiten(F).every(n=>seiteGefuellt(F[n]))&&alleVerlinkt(F)&&extern(F,true),
+      teil:F=>{const n=eigeneSeiten(F);if(n.length<4)return`Du hast ${n.length} von 4 Seiten.`;const l=n.filter(x=>!seiteGefuellt(F[x]));if(l.length)return`Noch zu leer: <code>${l.join("</code>, <code>")}</code>`;const m=n.filter(d=>!n.every(z=>lbLink(F,d,z)));return m.length?`Das Menü ist noch nicht komplett in: <code>${m.join("</code>, <code>")}</code>`:extern(F,true)?"":"Es fehlt noch der Link ins Internet mit target=\"_blank\"."},
+      gut:"Das ist eine echte Website. In Stunde 18 machst du sie fit fürs Handy.",
+      loesung:F=>{["fotos.html","freunde.html"].forEach((n,i)=>{if(eigeneSeiten(F).length<4&&!F[n])F[n]=seite(n,`    <h1>${["Meine Fotos","Meine Freunde"][i]}</h1>\n    <p>Hier kommt bald mehr.</p>\n`)});
+        eigeneSeiten(F).forEach(d=>{if(!seiteGefuellt(F[d]))F[d]=F[d].replace("</body>","  <h1>"+d+"</h1>\n    <p>Text</p>\n  </body>")});
+        const n=eigeneSeiten(F),m="<p>"+n.map(z=>`<a href="${z}">${z.replace(".html","")}</a>`).join(" | ")+"</p>";n.forEach(d=>{if(!n.every(z=>lbLink(F,d,z)))F[d]=F[d].replace("<body>","<body>\n    "+m)});
+        if(!extern(F,true))F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="https://www.wikipedia.de" target="_blank">Wikipedia</a></p>\n  </body>')}}),
   ]});
 }

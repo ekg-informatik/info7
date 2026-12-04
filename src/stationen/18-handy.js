@@ -27,6 +27,10 @@ const vp=h=>[...lbDoc(h).querySelectorAll('meta[name="viewport"]')].some(m=>/wid
 const bild=h=>[...lbDoc(h).querySelectorAll("img")].find(i=>(i.getAttribute("src")||"").trim()==="bild.png");
 const bilderMitAlt=(h,alt)=>[...lbDoc(h||"").querySelectorAll("img")].filter(i=>LB_ASSETS[(i.getAttribute("src")||"").trim()]&&(!alt||(i.getAttribute("alt")||"").trim().length>1)).length;
 const css=h=>[...lbDoc(h).querySelectorAll("style")].map(x=>x.textContent).join("\n");
+const bildLink=h=>[...lbDoc(h||"").querySelectorAll("a[href] img")].some(i=>LB_ASSETS[(i.getAttribute("src")||"").trim()]&&(i.getAttribute("alt")||"").trim().length>1);
+const mitUnterschrift=h=>[...lbDoc(h||"").querySelectorAll("figure")].some(f=>f.querySelector("img")&&(f.querySelector("figcaption")?.textContent||"").trim().length>1);
+const SB="steckbrief.html";
+const sbOk=F=>{const h=F[SB];if(!h)return{};const D=lbDoc(h);return{h1:!!(D.querySelector("h1")?.textContent||"").trim(),bild:bilderMitAlt(h,true)>=1,liste:D.querySelectorAll("li").length>=4,vp:vp(h),css:/max-width\s*:\s*100%/.test(css(h)),link:lbLink(F,"index.html",SB)}};
 station({
   id:"handy",nr:18,ico:"📱",titel:"Bilder und Handy",kapitel:"web",
   kurz:"Bilder einbauen und die Seite so bauen, dass sie auf jedes Handy passt",
@@ -128,5 +132,40 @@ station({
       ["<code>max-width: 100%</code> heißt …",["höchstens so breit wie der Platz","immer 100 Pixel","doppelt so groß"],0],
       ["Wem hilft der alt-Text?",["blinden Menschen","dem Drucker","der Tastatur"],0],
       ["Auf welchem Gerät läuft keine Webseite?",["Handy","Toaster","Fernseher"],1]]}),
+
+    /* ===== Profi-Zone: für alle, die schneller sind ===== */
+    labor({titel:"Profi: Ein Bild als Link",punkte:15,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",assets:true,
+      auftrag:"Auf vielen Websites kann man auf Bilder klicken. Das baust du jetzt.",
+      schritte:[["Pack in `index.html` ein Bild mit alt-Text in einen Link zu `hobbys.html`",F=>bildLink(F["index.html"])],["Klick im Browser auf das Bild",(F,s)=>s.geklickt.includes("hobbys.html")]],
+      tipp:'Außen der Link, innen das Bild: <code>&lt;a href="hobbys.html"&gt;&lt;img src="ball.png" alt="Zu meinen Hobbys" width="150"&gt;&lt;/a&gt;</code>',
+      merke:"Alles, was zwischen <code>&lt;a&gt;</code> und <code>&lt;/a&gt;</code> steht, kann man anklicken – auch ein Bild.",
+      pruef:F=>bildLink(F["index.html"]),klick:"hobbys.html",ok:"Das Bild ist ein Link. Klick es im Browser an!",gut:"Klickbares Bild – wie bei echten Online-Shops.",
+      loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <a href="hobbys.html"><img src="ball.png" alt="Zu meinen Hobbys" width="150"></a>\n  </body>')}}),
+    labor({titel:"Profi: Bild mit Unterschrift",punkte:15,files:START,erbe:"seiten",offen:"hobbys.html",ansicht:"hobbys.html",assets:true,
+      auftrag:"In Zeitungen steht unter Bildern ein kurzer Text. In HTML geht das mit figure.",
+      schritte:[["Schreib in `hobbys.html` ein `<figure>` mit einem Bild darin",F=>[...lbDoc(F["hobbys.html"]).querySelectorAll("figure img")].length>0,"hobbys.html"],["Unter das Bild, noch im figure: `<figcaption>` mit einem Satz",F=>mitUnterschrift(F["hobbys.html"])]],
+      tipp:'<code>&lt;figure&gt;<br>&nbsp;&nbsp;&lt;img src="gitarre.png" alt="Meine Gitarre" width="200"&gt;<br>&nbsp;&nbsp;&lt;figcaption&gt;Meine erste Gitarre&lt;/figcaption&gt;<br>&lt;/figure&gt;</code>',
+      merke:"<code>&lt;figure&gt;</code> hält Bild und Unterschrift zusammen. Die Unterschrift steht in <code>&lt;figcaption&gt;</code>.",
+      pruef:F=>mitUnterschrift(F["hobbys.html"]),gut:"Wie in einer echten Zeitung!",
+      loesung:F=>{F["hobbys.html"]=F["hobbys.html"].replace("</body>",'  <figure>\n      <img src="gitarre.png" alt="Meine Gitarre" width="200">\n      <figcaption>Meine erste Gitarre</figcaption>\n    </figure>\n  </body>')}}),
+    codePuzzle({titel:"Profi-Baukasten",punkte:15,auftrag:"Drei Profi-Bauteile. Pass auf die Fallen auf!",
+      runden:[{ziel:[["🖼️","Bild","katze.png"],["📝","Unterschrift","Meine Katze"]],teile:["<figure>","<img",'src="katze.png"','alt="Meine Katze"',">","<figcaption>","Meine Katze","</figcaption>","</figure>"],extra:["</img>","<caption>"],warum:"Die Unterschrift heißt figcaption – und img hat kein End-Tag.",vorschau:'<img class="cp2-bild" src="'+LB_ASSETS["katze.png"]+'" alt=""><div class="cp2-hin">📝 Meine Katze</div>'},
+        {ziel:[["🎨","CSS-Regel","für alle Bilder"],["📏","Breite","höchstens 100%"]],teile:["<style>","img","{","max-width:","100%;","}","</style>"],extra:["width:","100px;"],warum:"width macht das Bild immer gleich breit. Für das Handy brauchst du max-width.",vorschau:'<div class="cp2-hin">📱 Kein Bild ist mehr breiter als das Handy.</div>'},
+        {ziel:[["📱","Zeile für","das Handy"],["↔️","Breite","device-width"]],teile:["<meta",'name="viewport"','content="width=device-width"',">"],extra:['content="width=300"','name="handy"'],warum:"Das Handy soll seine echte Breite nehmen: device-width. Und der Name ist viewport.",vorschau:'<div class="cp2-hin">📱 Die Seite nimmt die Breite des Handys.</div>'}]}),
+    webWisch({titel:"Profi: Guter alt-Text?",punkte:10,auftrag:"Ein blinder Mensch hört nur den alt-Text. Hilft er ihm – oder nicht?",links:["👎","hilft nicht"],rechts:["👍","hilft"],klein:"alt-Text",
+      karten:[['alt="Ein roter Fußball auf dem Rasen"',true,"Man weiß genau, was zu sehen ist."],['alt="Bild"',false,"Dass es ein Bild ist, weiß man schon."],['alt="IMG_2034.png"',false,"Ein Dateiname sagt nichts über das Bild."],
+        ['alt="Zwei Kinder skaten im Park"',true,"Kurz und genau."],['alt="Klick hier"',false,"Sagt nicht, was zu sehen ist."],['alt="Logo der Schülerzeitung"',true,"Man weiß, wofür das Bild steht."],
+        ['alt="bild bild bild"',false,"Das hilft niemandem."],['alt="Meine Katze schläft auf dem Sofa"',true,"Sehr gut beschrieben."]],
+      merke:"Ein guter alt-Text beschreibt in wenigen Wörtern, was <b>auf dem Bild zu sehen ist</b>."}),
+    labor({titel:"Profi-Projekt: Dein Steckbrief",punkte:30,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",neueDatei:true,geraet:true,assets:true,handyPruef:true,
+      auftrag:"Bau eine ganz neue Seite: einen Steckbrief über dich, ein Tier oder einen Star. Sie muss auf das Handy passen.",
+      schritte:[["Leg die Datei `steckbrief.html` an (＋ oben)",F=>!!F[SB]],["Eine Überschrift und ein Bild mit alt-Text",F=>{const o=sbOk(F);return o.h1&&o.bild},SB],["Eine Liste mit mindestens 4 Punkten (`<ul>` mit `<li>`)",F=>sbOk(F).liste,SB],["Die Zauber-Zeile und `max-width: 100%` in den head",F=>{const o=sbOk(F);return o.vp&&o.css},SB],["Ein Link von `index.html` zum Steckbrief",F=>sbOk(F).link,"index.html"],["Prüf den Steckbrief auf dem 📱 Handy",(F,s)=>s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2&&!!F[SB]]],
+      tipp:"Schau in deine anderen Dateien: Dort stehen schon die Zauber-Zeile, ein Bild und der style-Bereich. Kopieren ist erlaubt!",
+      merke:"Eine fertige Seite hat: Zauber-Zeile, Überschrift, Bilder mit alt-Text, Listen – und einen Link, damit man sie findet.",
+      pruef:(F,x)=>{const o=sbOk(F);return o.h1&&o.bild&&o.liste&&o.vp&&o.css&&o.link&&x.geraet==="handy"&&!!x.mass&&x.mass.breit<=x.mass.sicht+2},
+      teil:(F,x)=>{if(!F[SB])return"";const o=sbOk(F);if(!o.h1||!o.bild)return"Im Steckbrief fehlt noch die Überschrift oder ein Bild mit alt-Text.";if(!o.liste)return"Die Liste braucht mindestens 4 Punkte.";if(!o.vp||!o.css)return"Im head fehlt noch die Zauber-Zeile oder <code>max-width: 100%</code>.";if(!o.link)return"Von index.html gibt es noch keinen Link zum Steckbrief.";if(x.geraet!=="handy")return"Schalte auf 📱 Handy und öffne den Steckbrief.";return x.mass&&x.mass.breit>x.mass.sicht+2?"Auf dem Handy ist noch etwas zu breit.":""},
+      gut:"Ein kompletter Steckbrief, der auf jedes Handy passt. Stark!",
+      loesung:F=>{F[SB]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Steckbrief</title>\n    ${VP}\n    <style>\n      img { max-width: 100%; }\n    </style>\n  </head>\n  <body>\n    <h1>Steckbrief</h1>\n    <img src="katze.png" alt="Meine Katze">\n    <ul>\n      <li>Name: Mimi</li>\n      <li>Alter: 3</li>\n      <li>Mag: Sofa</li>\n      <li>Mag nicht: Wasser</li>\n    </ul>\n  </body>\n</html>`;
+        if(!sbOk(F).link)F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="steckbrief.html">Steckbrief</a></p>\n  </body>')}}),
   ]});
 }

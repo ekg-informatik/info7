@@ -18,6 +18,7 @@ const LB_ASSETS={
   "katze.png":sv("#fff3c4",`<path d="M150 120l20-80 50 50h40l50-50 20 80q30 40 10 100-30 70-100 70t-100-70q-20-60 10-100z" fill="#f0a04b"/><circle cx="205" cy="170" r="14" fill="#1b1f3b"/><circle cx="275" cy="170" r="14" fill="#1b1f3b"/><path d="M228 205l12 10 12-10z" fill="#ff6b8a"/><path d="M240 215q-10 18-28 12M240 215q10 18 28 12M170 205h-50M170 215l-45 15M310 205h50M310 215l45 15" stroke="#1b1f3b" stroke-width="4" fill="none"/>`),
   "auto.png":sv("#d6ecff",`<rect y="250" width="480" height="70" fill="#9aa3b5"/><path d="M60 230v-50q0-20 20-25l60-15 50-50h120l60 55 50 10q20 5 20 25v50z" fill="#ff6b5b"/><path d="M200 100h70l45 45h-145z" fill="#bfe6ff"/><circle cx="140" cy="235" r="35" fill="#1f2340"/><circle cx="340" cy="235" r="35" fill="#1f2340"/><circle cx="140" cy="235" r="14" fill="#ddd"/><circle cx="340" cy="235" r="14" fill="#ddd"/>`),
   "erde.png":sv("#14162a",`<circle cx="70" cy="60" r="3" fill="#fff"/><circle cx="400" cy="80" r="2" fill="#fff"/><circle cx="420" cy="260" r="3" fill="#fff"/><circle cx="240" cy="160" r="110" fill="#2f9bff"/><path d="M170 90q40-20 60 10t-20 50 10 60-60 20q-30-30-10-80t20-60zM280 120q40 0 50 40t-30 60-40-20 20-80z" fill="#46c37b"/>`)})}
+const lbRahmen=h=>`<div class="lp-szene lb-szene"><div class="os-buehne"><div class="os-kamera"></div><div class="os-schirm lb-schirm">${h}</div></div>${LP_TISCH}</div>`;
 const lbKopf=o=>`<div class="lp-auftrag lb-auftrag"><span class="lp-tier">${tierInfo(agentTier()).emoji}</span><div class="lb-at"><b>${lbEsc(o.titel)}</b><p>${lbCode(o.auftrag||"")}</p></div><span class="lp-reakt"></span></div>`;
 /* Dateinamen und Tags im Auftrag als Code zeigen */
 const lbCode=t=>lbEsc(t).split(/`([^`]+)`/).map((x,k)=>k%2?`<code>${x}</code>`:x.replace(/\b([a-z0-9-]+\.(html|png))\b/g,"<code>$1</code>").replace(/\b(body|head|href|src|alt|style|title|img)\b/g,"<code>$1</code>")).join("");
@@ -78,21 +79,21 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
   const fertig=()=>ctx.geloest;
-  el.innerHTML=lbKopf(o)+`<div class="lb${o.geraet?" mit-geraet":""}${o.pflicht?" mit-pf":""}">
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lb${o.geraet?" mit-geraet":""}${o.pflicht?" mit-pf":""}">
     <div class="lb-fenster lb-editor"><div class="lb-tabs" id="lbtabs"></div>
       <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
       <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?(Array.isArray(o.assets)?`<button class="lb-bilder" id="lbbild">🖼️ ${o.assets.length} Bilder im Ordner</button>`:`<span>🖼️ bild.png</span>`):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
     <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button><div class="lb-adr" id="lbadr"></div>
       ${o.geraet?`<div class="lb-geraet"><button data-g="pc">💻 PC</button><button data-g="handy">📱 Handy</button></div>`:""}</div>
       <div class="lb-bbody" id="lbbb"><div class="lb-handy" id="lbhandy"><iframe id="lbifr" sandbox="allow-scripts" title="Vorschau"></iframe></div><div class="lb-warn" id="lbwarn"></div></div></div>
-  </div>${o.pflicht?`<div class="lb-pflicht" id="lbpf"></div>`:""}<div class="lb-hinweis" id="lbh"></div>`;
+  </div>${o.pflicht?`<div class="lb-pflicht" id="lbpf"></div>`:""}<div class="lb-hinweis" id="lbh"></div>`);
   if(o.schritte)el.querySelector(".lb-auftrag").insertAdjacentHTML("afterend",`<ol class="lb-schritte" id="lbs"></ol>`);
   const geklickt=[];d.sOk=d.sOk||[];
   /* Schritt-Begleiter: jeder Schritt hakt sich von selbst ab. schritte:[[text, (F,{ansicht,geklickt,geraet})=>bool, datei?]] */
   const schritteZeigen=()=>{const e=el.querySelector("#lbs");if(!e)return;const st={ansicht,geklickt,geraet,mass,offen};
     o.schritte.forEach(([t,f],k)=>{if(!d.sOk.includes(k)&&(fertig()||f(F,st)))d.sOk.push(k)});
     const jetzt=fertig()?-1:o.schritte.findIndex((_,k)=>!d.sOk.includes(k));
-    e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok":k===jetzt?"jetzt":""}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
+    e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok":k===jetzt?"jetzt":""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
     const datei=jetzt>=0?o.schritte[jetzt][2]:null;el.querySelectorAll(".lb-tab").forEach(x=>x.classList.toggle("ruf",!!datei&&x.dataset.d===datei&&x.dataset.d!==offen))};
   const ta=el.querySelector("#lbta");
   const hinweis=(t,k="")=>{const h=el.querySelector("#lbh");h.className="lb-hinweis "+k;h.innerHTML=t||""};
@@ -179,9 +180,9 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
 function bugJagd(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
   const d=ctx.daten;d.weg=d.weg||[];
   const N=o.zeilen.flat().filter(t=>t[1]).length;let combo=0;
-  el.innerHTML=lbKopf(o)+`<div class="lbj"><div class="bj-code" id="bjc"></div><div class="bj-seite">
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj"><div class="bj-code" id="bjc"></div><div class="bj-seite">
     ${o.ordner?`<div class="bj-ordner"><div class="k">Im Ordner liegen:</div>${o.ordner.map(n=>`<div>${n}</div>`).join("")}</div>`:""}
-    <div class="bj-kaefer" id="bjk">${Array.from({length:N},(_,k)=>`<span class="${k<d.weg.length?"weg":""}">🐞</span>`).join("")}</div><div class="bj-combo" id="bjcombo"></div></div></div><div class="lb-hinweis" id="lbh"></div>`;
+    <div class="bj-kaefer" id="bjk">${Array.from({length:N},(_,k)=>`<span class="${k<d.weg.length?"weg":""}">🐞</span>`).join("")}</div><div class="bj-combo" id="bjcombo"></div></div></div><div class="lb-hinweis" id="lbh"></div>`);
   let id=0;
   el.querySelector("#bjc").innerHTML=o.zeilen.map(z=>z.map(t=>{if(!t[0].trim())return t[0];const k=id++;const weg=d.weg.includes(k);
     return`<span class="bj-tok${weg?" gefixt":""}" data-k="${k}" data-f="${t[1]?1:0}">${lbFarbe(weg?t[1]:t[0]).slice(0,-1)}</span>`}).join("")).join("\n");
@@ -204,7 +205,7 @@ function bugJagd(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"
    Punkte: anteilig nach Fragen ohne Fehler (mindestens die Hälfte). */
 function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Quiz",auftrag:o.auftrag,labor:true,zeige(el,ctx){
   const d=ctx.daten,F=o.fragen;d.i=d.i||0;d.ohne=d.ohne||0;d.bonus=d.bonus||0;
-  el.innerHTML=lbKopf(o)+`<div class="bz"><div class="bz-leiste" id="bzl">${F.map((_,k)=>`<i class="${k<d.i?"ok":""}"></i>`).join("")}</div><div class="bz-nr" id="bzn"></div><div class="bz-q" id="bzq"></div><div class="bz-ant" id="bza"></div><div class="bz-uhr"><i id="bzu"></i></div><div class="bj-combo" id="bzc"></div></div>`;
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="bz"><div class="bz-leiste" id="bzl">${F.map((_,k)=>`<i class="${k<d.i?"ok":""}"></i>`).join("")}</div><div class="bz-nr" id="bzn"></div><div class="bz-q" id="bzq"></div><div class="bz-ant" id="bza"></div><div class="bz-uhr"><i id="bzu"></i></div><div class="bj-combo" id="bzc"></div></div>`);
   let t0=0,an=null,f=0;
   const ende=()=>{el.querySelector("#bzq").innerHTML=`${d.ohne} von ${F.length} ohne Fehler!`;el.querySelector("#bza").innerHTML="";el.querySelector("#bzn").textContent=d.bonus?`⚡ ${d.bonus}× Blitz-Bonus`:"";el.querySelector(".bz-uhr").style.visibility="hidden"};
   const zeig=()=>{if(d.i>=F.length)return ende();const [q,a,r]=F[d.i];f=0;t0=Date.now();
