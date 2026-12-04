@@ -629,3 +629,67 @@ body.lb-weit .os-schirm .kb-feld.dc:has(.ww-stapel){padding-bottom:64px!importan
 .mm7-k.weg::after{z-index:3}
 .mm7 .mm6-k.weg .mm6-v{animation:none}
 @media (max-height:720px){.mm7-k{height:100px!important}.mm7 .mm6-gitter{gap:10px}}
+/* ===== Finde die Seite v2 (04.12. abends): Missionskarte, Spur, lebendige Seiten mit Türen ===== */
+.kb-feld.ws{grid-template-columns:210px 1fr}
+.ws2-mis{height:100%;box-sizing:border-box;background:#fff;border-radius:20px;border:3px solid var(--i7-tinte);box-shadow:0 8px 0 -2px var(--i7-sonne),0 18px 30px -16px rgba(40,30,90,.5);display:flex;flex-direction:column;overflow:hidden;text-align:center;transition:background .3s}
+.ws2-kopf{display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--i7-tinte);color:#fff;font:700 .85rem var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.ws2-kopf .i7-ico{background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
+.ws2-pkt{margin-left:auto;display:flex;gap:4px}.ws2-pkt i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.ws2-pkt i.da{background:var(--i7-minze)}.ws2-pkt i.jetzt{background:var(--i7-sonne);box-shadow:0 0 0 2px rgba(255,210,63,.35)}
+.ws2-ziel{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 10px 4px;background:radial-gradient(circle at 50% 30%,var(--i7-sonne-hell),#fff 70%)}
+.ws2-ziel small{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--i7-grau);margin-top:6px}
+.ws2-ziel b{font:400 1.45rem/1.1 "Lilita One",sans-serif;color:var(--i7-koralle)}
+.ws2-ziel code{font:600 .8rem "Hyperlegible Mono",monospace;background:var(--i7-papier2);color:var(--i7-tinte);padding:2px 8px;border-radius:8px}
+.i7-med.ws2-med{font-size:1.5rem;animation:ws-schweb 2.4s ease-in-out infinite}
+.ws2-kap .i7-ico.riesig{width:3.6rem;height:3.6rem;animation:ws-schweb 2.4s ease-in-out infinite}
+.ws2-ziel>.i7-ico.riesig{width:3.6rem;height:3.6rem;animation:ws2-pop .5s cubic-bezier(.2,1.6,.4,1)}
+.ws2-klicks{padding:6px 8px 10px;border-top:2px dashed var(--i7-linie)}
+.ws2-klicks small{display:block;font:700 .78rem var(--sans);color:var(--i7-grau2);margin-bottom:3px}
+.ws2-mis .ws-spuren{justify-content:center;gap:6px}.ws2-mis .ws-spuren .i7-ico{width:1.5rem;height:1.5rem}
+.ws2-mis em{font:600 .8rem/1.3 var(--sans);font-style:normal;color:var(--i7-grau2);padding:0 10px 12px}
+.ws2-mis.kaputt{box-shadow:0 8px 0 -2px var(--i7-koralle),0 18px 30px -16px rgba(40,30,90,.5)}
+.ws2-mis.kaputt .ws2-ziel{background:radial-gradient(circle at 50% 30%,#ffe3dc,#fff 70%)}.ws2-mis.kaputt .ws2-ziel b{color:var(--i7-tinte)}
+.ws2-mis.ok{box-shadow:0 8px 0 -2px var(--i7-minze),0 18px 30px -16px rgba(40,30,90,.5)}
+.ws2-mis.ok .ws2-ziel{background:radial-gradient(circle at 50% 30%,var(--i7-minze-hell),#fff 75%)}.ws2-mis.ok .ws2-ziel b{color:#0f8c6d}
+@keyframes ws2-pop{0%{transform:scale(.2) rotate(-20deg)}100%{transform:none}}
+/* Spur unter der Adresszeile */
+.ws2-spur{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow:hidden;padding:5px 12px;background:#fff;border-bottom:1px solid var(--i7-linie);font:600 .85rem var(--sans);color:var(--i7-grau2);white-space:nowrap}
+.ws2-spur>small{font:700 .68rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--i7-grau);margin-right:2px}
+.ws2-k{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:var(--i7-papier2)}
+.ws2-k.hier{background:var(--i7-blau-hell);color:var(--i7-tinte);font-weight:700;animation:ws2-pop .35s ease-out}
+.ws2-k.tot{background:var(--i7-rot-hell);color:var(--i7-rot-dunkel)}
+.ws2-pf{font-style:normal;color:var(--i7-grau)}
+.ws2-spur em{margin-left:auto;font-style:normal;font-weight:700;color:var(--i7-rot-dunkel);overflow:hidden;text-overflow:ellipsis}
+.ws2-spur.falsch .ws2-k.hier{background:var(--i7-rot-hell);color:var(--i7-rot-dunkel)}
+/* Seite */
+.ws-seite{min-height:100%;display:flex;flex-direction:column}
+.ws2-hero{position:relative;display:flex;align-items:center;gap:16px;padding:16px 20px;margin:12px 14px 4px;border-radius:16px;overflow:hidden;isolation:isolate}
+.ws2-hero::before{content:"";position:absolute;inset:0;background:var(--f);opacity:.13;z-index:-1}
+.ws2-hero::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--f);opacity:.12;z-index:-1}
+.i7-med.ws2-hm{font-size:1.35rem;flex:none}
+.ws2-hero h3{margin:0;font:400 1.75rem/1.1 "Lilita One",sans-serif;color:var(--f)}
+.ws2-hero p{margin:3px 0 0;font:500 1rem/1.35 var(--sans);color:#4b4f6b}
+.ws2-tueren{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:8px 14px 14px}
+.ws2-tuer{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#fff;border:2px solid var(--i7-linie);box-shadow:0 4px 0 var(--i7-linie);cursor:pointer;color:var(--i7-blau);font:700 1.05rem var(--sans);text-decoration:underline;text-underline-offset:3px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.ws2-tuer .i7-ico{width:1.7rem;height:1.7rem;transition:transform .2s}
+.ws2-tuer span{flex:1}.ws2-tuer i{font-style:normal;font-size:1.4rem;color:var(--i7-grau);text-decoration:none}
+.ws2-tuer:hover{transform:translateY(-2px);border-color:var(--i7-blau);box-shadow:0 6px 0 var(--i7-blau-hell);background:var(--i7-sonne-hell)}
+.ws2-tuer:hover .i7-ico{transform:perspective(80px) rotateY(-28deg)}
+.ws-menue a.akt{background:rgba(255,255,255,.25);text-decoration:none}
+.ws2-robo svg{width:72px;height:72px;animation:ws-schweb 2s ease-in-out infinite}
+.ws-browser.treffer{animation:ws2-treffer .7s ease-out}
+@keyframes ws2-treffer{0%{box-shadow:0 0 0 0 rgba(25,180,143,.7)}100%{box-shadow:0 0 0 24px rgba(25,180,143,0)}}
+@media (max-height:720px){.ws2-hero{padding:10px 16px;margin-top:8px}.ws2-hero h3{font-size:1.5rem}.ws2-tueren{gap:8px;margin-top:6px}.ws2-tuer{padding:7px 10px}.ws2-ziel b{font-size:1.3rem}}
+.ws2-tueren{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 14px 14px}
+.ws2-tuer{flex-direction:column;justify-content:center;gap:6px;min-height:104px;padding:12px 10px 10px;text-align:center;border-radius:18px 18px 12px 12px;background:linear-gradient(180deg,#fff,var(--i7-papier2))}
+.ws2-tuer .i7-ico{width:2.6rem;height:2.6rem}
+.ws2-tuer span{flex:none;line-height:1.2}.ws2-tuer i{display:none}
+.ws2-tuer:hover .i7-ico{transform:perspective(90px) rotateY(-35deg);filter:drop-shadow(4px 0 6px rgba(255,210,63,.9))}
+.ws2-mis .ws-spuren .i7-ico{width:2rem;height:2rem}
+@media (max-height:720px){.ws2-tuer{min-height:88px;padding:8px}.ws2-tuer .i7-ico{width:2.2rem;height:2.2rem}}
+.ws2-deko{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 14px 14px;overflow:hidden;opacity:.9}
+.ws2-deko div{border-radius:14px;border:2px solid var(--i7-linie);padding:10px;display:flex;flex-direction:column;gap:7px;max-height:200px;overflow:hidden}
+.ws2-deko i{display:block;flex:1 1 60px;min-height:30px;max-height:90px;border-radius:9px;background:var(--f);opacity:.16}
+.ws2-deko b{display:block;height:8px;border-radius:4px;background:var(--i7-linie)}.ws2-deko b.k{width:60%}
+@media (max-height:720px){.ws2-tueren~.ws2-deko{display:none}}
+@media (min-height:900px){.ws2-hero{padding:22px 24px}.ws2-hero h3{font-size:2.1rem}.ws2-hero p{font-size:1.15rem}.i7-med.ws2-hm{font-size:1.7rem}.ws2-tuer{min-height:130px;font-size:1.2rem}.ws2-tuer .i7-ico{width:3.2rem;height:3.2rem}.ws2-spur{font-size:.95rem;padding:7px 14px}.i7-med.ws2-med{font-size:2rem}.ws2-ziel b{font-size:1.7rem}}

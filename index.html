@@ -3618,6 +3618,70 @@ body.lb-weit .os-schirm .kb-feld.dc:has(.ww-stapel){padding-bottom:64px!importan
 .mm7-k.weg::after{z-index:3}
 .mm7 .mm6-k.weg .mm6-v{animation:none}
 @media (max-height:720px){.mm7-k{height:100px!important}.mm7 .mm6-gitter{gap:10px}}
+/* ===== Finde die Seite v2 (04.12. abends): Missionskarte, Spur, lebendige Seiten mit Türen ===== */
+.kb-feld.ws{grid-template-columns:210px 1fr}
+.ws2-mis{height:100%;box-sizing:border-box;background:#fff;border-radius:20px;border:3px solid var(--i7-tinte);box-shadow:0 8px 0 -2px var(--i7-sonne),0 18px 30px -16px rgba(40,30,90,.5);display:flex;flex-direction:column;overflow:hidden;text-align:center;transition:background .3s}
+.ws2-kopf{display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--i7-tinte);color:#fff;font:700 .85rem var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.ws2-kopf .i7-ico{background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
+.ws2-pkt{margin-left:auto;display:flex;gap:4px}.ws2-pkt i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.ws2-pkt i.da{background:var(--i7-minze)}.ws2-pkt i.jetzt{background:var(--i7-sonne);box-shadow:0 0 0 2px rgba(255,210,63,.35)}
+.ws2-ziel{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 10px 4px;background:radial-gradient(circle at 50% 30%,var(--i7-sonne-hell),#fff 70%)}
+.ws2-ziel small{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--i7-grau);margin-top:6px}
+.ws2-ziel b{font:400 1.45rem/1.1 "Lilita One",sans-serif;color:var(--i7-koralle)}
+.ws2-ziel code{font:600 .8rem "Hyperlegible Mono",monospace;background:var(--i7-papier2);color:var(--i7-tinte);padding:2px 8px;border-radius:8px}
+.i7-med.ws2-med{font-size:1.5rem;animation:ws-schweb 2.4s ease-in-out infinite}
+.ws2-kap .i7-ico.riesig{width:3.6rem;height:3.6rem;animation:ws-schweb 2.4s ease-in-out infinite}
+.ws2-ziel>.i7-ico.riesig{width:3.6rem;height:3.6rem;animation:ws2-pop .5s cubic-bezier(.2,1.6,.4,1)}
+.ws2-klicks{padding:6px 8px 10px;border-top:2px dashed var(--i7-linie)}
+.ws2-klicks small{display:block;font:700 .78rem var(--sans);color:var(--i7-grau2);margin-bottom:3px}
+.ws2-mis .ws-spuren{justify-content:center;gap:6px}.ws2-mis .ws-spuren .i7-ico{width:1.5rem;height:1.5rem}
+.ws2-mis em{font:600 .8rem/1.3 var(--sans);font-style:normal;color:var(--i7-grau2);padding:0 10px 12px}
+.ws2-mis.kaputt{box-shadow:0 8px 0 -2px var(--i7-koralle),0 18px 30px -16px rgba(40,30,90,.5)}
+.ws2-mis.kaputt .ws2-ziel{background:radial-gradient(circle at 50% 30%,#ffe3dc,#fff 70%)}.ws2-mis.kaputt .ws2-ziel b{color:var(--i7-tinte)}
+.ws2-mis.ok{box-shadow:0 8px 0 -2px var(--i7-minze),0 18px 30px -16px rgba(40,30,90,.5)}
+.ws2-mis.ok .ws2-ziel{background:radial-gradient(circle at 50% 30%,var(--i7-minze-hell),#fff 75%)}.ws2-mis.ok .ws2-ziel b{color:#0f8c6d}
+@keyframes ws2-pop{0%{transform:scale(.2) rotate(-20deg)}100%{transform:none}}
+/* Spur unter der Adresszeile */
+.ws2-spur{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow:hidden;padding:5px 12px;background:#fff;border-bottom:1px solid var(--i7-linie);font:600 .85rem var(--sans);color:var(--i7-grau2);white-space:nowrap}
+.ws2-spur>small{font:700 .68rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--i7-grau);margin-right:2px}
+.ws2-k{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:var(--i7-papier2)}
+.ws2-k.hier{background:var(--i7-blau-hell);color:var(--i7-tinte);font-weight:700;animation:ws2-pop .35s ease-out}
+.ws2-k.tot{background:var(--i7-rot-hell);color:var(--i7-rot-dunkel)}
+.ws2-pf{font-style:normal;color:var(--i7-grau)}
+.ws2-spur em{margin-left:auto;font-style:normal;font-weight:700;color:var(--i7-rot-dunkel);overflow:hidden;text-overflow:ellipsis}
+.ws2-spur.falsch .ws2-k.hier{background:var(--i7-rot-hell);color:var(--i7-rot-dunkel)}
+/* Seite */
+.ws-seite{min-height:100%;display:flex;flex-direction:column}
+.ws2-hero{position:relative;display:flex;align-items:center;gap:16px;padding:16px 20px;margin:12px 14px 4px;border-radius:16px;overflow:hidden;isolation:isolate}
+.ws2-hero::before{content:"";position:absolute;inset:0;background:var(--f);opacity:.13;z-index:-1}
+.ws2-hero::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--f);opacity:.12;z-index:-1}
+.i7-med.ws2-hm{font-size:1.35rem;flex:none}
+.ws2-hero h3{margin:0;font:400 1.75rem/1.1 "Lilita One",sans-serif;color:var(--f)}
+.ws2-hero p{margin:3px 0 0;font:500 1rem/1.35 var(--sans);color:#4b4f6b}
+.ws2-tueren{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:8px 14px 14px}
+.ws2-tuer{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#fff;border:2px solid var(--i7-linie);box-shadow:0 4px 0 var(--i7-linie);cursor:pointer;color:var(--i7-blau);font:700 1.05rem var(--sans);text-decoration:underline;text-underline-offset:3px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.ws2-tuer .i7-ico{width:1.7rem;height:1.7rem;transition:transform .2s}
+.ws2-tuer span{flex:1}.ws2-tuer i{font-style:normal;font-size:1.4rem;color:var(--i7-grau);text-decoration:none}
+.ws2-tuer:hover{transform:translateY(-2px);border-color:var(--i7-blau);box-shadow:0 6px 0 var(--i7-blau-hell);background:var(--i7-sonne-hell)}
+.ws2-tuer:hover .i7-ico{transform:perspective(80px) rotateY(-28deg)}
+.ws-menue a.akt{background:rgba(255,255,255,.25);text-decoration:none}
+.ws2-robo svg{width:72px;height:72px;animation:ws-schweb 2s ease-in-out infinite}
+.ws-browser.treffer{animation:ws2-treffer .7s ease-out}
+@keyframes ws2-treffer{0%{box-shadow:0 0 0 0 rgba(25,180,143,.7)}100%{box-shadow:0 0 0 24px rgba(25,180,143,0)}}
+@media (max-height:720px){.ws2-hero{padding:10px 16px;margin-top:8px}.ws2-hero h3{font-size:1.5rem}.ws2-tueren{gap:8px;margin-top:6px}.ws2-tuer{padding:7px 10px}.ws2-ziel b{font-size:1.3rem}}
+.ws2-tueren{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 14px 14px}
+.ws2-tuer{flex-direction:column;justify-content:center;gap:6px;min-height:104px;padding:12px 10px 10px;text-align:center;border-radius:18px 18px 12px 12px;background:linear-gradient(180deg,#fff,var(--i7-papier2))}
+.ws2-tuer .i7-ico{width:2.6rem;height:2.6rem}
+.ws2-tuer span{flex:none;line-height:1.2}.ws2-tuer i{display:none}
+.ws2-tuer:hover .i7-ico{transform:perspective(90px) rotateY(-35deg);filter:drop-shadow(4px 0 6px rgba(255,210,63,.9))}
+.ws2-mis .ws-spuren .i7-ico{width:2rem;height:2rem}
+@media (max-height:720px){.ws2-tuer{min-height:88px;padding:8px}.ws2-tuer .i7-ico{width:2.2rem;height:2.2rem}}
+.ws2-deko{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 14px 14px;overflow:hidden;opacity:.9}
+.ws2-deko div{border-radius:14px;border:2px solid var(--i7-linie);padding:10px;display:flex;flex-direction:column;gap:7px;max-height:200px;overflow:hidden}
+.ws2-deko i{display:block;flex:1 1 60px;min-height:30px;max-height:90px;border-radius:9px;background:var(--f);opacity:.16}
+.ws2-deko b{display:block;height:8px;border-radius:4px;background:var(--i7-linie)}.ws2-deko b.k{width:60%}
+@media (max-height:720px){.ws2-tueren~.ws2-deko{display:none}}
+@media (min-height:900px){.ws2-hero{padding:22px 24px}.ws2-hero h3{font-size:2.1rem}.ws2-hero p{font-size:1.15rem}.i7-med.ws2-hm{font-size:1.7rem}.ws2-tuer{min-height:130px;font-size:1.2rem}.ws2-tuer .i7-ico{width:3.2rem;height:3.2rem}.ws2-spur{font-size:.95rem;padding:7px 14px}.i7-med.ws2-med{font-size:2rem}.ws2-ziel b{font-size:1.7rem}}
 </style>
 </head>
 <body>
@@ -3632,7 +3696,7 @@ body.lb-weit .os-schirm .kb-feld.dc:has(.ww-stapel){padding-bottom:64px!importan
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="c85fcbf006";
+const VERSION="c271c6f418";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -4822,7 +4886,7 @@ function klasseDialog(kl){
   let stunden=neu?[{gruppe:1,tag:1,von:"08:00",min:60},{gruppe:2,tag:3,von:"08:00",min:60}]:STUNDENPLAN.filter(x=>x.klasse===kl).map(x=>({...x}));
   if(!stunden.length)stunden=[{gruppe:1,tag:1,von:"08:00",min:60}];
   let geteilt=neu?true:stunden.some(x=>x.gruppe);
-  const r={...regelVon(kl)};if(neu){r.modus="woche";r.start=montagVon(isoTag(new Date()))}
+  const r={...regelVon(kl)};if(neu){r.modus="woche";const h=isoTag(new Date());r.start=ST_START>h?ST_START:h}   // WP7: erste Station in der ersten Stunde ab Start (nicht ab Montag dieser Woche)
   const zeile=(x,i)=>`<div class="kstd" data-i="${i}">
       ${geteilt?`<select data-f="gruppe" aria-label="Gruppe"><option value="1" ${x.gruppe===1?"selected":""}>Gruppe 1</option><option value="2" ${x.gruppe===2?"selected":""}>Gruppe 2</option></select>`:""}
       <select data-f="tag" aria-label="Tag">${[1,2,3,4,5].map(t=>`<option value="${t}" ${x.tag===t?"selected":""}>${TAGNAME[t]}</option>`).join("")}</select>
@@ -8986,35 +9050,42 @@ function wsFarbe(t){const e=wsEsc(t);
 function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",missionen:M_,art="Surfen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const M=M_,d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false;
   const fertig=()=>d.m>=M.length;
-  const mission=(ok=false)=>{if(fertig())return`<div class="ws-mission ok"><span class="ws-mi-ico">🏁</span><b>Alle Missionen geschafft!</b></div>`;
+  const mission=(ok=false)=>{const pkt=`<div class="ws2-pkt">${M.map((_,k)=>`<i class="${k<d.m||(ok&&k===d.m)?"da":k===d.m?"jetzt":""}"></i>`).join("")}</div>`;
+    if(fertig())return`<div class="ws2-mis ok"><div class="ws2-kopf">${i7Ico("flagge","mini")}<span>Mission</span>${pkt}</div><div class="ws2-ziel">${i7Ico("haken","riesig")}<b>Alle Missionen geschafft!</b></div></div>`;
     const m=M[d.m],z=seiten[m.ziel]||{};
-    return`<div class="ws-mission${m.kaputt?" kaputt":""}${ok?" ok":""}"><small>Mission ${d.m+1} von ${M.length}</small><span class="ws-mi-ico">${ok?"✅":m.kaputt?"🔧":z.emoji}</span>
-      <b>${ok?"Geschafft!":m.kaputt?"Finde den kaputten Link!":"Finde die Seite<br><u>"+esc(z.titel)+"</u>"}</b>
-      ${m.max&&!ok?`<div class="ws-spuren">${Array.from({length:m.max},(_,k)=>`<i class="${k<klicks?"weg":""}">👣</i>`).join("")}</div><em>Du hast ${m.max} Klick${m.max>1?"s":""}.</em>`:""}
-      ${m.kaputt&&!ok?`<em>Ein Link führt zu einer Seite, die es nicht gibt.</em>`:""}
-      ${!ok?(()=>{const h=seiten[akt],falsch=akt!==start&&!m.kaputt;return`<div class="ws-hier${falsch?" falsch":""}"><small>📍 Du bist gerade auf</small><b>${h?h.emoji+" "+esc(h.titel):"404"}</b>${falsch?`<span>Das ist nicht das Ziel. Klick weiter oder geh mit ← zurück.</span>`:""}</div>`})():""}</div>`};
+    const bild=ok?i7Ico("haken","riesig"):m.kaputt?`<span class="ws2-kap">${i7Ico("kaputt","riesig")}</span>`:i7Medaille(z.emoji,z.farbe,"ws2-med");
+    return`<div class="ws2-mis${m.kaputt?" kaputt":""}${ok?" ok":""}"><div class="ws2-kopf">${i7Ico(m.kaputt?"werkzeug":"ziel","mini")}<span>Mission ${d.m+1}</span>${pkt}</div>
+      <div class="ws2-ziel">${bild}<small>${ok?"":m.kaputt?"Dein Auftrag":"Finde die Seite"}</small><b>${ok?"Geschafft!":m.kaputt?"Den kaputten Link":esc(z.titel)}</b>${!ok&&!m.kaputt?`<code>${wsEsc(m.ziel)}</code>`:""}</div>
+      ${m.max&&!ok?`<div class="ws2-klicks"><small>Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks</small><div class="ws-spuren">${Array.from({length:m.max},(_,k)=>`<i class="${k<klicks?"weg":""}">${i7Ico("fuss")}</i>`).join("")}</div></div>`:""}
+      ${m.kaputt&&!ok?`<em>Ein Link führt zu einer Seite, die es nicht gibt.</em>`:""}</div>`};
+  /* Spur: welche Seiten man schon besucht hat (wie ein Brotkrumen-Pfad) */
+  const spur=()=>{const m=M[d.m]||{},L=verlauf.length,zeig=verlauf.slice(-4),falsch=!fertig()&&akt!==start&&!m.kaputt&&seiten[akt]&&akt!==m.ziel;
+    return`<div class="ws2-spur${falsch?" falsch":""}"><small>Deine Spur</small>${L>4?`<span class="ws2-k">…</span><i class="ws2-pf">›</i>`:""}${zeig.map((n,k)=>{const h=seiten[n],letzt=k===zeig.length-1;
+      return`${k?`<i class="ws2-pf">›</i>`:""}<span class="ws2-k${letzt?" hier":""}${h?"":" tot"}">${letzt?i7Ico("pin","mini"):""}${h?h.emoji+" "+esc(h.titel):"404"}</span>`}).join("")}
+      ${falsch?`<em>Nicht das Ziel – klick weiter oder ← zurück</em>`:""}</div>`};
   const seite=n=>{const s=seiten[n];
-    if(!s)return`<div class="ws-404"><span>🤖💥</span><b>404</b><p>Seite nicht gefunden</p><small>Die Datei <code>${wsEsc(n)}</code> gibt es nicht.</small></div>`;
-    return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}">${s.menue?`<nav class="ws-menue">${s.menue.map(([t,z])=>`<a data-z="${wsEsc(z)}">${esc(t)}</a>`).join("")}</nav>`:""}
-      <div class="ws-hero"><span>${s.emoji||"📄"}</span><h3>${esc(s.titel)}</h3></div><p>${s.text||""}</p>
-      ${s.links?.length?`<div class="ws-links">${s.links.map(([t,z])=>`<a data-z="${wsEsc(z)}">${esc(t)}</a>`).join("")}</div>`:""}</div>`};
+    if(!s)return`<div class="ws-404"><span class="ws2-robo">${I7_ICONS.robo404}</span><b>404</b><p>Seite nicht gefunden</p><small>Die Datei <code>${wsEsc(n)}</code> gibt es nicht.</small></div>`;
+    return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}">${s.menue?`<nav class="ws-menue">${s.menue.map(([t,z])=>`<a data-z="${wsEsc(z)}"${z===n?' class="akt"':""}>${esc(t)}</a>`).join("")}</nav>`:""}
+      <div class="ws2-hero">${i7Medaille(s.emoji||"📄",s.farbe||"#7a5af5","ws2-hm")}<div><h3>${esc(s.titel)}</h3><p>${s.text||""}</p></div></div>
+      ${s.links?.length?`<div class="ws2-tueren">${s.links.map(([t,z])=>`<a data-z="${wsEsc(z)}" class="ws2-tuer">${i7Ico("tuer")}<span>${esc(t)}</span><i>›</i></a>`).join("")}</div>`:""}
+      <div class="ws2-deko" aria-hidden="true">${[0,1,2].map(()=>`<div><i></i><b></b><b></b><b class="k"></b></div>`).join("")}</div></div>`};
   const zeichne=()=>{
     el.innerHTML=laptop(`<div class="kb-feld ws"><div id="wsm">${mission()}</div>
-      <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">🔒 <b id="wsadr">${wsEsc(akt)}</b></div></div>
-        <div class="ws-inhalt" id="wsin">${seite(akt)}</div><div class="ws-tipp" id="wstipp"></div></div></div>`,{leiste:"Browser",fort:[d.m,M.length]});
+      <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">${i7Ico("schloss","mini")} <b id="wsadr">${wsEsc(akt)}</b></div></div>
+        <div id="wssp">${spur()}</div><div class="ws-inhalt" id="wsin">${seite(akt)}</div><div class="ws-tipp" id="wstipp"></div></div></div>`,{leiste:"Browser",fort:[d.m,M.length]});
     if(fertig()){tfFertig(el,"Alle Missionen geschafft! 🏁");return}
     binde()};
   const binde=()=>{const tp=el.querySelector("#wstipp"),br=el.querySelector(".ws-browser");
     el.querySelectorAll(".ws-inhalt a").forEach(a=>{
-      a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`🚪 führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=(r.bottom-b.top+6)+"px";tp.classList.add("an")};
+      a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`${i7Ico("tuer","mini")} führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=(r.bottom-b.top+6)+"px";tp.classList.add("an")};
       a.onmouseleave=()=>tp.classList.remove("an");
       a.onclick=()=>{if(warte)return;tp.classList.remove("an");akt=a.dataset.z;verlauf.push(akt);klicks++;neu()}});
     el.querySelector("#wszur").onclick=()=>{if(verlauf.length<2||warte)return;verlauf.pop();akt=verlauf[verlauf.length-1];klicks++;neu()}};
   const neu=()=>{const i=el.querySelector("#wsin");i.innerHTML=seite(akt);i.classList.remove("rein");void i.offsetWidth;i.classList.add("rein");
-    el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;el.querySelector("#wsm").innerHTML=mission();binde();pruef()};
+    el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;el.querySelector("#wsm").innerHTML=mission();el.querySelector("#wssp").innerHTML=spur();binde();pruef()};
   const pruef=()=>{const m=M[d.m];
     if(m.kaputt?!seiten[akt]:akt===m.ziel){warte=true;if(m.max&&klicks>m.max){d.f++}
-      el.querySelector("#wsm").innerHTML=mission(true);lpSchrei(el,m.kaputt?"KAPUTTEN LINK GEFUNDEN!":"GEFUNDEN!",m.kaputt?"So sieht ein Fehler 404 aus.":"","#19b48f",true);
+      el.querySelector("#wsm").innerHTML=mission(true);el.querySelector(".ws-browser").classList.add("treffer");lpSchrei(el,m.kaputt?"KAPUTTEN LINK GEFUNDEN!":"GEFUNDEN!",m.kaputt?"So sieht ein Fehler 404 aus.":"","#19b48f",true);
       d.m++;ctx.speichern();setTimeout(()=>{if(aus)return;warte=false;akt=start;verlauf=[start];klicks=0;zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))},1900);return}
     if(!seiten[akt])agentSag("Hoppla, 404! Diese Seite gibt es nicht. Geh mit ← zurück.","oops");
     else if(m.max&&klicks===m.max+1)agentSag("Das geht mit weniger Klicks. Zeig mit der Maus auf einen Link – dann siehst du, wohin er führt.","oops")};

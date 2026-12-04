@@ -959,7 +959,7 @@ function klasseDialog(kl){
   let stunden=neu?[{gruppe:1,tag:1,von:"08:00",min:60},{gruppe:2,tag:3,von:"08:00",min:60}]:STUNDENPLAN.filter(x=>x.klasse===kl).map(x=>({...x}));
   if(!stunden.length)stunden=[{gruppe:1,tag:1,von:"08:00",min:60}];
   let geteilt=neu?true:stunden.some(x=>x.gruppe);
-  const r={...regelVon(kl)};if(neu){r.modus="woche";r.start=montagVon(isoTag(new Date()))}
+  const r={...regelVon(kl)};if(neu){r.modus="woche";const h=isoTag(new Date());r.start=ST_START>h?ST_START:h}   // WP7: erste Station in der ersten Stunde ab Start (nicht ab Montag dieser Woche)
   const zeile=(x,i)=>`<div class="kstd" data-i="${i}">
       ${geteilt?`<select data-f="gruppe" aria-label="Gruppe"><option value="1" ${x.gruppe===1?"selected":""}>Gruppe 1</option><option value="2" ${x.gruppe===2?"selected":""}>Gruppe 2</option></select>`:""}
       <select data-f="tag" aria-label="Tag">${[1,2,3,4,5].map(t=>`<option value="${t}" ${x.tag===t?"selected":""}>${TAGNAME[t]}</option>`).join("")}</select>
