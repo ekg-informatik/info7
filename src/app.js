@@ -339,10 +339,12 @@ document.addEventListener("touchend",e=>{const t=Date.now();
   letzteBeruehrung=t},{passive:false});
 document.addEventListener("dblclick",e=>{if(!e.target.closest("input,textarea"))e.preventDefault()},{passive:false});
 
-/* lehrer.html = dieselbe App, aber als eigene Startbildschirm-App für Lehrkräfte (eigenes Manifest): öffnet die Lehrer-Ansicht */
-const LEHRER_SEITE=/\/lehrer\.html$/.test(location.pathname);
-/* …/#lehrer direkt aufgerufen: auf lehrer.html umleiten, damit „Zum Home-Bildschirm“ die Lehrer-App (eigenes Manifest) anlegt */
-if(!LEHRER_SEITE&&/^#lehrer(\/|$)/.test(location.hash))location.replace(location.pathname.replace(/[^/]*$/,"")+"lehrer.html"+location.hash);
+/* lehrer/ = dieselbe App, aber als eigene Startbildschirm-App für Lehrkräfte (eigenes Manifest): öffnet die Lehrer-Ansicht */
+const LEHRER_SEITE=/\/lehrer\/(index\.html)?$/.test(location.pathname);
+/* …/#lehrer direkt aufgerufen: auf lehrer/ umleiten, damit „Zum Home-Bildschirm“ die Lehrer-App (eigenes Manifest) anlegt */
+if(!LEHRER_SEITE&&/^#lehrer(\/|$)/.test(location.hash))location.replace(location.pathname.replace(/[^/]*$/,"")+"lehrer/"+location.hash);
+/* In lehrer/ gilt <base href="../">: Links wie href="#v" würden sonst die Schüler-Seite laden */
+if(LEHRER_SEITE)document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&!a.target){e.preventDefault();location.hash=a.getAttribute("href")}});
 if(LEHRER_SEITE&&!location.hash)history.replaceState(null,"",location.pathname+location.search+"#lehrer");
 function render(){
   aufraeumen();

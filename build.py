@@ -40,7 +40,12 @@ html=f'''<!doctype html>
 </html>
 '''
 open('index.html','w').write(html);open('version.txt','w').write(VER+'\n')
-# Lehrer-Seite: gleiche App, eigenes Manifest (Startbildschirm öffnet die Lehrer-Ansicht)
-open('lehrer.html','w').write(html.replace('<link rel="manifest" href="manifest.webmanifest">','<link rel="manifest" href="manifest-lehrer.webmanifest">')
+# Lehrer-Seite: gleiche App unter lehrer/ (ohne „.html“ in der Adresse), eigenes Manifest -> Startbildschirm öffnet die Lehrer-Ansicht.
+# <base href="../"> laesst alle relativen Pfade (Schriften, Bilder, sw.js) wie gewohnt auf den App-Ordner zeigen.
+import os
+os.makedirs('lehrer',exist_ok=True)
+open('lehrer/index.html','w').write(html.replace('<head>','<head>\n<base href="../">',1).replace('<link rel="manifest" href="manifest.webmanifest">','<link rel="manifest" href="manifest-lehrer.webmanifest">')
   .replace('<title>Informatik 7</title>','<title>Informatik 7 · Lehrkraft</title>').replace('content="Informatik 7">','content="IF7 Lehrkraft">'))
+# alte Adresse lehrer.html: nur noch Weiterleitung
+open('lehrer.html','w').write('<!doctype html><meta charset="utf-8"><title>Informatik 7 · Lehrkraft</title><meta http-equiv="refresh" content="0;url=lehrer/"><script>location.replace("lehrer/"+location.hash)</script><a href="lehrer/">Zur Lehrer-Ansicht</a>\n')
 print(VER)

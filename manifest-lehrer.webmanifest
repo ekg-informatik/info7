@@ -3,7 +3,7 @@
   "short_name": "IF7 Lehrkraft",
   "description": "Lehrer-Ansicht von Informatik 7",
   "lang": "de",
-  "start_url": "./lehrer.html",
+  "start_url": "./lehrer/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1F44C8",
@@ -34,5 +34,5 @@
       "purpose": "any"
     }
   ],
-  "id": "./lehrer.html"
+  "id": "./lehrer/"
 }
