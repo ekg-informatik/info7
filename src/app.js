@@ -341,6 +341,8 @@ document.addEventListener("dblclick",e=>{if(!e.target.closest("input,textarea"))
 
 /* lehrer.html = dieselbe App, aber als eigene Startbildschirm-App für Lehrkräfte (eigenes Manifest): öffnet die Lehrer-Ansicht */
 const LEHRER_SEITE=/\/lehrer\.html$/.test(location.pathname);
+/* …/#lehrer direkt aufgerufen: auf lehrer.html umleiten, damit „Zum Home-Bildschirm“ die Lehrer-App (eigenes Manifest) anlegt */
+if(!LEHRER_SEITE&&/^#lehrer(\/|$)/.test(location.hash))location.replace(location.pathname.replace(/[^/]*$/,"")+"lehrer.html"+location.hash);
 if(LEHRER_SEITE&&!location.hash)history.replaceState(null,"",location.pathname+location.search+"#lehrer");
 function render(){
   aufraeumen();
