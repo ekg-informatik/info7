@@ -1260,6 +1260,8 @@ stundeVorbeiPruefen().finally(render);
 planLaden();
 
 /* Neue Version holen (wie KT Schule): beim Start und beim Zurückkehren */
+/* ?v=… nur zum Neuladen nötig: aus der Adresszeile wieder entfernen, damit Links kurz bleiben */
+try{if(/[?&]v=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
 async function versionPruefen(){if(!/github\.io$/.test(location.hostname))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();
     if(!v||v===VERSION)return;
