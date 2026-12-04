@@ -3431,6 +3431,193 @@ body.lb-weit .nav{position:sticky!important;bottom:8px;z-index:20;pointer-events
 .pm-seite .pm-bild{height:auto!important;min-height:40px;display:grid;place-items:center;font-size:1.7rem;letter-spacing:.2em}
 .pm-seite.schlicht{background:#fff}
 @media (max-height:720px){.pm2-msg{font-size:.92rem;padding:7px 12px}.pm2-verlauf{padding:9px 12px;gap:8px}.pm2-ckopf{padding:6px 12px}}
+.pm2-buehne,.pm2-werk{grid-template-rows:minmax(0,1fr)}
+.pm2-chat.sieger .pm2-ckopf small{visibility:hidden}
+.pm2-chat .pm2-antwort{overflow:hidden}
+.pm2-erg .pm-seite{max-height:none}
+.kb-feld.pm2{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;padding-bottom:12px!important;align-items:stretch;justify-content:flex-start;border-radius:18px}
+.pm-raus{font:inherit;cursor:pointer;color:inherit;border:0;border-bottom:3px solid var(--m);margin:0 1px}
+.pm-raus:hover{filter:brightness(.95);text-decoration:line-through}
+.pm2-hinw,.pm2-alle{flex-basis:100%;font:600 .8rem var(--sans);color:var(--i7-grau)}
+/* Nach der Wahl: Platz für die Ergebnisse – Kopf und Prompt kompakter */
+.pm2-buehne.zeigt .pm2-ckopf{padding:4px 12px}.pm2-buehne.zeigt .pm2-av{width:24px;height:24px;font-size:.95rem}
+.pm2-buehne.zeigt .pm2-msg{font-size:.86rem;line-height:1.5;padding:6px 11px}
+.pm2-buehne.zeigt .pm2-verlauf{gap:7px;padding:8px 10px}
+.pm2-buehne.zeigt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.pm2-buehne.zeigt .pm2-vs{display:none}
+@media (max-height:720px){.pm2-kopf{display:none}.pm2-buehne.zeigt .pm2-msg{font-size:.8rem}.pm2-fz{padding:5px 8px 5px 12px}.pm2-fl small{font-size:.78rem}.pm2-fz .pm-weiter{padding:6px 14px}
+  .pm2-werk .pm2-msg.mein{font-size:.85rem;padding:6px 10px}.pm2-werk .pm-bs[class*="m-"]{padding:4px 10px;font-size:.82rem}.pm2-hinw{display:none}}
+
+/* ===== Eigene Symbole ===== */
+.i7-ico{display:inline-grid;place-items:center;width:1.5em;height:1.5em;vertical-align:-.35em;flex:none}.i7-ico svg{width:100%;height:100%;display:block}
+.i7-ico.mini{width:1.15em;height:1.15em;vertical-align:-.22em}
+.i7-med{display:inline-grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--mf) 55%,#fff),var(--mf));box-shadow:0 0 0 3px #fff,0 0 0 5px var(--i7-tinte),0 6px 14px -4px rgba(0,0,0,.4);flex:none}
+.i7-med span{font-size:1.25em;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+
+/* ===== Code-Check v2: mittig, gleich große Knöpfe, Bild erklärt nach der Wahl ===== */
+body.lb-weit .os-schirm .kb-feld.dc{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;justify-content:center!important;align-items:center}
+.dc-reihe:has(.ww-stapel){gap:34px}
+.dc-reihe:has(.ww-stapel) .dc-knopf{width:132px!important;height:132px!important;border-radius:28px;font:400 1.15rem "Lilita One",sans-serif;box-shadow:0 7px 0 rgba(31,35,64,.28)!important;animation:none!important}
+.dc-reihe:has(.ww-stapel) .dc-knopf span{font-size:2.8rem;margin-bottom:4px}
+.dc-reihe:has(.ww-stapel) .dc-knopf:hover{transform:translateY(-4px) scale(1.04)}
+.dc-stapel.ww-stapel{width:500px!important;max-width:48vw;height:290px!important}
+.ww-karte.hinten>*{visibility:hidden}
+.ww-karte.hinten{transform:translateY(10px) scale(.95)!important;opacity:.55}
+.ww-oben{flex:1;padding:12px 16px!important;background:linear-gradient(160deg,#fff,var(--i7-lila-hell))!important}
+.ww-box small{display:flex;align-items:center;gap:5px;font:700 .68rem var(--sans)!important;letter-spacing:.08em;text-transform:uppercase}
+.dc-tipp{margin-top:4px}
+/* Handy-Bild */
+.wwh{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.wwh-handy{position:relative;width:132px;height:150px;border:4px solid var(--i7-tinte);border-radius:22px;background:#fff;padding:20px 8px 14px;box-sizing:border-box;box-shadow:0 6px 0 -1px var(--i7-linie)}
+.wwh-handy::before{content:"";position:absolute;top:7px;left:50%;width:30px;height:5px;border-radius:9px;background:var(--i7-tinte);transform:translateX(-50%)}
+.wwh-mass{position:absolute;top:-22px;left:-4px;right:-4px;text-align:center;font:700 .72rem "Hyperlegible Mono",monospace;color:var(--i7-lila-dunkel);border-bottom:2px solid var(--i7-lila);border-left:2px solid var(--i7-lila);border-right:2px solid var(--i7-lila);height:12px;line-height:0}
+.wwh-schirm{position:relative;height:100%;border-radius:8px;background:var(--i7-blau-hell)}
+.wwh-obj{position:absolute;left:0;top:18px;height:56px;width:30%;border-radius:8px;background:repeating-linear-gradient(45deg,#d5d9e6 0 8px,#e6efff 8px 16px);border:2px dashed var(--i7-grau2);display:grid;place-items:center;transition:width .9s cubic-bezier(.3,1.3,.5,1),background .3s;z-index:2}
+.wwh-obj b{font:700 .78rem "Hyperlegible Mono",monospace;color:var(--i7-tinte);white-space:nowrap;opacity:0;transition:opacity .3s .4s}
+.wwh-text{position:absolute;left:6px;right:6px;top:16px;display:flex;flex-direction:column;gap:7px;opacity:.25;transition:opacity .4s}
+.wwh-text i{height:7px;border-radius:9px;background:var(--i7-tinte2)}.wwh-text i:nth-child(4){width:60%}
+.wwh-frage{font:700 .85rem var(--sans);color:var(--i7-tinte2)}
+.gezeigt .wwh-obj{width:var(--w);background:var(--i7-minze);border:2px solid var(--i7-minze-dunkel)}
+.gezeigt .wwh-obj.zu{background:var(--i7-rot);border-color:var(--i7-rot-dunkel);animation:wwh-zu .5s .9s 2}
+.gezeigt .wwh-obj b{opacity:1;color:#fff}
+.gezeigt .wwh-text{opacity:1}
+.gezeigt .wwh-frage{visibility:hidden}
+.gezeigt .wwh-handy{overflow:visible}
+@keyframes wwh-zu{50%{transform:translateX(6px)}}
+.ww-oben:has(.wwh){overflow:visible;padding-top:30px!important}
+/* Ordner-Bild */
+.wwo{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.wwo-kopf{display:flex;align-items:center;gap:6px;font:700 .85rem "Hyperlegible Mono",monospace;color:var(--i7-tinte)}
+.wwo-kopf .i7-ico{font-size:1.2rem}
+.wwo-dateien{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.wwo-d{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:2px solid var(--i7-linie);border-radius:12px;padding:8px 10px 6px;min-width:84px;transition:.3s}
+.wwo-d .i7-ico{font-size:1.6rem}
+.wwo-d i{font:600 .78rem "Hyperlegible Mono",monospace;font-style:normal;color:var(--i7-tinte)}
+.wwo-d.fehlt{display:none;border:2px dashed var(--i7-rot);background:var(--i7-rot-hell)}
+.gezeigt .wwo-d.treffer{border-color:var(--i7-minze);background:var(--i7-minze-hell);transform:translateY(-6px) scale(1.08);box-shadow:0 8px 16px -6px rgba(25,180,143,.6)}
+.gezeigt .wwo-d.fehlt{display:flex;animation:pm-auf .45s cubic-bezier(.2,1.3,.5,1)}
+.gezeigt .wwo-d.fehlt i::after{content:" gibt es nicht";font-family:var(--sans);color:var(--i7-rot-dunkel)}
+@media (max-height:720px){.dc-stapel.ww-stapel{height:262px!important}.wwh-handy{height:124px}.dc-reihe:has(.ww-stapel) .dc-knopf{width:118px!important;height:118px!important}}
+.lp-bsp{transition:opacity .5s ease,transform .5s cubic-bezier(.2,1.2,.5,1)!important;padding:10px 18px!important}
+.lp-bsp code{font-size:1.15rem!important}
+.dc-stapel .ww-erkl{top:calc(100% + 14px)!important;bottom:auto!important;white-space:nowrap}
+body.lb-weit .os-schirm .kb-feld.dc:has(.ww-stapel){padding-bottom:64px!important}
+.dc:has(.ww-stapel) .dc-tipp{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)}
+@media (max-height:720px){.dc-stapel.ww-stapel{height:244px!important}.wwh-handy{height:112px;width:120px}body.lb-weit .os-schirm .kb-feld.dc:has(.ww-stapel){padding-bottom:56px!important}}
+
+/* ===== Bug-Jagd: klar ohne Lesen ===== */
+.i7-ico.gross{width:2.2em;height:2.2em}.i7-ico.riesig{width:4.5rem;height:4.5rem}
+.bj2{position:relative}
+.bj-links{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;min-height:0}
+.bj-hud{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,rgba(255,90,79,.18),rgba(255,90,79,.04));border:2px solid rgba(255,90,79,.5);border-radius:16px;padding:8px 16px;flex:none}
+.bj-jagd{font:700 .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#ffb3ad;display:flex;align-items:center;gap:5px;animation:bj-blink 1.6s ease-in-out infinite}
+@keyframes bj-blink{50%{opacity:.45}}
+.bj-zahl{display:flex;align-items:center;gap:8px;color:#fff}
+.bj-zahl b{font:400 1.7rem "Lilita One",sans-serif;line-height:1}
+.bj-zahl small{font:600 .85rem var(--sans);color:#c9cdf0}
+.bj-zahl.plopp{animation:bj-plopp .45s cubic-bezier(.2,1.6,.5,1)}
+.bj2 .bj-hud .bj-kaefer{margin-left:auto;display:flex;gap:6px;font-size:1rem}
+.bj2 .bj-hud .bj-kaefer span{transition:.4s;filter:none}
+.bj2 .bj-hud .bj-kaefer span:not(.weg){opacity:.28;filter:grayscale(1)}
+.bj2 .bj-hud .bj-kaefer span.weg{animation:bj-plopp .45s}
+.bj2 .bj-code{flex:1;display:flex;flex-direction:column;justify-content:center;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='rgba(230,239,255,.35)' stroke='%23ffd23f' stroke-width='2'/%3E%3Cpath d='M15 15l6 6' stroke='%23ffd23f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 10 10,pointer;position:relative;border-radius:14px}
+.bj2 .bj-code.scan::after{content:"";position:absolute;left:0;right:0;height:40px;top:0;background:linear-gradient(180deg,transparent,rgba(255,210,63,.35),transparent);animation:bj-scan 1.3s ease-in-out;pointer-events:none}
+@keyframes bj-scan{from{top:-40px}to{top:100%}}
+.bj2 .bj-seite{justify-content:center}
+.bj-intro{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(14,16,34,.72);backdrop-filter:blur(3px);border-radius:16px;transition:opacity .35s}
+.bj-intro.weg{opacity:0}
+.bj-intro-k{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:26px;padding:22px 34px 20px;text-align:center;box-shadow:0 0 0 5px var(--i7-rot),0 24px 50px -10px rgba(0,0,0,.6);animation:pm-auf .5s cubic-bezier(.2,1.4,.5,1)}
+.bj-intro-k .i7-ico.riesig{animation:bj-krabbel 1.2s ease-in-out infinite}
+@keyframes bj-krabbel{25%{transform:rotate(-12deg) translateX(-4px)}75%{transform:rotate(12deg) translateX(4px)}}
+.bj-intro-k b{font:400 1.7rem/1.15 "Lilita One",sans-serif;color:var(--i7-tinte)}
+.bj-intro-k span{font:600 1rem var(--sans);color:var(--i7-grau)}
+.bj-intro-k .btn{margin-top:6px;background:var(--i7-rot)!important;box-shadow:0 5px 0 var(--i7-rot-dunkel)!important;color:#fff!important;font-size:1.1rem;padding:10px 24px}
+.bj-flieg .i7-ico{width:34px;height:34px}
+.bj-ordner div:has(.i7-ico)::before{display:none}
+
+/* ===== Blitz-Show ===== */
+.bz.bz2{position:relative;overflow:hidden!important;justify-content:space-between!important;gap:12px!important;padding:16px 26px 18px!important;background:radial-gradient(ellipse at 50% 120%,rgba(122,90,245,.55),transparent 60%),linear-gradient(180deg,#232657,#1b1e33)!important}
+.bz2-licht{position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 200deg at 50% -10%,transparent 0 8deg,rgba(255,210,63,.10) 10deg 18deg,transparent 20deg 34deg,rgba(255,255,255,.07) 36deg 44deg,transparent 46deg);animation:bz-licht 7s ease-in-out infinite alternate}
+@keyframes bz-licht{to{transform:translateX(4%) rotate(2deg)}}
+.bz2.puls{animation:bz-puls .5s ease-out}
+@keyframes bz-puls{0%{box-shadow:inset 0 0 0 0 rgba(255,210,63,.9)}100%{box-shadow:inset 0 0 0 30px rgba(255,210,63,0)}}
+.bz2-kopf{position:relative;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.bz2 .bz-leiste{justify-content:flex-start;gap:4px}
+.bz2 .bz-leiste i{width:24px;height:24px;background:none!important;opacity:.25;filter:grayscale(1);transition:.3s}
+.bz2 .bz-leiste i svg{width:100%;height:100%}
+.bz2 .bz-leiste i.ok{opacity:1;filter:none}.bz2 .bz-leiste i.neu{animation:bj-plopp .5s cubic-bezier(.2,1.6,.5,1)}
+.bz2 .bz-leiste i.nein{opacity:.6;filter:grayscale(1) brightness(.6)}
+.bz2-ring{position:relative;width:64px;height:64px;display:grid;place-items:center}
+.bz2-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.bz2-ring circle{fill:none;stroke-width:5}.bz2-ring .h{stroke:#2c3058}.bz2-ring .v{stroke:var(--i7-sonne);stroke-linecap:round;stroke-dasharray:119.4;transition:stroke .3s}
+.bz2-ring b{font:400 1.6rem "Lilita One",sans-serif;color:#fff}
+.bz2-ring.knapp .v{stroke:var(--i7-koralle)}.bz2-ring.knapp b{color:var(--i7-koralle);animation:bj-plopp .5s infinite}
+.bz2-ring.aus .v{stroke:#2c3058}.bz2-ring.aus b{color:#7d82b3}
+.bz2-ring.stopp b{animation:none}
+.bz2-serie{justify-self:end;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:99px;padding:5px 14px 5px 12px}
+.bz2-serie small{font:700 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#c9cdf0}
+.bz2-serie b{font:400 1.5rem "Lilita One",sans-serif;color:#fff;min-width:1ch;text-align:center}
+.bz2-serie.heiss{background:linear-gradient(90deg,var(--i7-koralle),var(--i7-sonne));box-shadow:0 0 22px rgba(242,100,59,.6)}.bz2-serie.heiss small{color:#fff}
+.bz2-serie.plopp{animation:bj-plopp .45s cubic-bezier(.2,1.6,.5,1)}
+.bz2-buehne{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.bz2 .bz-nr{display:inline-flex;align-items:center;gap:6px;font:700 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--i7-sonne);background:rgba(255,210,63,.12);border-radius:99px;padding:4px 14px}
+.bz2 .bz-nr svg{width:18px;height:18px}
+.bz2 .bz-q{font-size:clamp(1.6rem,3vw,2.3rem);text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.bz2 .bz-q.rein{animation:pm-auf .45s cubic-bezier(.2,1.3,.5,1)}
+.bz2 .bz-ant{position:relative;width:100%!important;max-width:980px}
+.bz2 .bz-ant button{display:flex;align-items:center;gap:12px;text-align:left;padding:18px 18px!important;font-size:1.2rem!important;border-radius:20px!important;animation:pm-auf .4s var(--v) both cubic-bezier(.2,1.3,.5,1);overflow:visible}
+.bz2 .bz-ant button:hover{transform:translateY(-4px) scale(1.02)}
+.bz2-bu{flex:none;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:400 1.2rem "Lilita One",sans-serif}
+.bz2-t{flex:1}
+.bz2 .bz-ant button.richtig{animation:bz-sieg .5s cubic-bezier(.2,1.6,.5,1);box-shadow:0 0 0 4px #fff,0 0 34px rgba(25,212,160,.8),0 6px 0 #0f8c6d!important}
+@keyframes bz-sieg{40%{transform:scale(1.1)}}
+.bz2 .bz-ant button.falsch{background:var(--i7-rot)!important;box-shadow:0 5px 0 var(--i7-rot-dunkel)!important;opacity:1!important;animation:ag-wackel .4s}
+.bz2 .bz-ant button.falsch .bz2-bu::after{content:"✗"}.bz2 .bz-ant button.falsch .bz2-bu{font-size:0}.bz2 .bz-ant button.falsch .bz2-bu::after{font-size:1.3rem}
+.bz2 .bz-ant button.loesung{background:var(--i7-minze)!important;box-shadow:0 0 0 4px #fff,0 5px 0 #0f8c6d!important;animation:bz-zeig 1s ease-in-out 2}
+@keyframes bz-zeig{50%{transform:scale(1.06)}}
+.bz2 .bz-ant button:not(.richtig):not(.falsch):not(.loesung):disabled,.bz2-buehne~.bz-ant:has(.richtig) button:not(.richtig),.bz2-buehne~.bz-ant:has(.falsch) button:not(.falsch):not(.loesung){opacity:.35}
+.bz2-welle{position:absolute;inset:0;border-radius:inherit;border:4px solid var(--i7-sonne);animation:bz-welle .7s ease-out forwards;pointer-events:none}
+@keyframes bz-welle{to{inset:-30px;opacity:0;border-radius:40px}}
+.bz2-schlag{position:absolute;top:0;width:44px;margin-left:-22px;z-index:12;pointer-events:none;filter:drop-shadow(0 0 12px rgba(255,210,63,.9));animation:bz-schlag .55s ease-out forwards;transform-origin:top}
+.bz2-schlag svg{width:100%;height:100%;display:block}
+@keyframes bz-schlag{0%{transform:scaleY(0);opacity:1}25%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+.bz2 .bz-blitz{top:-18px!important;right:-10px!important;width:40px;height:40px}.bz2 .bz-blitz svg{width:100%;height:100%}
+.bz2-info{position:relative;min-height:28px;display:flex;align-items:center;justify-content:center;gap:6px;font:600 .9rem var(--sans);color:#9aa0c8}
+.bz2-info svg{width:18px;height:18px}
+.bz2-info.aus{color:var(--i7-koralle)}
+.bz2-info.falsch{color:#fff;background:var(--i7-minze-dunkel);border-radius:99px;padding:5px 16px;font-size:1rem;animation:pm-auf .35s}
+.bz2-info.falsch b{color:var(--i7-minze-code)}
+.bz2.fertig .bz2-buehne{gap:14px}
+
+/* ===== Memory v2 ===== */
+.kb-feld.mm7{gap:14px}
+.mm7-kopf{display:flex;align-items:center;gap:14px}
+.mm7-hinw{font:600 .95rem var(--sans);color:var(--i7-tinte);background:#fff;border-radius:99px;padding:6px 16px;box-shadow:0 3px 0 rgba(31,35,64,.15)}
+.mm7-hinw b{color:var(--i7-koralle)}.mm7-hinw b.b2{color:var(--i7-lila-dunkel)}
+.mm7-zahl{font:400 1.05rem "Lilita One",sans-serif;color:#fff;background:var(--i7-tinte);border-radius:99px;padding:5px 14px}
+.mm7 .mm6-gitter{gap:14px;grid-template-columns:repeat(var(--n),minmax(0,138px))}
+.mm7-k{height:118px!important;perspective:700px!important;background:none;animation:pm-auf .45s var(--v) both cubic-bezier(.2,1.3,.5,1)}
+.mm7-innen{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.mm7-k.auf .mm7-innen{transform:rotateY(180deg)}
+.mm7-r,.mm7-v{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;text-align:center;box-sizing:border-box}
+.mm7-r{background:radial-gradient(circle at 30% 20%,rgba(122,90,245,.55),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 6px,transparent 6px 12px),var(--i7-code);border:3px solid #2c3058;box-shadow:0 6px 0 #0e1022}
+.mm7-logo{width:40px;height:40px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}.mm7-logo svg{width:100%;height:100%}
+.mm7-r i{font:700 .78rem "Hyperlegible Mono",monospace;font-style:normal;color:#7d82b3;letter-spacing:.1em}
+.mm7-k:not(.auf):hover .mm7-innen{transform:translateY(-4px) rotateY(12deg)}
+.mm7-v{transform:rotateY(180deg);background:#fff;border:3px solid var(--i7-tinte);box-shadow:0 6px 0 var(--i7-tinte)}
+.mm7-v small{position:absolute;top:0;left:0;right:0;font:700 .6rem var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:3px 0;border-radius:14px 14px 0 0;color:#fff}
+.mm7-v.wort small{background:var(--i7-koralle)}.mm7-v.txt small{background:var(--i7-lila)}
+.mm7-v.wort{background:linear-gradient(180deg,#fff 50%,color-mix(in srgb,var(--f) 35%,#fff));padding-top:18px}
+.mm7-v.wort .i7-med{font-size:.72rem}
+.mm7-v.wort b{font:600 .98rem/1.15 "Hyperlegible Mono",monospace;color:var(--i7-tinte);overflow-wrap:anywhere}
+.mm7-v.txt{padding-top:18px;background:var(--i7-lila-hell)}
+.mm7-v.txt b{font:600 .9rem/1.25 var(--sans);color:var(--i7-tinte)}
+.mm7-k.nein .mm7-v{animation:ag-wackel .4s;border-color:var(--i7-rot);box-shadow:0 6px 0 var(--i7-rot-dunkel)}
+.mm7-k.weg .mm7-v{border-color:var(--i7-minze);box-shadow:0 6px 0 var(--i7-minze-dunkel),0 0 0 4px rgba(25,180,143,.25)}
+.mm7-k.paar{animation:mm7-paar .7s cubic-bezier(.2,1.5,.5,1)}
+@keyframes mm7-paar{40%{transform:scale(1.12) rotate(-3deg)}}
+.mm7-k.weg::after{z-index:3}
+.mm7 .mm6-k.weg .mm6-v{animation:none}
+@media (max-height:720px){.mm7-k{height:100px!important}.mm7 .mm6-gitter{gap:10px}}
 </style>
 </head>
 <body>
@@ -3445,7 +3632,7 @@ body.lb-weit .nav{position:sticky!important;bottom:8px;z-index:20;pointer-events
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="cbabfcb3c1";
+const VERSION="c85fcbf006";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5582,6 +5769,27 @@ function malRoboter({titel,punkte=15,merke,text,w=6,h=6,programm}){return{titel,
 /* ---------- Info: ein reiner Erklär-Teil mit großem Bild (zählt 0 Punkte) ---------- */
 function info({titel,html,merke}){return{titel,punkte:0,merke,zeige(el,ctx){el.innerHTML=`<div class="block info">${html}</div>`;ctx.geschafft(0)}}}
 
+/* ===== Eigene Symbole für WP7 (Talib 04.12.: Emojis schöner gestalten) – flach, Palette, dunkle Kontur wie die Maus-Mission ===== */
+const I7_K='stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+const I7_ICONS={
+  fuss:`<svg viewBox="0 0 24 24"><ellipse cx="8" cy="14" rx="3.4" ry="5" fill="#f2643b" ${I7_K}/><circle cx="5.6" cy="7.2" r="1.3" fill="#f2643b" ${I7_K}/><circle cx="8.6" cy="6.4" r="1.3" fill="#f2643b" ${I7_K}/><ellipse cx="16.5" cy="10" rx="3.2" ry="4.6" fill="#f2643b" ${I7_K}/><circle cx="14.4" cy="3.8" r="1.2" fill="#f2643b" ${I7_K}/><circle cx="17.3" cy="3.2" r="1.2" fill="#f2643b" ${I7_K}/></svg>`,
+  pin:`<svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.4A7 7 0 0 0 5 9.6C5 14.8 12 22 12 22z" fill="#f2643b" ${I7_K}/><circle cx="12" cy="9.6" r="2.6" fill="#fff" ${I7_K}/></svg>`,
+  ordner:`<svg viewBox="0 0 24 24"><path d="M2.5 6.5a2 2 0 0 1 2-2h5l2 2.4h8a2 2 0 0 1 2 2v9.6a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="#ffd23f" ${I7_K}/><path d="M2.5 10h19" ${I7_K} fill="none"/></svg>`,
+  datei:`<svg viewBox="0 0 24 24"><path d="M6 2.5h8.5l4 4v15H6z" fill="#fff" ${I7_K}/><path d="M14.5 2.5v4h4" fill="#e6efff" ${I7_K}/><path d="M8.6 12.5l-1.6 1.7 1.6 1.7M15.4 12.5l1.6 1.7-1.6 1.7M12.8 11.8l-1.6 4.8" fill="none" stroke="#2f6fd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  flagge:`<svg viewBox="0 0 24 24"><path d="M5 22V3" ${I7_K} fill="none"/><path d="M5 3.5h13l-2.6 4 2.6 4H5z" fill="#19b48f" ${I7_K}/></svg>`,
+  werkzeug:`<svg viewBox="0 0 24 24"><path d="M14.5 3.2a5 5 0 0 0-4.8 6.6L3.4 16.1a2 2 0 0 0 2.8 2.8l6.3-6.3a5 5 0 0 0 6.6-4.8l-3 3-3-.6-.6-3z" fill="#9a98b0" ${I7_K}/></svg>`,
+  haken:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#19b48f" ${I7_K}/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  tuer:`<svg viewBox="0 0 24 24"><path d="M6 21.5V4.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17" fill="#c3a6ff" ${I7_K}/><path d="M3.5 21.5h17" ${I7_K} fill="none"/><circle cx="15" cy="12.5" r="1.1" fill="#1f2340"/></svg>`,
+  schloss:`<svg viewBox="0 0 24 24"><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" ${I7_K}/><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#19b48f" ${I7_K}/><circle cx="12" cy="15.4" r="1.5" fill="#fff"/></svg>`,
+  ziel:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#fff" ${I7_K}/><circle cx="12" cy="12" r="6" fill="#f2643b" ${I7_K}/><circle cx="12" cy="12" r="2.4" fill="#fff" ${I7_K}/></svg>`,
+  kaputt:`<svg viewBox="0 0 24 24"><path d="M9.5 14.5l-2 2a3 3 0 0 1-4.2-4.2l2-2M14.5 9.5l2-2a3 3 0 0 1 4.2 4.2l-2 2" fill="none" ${I7_K}/><path d="M9 3.5l1 3M3.5 9l3 1M15 20.5l-1-3M20.5 15l-3-1" stroke="#ff5a4f" stroke-width="2" stroke-linecap="round"/></svg>`,
+  robo404:`<svg viewBox="0 0 48 48"><rect x="9" y="12" width="30" height="24" rx="8" fill="#9a98b0" ${I7_K}/><path d="M24 12V6" ${I7_K}/><circle cx="24" cy="5" r="2.5" fill="#ff5a4f" ${I7_K}/><path d="M16 21l4 4m0-4l-4 4M28 21l4 4m0-4l-4 4" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/><path d="M18 31q6-4 12 0" fill="none" ${I7_K}/><path d="M5 22v6M43 22v6" ${I7_K}/></svg>`};
+I7_ICONS.kaefer=`<svg viewBox="0 0 24 24"><path d="M9 5.5L7 3M15 5.5L17 3M4.5 12H2M22 12h-2.5M5 17l-2 1.5M19 17l2 1.5M5.5 8L3.5 6.5M18.5 8l2-1.5" stroke="#1f2340" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="3.2" fill="#1f2340"/><ellipse cx="12" cy="14" rx="7" ry="7.5" fill="#ff5a4f" ${I7_K}/><path d="M12 6.6v14.9" stroke="#1f2340" stroke-width="1.6"/><circle cx="8.6" cy="12" r="1.4" fill="#1f2340"/><circle cx="15.4" cy="12" r="1.4" fill="#1f2340"/><circle cx="9.3" cy="17" r="1.2" fill="#1f2340"/><circle cx="14.7" cy="17" r="1.2" fill="#1f2340"/></svg>`;
+I7_ICONS.lupe=`<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="#e6efff" ${I7_K}/><path d="M15 15l6 6" stroke="#1f2340" stroke-width="3" stroke-linecap="round"/></svg>`;
+const i7Ico=(n,cls="")=>`<span class="i7-ico ${cls}" aria-hidden="true">${I7_ICONS[n]||""}</span>`;
+/* Emoji als „Medaille“: runde Plakette in der Farbe der Seite – wirkt wie ein gestaltetes Logo statt wie ein Handy-Emoji */
+const i7Medaille=(emoji,farbe="#7a5af5",cls="")=>`<span class="i7-med ${cls}" style="--mf:${farbe}"><span>${emoji}</span></span>`;
+
 /* =====================================================================
    WP7 · Code-Labor (seit 03.12.2026)
    Bausteine für die HTML-Stationen. Links ein Editor mit Farben, rechts ein Browser mit Live-Vorschau.
@@ -5794,10 +6002,17 @@ function bjZerlege(z){const out=[];let r=/\[\[([\s\S]*?)\|([\s\S]*?)\|([\s\S]*?)
 function bugJagd2(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
   const d=ctx.daten;d.weg=d.weg||[];const Z=o.code.map(bjZerlege);let id=0;Z.forEach(z=>z.forEach(t=>{if(!t.leer)t.k=id++}));
   const fehler=Z.flat().filter(t=>t.fix!=null),N=fehler.length;
-  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj bj2"><div class="bj-code" id="bjc"></div><div class="bj-seite">
-    ${o.ordner?`<div class="bj-ordner"><div class="k">📁 Im Ordner liegen:</div>${o.ordner.map(n=>`<div>${n}</div>`).join("")}</div>`:""}
-    <div class="bj-fang"><small>Gefangene Käfer</small><div class="bj-kaefer" id="bjk">${fehler.map((t,k)=>`<span class="${d.weg.includes(t.k)?"weg":""}">🐞</span>`).join("")}</div></div>
-    <div class="bj-erkl" id="bjerkl"><b>👆 Klick genau auf die falsche Stelle</b><span>Nicht die ganze Zeile – nur das Stück, das falsch ist.</span></div></div></div>`);
+  const zaehler=()=>`${i7Ico("kaefer","gross")}<b><span id="bjn">${d.weg.length}</span> / ${N}</b><small>Käfer gefangen</small>`;
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj bj2"><div class="bj-links"><div class="bj-hud" id="bjhud"><span class="bj-jagd">${i7Ico("lupe","mini")} Fehlersuche</span><div class="bj-zahl">${zaehler()}</div>
+      <div class="bj-kaefer" id="bjk">${fehler.map(t=>`<span class="${d.weg.includes(t.k)?"weg":""}">${i7Ico("kaefer")}</span>`).join("")}</div></div>
+    <div class="bj-code" id="bjc"></div></div><div class="bj-seite">
+    ${o.ordner?`<div class="bj-ordner"><div class="k">${i7Ico("ordner","mini")} Im Ordner liegen:</div>${o.ordner.map(n=>`<div>${i7Ico("datei","mini")} ${n}</div>`).join("")}</div>`:""}
+    <div class="bj-erkl" id="bjerkl"><b>${i7Ico("lupe","mini")} Klick genau auf den Fehler</b><span>Nicht die ganze Zeile – nur das Stück, das falsch ist.</span></div></div></div>`);
+  /* Start-Schild: ohne Lesen klar, dass Fehler gesucht werden (Talib 04.12.) */
+  if(!ctx.geloest&&!d.weg.length&&!d.intro){const sch=document.createElement("div");sch.className="bj-intro";
+    sch.innerHTML=`<div class="bj-intro-k">${i7Ico("kaefer","riesig")}<b>${N} ${N===1?"Fehler versteckt":"Fehler verstecken"} sich im Code!</b><span>Finde sie und klick genau drauf.</span><button class="btn" id="bjlos">${i7Ico("lupe","mini")} Jagd starten</button></div>`;
+    el.querySelector(".bj2").append(sch);sch.querySelector("#bjlos").onclick=()=>{d.intro=1;ctx.speichern();sch.classList.add("weg");setTimeout(()=>sch.remove(),400);
+      const c=el.querySelector("#bjc");c.classList.add("scan");setTimeout(()=>c.classList.remove("scan"),1400)}}
   const tokHTML=t=>{if(t.leer)return t.t;const g=t.fix!=null&&d.weg.includes(t.k);return`<span class="bj-tok${g?" gefixt":""}" data-k="${t.k}">${lbFarbe(g?t.fix:t.t).replace(/\n$/,"")}</span>`};
   el.querySelector("#bjc").innerHTML=Z.map(z=>`<div class="bj-zeile">${z.map(tokHTML).join("")}</div>`).join("");
   const alle=Object.fromEntries(Z.flat().filter(t=>!t.leer).map(t=>[t.k,t])),erkl=el.querySelector("#bjerkl"),fx=lpFx(el);
@@ -5805,10 +6020,10 @@ function bugJagd2(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:
   el.querySelectorAll(".bj-tok").forEach(s=>s.onclick=()=>{const t=alle[s.dataset.k];if(s.classList.contains("gefixt")||ctx.geloest)return;
     if(t.fix!=null){d.weg.push(t.k);ctx.speichern();s.classList.add("gefixt","plopp");s.innerHTML=lbFarbe(t.fix).replace(/\n$/,"");
       const ziel=el.querySelector("#bjk").children[fehler.indexOf(t)];
-      const kf=document.createElement("b");kf.className="bj-flieg";kf.textContent="🐞";const a=fx.rel(s),z=fx.rel(ziel);kf.style.left=a.x+"px";kf.style.top=a.y+"px";fx.schirm.append(kf);
+      const kf=document.createElement("b");kf.className="bj-flieg";kf.innerHTML=i7Ico("kaefer");const a=fx.rel(s),z=fx.rel(ziel);kf.style.left=a.x+"px";kf.style.top=a.y+"px";fx.schirm.append(kf);
       requestAnimationFrame(()=>{kf.style.transform=`translate(${z.x-a.x}px,${z.y-a.y}px) rotate(540deg) scale(.8)`});
-      setTimeout(()=>{kf.remove();ziel.classList.add("weg")},650);
-      zeigErkl(`🐞 Käfer ${d.weg.length} von ${N} gefangen!`,lbEsc(t.warum||""),"gut");
+      setTimeout(()=>{kf.remove();ziel.classList.add("weg");const n=el.querySelector("#bjn");if(n){n.textContent=d.weg.length;const z=el.querySelector(".bj-zahl");z.classList.remove("plopp");void z.offsetWidth;z.classList.add("plopp")}},650);
+      zeigErkl(`Käfer ${d.weg.length} von ${N} gefangen!`,lbEsc(t.warum||""),"gut");
       if(d.weg.length>=N){setTimeout(()=>{lpSchrei(el,"ALLE KÄFER GEFANGEN!","","#19b48f",true);ctx.geschafft(o.punkte||15)},700)}}
     else{s.classList.remove("falsch");void s.offsetWidth;s.classList.add("falsch");setTimeout(()=>s.classList.remove("falsch"),450);ctx.fehler();
       zeigErkl("❌ Das stimmt so","Schau dir die anderen Stücke genau an.","bad")}});
@@ -5843,22 +6058,43 @@ function bugJagd(o){if(o.code)return bugJagd2(o);return{titel:o.titel,punkte:o.p
    blitz({titel,punkte,auftrag,fragen:[["Frage",["a","b","c"],richtigIndex],…]}) – Blitz-Bonus: eine Antwort in 8 s ohne Fehler zählt doppelt.
    Punkte: anteilig nach Fragen ohne Fehler (mindestens die Hälfte). */
 function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Quiz",auftrag:o.auftrag,labor:true,zeige(el,ctx){
-  const d=ctx.daten,F=o.fragen;d.i=d.i||0;d.ohne=d.ohne||0;d.bonus=d.bonus||0;
-  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="bz"><div class="bz-leiste" id="bzl">${F.map((_,k)=>`<i class="${k<d.i?"ok":""}"></i>`).join("")}</div><div class="bz-nr" id="bzn"></div><div class="bz-q" id="bzq"></div><div class="bz-ant" id="bza"></div><div class="bz-uhr"><i id="bzu"></i></div><div class="bj-combo" id="bzc"></div></div>`);
-  let t0=0,an=null,f=0;
-  const ende=()=>{el.querySelector("#bzq").innerHTML=`${d.ohne} von ${F.length} ohne Fehler!`;el.querySelector("#bza").innerHTML="";el.querySelector("#bzn").textContent=d.bonus?`⚡ ${d.bonus}× Blitz-Bonus`:"";el.querySelector(".bz-uhr").style.visibility="hidden"};
-  const zeig=()=>{if(d.i>=F.length)return ende();const [q,a,r]=F[d.i];f=0;t0=Date.now();
-    el.querySelector("#bzn").textContent=`Frage ${d.i+1} von ${F.length} · schnell = ⚡ Bonus`;el.querySelector("#bzq").innerHTML=q;
-    el.querySelector("#bza").innerHTML=a.map((x,k)=>`<button data-k="${k}">${x}</button>`).join("");el.querySelector("#bza").style.gridTemplateColumns=`repeat(${a.length},1fr)`;
-    an&&an.cancel();an=el.querySelector("#bzu").animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:8000,fill:"forwards"});
-    el.querySelectorAll("#bza button").forEach(b=>b.onclick=()=>{if(b.classList.contains("richtig")||b.classList.contains("falsch"))return;
-      if(+b.dataset.k===r){b.classList.add("richtig");an.pause();
-        if(!f){d.ohne++;if(Date.now()-t0<8000){d.bonus++;const z=document.createElement("span");z.className="bz-blitz";z.textContent="⚡";b.append(z)}}
-        el.querySelector("#bzl").children[d.i].className="ok";el.querySelector("#bzc").textContent=!f&&d.ohne>1?`${d.ohne} ohne Fehler!`:"";
-        d.i++;ctx.speichern();
-        setTimeout(()=>{if(d.i>=F.length){ende();const p=Math.max(Math.ceil((o.punkte||10)/2),Math.round((o.punkte||10)*d.ohne/F.length));ctx.daten.letzterFehler=null;
-          /* Fehler sind schon in d.ohne eingerechnet: geschafft ohne weiteren Abzug */ctx.geschafft(p)}else zeig()},650)}
-      else{f++;b.classList.add("falsch");agentSag("Knapp daneben.","oops")}})};
+  /* Blitz-Show (Talib 04.12.: „viel zu langweilig“): Bühne mit Scheinwerfer, Countdown-Ring, Serie, Blitzschlag bei richtiger Antwort.
+     Falsch: gewählte Antwort rot, richtige leuchtet mit „Richtig wäre: …“, dann geht es weiter. */
+  const d=ctx.daten,F=o.fragen,T=8000;d.i=d.i||0;d.ohne=d.ohne||0;d.bonus=d.bonus||0;d.serie=d.serie||0;
+  const BL=`<svg viewBox="0 0 24 24"><path d="M13.5 2L4.5 13.5h6L9 22l10-12.5h-6.2z" fill="#ffd23f" stroke="#1f2340" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="bz bz2"><div class="bz2-licht"></div>
+    <div class="bz2-kopf"><div class="bz-leiste" id="bzl">${F.map((_,k)=>`<i class="${k<d.i?"ok":""}">${BL}</i>`).join("")}</div>
+      <div class="bz2-ring" id="bzr"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="h"/><circle cx="22" cy="22" r="19" class="v" id="bzu"/></svg><b id="bzs">8</b></div>
+      <div class="bz2-serie" id="bzc"><small>Serie</small><b>${d.serie}</b></div></div>
+    <div class="bz2-buehne"><div class="bz-nr" id="bzn"></div><div class="bz-q" id="bzq"></div></div>
+    <div class="bz-ant" id="bza"></div><div class="bz2-info" id="bzi"></div></div>`);
+  let t0=0,an=null,tick=0,warte=false;const fx=lpFx(el);ctx.beimVerlassen(()=>{clearInterval(tick);an&&an.cancel()});
+  const serie=()=>{const c=el.querySelector("#bzc");c.querySelector("b").textContent=d.serie;c.classList.toggle("heiss",d.serie>=3);c.classList.remove("plopp");void c.offsetWidth;c.classList.add("plopp")};
+  const ende=()=>{clearInterval(tick);el.querySelector(".bz2").classList.add("fertig");el.querySelector("#bzq").innerHTML=`${d.ohne} von ${F.length} ohne Fehler!`;el.querySelector("#bza").innerHTML="";
+    el.querySelector("#bzn").innerHTML=d.bonus?`${BL} ${d.bonus}× Blitz-Bonus`:"";el.querySelector("#bzr").style.visibility="hidden";el.querySelector("#bzi").innerHTML=""};
+  const zeig=()=>{if(d.i>=F.length)return ende();const [q,a,r]=F[d.i];t0=Date.now();warte=false;
+    el.querySelector("#bzn").textContent=`Frage ${d.i+1} von ${F.length}`;const qq=el.querySelector("#bzq");qq.innerHTML=q;qq.classList.remove("rein");void qq.offsetWidth;qq.classList.add("rein");
+    el.querySelector("#bzi").innerHTML=`${BL} Schnell antworten = Blitz-Bonus`;el.querySelector("#bzi").className="bz2-info";
+    const A=el.querySelector("#bza");A.innerHTML=a.map((x,k)=>`<button data-k="${k}" style="--v:${k*90}ms"><span class="bz2-bu">${"ABCD"[k]}</span><span class="bz2-t">${x}</span></button>`).join("");A.style.gridTemplateColumns=`repeat(${a.length},1fr)`;
+    const R=el.querySelector("#bzr");R.classList.remove("aus","stopp");an&&an.cancel();an=el.querySelector("#bzu").animate([{strokeDashoffset:0},{strokeDashoffset:119.4}],{duration:T,fill:"forwards"});
+    clearInterval(tick);tick=setInterval(()=>{const rest=Math.max(0,Math.ceil((T-(Date.now()-t0))/1000));el.querySelector("#bzs").textContent=rest;R.classList.toggle("knapp",rest<=3&&rest>0);
+      if(rest===0){clearInterval(tick);R.classList.add("aus");el.querySelector("#bzs").textContent="0";const i=el.querySelector("#bzi");i.textContent="⏱ Zeit um – kein Bonus mehr, aber antworten kannst du noch.";i.className="bz2-info aus"}},200);
+    el.querySelectorAll("#bza button").forEach(b=>b.onclick=()=>{if(warte)return;warte=true;clearInterval(tick);an.pause();R.classList.add("stopp");
+      const rk=el.querySelectorAll("#bza button")[r];
+      if(+b.dataset.k===r){b.classList.add("richtig");d.ohne++;d.serie++;const schnell=Date.now()-t0<T;
+        /* Energie: Blitzschlag von oben in den Knopf, Ring, Funken, Bildschirm-Puls */
+        const p=fx.rel(b),z=document.createElement("div");z.className="bz2-schlag";z.style.left=p.x+"px";z.style.height=Math.max(40,p.y-20)+"px";z.innerHTML=`<svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M24 0L10 80h14L8 200l26-120H20L30 0z" fill="#ffd23f"/></svg>`;fx.schirm.append(z);setTimeout(()=>z.remove(),600);
+        b.insertAdjacentHTML("beforeend",`<i class="bz2-welle"></i>`);lpFunken(el,p.x,p.y,14,"#ffd23f");
+        if(schnell){d.bonus++;b.insertAdjacentHTML("beforeend",`<span class="bz-blitz">${BL}</span>`);fx.popAn(b,"BLITZ-BONUS!","#ffd23f",0,-46);el.querySelector(".bz2").classList.remove("puls");void el.offsetWidth;el.querySelector(".bz2").classList.add("puls")}
+        else fx.popAn(b,lpZuf(["Richtig!","Genau!"]),"#0f7a5f",0,-40);
+        serie();el.querySelector("#bzl").children[d.i].className="ok neu";
+        if(d.serie>=3)agentSag(`${d.serie} richtig hintereinander!`,"gut")}
+      else{b.classList.add("falsch");rk.classList.add("loesung");d.serie=0;serie();ctx.fehler();
+        const i=el.querySelector("#bzi");i.innerHTML=`<b>Richtig wäre:</b> ${rk.querySelector(".bz2-t").innerHTML}`;i.className="bz2-info falsch";
+        el.querySelector("#bzl").children[d.i].className="nein";agentSag("Nicht ganz – schau, was richtig ist.","oops")}
+      if(typeof lpBeispiel==="function"&&o.fragen[d.i][3])lpBeispiel(el,o.fragen[d.i][3],rk);
+      d.i++;ctx.speichern();
+      setTimeout(()=>{if(d.i>=F.length){ende();const p=Math.max(Math.ceil((o.punkte||10)/2),Math.round((o.punkte||10)*d.ohne/F.length));ctx.daten.letzterFehler=null;ctx.geschafft(p)}else zeig()},+b.dataset.k===r?1100:2600)})};
   if(ctx.geloest)ende();else zeig();
   ctx.pruefer=()=>{if(ctx.geloest)return true;toast("Beantworte erst alle Fragen.");return false};
   ctx.loesung=()=>{const b=el.querySelectorAll("#bza button")[F[d.i]?.[2]];b&&b.click()};
@@ -5879,44 +6115,83 @@ function lbPflicht(F){
     ["Link ins Internet",docs.some(d=>[...d.querySelectorAll("a")].some(a=>/^https?:\/\/\S+\.\S+/.test((a.getAttribute("href")||"").trim())))],
   ]}
 
-/* ===== Prompt-Duell (Talib 04.12.2026): in jeder Stunde. Welcher Prompt ist besser? Danach sieht man beide Ergebnisse nebeneinander.
-   runden:[{a,b,besser:"a"|"b",ea,eb,warum:[[ico,text],...]}]  ea/eb = Ergebnis-Seiten als pmSeite({...})
-   Letzte Stufe optional: verbessern:{start, bausteine:[[text,ico,merkmal,gut]], ergebnis:n=>html} ===== */
-const PM_MERKMALE={ziel:["🎯","klares Ziel"],thema:["📌","genaues Thema"],aufbau:["🧱","Aufbau"],farbe:["🎨","Farben und Stil"],wer:["👥","für wen"],detail:["🔍","Details"]};
-function pmSeite({farbe="#7a5af5",emoji="",titel="",text="",liste=[],link="",schlicht=false,bild=""}){
+/* ===== Prompt-Duell v2 (Talib 04.12.2026: „essenziell für den Verlauf des Lebens“ – mit Liebe gestaltet)
+   Zwei Teams fragen dieselbe KI. Das Kind tippt auf den besseren Prompt. Dann denkt die KI sichtbar nach und
+   beide Ergebnisse erscheinen als Antwort im Chat. Im guten Prompt leuchten die Bausteine farbig auf (Ziel, Thema, Aufbau …).
+   Am Ende baut das Kind in der Prompt-Werkstatt selbst einen Prompt und schickt ihn ab.
+
+   runden:[{a,b,besser:"a"|"b",ea,eb,warum:[[ico,text]],lehre}]
+     In a/b können Stellen markiert werden: {thema:über unseren Basketball-Club} – Schlüssel aus PM_MERKMALE.
+     ea/eb = Ergebnis-Seiten als pmSeite({...}). lehre = ein Satz zum Mitnehmen (optional).
+   verbessern:{start, bausteine:[[text,ico,merkmal,gut,fehlText]], ergebnis:(stufe,schlecht)=>html} ===== */
+const PM_MERKMALE={ziel:["🎯","Ziel"],thema:["📌","Thema"],aufbau:["🧱","Aufbau"],farbe:["🎨","Aussehen"],wer:["👥","Für wen"],detail:["🔍","Details"],ort:["📍","Wo genau"]};
+const PM_TEAMS=[["🦊","Team Fuchs"],["🐼","Team Panda"]];
+const PM_BOT=`<svg viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="11" stroke="#5a3fd6" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5" r="3.5" fill="#ffd23f"/><rect x="7" y="11" width="34" height="28" rx="11" fill="#7a5af5"/><rect x="12" y="17" width="24" height="15" rx="7" fill="#1b1e33"/><circle cx="19" cy="24.5" r="3" fill="#8fe0a8" class="pm-auge"/><circle cx="29" cy="24.5" r="3" fill="#8fe0a8" class="pm-auge"/><rect x="3" y="21" width="5" height="9" rx="2.5" fill="#5a3fd6"/><rect x="40" y="21" width="5" height="9" rx="2.5" fill="#5a3fd6"/></svg>`;
+function pmSeite({farbe="#7a5af5",emoji="",titel="",text="",liste=[],link="",schlicht=false,bild="",menue=[]}){
   if(schlicht)return`<div class="pm-seite schlicht"><b>${titel||"Seite"}</b><p>${text||"Text"}</p></div>`;
-  return`<div class="pm-seite" style="--f:${farbe}"><div class="pm-kopf">${emoji?`<span>${emoji}</span>`:""}<b>${titel}</b></div>${bild?`<div class="pm-bild">${bild}</div>`:""}<p>${text}</p>
-    ${liste.length?`<ul>${liste.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${link?`<a>${link}</a>`:""}</div>`}
+  return`<div class="pm-seite" style="--f:${farbe}"><div class="pm-kopf">${emoji?`<span>${emoji}</span>`:""}<b>${titel}</b></div>${menue.length?`<div class="pm-menue">${menue.map(x=>`<i>${x}</i>`).join("")}</div>`:""}${bild?`<div class="pm-bild">${bild}</div>`:""}<p>${text}</p>
+    ${liste.length?`<ul>${liste.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${link?`<a>${link} ➜</a>`:""}</div>`}
+/* {merkmal:Text} → schlicht oder farbig markiert */
+const pmText=(t,farbig)=>t.replace(/\{(\w+):([^}]*)\}/g,(_,k,x)=>farbig&&PM_MERKMALE[k]?`<mark class="pm-m m-${k}">${x}<sup>${PM_MERKMALE[k][0]}</sup></mark>`:x);
+const pmMerkmale=t=>[...new Set([...t.matchAll(/\{(\w+):/g)].map(m=>m[1]).filter(k=>PM_MERKMALE[k]))];
 function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbessern,art="Prompt"}){return{titel,punkte,merke,art,
-  auftrag:auftrag||"Zwei Leute fragen eine KI. Wer bekommt das bessere Ergebnis? Tipp auf den besseren Prompt.",zeige(el,ctx){
-  const d=ctx.daten.lp||(ctx.daten.lp={});d.r=d.r||0;d.f=d.f||0;d.wahl=d.wahl||[];let warte=false;
+  auftrag:auftrag||"Zwei Teams fragen dieselbe KI. Wer bekommt das bessere Ergebnis? Tipp auf den besseren Prompt.",zeige(el,ctx){
+  const d=ctx.daten.lp||(ctx.daten.lp={});d.r=d.r||0;d.f=d.f||0;d.wahl=d.wahl||[];let warte=false;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
   const N=runden.length+(verbessern?1:0),fertig=()=>d.r>=N;
-  const blase=(w,t)=>`<button class="pm-prompt" data-w="${w}"><span class="pm-wer">${w==="a"?"🧑 Prompt A":"👩 Prompt B"}</span><span class="pm-text">„${t}“</span></button>`;
+  const stufe=k=>{const s=runden.length<2?0:Math.round(2*k/(runden.length-1));return[["Leicht",1],["Mittel",2],["Knifflig",3]][s]};
   const zeichne=()=>{
-    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld pm"></div>`,{leiste:"Prompt-Duell",fort:[N,N]});tfFertig(el,"Prompt-Profi! 🤖");return}
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld pm2"></div>`,{leiste:"Prompt-Duell",fort:[N,N]});tfFertig(el,"Prompt-Profi! 🤖");return}
     if(d.r>=runden.length)return zeichneVerb();
-    const r=runden[d.r];
-    el.innerHTML=laptop(`<div class="kb-feld pm"><div class="pm-runde">Duell ${d.r+1} von ${N}</div><div class="pm-zwei">${blase("a",r.a)}${blase("b",r.b)}</div><div class="pm-erg" id="pmerg"></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
+    const r=runden[d.r],[sn,sp]=stufe(d.r);
+    const chat=(w,k)=>`<div class="pm2-chat" data-w="${w}" role="button" tabindex="0" aria-label="Prompt ${w.toUpperCase()} ist besser">
+      <div class="pm2-ckopf"><span class="pm2-av">${PM_TEAMS[k][0]}</span><b>${PM_TEAMS[k][1]}</b><small>fragt die KI</small></div>
+      <div class="pm2-verlauf"><div class="pm2-msg">${pmText(r[w],false)}</div><div class="pm2-antwort"></div></div>
+      <div class="pm2-wahl">👆 Dieser Prompt ist besser</div></div>`;
+    el.innerHTML=laptop(`<div class="kb-feld pm2"><div class="pm2-kopf"><span class="pm2-runde">Duell ${d.r+1} von ${N}</span><span class="pm2-stufe s${sp}">${"●".repeat(sp)}${"○".repeat(3-sp)} ${sn}</span></div>
+      <div class="pm2-buehne">${chat("a",0)}<div class="pm2-vs">VS</div>${chat("b",1)}</div><div class="pm2-fazit" id="pmf"></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
     const fx=lpFx(el);
-    el.querySelectorAll(".pm-prompt").forEach(b=>b.onclick=()=>{if(warte)return;const ok=b.dataset.w===r.besser;
-      if(!ok){d.f++;ctx.speichern();fx.nein(b,"Schau genauer!");agentSag("Welcher Prompt sagt der KI genauer, was sie tun soll?","oops");return}
-      warte=true;b.classList.add("sieger");fx.jubel(b,"Besser!");
-      el.querySelector("#pmerg").innerHTML=`<div class="pm-vergleich"><div class="pm-sp${r.besser==="a"?" gut":""}"><small>Ergebnis A</small>${r.ea}</div><div class="pm-sp${r.besser==="b"?" gut":""}"><small>Ergebnis B</small>${r.eb}</div></div>
-        <div class="pm-warum"><b>Darum ist er besser:</b>${r.warum.map(([i,t])=>`<span class="pm-chip">${i} ${t}</span>`).join("")}<button class="btn pm-weiter" id="pmw">Weiter ➜</button></div>`;
-      el.querySelector(".pm-zwei").classList.add("klein");el.querySelector(".pm").classList.add("zeigt");
-      el.querySelector("#pmw").onclick=()=>{d.r++;ctx.speichern();warte=false;zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))}})};
+    const wahl=c=>{if(warte)return;const w=c.dataset.w,ok=w===r.besser;
+      if(!ok){d.f++;ctx.speichern();fx.nein(c,"Schau genauer!");agentSag("Welcher Prompt sagt der KI genauer, was sie tun soll?","oops");return}
+      warte=true;const buehne=el.querySelector(".pm2-buehne");buehne.classList.add("zeigt");
+      el.querySelectorAll(".pm2-chat").forEach(x=>{const gut=x.dataset.w===r.besser;x.classList.add(gut?"sieger":"verlierer");
+        x.querySelector(".pm2-antwort").innerHTML=`<div class="pm2-bot"><span class="pm2-botav">${PM_BOT}</span><span class="pm2-denkt"><i></i><i></i><i></i><small>KI denkt nach …</small></span></div>`});
+      agentSag("Mal sehen, was die KI daraus macht …","");
+      tims.push(setTimeout(()=>{if(!el.isConnected)return;
+        el.querySelectorAll(".pm2-chat").forEach(x=>{const gut=x.dataset.w===r.besser;
+          x.querySelector(".pm2-antwort").innerHTML=`<div class="pm2-bot da"><span class="pm2-botav">${PM_BOT}</span><div class="pm2-erg">${gut?(r.besser==="a"?r.ea:r.eb):(r.besser==="a"?r.eb:r.ea)}</div></div>`;
+          if(gut){x.querySelector(".pm2-msg").innerHTML=pmText(r[x.dataset.w],true);x.insertAdjacentHTML("beforeend",`<span class="pm2-band">⭐ Besserer Prompt</span>`)}});
+        const gutT=r[r.besser],mm=pmMerkmale(gutT);
+        const chips=mm.length?mm.map(k=>`<span class="pm2-chip m-${k}">${PM_MERKMALE[k][0]} ${PM_MERKMALE[k][1]}</span>`).join(""):r.warum.map(([i,t])=>`<span class="pm2-chip">${i} ${t}</span>`).join("");
+        el.querySelector("#pmf").innerHTML=`<div class="pm2-fz"><div class="pm2-fl"><b>Darum gewinnt er:</b><span class="pm2-chips">${chips}</span>${r.lehre?`<small>💡 ${r.lehre}</small>`:""}</div><button class="btn pm-weiter" id="pmw">Weiter ➜</button></div>`;
+        const b=el.querySelector(".pm2-chat.sieger");fx.jubel(b,"Besser!");agentSag("Genau! Je genauer der Prompt, desto besser das Ergebnis.","gut");
+        el.querySelector("#pmw").onclick=()=>{d.r++;ctx.speichern();warte=false;zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))}},1300))};
+    el.querySelectorAll(".pm2-chat").forEach(c=>{c.onclick=()=>wahl(c);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();wahl(c)}}})};
+
+  /* Prompt-Werkstatt: Bausteine antippen, Prompt abschicken, Ergebnis wächst mit der Qualität */
+  let gesendet=null;
   const zeichneVerb=()=>{const V=verbessern;d.wahl=d.wahl.filter(i=>V.bausteine[i]);
-    const gute=d.wahl.filter(i=>V.bausteine[i][3]).length,stufe=Math.min(3,gute),schlecht=d.wahl.some(i=>!V.bausteine[i][3]);
-    const text=V.start+d.wahl.map(i=>" "+V.bausteine[i][0]).join("");
-    el.innerHTML=laptop(`<div class="kb-feld pm verb"><div class="pm-runde">Jetzt du: Tipp Bausteine an und mach den Prompt besser!</div><div class="pm-2sp"><div class="pm-links">
-      <div class="pm-mein"><div class="pm-prompt mein"><span class="pm-wer">✍️ Dein Prompt</span><span class="pm-text">„${text}“</span></div>
-        <div class="pm-sterne">${[0,1,2].map(k=>`<i class="${k<stufe?"an":""}">★</i>`).join("")}</div></div>
-      <div class="pm-bausteine">${V.bausteine.map(([t,i],k)=>`<button class="pm-bs${d.wahl.includes(k)?" drin":""}" data-k="${k}">${i} ${t}</button>`).join("")}</div>
-</div>
-      <div class="pm-rechts"><div class="pm-ergebnis stufe${stufe}"><small>So antwortet die KI</small>${V.ergebnis(stufe,schlecht)}</div><button class="btn pm-weiter" id="pmfertig" ${stufe>=3&&!schlecht?"":"disabled"}>${stufe>=3&&!schlecht?"Fertig ✓":"Noch "+(3-Math.min(3,stufe))+" guter Baustein"+(3-stufe>1?"e":"")+(schlecht?" · schlechte raus":"")}</button></div></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
+    const gute=d.wahl.filter(i=>V.bausteine[i][3]).length,st=Math.min(3,gute),schlecht=d.wahl.some(i=>!V.bausteine[i][3]);
+    const teil=i=>{const [t,ic,m,g]=V.bausteine[i];return`<button class="pm-m pm-raus m-${g&&PM_MERKMALE[m]?m:"schlecht"}" data-k="${i}" title="Wieder rausnehmen">${t}<sup>${ic}</sup></button>`};
+    const text=V.start+d.wahl.map(i=>" "+teil(i)).join("");
+    const erg=gesendet?`<div class="pm2-bot da"><span class="pm2-botav">${PM_BOT}</span><div class="pm2-erg stufe${gesendet.st}">${V.ergebnis(gesendet.st,gesendet.schlecht)}</div></div>`
+      :`<div class="pm2-leer"><span class="pm2-botav gross">${PM_BOT}</span><p>Bau deinen Prompt links und schick ihn ab.</p></div>`;
+    const sterne=gesendet?gesendet.st:0,ok=gesendet&&gesendet.st>=3&&!gesendet.schlecht;
+    el.innerHTML=laptop(`<div class="kb-feld pm2 verb"><div class="pm2-kopf"><span class="pm2-runde">Prompt-Werkstatt</span><span class="pm2-stufe s3">Jetzt du: Mach den Prompt so gut, dass die KI 3 Sterne holt!</span></div>
+      <div class="pm2-werk"><div class="pm2-chat ich"><div class="pm2-ckopf"><span class="pm2-av">✍️</span><b>Dein Prompt</b><small>${gute} gute Bausteine</small></div>
+        <div class="pm2-verlauf"><div class="pm2-msg mein">${text}<span class="pm2-cursor"></span></div></div>
+        <div class="pm-bausteine"><small class="pm2-hinw">Tipp Bausteine an – sie wandern in deinen Prompt:</small>${V.bausteine.map(([t,i,m],k)=>d.wahl.includes(k)?"":`<button class="pm-bs m-${PM_MERKMALE[m]?m:"schlecht"}" data-k="${k}">${i} ${t}</button>`).join("")||`<small class="pm2-alle">Alle Bausteine sind drin. Tipp einen im Prompt an, um ihn rauszunehmen.</small>`}</div>
+        <button class="btn pm2-senden" id="pmsend">Senden ➤</button></div>
+      <div class="pm2-chat ki"><div class="pm2-ckopf"><span class="pm2-av bot">${PM_BOT}</span><b>KI</b><small class="pm-sterne">${[0,1,2].map(k=>`<i class="${k<sterne?"an":""}">★</i>`).join("")}</small></div>
+        <div class="pm2-verlauf" id="pmki">${erg}</div>
+        ${ok?`<button class="btn pm-weiter" id="pmfertig">Fertig ✓</button>`:gesendet?`<p class="pm2-tipp">${gesendet.schlecht?"🧹 Nimm die grauen Bausteine wieder raus – sie helfen der KI nicht.":`Noch ${3-gesendet.st} guter Baustein${3-gesendet.st>1?"e":""} fehlt. Was soll die KI noch wissen?`}</p>`:""}</div></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
     const fx=lpFx(el);
-    el.querySelectorAll(".pm-bs").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,i=d.wahl.indexOf(k);if(i>=0)d.wahl.splice(i,1);else{d.wahl.push(k);if(!V.bausteine[k][3]){d.f++;agentSag(V.bausteine[k][4]||"Das hilft der KI nicht. Nimm es wieder raus.","oops")}else agentSag("Besser! Schau, wie das Ergebnis wächst.","gut")}ctx.speichern();zeichneVerb()});
-    el.querySelector("#pmfertig").onclick=()=>{lpSchrei(el,"3 STERNE!","Genauer Prompt = tolles Ergebnis","#19b48f");d.r++;ctx.speichern();setTimeout(()=>{zeichne();ctx.geschafft(tfStrafe(punkte,d.f*2))},1200)}};
+    el.querySelectorAll(".pm-bs,.pm-raus").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,i=d.wahl.indexOf(k);if(i>=0)d.wahl.splice(i,1);else{d.wahl.push(k);if(!V.bausteine[k][3]){d.f++;agentSag(V.bausteine[k][4]||"Das hilft der KI nicht. Nimm es wieder raus.","oops")}}ctx.speichern();zeichneVerb()});
+    el.querySelector("#pmsend").onclick=()=>{if(warte)return;warte=true;
+      el.querySelector("#pmki").innerHTML=`<div class="pm2-bot"><span class="pm2-botav">${PM_BOT}</span><span class="pm2-denkt"><i></i><i></i><i></i><small>KI denkt nach …</small></span></div>`;
+      tims.push(setTimeout(()=>{warte=false;if(!el.isConnected)return;gesendet={st,schlecht};zeichneVerb();
+        const k=el.querySelector(".pm2-chat.ki");if(st>=3&&!schlecht){lpSchrei(el,"3 STERNE!","Genauer Prompt = tolles Ergebnis","#19b48f");fx.jubel(k,"Wow!")}
+        else if(st>0)agentSag("Schon besser! Aber da geht noch mehr.","gut");else agentSag("Die KI weiß noch zu wenig. Gib ihr mehr Infos!","oops")},1100))};
+    const fb=el.querySelector("#pmfertig");if(fb)fb.onclick=()=>{d.r++;ctx.speichern();zeichne();ctx.geschafft(tfStrafe(punkte,d.f*2))}};
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Spiel zuerst alle Duelle.");return false};
   ctx.loesung=()=>{d.r=N;ctx.speichern();zeichne()};
@@ -7364,8 +7639,9 @@ function wischSpiel(o){const {titel,punkte=10,merke,auftrag,art}=o;return{titel,
   if(fertig()){tfFertig(el,o.fertigText);return}
   const fx=lpFx(el),stapel=el.querySelector(".dc-stapel"),kn=[...el.querySelectorAll(".dc-knopf")];
   const vorn=()=>stapel.querySelector(".dc-karte.vorn");
-  const wahl=w=>{if(warte||fertig())return;const k=karten[d.i],c=vorn(),ok=(w===1)===o.istRechts(k);if(!o.nachWahl)c.querySelector(".dc-grund").innerHTML=o.grund(k)||"";if(o.nachWahl)o.nachWahl(el,k,ok,w);
+  const wahl=w=>{if(warte||fertig())return;const k=karten[d.i],c=vorn(),ok=(w===1)===o.istRechts(k);if(!o.nachWahl)c.querySelector(".dc-grund").innerHTML=o.grund(k)||"";if(o.nachWahl&&!c.classList.contains("gezeigt"))o.nachWahl(el,k,ok,w);
     el.querySelector(".dc-tipp")?.classList.add("weg");
+    if(ok&&o.zeigeMs&&!c.classList.contains("gezeigt")){warte=true;c.classList.add("gezeigt");c.style.transition="transform .3s";c.style.transform="";fx.hopp(kn[w]);setTimeout(()=>{warte=false;wahl(w)},o.zeigeMs);return}
     if(ok){warte=true;c.style.transition="transform .5s cubic-bezier(.45,0,.55,1),opacity .5s";c.style.transform=`translateX(${w?170:-170}%) rotate(${w?22:-22}deg)`;c.style.opacity="0";
       fx.popAn(kn[w],o.okText(w),w?"#0f7a5f":"#c23b2e",0,-50);fx.hopp(kn[w]);d.i++;ctx.speichern();
       const dt=el.querySelector(".lp-dots");if(dt)dt.outerHTML=lpDots(d.i,karten.length);
@@ -7864,16 +8140,23 @@ function memoryPaare({titel,punkte=10,merke,auftrag,paare:PAARE_,art="Memory"}){
   const d=ctx.daten.lp||(ctx.daten.lp={});d.ok=d.ok||[];
   if(!d.mix||d.mix.length!==paare.length*2){const k=paare.flatMap((p,i)=>[[i,0],[i,1]]);for(let i=k.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[k[i],k[j]]=[k[j],k[i]]}d.mix=k;d.ok=[];ctx.speichern()}
   const FARB=["#ff9fb8","#ffbf7a","#8fe0a8","#8fb8ff","#c3a6ff","#ffe07a"];let offen=[],sperr=false;
-  const vorne=(p,s)=>{const t=paare[p][s];if(s)return`<div class="mm6-v txt"><small>Bedeutung</small><b>${esc(t)}</b></div>`;const m=t.match(/^(\S+)\s(.+)$/u);return`<div class="mm6-v wort"><span>${m?m[1]:""}</span><b>${esc(m?m[2]:t)}</b></div>`};
-  el.innerHTML=laptop(`<div class="kb-feld mm6"><div class="mm6-gitter" style="--n:${Math.ceil(d.mix.length/2)}">${d.mix.map(([p,s],k)=>`<button class="mm6-k${d.ok.includes(p)?" auf weg":""}" data-k="${k}" style="--f:${FARB[p%FARB.length]}">${vorne(p,s)}<div class="mm6-r"><span>?</span></div></button>`).join("")}</div></div>`,{leiste:"Memory",fort:[d.ok.length,paare.length]});
+  /* Memory v2 (Talib 04.12.): Rückseite mit Info7-Motiv, echtes 3D-Drehen, Begriff- und Bedeutungskarte sehen verschieden aus,
+     beim Paar leuchten beide Karten und echter Code erscheint. */
+  const vorne=(p,s)=>{const t=paare[p][s];if(s)return`<div class="mm7-v txt"><small>Bedeutung</small><b>${esc(t)}</b></div>`;const m=t.match(/^(\S+)\s(.+)$/u);
+    return`<div class="mm7-v wort"><small>Begriff</small>${m?i7Medaille(m[1],"var(--f)"):""}<b>${esc(m?m[2]:t)}</b></div>`};
+  const RUECK=`<div class="mm7-r"><span class="mm7-logo"><svg viewBox="0 0 13 13"><rect width="13" height="13" rx="2.6" fill="#7a5af5"/>${[[4,3],[5,3],[6,3],[7,3],[8,3],[8,4],[7,5],[7,6],[6,7],[6,8],[6,9]].map(([x,y])=>`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="#fff"/>`).join("")}</svg></span><i>&lt;/&gt;</i></div>`;
+  el.innerHTML=laptop(`<div class="kb-feld mm6 mm7"><div class="mm7-kopf"><span class="mm7-hinw"><b>Begriff</b> + <b class="b2">Bedeutung</b> = Paar</span><span class="mm7-zahl" id="mmz">${d.ok.length} / ${paare.length} Paare</span></div><div class="mm6-gitter" style="--n:${Math.ceil(d.mix.length/2)}">${d.mix.map(([p,s],k)=>`<button class="mm6-k mm7-k${d.ok.includes(p)?" auf weg":""}" data-k="${k}" style="--f:${FARB[p%FARB.length]};--v:${k*35}ms"><div class="mm7-innen">${RUECK}${vorne(p,s)}</div></button>`).join("")}</div></div>`,{leiste:"Memory",fort:[d.ok.length,paare.length]});
   const fx=lpFx(el),karte=k=>el.querySelector(`.mm6-k[data-k="${k}"]`);
-  const dreh=(b,auf)=>{b.classList.remove("dreh");void b.offsetWidth;b.classList.add("dreh");setTimeout(()=>b.classList.toggle("auf",auf),140)};
+  const dreh=(b,auf)=>b.classList.toggle("auf",auf);
   if(d.ok.length>=paare.length)tfFertig(el,"Alle Paare! 🧠");
   el.querySelectorAll(".mm6-k").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,[p]=d.mix[k];if(sperr||d.ok.includes(p)||offen.includes(k))return;dreh(b,true);offen.push(k);
     if(offen.length===2){const [a,c]=offen.map(x=>d.mix[x]);sperr=true;
-      if(a[0]===c[0]){setTimeout(()=>{d.ok.push(a[0]);ctx.speichern();offen.forEach(x=>karte(x).classList.add("weg"));fx.jubel(b,"Paar!");offen=[];sperr=false;
-        const dt=el.querySelector(".lp-dots");if(dt)dt.outerHTML=lpDots(d.ok.length,paare.length);if(d.ok.length>=paare.length){setTimeout(()=>tfFertig(el,"Alle Paare! 🧠"),600);ctx.geschafft(punkte)}},450)}
-      else setTimeout(()=>{offen.forEach(x=>{const e=karte(x);fx.wackel(e);setTimeout(()=>dreh(e,false),250)});offen=[];setTimeout(()=>sperr=false,450)},1300)}});
+      if(a[0]===c[0]){setTimeout(()=>{d.ok.push(a[0]);ctx.speichern();const e1=karte(offen[0]),e2=karte(offen[1]);[e1,e2].forEach(e=>e.classList.add("weg","paar"));
+        const r1=fx.rel(e1),r2=fx.rel(e2);lpFunken(el,r1.x,r1.y,10,"#ffd23f");lpFunken(el,r2.x,r2.y,10,"#ffd23f");fx.jubel(b,"Paar!");
+        if(paare[a[0]][2]&&typeof lpBeispiel==="function")lpBeispiel(el,paare[a[0]][2],el.querySelector(".mm6-gitter"));
+        el.querySelector("#mmz").textContent=`${d.ok.length} / ${paare.length} Paare`;offen=[];sperr=false;
+        const dt=el.querySelector(".lp-dots");if(dt)dt.outerHTML=lpDots(d.ok.length,paare.length);if(d.ok.length>=paare.length){setTimeout(()=>tfFertig(el,"Alle Paare! 🧠"),1400);ctx.geschafft(punkte)}},650)}
+      else setTimeout(()=>{offen.forEach(x=>{const e=karte(x);e.classList.add("nein");setTimeout(()=>{e.classList.remove("nein");dreh(e,false)},420)});offen=[];setTimeout(()=>sperr=false,900)},1300)}});
   ctx.pruefer=()=>{if(d.ok.length>=paare.length){ctx.geschafft(punkte);return true}meldung(el,false,"Finde alle Paare.");return false};
   ctx.loesung=()=>{d.ok=paare.map((p,i)=>i);ctx.speichern()};
 }}}
@@ -8322,7 +8605,7 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
       <div class="aw-blasen">${antw.map((a,i)=>`<button class="aw-blase" style="--f:${FARB[i%4]};--v:${i*70}ms" data-r="${a===q.richtig?1:0}">${esc(a)}</button>`).join("")}</div></div></div>`,{leiste:"Quiz",fort:[d.i,fragen.length]});
     const fx=lpFx(el);el.querySelector("#bqm")?.addEventListener("click",()=>{h++;zeichne()});
     el.querySelectorAll(".aw-blase").forEach(b=>b.onclick=()=>{if(warte)return;
-      if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");fx.popAn(b,lpZuf(["Richtig!","Genau!","Stark!"]),"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();const bsp=q.code&&typeof lpBeispiel==="function";if(bsp)lpBeispiel(el,q.code);
+      if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");fx.popAn(b,lpZuf(["Richtig!","Genau!","Stark!"]),"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();const bsp=q.code&&typeof lpBeispiel==="function";if(bsp)lpBeispiel(el,q.code,b);
         setTimeout(()=>{const bu=el.querySelector(".aw-buehne");bu.classList.remove("rein");bu.classList.add("raus");setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},220)},bsp?1700:650)}
       else{ctx.fehler();b.classList.add("falsch");b.disabled=true}})};
   zeichne();
@@ -8360,7 +8643,7 @@ function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortier
     const zb=lpZiehbar(c,{ziele:()=>kisten,beimLoslassen:t=>{wirf(t);return"halten"}});akt.zb=zb};
   const wirf=kiste=>{if(!live||!akt)return;const {i,el:c}=akt;
     if(kiste.dataset.k!==karten[i][2]){d.f++;combo=0;ctx.speichern();fx.nein(kiste,"Falsche Kiste!");akt.zb?.zurueck();return}
-    akt=null;d.ok.push(i);ctx.speichern();if(karten[i][3]&&typeof lpBeispiel==="function")lpBeispiel(el,karten[i][3]);lpFlug(el,c,kiste,{cls:"pf-flug fb-flieg"});c.remove();fx.hopp(kiste);const m=fx.rel(kiste);lpFunken(el,m.x,m.y-20,8);zaehl();
+    akt=null;d.ok.push(i);ctx.speichern();if(karten[i][3]&&typeof lpBeispiel==="function")lpBeispiel(el,karten[i][3],kiste);lpFlug(el,c,kiste,{cls:"pf-flug fb-flieg"});c.remove();fx.hopp(kiste);const m=fx.rel(kiste);lpFunken(el,m.x,m.y-20,8);zaehl();
     combo++;if(combo===3||combo===5||combo===8)lpSchrei(el,`${combo}er-COMBO!`,"","#f2a20c",true);else fx.pop(m.x,m.y-60,lpZuf(["Rein damit!","Passt!","Zack!","Genau!"]),"#0f7a5f");
     z.innerHTML=`📦 <b>${d.ok.length}</b> / ${karten.length}`;tempo+=L?1.5:3;
     if(fertig()){live=false;lpSchrei(el,"BAND LEER!","Alles sortiert!","#19b48f");setTimeout(()=>{if(aus)return;tfFertig(el,"Alles sortiert! ✅");ctx.geschafft(tfStrafe(punkte,d.f))},1300)}
@@ -8797,12 +9080,20 @@ function codePuzzle({titel,punkte=10,merke,auftrag,runden:R_,art="Code bauen"}){
 
 /* ===== 4. Web-Wisch: Karte mit Code oder Dateiname → links / rechts. karten:[[anzeige(HTML), rechts?, grund]] ===== */
 const wwText=h=>String(h).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
-const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen",oben=""})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",fertigText:"Alles geprüft! 🔍",kls:"ww-karte",stapelCls:"ww-stapel",
-  links,rechts,html:k=>`${k[3]?`<div class="ww-oben bild"><span class="ww-bild">${k[3]}</span><em>Das zeigt das Bild</em></div>`:oben?`<div class="ww-oben">${typeof oben==="function"?oben(k):oben}</div>`:""}<div class="ww-box"><small>${klein}</small><code class="ww-code">${lbFarbe(wwText(k[0])).replace(/\n$/,"")}</code></div>`,istRechts:k=>k[1],grund:k=>k[2],
-  nachWahl:(el,k,ok,w)=>{const st=el.querySelector(".dc");if(!st)return;st.querySelector(".ww-erkl")?.remove();const e=document.createElement("div");
+const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen",oben="",zeigeMs=0})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",zeigeMs,fertigText:"Alles geprüft! 🔍",kls:"ww-karte",stapelCls:"ww-stapel",
+  links,rechts,html:k=>`${k[3]?`<div class="ww-oben bild"><span class="ww-bild">${k[3]}</span><em>Das zeigt das Bild</em></div>`:oben?`<div class="ww-oben">${typeof oben==="function"?oben(k):oben}</div>`:""}<div class="ww-box"><small>${i7Ico("datei","mini")} ${klein}</small><code class="ww-code">${lbFarbe(wwText(k[0])).replace(/\n$/,"")}</code></div>`,istRechts:k=>k[1],grund:k=>k[2],
+  nachWahl:(el,k,ok,w)=>{const st=el.querySelector(".dc-stapel");if(!st)return;st.querySelector(".ww-erkl")?.remove();const e=document.createElement("div");
     e.className="ww-erkl "+(ok?"gut":"bad");e.innerHTML=ok?`<b>${k[1]?(rechts[0]+" "+rechts[1]):(links[0]+" "+links[1])}</b><span>${k[2]||""}</span>`:`<b>🤔 Nicht ganz</b><span>Schau noch mal genau auf den Code.</span>`;
     st.append(e);requestAnimationFrame(()=>e.classList.add("an"));setTimeout(()=>{e.classList.remove("an");setTimeout(()=>e.remove(),300)},ok?2300:1600)},
   okText:w=>w?lpZuf(["Klappt! ✅","Richtig!"]):lpZuf(["Erwischt! 💥","Kaputt erkannt!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Schau noch mal genau hin."});
+
+/* Code-Check-Bilder: Handy-Breite und Ordner – zeigen nach der Wahl, WARUM es passt oder nicht */
+function wwHandy(code){const t=wwText(code),m=t.match(/width\s*[=:]\s*"?(\d+)/i),w=m?+m[1]:null,mx=/max-width\s*:\s*100%/i.test(t),txt=/<p/i.test(t);
+  const anteil=mx?100:w?Math.round(w/400*100):100,zu=!mx&&!txt&&w>400;
+  const obj=txt?`<span class="wwh-text"><i></i><i></i><i></i><i></i></span>`:`<span class="wwh-obj${zu?" zu":""}" style="--w:${Math.min(anteil,300)}%"><b>${mx?"100%":w+" px"}</b></span>`;
+  return`<div class="wwh"><div class="wwh-handy"><span class="wwh-mass">400 px</span><div class="wwh-schirm">${obj}</div></div><span class="wwh-frage">${i7Ico("ziel","mini")} Passt das hinein?</span></div>`}
+function wwOrdner(dateien,code){const z=(wwText(code).match(/href="([^"]*)"/)||[])[1]||"",da=dateien.includes(z);
+  return`<div class="wwo"><div class="wwo-kopf">${i7Ico("ordner")}<b>meine-seite</b></div><div class="wwo-dateien">${dateien.map(n=>`<span class="wwo-d${n===z?" treffer":""}">${i7Ico("datei")}<i>${n}</i></span>`).join("")}${da?"":`<span class="wwo-d fehlt">${i7Ico("kaputt")}<i>${wsEsc(z)}</i></span>`}</div></div>`}
 
 /* ===== 5. Code-Invasion: UFOs tragen Code-Stücke. Abtippen = Laser. Übt die Sonderzeichen < > / = " ===== */
 /* Tasten-Tipp: nur die nächste schwierige Taste, als kleine Tasten-Bilder (PC). Auf dem iPad gibt es stattdessen eine Code-Tastatur. */
@@ -8867,11 +9158,14 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
 }}}
 
 /* ===== Beispiel-Zeile: nach einer richtigen Antwort erscheint kurz echter Code (Talib 04.12.) ===== */
-function lpBeispiel(el,code){const s=el.querySelector("#oss");if(!s||!code)return;const r=s.getBoundingClientRect();
+function lpBeispiel(el,code,anker){const s=el.querySelector("#oss");if(!s||!code)return;const r=s.getBoundingClientRect();
+  /* Talib 04.12.: nah am gelösten Teil, ruhig ein- und ausblenden, lange genug zum Lesen (3,8 s oder bis zur nächsten Antwort) */
   document.querySelectorAll(".lp-bsp").forEach(x=>x.remove());const b=document.createElement("div");b.className="lp-bsp";
   b.innerHTML=`<small>So sieht das im Code aus</small><code>${lbFarbe(code).replace(/\n$/,"")}</code>`;
-  b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.bottom-74)+"px";document.body.append(b);
-  requestAnimationFrame(()=>b.classList.add("an"));setTimeout(()=>{b.classList.remove("an");setTimeout(()=>b.remove(),300)},2200)}
+  let x=r.left+r.width/2,y=r.top+r.height*.62;
+  if(anker&&anker.isConnected){const a=anker.getBoundingClientRect();if(a.width){x=Math.min(r.right-160,Math.max(r.left+160,a.left+a.width/2));y=Math.min(r.bottom-90,a.bottom+12)}}
+  b.style.left=x+"px";b.style.top=y+"px";document.body.append(b);
+  requestAnimationFrame(()=>b.classList.add("an"));clearTimeout(lpBeispiel.t);lpBeispiel.t=setTimeout(()=>{b.classList.remove("an");setTimeout(()=>b.remove(),500)},3800)}
 
 /* WP7 · Wort-Karten (Talib 04.12.2026): Fachwörter im Auftrag werden markiert. Zeigen oder Tippen erklärt sie.
    Beim ersten Mal öffnet sich die Erklärung von selbst. */
@@ -8999,7 +9293,7 @@ station({
         {s:"WELLE 2!",sub:"Jetzt mit href!",woerter:["href=","index.html","hobbys.html","</h1>","<ul>"],n:6}],
       boss:'<a href="index.html">Start</a>',
       merke:"<b>&lt;</b> ist links neben dem Y. Mit <b>⇧</b> bekommst du <b>&gt;</b>, <b>/</b> (⇧ + 7), <b>=</b> (⇧ + 0) und <b>\"</b> (⇧ + 2)."}),
-    webWisch({titel:"Klappt der Link?",punkte:10,oben:'<span class="ww-chip">📁 Im Ordner: <b>index.html</b> · <b>hobbys.html</b> · <b>fotos.html</b></span>',auftrag:"Klappt der Link – oder ist er kaputt? Schau, welche Dateien im Ordner liegen.",
+    webWisch({titel:"Klappt der Link?",punkte:10,oben:k=>wwOrdner(["index.html","hobbys.html","fotos.html"],k[0]),zeigeMs:1100,auftrag:"Klappt der Link – oder ist er kaputt? Schau, welche Dateien im Ordner liegen.",
       karten:[['&lt;a href="fotos.html"&gt;Fotos&lt;/a&gt;',true,"Alles richtig."],['&lt;a href="Fotos.html"&gt;Fotos&lt;/a&gt;',false,"Großes F – die Datei heißt fotos.html."],
         ['&lt;a href="hobby.html"&gt;Hobbys&lt;/a&gt;',false,"Da fehlt das s: hobbys.html."],['&lt;a href="index.html"&gt;Start&lt;/a&gt;',true,"Alles richtig."],
         ['&lt;a href="fotos"&gt;Fotos&lt;/a&gt;',false,"Da fehlt .html am Ende."],['&lt;a href="hobbys.html"&gt;Was ich mag&lt;/a&gt;',true,"Der Linktext ist egal – das Ziel stimmt."],
@@ -9013,20 +9307,23 @@ station({
       teil:F=>{const f=["index.html","hobbys.html"].filter(d=>!menueDa(F,d));return f.length===1?`In <code>${f[0]}</code> fehlt noch das Menü. Klick oben auf den Tab.`:""},
       tour:"hobbys.html>index.html",ok:"Beide Menüs sind da. Klick dich einmal durch: erst Hobbys, dann Start.",
       loesung:F=>{["index.html","hobbys.html"].forEach(d=>{if(!menueDa(F,d))F[d]=F[d].replace("<body>","<body>\n    "+MENUE)})}}),
-    memoryPaare({titel:"Link-Wörter",punkte:10,auftrag:"Finde die Paare: Begriff und was er bedeutet.",
-      paare:[["🔗 <a>","Anfang eines Links"],["🎯 href","Ziel des Links"],["👆 Linktext","das, worauf man klickt"],["🏠 index.html","die Startseite"],["🔍 404","Seite nicht gefunden"],["🧭 Menü","Links auf jeder Seite"]]}),
+    memoryPaare({titel:"Link-Wörter",punkte:10,
+      auftrag:"Dreh zwei Karten um: Finde zu jedem Begriff die passende Bedeutung.",paare:[["🔗 <a>","Anfang eines Links",'<a href="fotos.html">Fotos</a>'],["🎯 href","Ziel des Links",'href="hobbys.html"'],["👆 Linktext","das, worauf man klickt",'<a href="index.html">Start</a>'],["🏠 index.html","die Startseite",'<a href="index.html">Start</a>'],["🔍 404","Seite nicht gefunden",'<a href="Fotos.html">  ← Datei fehlt'],["🧭 Menü","Links auf jeder Seite",'<p><a href="index.html">Start</a> | <a href="fotos.html">Fotos</a></p>']]}),
     promptDuell({titel:"Prompt-Duell: Websites",punkte:10,
-      runden:[{a:"Mach eine Website.",b:"Erstelle eine Website über unseren Basketball-Club mit 3 Seiten: Start, Training und Team. Oben ein Menü mit Links zu allen Seiten.",besser:"b",
-          ea:pmSeite({schlicht:true,titel:"Website",text:"Willkommen auf meiner Website."}),eb:pmSeite({farbe:"#f2643b",emoji:"🏀",titel:"Basketball-Club",text:"Start · Training · Team",liste:["Training: Mo und Mi","Neue Spieler willkommen"],link:"Zum Team"}),
-          warum:[["📌","genaues Thema"],["🧱","3 Seiten"],["🧭","Menü mit Links"]]},
-        {a:"Füge auf meiner Startseite einen Link zur Datei hobbys.html ein. Der Linktext soll „Meine Hobbys“ heißen.",b:"mach link",besser:"a",
+      runden:[{a:"Mach eine Website.",b:"{ziel:Erstelle eine Website} {thema:über unseren Basketball-Club} {aufbau:mit 3 Seiten: Start, Training und Team}. {aufbau:Oben ein Menü mit Links zu allen Seiten}.",besser:"b",
+          ea:pmSeite({schlicht:true,titel:"Website",text:"Willkommen auf meiner Website."}),eb:pmSeite({farbe:"#f2643b",emoji:"🏀",titel:"Basketball-Club",menue:["Start","Training","Team"],text:"Neue Spieler sind willkommen!",liste:["Training: Mo und Mi","Halle an der Schule"],link:"Zum Team"}),
+          warum:[["📌","genaues Thema"],["🧱","3 Seiten"],["🧭","Menü mit Links"]],lehre:"„Mach eine Website“ – die KI muss raten. Thema und Aufbau sagen ihr, was du willst."},
+        {a:"{ziel:Füge einen Link ein} {ort:auf meiner Startseite}, {detail:der zur Datei hobbys.html führt}. {detail:Der Linktext soll „Meine Hobbys“ heißen}.",b:"mach link",besser:"a",
           ea:pmSeite({farbe:"#2f6fd6",emoji:"🏠",titel:"Meine Seite",text:"Hallo, ich bin Fuchs.",link:"Meine Hobbys"}),eb:pmSeite({schlicht:true,titel:"Meine Seite",text:"link"}),
-          warum:[["🎯","welche Datei"],["🔍","welcher Linktext"],["📍","wo genau"]]},
-        {a:"Bau ein Menü.",b:"Bau oben ein Menü mit den Links Start, Fotos und Kontakt. Es soll blau sein und auf jeder Seite gleich aussehen.",besser:"b",
-          ea:pmSeite({schlicht:true,titel:"Menü",text:"Menü Menü Menü"}),eb:pmSeite({farbe:"#2f6fd6",emoji:"🧭",titel:"Start · Fotos · Kontakt",text:"Auf jeder Seite das gleiche Menü."}),
-          warum:[["🧱","welche Links"],["🎨","Farbe"],["🔁","auf jeder Seite"]]}],
-      verbessern:{start:"Mach eine Website über Haustiere",bausteine:[["mit 3 Seiten: Hunde, Katzen und Hasen","🧱","aufbau",true],["und oben einem Menü zu allen Seiten","🧭","aufbau",true],["in warmen Orange-Tönen","🎨","farbe",true],["für Kinder aus der 5. Klasse","👥","wer",true],["aber schnell!!!","⚡","",false,"Ausrufezeichen und Druck machen das Ergebnis nicht besser."],["bitte bitte","🙏","",false,"Höflich ist nett, sagt der KI aber nicht, was sie bauen soll."]],
-        ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Haustiere",text:"Haustiere sind toll."}):pmSeite({farbe:s>=2?"#f2643b":"#9a98b0",emoji:"🐾",titel:"Haustiere",text:s>=2?"Hunde · Katzen · Hasen":"Hier geht es um Haustiere.",liste:s>=3?["Hunde brauchen Auslauf","Katzen schlafen viel","Hasen mögen Gesellschaft"]:[],link:s>=3?"Zu den Katzen":""})},
+          warum:[["🎯","welche Datei"],["🔍","welcher Linktext"],["📍","wo genau"]],lehre:"Wohin? Welcher Text? Wo auf der Seite? Ein guter Prompt beantwortet diese Fragen."},
+        {a:"Bau ein Menü.",b:"{ziel:Bau ein Menü} {ort:oben auf der Seite} {aufbau:mit den Links Start, Fotos und Kontakt}. {farbe:Es soll blau sein} und {detail:auf jeder Seite gleich aussehen}.",besser:"b",
+          ea:pmSeite({schlicht:true,titel:"Menü",text:"Menü Menü Menü"}),eb:pmSeite({farbe:"#2f6fd6",emoji:"🧭",titel:"Meine Website",menue:["Start","Fotos","Kontakt"],text:"Auf jeder Seite das gleiche Menü."}),
+          warum:[["🧱","welche Links"],["🎨","Farbe"],["🔁","auf jeder Seite"]],lehre:"Auch kurze Wünsche brauchen Details: welche Links, welche Farbe, wo."},
+        {a:"{ziel:Mach eine Website} {thema:über unsere Klassenfahrt nach Hamburg} {wer:für unsere Eltern}, {aufbau:mit einer Seite für jeden Tag} und {detail:einem Foto pro Tag}.",b:"Mach eine richtig coole, mega schöne Website über unsere Klassenfahrt, die allen gefällt, bitte!!!",besser:"a",
+          ea:pmSeite({farbe:"#19b48f",emoji:"🚢",titel:"Klassenfahrt Hamburg",menue:["Montag","Dienstag","Mittwoch"],bild:"⚓ 🐟 🎡",text:"Liebe Eltern, so war unsere Woche:",liste:["Mo: Hafenrundfahrt","Di: Miniatur Wunderland"]}),eb:pmSeite({farbe:"#9a98b0",emoji:"✨",titel:"Klassenfahrt",text:"Es war cool. Alles war schön."}),
+          warum:[["📌","Ort"],["👥","für wen"],["🧱","Aufbau"]],lehre:"Knifflig: Beide sind lang. Aber „cool“ und „schön“ sagen der KI nichts. Fakten schon."}],
+      verbessern:{start:"Mach eine Website über Haustiere",bausteine:[["mit 3 Seiten: Hunde, Katzen und Hasen","🧱","aufbau",true],["und oben einem Menü zu allen Seiten","🧭","detail",true],["in warmen Orange-Tönen","🎨","farbe",true],["für Kinder aus der 5. Klasse","👥","wer",true],["aber schnell!!!","⚡","",false,"Ausrufezeichen und Druck machen das Ergebnis nicht besser."],["bitte bitte","🙏","",false,"Höflich ist nett, sagt der KI aber nicht, was sie bauen soll."]],
+        ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Haustiere",text:"Haustiere sind toll."}):pmSeite({farbe:s>=2?"#f2643b":"#9a98b0",emoji:"🐾",titel:"Haustiere",menue:s>=2?["Hunde","Katzen","Hasen"]:[],bild:s>=3?"🐶 🐱 🐰":"",text:s>=2?"Für Kinder erklärt:":"Hier geht es um Haustiere.",liste:s>=3?["Hunde brauchen Auslauf","Katzen schlafen viel","Hasen mögen Gesellschaft"]:[],link:s>=3?"Zu den Katzen":""})},
       merke:"Je genauer der Prompt, desto besser das Ergebnis: Sag der KI <b>was</b>, <b>wie viele Seiten</b>, <b>welche Links</b> und <b>wie es aussehen</b> soll."}),
     labor({titel:"Die dritte Seite",punkte:20,files:START,offen:"index.html",ansicht:"index.html",neueDatei:true,
       auftrag:"Aus zwei Seiten werden drei. Dafür brauchst du eine neue Datei.",
@@ -9188,7 +9485,7 @@ station({
       wellen:[{s:"ANGRIFF!",sub:"Bild-Wörter!",woerter:["<img","src=","alt=",".png","width="],n:6},{s:"WELLE 2!",sub:"Jetzt schwerer!",woerter:["<meta>","<style>","max-width","100%","katze.png"],n:6}],
       boss:'<img src="katze.png" alt="Katze">',
       merke:"Je sicherer du die Sonderzeichen findest, desto schneller baust du Websites."}),
-    webWisch({titel:"Passt aufs Handy?",punkte:10,auftrag:"Das Handy ist etwa <b>400 Pixel</b> breit. Passt das – oder ist es zu breit?",links:["📵","zu breit"],rechts:["📱","passt"],oben:'<span class="ww-phone">📱</span><span class="ww-chip">Handy-Breite: <b>400 Pixel</b></span>',
+    webWisch({titel:"Passt aufs Handy?",punkte:10,auftrag:"Das Handy ist etwa <b>400 Pixel</b> breit. Passt das – oder ist es zu breit?",links:["📵","zu breit"],rechts:["📱","passt"],oben:k=>wwHandy(k[0]),zeigeMs:1300,
       karten:[['&lt;img src="ball.png" width="900"&gt;',false,"900 Pixel – viel breiter als das Handy."],['&lt;img src="ball.png" width="200"&gt;',true,"200 Pixel passen locker."],
         ['img { max-width: 100%; }',true,"So ist ein Bild nie breiter als der Platz."],['&lt;p&gt;Ein ganz langer Text …&lt;/p&gt;',true,"Text bricht von selbst um."],
         ['&lt;div style="width:1200px"&gt;',false,"1200 Pixel – zu breit für jedes Handy."],['&lt;img src="auto.png" width="600"&gt;',false,"600 Pixel – breiter als 400."]],
@@ -9202,18 +9499,21 @@ station({
       teil:(F,x)=>{if(!vp(F["index.html"]))return"Die viewport-Zeile fehlt im head.";if(!/max-width\s*:\s*100%/.test(css(F["index.html"])))return"";if(x.geraet!=="handy")return"Schalte auf 📱 Handy.";return x.mass&&x.mass.breit>x.mass.sicht+2?'Noch zu breit. Steht noch <code>width="600"</code> im img?':""},
       gut:"Perfekt. Jetzt passt die Seite auf jedes Handy.",
       loesung:F=>{let h=F["index.html"].replace(/ width="600"/,"");if(!vp(h))h=h.replace("</title>","</title>\n    "+VP);h=h.replace("</head>","  <style>\n      img { max-width: 100%; }\n    </style>\n  </head>");F["index.html"]=h}}),
-    memoryPaare({titel:"Bild- und Handy-Wörter",punkte:10,auftrag:"Finde die Paare!",
-      paare:[["📁 src","welche Bilddatei"],["💬 alt","Text, wenn das Bild fehlt"],["↔️ width","Breite in Pixeln"],["📱 viewport","Seite nimmt die Handy-Breite"],["📏 max-width: 100%","nie breiter als der Platz"],["🎨 <style>","hier steht CSS"]]}),
+    memoryPaare({titel:"Bild- und Handy-Wörter",punkte:10,auftrag:"Dreh zwei Karten um: Finde zu jedem Begriff die passende Bedeutung.",
+      paare:[["📁 src","welche Bilddatei",'<img src="hund.png">'],["💬 alt","Text, wenn das Bild fehlt",'<img src="hund.png" alt="Mein Hund">'],["↔️ width","Breite in Pixeln",'<img src="hund.png" width="300">'],["📱 viewport","Seite nimmt die Handy-Breite",'<meta name="viewport" content="width=device-width">'],["📏 max-width: 100%","nie breiter als der Platz",'img { max-width: 100%; }'],["🎨 <style>","hier steht CSS",'<style> h1 { color: blue; } </style>']]}),
     promptDuell({titel:"Prompt-Duell: Bilder",punkte:10,
-      runden:[{a:"Bild rein.",b:"Füge unter die Überschrift ein Bild von einem Fußball ein, mit dem alt-Text „Ein Fußball auf dem Rasen“, 300 Pixel breit.",besser:"b",
+      runden:[{a:"Bild rein.",b:"{ziel:Füge ein Bild von einem Fußball ein}, {ort:unter die Überschrift}, {detail:mit dem alt-Text „Ein Fußball auf dem Rasen“}, {aufbau:300 Pixel breit}.",besser:"b",
           ea:pmSeite({schlicht:true,titel:"Meine Seite",text:"[Bild]"}),eb:pmSeite({farbe:"#19b48f",emoji:"⚽",titel:"Mein Sport",bild:"⚽",text:"Ein Fußball auf dem Rasen"}),
-          warum:[["📍","wo genau"],["💬","alt-Text"],["↔️","Breite"]]},
-        {a:"Mach meine Seite fürs Handy passend: Füge die viewport-Zeile ein und sorg mit max-width: 100% dafür, dass kein Bild zu breit ist.",b:"Handy geht nicht, mach besser.",besser:"a",
+          warum:[["📍","wo genau"],["💬","alt-Text"],["↔️","Breite"]],lehre:"Welches Bild, wo, wie groß, welcher alt-Text – vier Infos, ein tolles Ergebnis."},
+        {a:"{ziel:Mach meine Seite fürs Handy passend}: {detail:Füge die viewport-Zeile ein} und {aufbau:sorg mit max-width: 100% dafür, dass kein Bild zu breit ist}.",b:"Handy geht nicht, mach besser.",besser:"a",
           ea:pmSeite({farbe:"#7a5af5",emoji:"📱",titel:"Passt aufs Handy",text:"Alles ist gut lesbar, nichts ist zu breit."}),eb:pmSeite({schlicht:true,titel:"Meine Seite",text:"winzig klein …"}),
-          warum:[["🎯","klares Ziel"],["🔍","viewport-Zeile"],["📏","max-width"]]},
-        {a:"Mach eine Galerie.",b:"Mach eine Galerie mit 3 Bildern von meinen Hobbys nebeneinander, jedes mit alt-Text. Auf dem Handy sollen sie untereinander stehen.",besser:"b",
+          warum:[["🎯","klares Ziel"],["🔍","viewport-Zeile"],["📏","max-width"]],lehre:"„Geht nicht“ ist kein Auftrag. Sag, was passieren soll – und wie."},
+        {a:"Mach eine Galerie.",b:"{ziel:Mach eine Galerie} {thema:mit 3 Bildern von meinen Hobbys} {aufbau:nebeneinander}, {detail:jedes mit alt-Text}. {aufbau:Auf dem Handy sollen sie untereinander stehen}.",besser:"b",
           ea:pmSeite({schlicht:true,titel:"Galerie",text:"Galerie."}),eb:pmSeite({farbe:"#e0a500",emoji:"🖼️",titel:"Meine Hobbys",bild:"🎸 🎮 ⚽",text:"Drei Bilder, alle mit alt-Text."}),
-          warum:[["🔢","wie viele"],["🧱","Anordnung"],["📱","Handy"]]}],
+          warum:[["🔢","wie viele"],["🧱","Anordnung"],["📱","Handy"]],lehre:"Zahlen und Anordnung machen aus einer Idee einen klaren Bauplan."},
+        {a:"Mach ein total schönes, perfektes Bild auf meine Seite, so wie ich es mir vorstelle, aber besser.",b:"{ziel:Setz ein Foto meines Hundes ein} {ort:rechts neben den Text}, {aufbau:200 Pixel breit}, {wer:mit alt-Text für blinde Menschen}: {detail:„Brauner Hund spielt im Park“}.",besser:"b",
+          ea:pmSeite({farbe:"#9a98b0",emoji:"🖼️",titel:"Mein Bild",text:"Hier ist ein schönes Bild. Hoffentlich das richtige."}),eb:pmSeite({farbe:"#f2643b",emoji:"🐶",titel:"Mein Hund",bild:"🐕 🌳",text:"Brauner Hund spielt im Park"}),
+          warum:[["🎯","welches Foto"],["📍","wo"],["👥","alt-Text für wen"]],lehre:"Knifflig: Die KI kann nicht in deinen Kopf schauen. „Wie ich es mir vorstelle“ musst du beschreiben."}],
       verbessern:{start:"Mach eine Seite über mein Haustier",bausteine:[["– einen Kater namens Mimi","🐱","thema",true],["mit einem großen Foto und alt-Text","🖼️","detail",true],["die auch auf dem Handy gut aussieht","📱","aufbau",true],["in Pastellfarben","🎨","farbe",true],["mach es cool","😎","",false,"„Cool“ ist zu ungenau. Was genau soll die KI machen?"],["egal wie","🤷","",false,"Dann entscheidet die KI zufällig."]],
         ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Haustier",text:"Ein Haustier."}):pmSeite({farbe:s>=2?"#c3a6ff":"#9a98b0",emoji:"🐱",titel:s>=1?"Kater Mimi":"Mein Haustier",bild:s>=2?"🐱":"",text:s>=3?"Mimi schläft am liebsten auf dem Sofa.":"Das ist mein Haustier.",liste:s>=3?["Alter: 3 Jahre","Mag: Sofa","Mag nicht: Wasser"]:[]})},
       merke:"Eine KI kann nur so gut sein wie dein Prompt: Sag ihr <b>welches Bild</b>, <b>wo</b>, <b>wie groß</b> und <b>für welches Gerät</b>."}),

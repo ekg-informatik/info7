@@ -210,10 +210,17 @@ function bjZerlege(z){const out=[];let r=/\[\[([\s\S]*?)\|([\s\S]*?)\|([\s\S]*?)
 function bugJagd2(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:"Fehler finden",auftrag:o.auftrag,labor:true,zeige(el,ctx){
   const d=ctx.daten;d.weg=d.weg||[];const Z=o.code.map(bjZerlege);let id=0;Z.forEach(z=>z.forEach(t=>{if(!t.leer)t.k=id++}));
   const fehler=Z.flat().filter(t=>t.fix!=null),N=fehler.length;
-  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj bj2"><div class="bj-code" id="bjc"></div><div class="bj-seite">
-    ${o.ordner?`<div class="bj-ordner"><div class="k">📁 Im Ordner liegen:</div>${o.ordner.map(n=>`<div>${n}</div>`).join("")}</div>`:""}
-    <div class="bj-fang"><small>Gefangene Käfer</small><div class="bj-kaefer" id="bjk">${fehler.map((t,k)=>`<span class="${d.weg.includes(t.k)?"weg":""}">🐞</span>`).join("")}</div></div>
-    <div class="bj-erkl" id="bjerkl"><b>👆 Klick genau auf die falsche Stelle</b><span>Nicht die ganze Zeile – nur das Stück, das falsch ist.</span></div></div></div>`);
+  const zaehler=()=>`${i7Ico("kaefer","gross")}<b><span id="bjn">${d.weg.length}</span> / ${N}</b><small>Käfer gefangen</small>`;
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lbj bj2"><div class="bj-links"><div class="bj-hud" id="bjhud"><span class="bj-jagd">${i7Ico("lupe","mini")} Fehlersuche</span><div class="bj-zahl">${zaehler()}</div>
+      <div class="bj-kaefer" id="bjk">${fehler.map(t=>`<span class="${d.weg.includes(t.k)?"weg":""}">${i7Ico("kaefer")}</span>`).join("")}</div></div>
+    <div class="bj-code" id="bjc"></div></div><div class="bj-seite">
+    ${o.ordner?`<div class="bj-ordner"><div class="k">${i7Ico("ordner","mini")} Im Ordner liegen:</div>${o.ordner.map(n=>`<div>${i7Ico("datei","mini")} ${n}</div>`).join("")}</div>`:""}
+    <div class="bj-erkl" id="bjerkl"><b>${i7Ico("lupe","mini")} Klick genau auf den Fehler</b><span>Nicht die ganze Zeile – nur das Stück, das falsch ist.</span></div></div></div>`);
+  /* Start-Schild: ohne Lesen klar, dass Fehler gesucht werden (Talib 04.12.) */
+  if(!ctx.geloest&&!d.weg.length&&!d.intro){const sch=document.createElement("div");sch.className="bj-intro";
+    sch.innerHTML=`<div class="bj-intro-k">${i7Ico("kaefer","riesig")}<b>${N} ${N===1?"Fehler versteckt":"Fehler verstecken"} sich im Code!</b><span>Finde sie und klick genau drauf.</span><button class="btn" id="bjlos">${i7Ico("lupe","mini")} Jagd starten</button></div>`;
+    el.querySelector(".bj2").append(sch);sch.querySelector("#bjlos").onclick=()=>{d.intro=1;ctx.speichern();sch.classList.add("weg");setTimeout(()=>sch.remove(),400);
+      const c=el.querySelector("#bjc");c.classList.add("scan");setTimeout(()=>c.classList.remove("scan"),1400)}}
   const tokHTML=t=>{if(t.leer)return t.t;const g=t.fix!=null&&d.weg.includes(t.k);return`<span class="bj-tok${g?" gefixt":""}" data-k="${t.k}">${lbFarbe(g?t.fix:t.t).replace(/\n$/,"")}</span>`};
   el.querySelector("#bjc").innerHTML=Z.map(z=>`<div class="bj-zeile">${z.map(tokHTML).join("")}</div>`).join("");
   const alle=Object.fromEntries(Z.flat().filter(t=>!t.leer).map(t=>[t.k,t])),erkl=el.querySelector("#bjerkl"),fx=lpFx(el);
@@ -221,10 +228,10 @@ function bugJagd2(o){return{titel:o.titel,punkte:o.punkte||15,merke:o.merke,art:
   el.querySelectorAll(".bj-tok").forEach(s=>s.onclick=()=>{const t=alle[s.dataset.k];if(s.classList.contains("gefixt")||ctx.geloest)return;
     if(t.fix!=null){d.weg.push(t.k);ctx.speichern();s.classList.add("gefixt","plopp");s.innerHTML=lbFarbe(t.fix).replace(/\n$/,"");
       const ziel=el.querySelector("#bjk").children[fehler.indexOf(t)];
-      const kf=document.createElement("b");kf.className="bj-flieg";kf.textContent="🐞";const a=fx.rel(s),z=fx.rel(ziel);kf.style.left=a.x+"px";kf.style.top=a.y+"px";fx.schirm.append(kf);
+      const kf=document.createElement("b");kf.className="bj-flieg";kf.innerHTML=i7Ico("kaefer");const a=fx.rel(s),z=fx.rel(ziel);kf.style.left=a.x+"px";kf.style.top=a.y+"px";fx.schirm.append(kf);
       requestAnimationFrame(()=>{kf.style.transform=`translate(${z.x-a.x}px,${z.y-a.y}px) rotate(540deg) scale(.8)`});
-      setTimeout(()=>{kf.remove();ziel.classList.add("weg")},650);
-      zeigErkl(`🐞 Käfer ${d.weg.length} von ${N} gefangen!`,lbEsc(t.warum||""),"gut");
+      setTimeout(()=>{kf.remove();ziel.classList.add("weg");const n=el.querySelector("#bjn");if(n){n.textContent=d.weg.length;const z=el.querySelector(".bj-zahl");z.classList.remove("plopp");void z.offsetWidth;z.classList.add("plopp")}},650);
+      zeigErkl(`Käfer ${d.weg.length} von ${N} gefangen!`,lbEsc(t.warum||""),"gut");
       if(d.weg.length>=N){setTimeout(()=>{lpSchrei(el,"ALLE KÄFER GEFANGEN!","","#19b48f",true);ctx.geschafft(o.punkte||15)},700)}}
     else{s.classList.remove("falsch");void s.offsetWidth;s.classList.add("falsch");setTimeout(()=>s.classList.remove("falsch"),450);ctx.fehler();
       zeigErkl("❌ Das stimmt so","Schau dir die anderen Stücke genau an.","bad")}});
@@ -259,22 +266,43 @@ function bugJagd(o){if(o.code)return bugJagd2(o);return{titel:o.titel,punkte:o.p
    blitz({titel,punkte,auftrag,fragen:[["Frage",["a","b","c"],richtigIndex],…]}) – Blitz-Bonus: eine Antwort in 8 s ohne Fehler zählt doppelt.
    Punkte: anteilig nach Fragen ohne Fehler (mindestens die Hälfte). */
 function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Quiz",auftrag:o.auftrag,labor:true,zeige(el,ctx){
-  const d=ctx.daten,F=o.fragen;d.i=d.i||0;d.ohne=d.ohne||0;d.bonus=d.bonus||0;
-  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="bz"><div class="bz-leiste" id="bzl">${F.map((_,k)=>`<i class="${k<d.i?"ok":""}"></i>`).join("")}</div><div class="bz-nr" id="bzn"></div><div class="bz-q" id="bzq"></div><div class="bz-ant" id="bza"></div><div class="bz-uhr"><i id="bzu"></i></div><div class="bj-combo" id="bzc"></div></div>`);
-  let t0=0,an=null,f=0;
-  const ende=()=>{el.querySelector("#bzq").innerHTML=`${d.ohne} von ${F.length} ohne Fehler!`;el.querySelector("#bza").innerHTML="";el.querySelector("#bzn").textContent=d.bonus?`⚡ ${d.bonus}× Blitz-Bonus`:"";el.querySelector(".bz-uhr").style.visibility="hidden"};
-  const zeig=()=>{if(d.i>=F.length)return ende();const [q,a,r]=F[d.i];f=0;t0=Date.now();
-    el.querySelector("#bzn").textContent=`Frage ${d.i+1} von ${F.length} · schnell = ⚡ Bonus`;el.querySelector("#bzq").innerHTML=q;
-    el.querySelector("#bza").innerHTML=a.map((x,k)=>`<button data-k="${k}">${x}</button>`).join("");el.querySelector("#bza").style.gridTemplateColumns=`repeat(${a.length},1fr)`;
-    an&&an.cancel();an=el.querySelector("#bzu").animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:8000,fill:"forwards"});
-    el.querySelectorAll("#bza button").forEach(b=>b.onclick=()=>{if(b.classList.contains("richtig")||b.classList.contains("falsch"))return;
-      if(+b.dataset.k===r){b.classList.add("richtig");an.pause();
-        if(!f){d.ohne++;if(Date.now()-t0<8000){d.bonus++;const z=document.createElement("span");z.className="bz-blitz";z.textContent="⚡";b.append(z)}}
-        el.querySelector("#bzl").children[d.i].className="ok";el.querySelector("#bzc").textContent=!f&&d.ohne>1?`${d.ohne} ohne Fehler!`:"";
-        d.i++;ctx.speichern();
-        setTimeout(()=>{if(d.i>=F.length){ende();const p=Math.max(Math.ceil((o.punkte||10)/2),Math.round((o.punkte||10)*d.ohne/F.length));ctx.daten.letzterFehler=null;
-          /* Fehler sind schon in d.ohne eingerechnet: geschafft ohne weiteren Abzug */ctx.geschafft(p)}else zeig()},650)}
-      else{f++;b.classList.add("falsch");agentSag("Knapp daneben.","oops")}})};
+  /* Blitz-Show (Talib 04.12.: „viel zu langweilig“): Bühne mit Scheinwerfer, Countdown-Ring, Serie, Blitzschlag bei richtiger Antwort.
+     Falsch: gewählte Antwort rot, richtige leuchtet mit „Richtig wäre: …“, dann geht es weiter. */
+  const d=ctx.daten,F=o.fragen,T=8000;d.i=d.i||0;d.ohne=d.ohne||0;d.bonus=d.bonus||0;d.serie=d.serie||0;
+  const BL=`<svg viewBox="0 0 24 24"><path d="M13.5 2L4.5 13.5h6L9 22l10-12.5h-6.2z" fill="#ffd23f" stroke="#1f2340" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+  el.innerHTML=lbRahmen(lbKopf(o)+`<div class="bz bz2"><div class="bz2-licht"></div>
+    <div class="bz2-kopf"><div class="bz-leiste" id="bzl">${F.map((_,k)=>`<i class="${k<d.i?"ok":""}">${BL}</i>`).join("")}</div>
+      <div class="bz2-ring" id="bzr"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="h"/><circle cx="22" cy="22" r="19" class="v" id="bzu"/></svg><b id="bzs">8</b></div>
+      <div class="bz2-serie" id="bzc"><small>Serie</small><b>${d.serie}</b></div></div>
+    <div class="bz2-buehne"><div class="bz-nr" id="bzn"></div><div class="bz-q" id="bzq"></div></div>
+    <div class="bz-ant" id="bza"></div><div class="bz2-info" id="bzi"></div></div>`);
+  let t0=0,an=null,tick=0,warte=false;const fx=lpFx(el);ctx.beimVerlassen(()=>{clearInterval(tick);an&&an.cancel()});
+  const serie=()=>{const c=el.querySelector("#bzc");c.querySelector("b").textContent=d.serie;c.classList.toggle("heiss",d.serie>=3);c.classList.remove("plopp");void c.offsetWidth;c.classList.add("plopp")};
+  const ende=()=>{clearInterval(tick);el.querySelector(".bz2").classList.add("fertig");el.querySelector("#bzq").innerHTML=`${d.ohne} von ${F.length} ohne Fehler!`;el.querySelector("#bza").innerHTML="";
+    el.querySelector("#bzn").innerHTML=d.bonus?`${BL} ${d.bonus}× Blitz-Bonus`:"";el.querySelector("#bzr").style.visibility="hidden";el.querySelector("#bzi").innerHTML=""};
+  const zeig=()=>{if(d.i>=F.length)return ende();const [q,a,r]=F[d.i];t0=Date.now();warte=false;
+    el.querySelector("#bzn").textContent=`Frage ${d.i+1} von ${F.length}`;const qq=el.querySelector("#bzq");qq.innerHTML=q;qq.classList.remove("rein");void qq.offsetWidth;qq.classList.add("rein");
+    el.querySelector("#bzi").innerHTML=`${BL} Schnell antworten = Blitz-Bonus`;el.querySelector("#bzi").className="bz2-info";
+    const A=el.querySelector("#bza");A.innerHTML=a.map((x,k)=>`<button data-k="${k}" style="--v:${k*90}ms"><span class="bz2-bu">${"ABCD"[k]}</span><span class="bz2-t">${x}</span></button>`).join("");A.style.gridTemplateColumns=`repeat(${a.length},1fr)`;
+    const R=el.querySelector("#bzr");R.classList.remove("aus","stopp");an&&an.cancel();an=el.querySelector("#bzu").animate([{strokeDashoffset:0},{strokeDashoffset:119.4}],{duration:T,fill:"forwards"});
+    clearInterval(tick);tick=setInterval(()=>{const rest=Math.max(0,Math.ceil((T-(Date.now()-t0))/1000));el.querySelector("#bzs").textContent=rest;R.classList.toggle("knapp",rest<=3&&rest>0);
+      if(rest===0){clearInterval(tick);R.classList.add("aus");el.querySelector("#bzs").textContent="0";const i=el.querySelector("#bzi");i.textContent="⏱ Zeit um – kein Bonus mehr, aber antworten kannst du noch.";i.className="bz2-info aus"}},200);
+    el.querySelectorAll("#bza button").forEach(b=>b.onclick=()=>{if(warte)return;warte=true;clearInterval(tick);an.pause();R.classList.add("stopp");
+      const rk=el.querySelectorAll("#bza button")[r];
+      if(+b.dataset.k===r){b.classList.add("richtig");d.ohne++;d.serie++;const schnell=Date.now()-t0<T;
+        /* Energie: Blitzschlag von oben in den Knopf, Ring, Funken, Bildschirm-Puls */
+        const p=fx.rel(b),z=document.createElement("div");z.className="bz2-schlag";z.style.left=p.x+"px";z.style.height=Math.max(40,p.y-20)+"px";z.innerHTML=`<svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M24 0L10 80h14L8 200l26-120H20L30 0z" fill="#ffd23f"/></svg>`;fx.schirm.append(z);setTimeout(()=>z.remove(),600);
+        b.insertAdjacentHTML("beforeend",`<i class="bz2-welle"></i>`);lpFunken(el,p.x,p.y,14,"#ffd23f");
+        if(schnell){d.bonus++;b.insertAdjacentHTML("beforeend",`<span class="bz-blitz">${BL}</span>`);fx.popAn(b,"BLITZ-BONUS!","#ffd23f",0,-46);el.querySelector(".bz2").classList.remove("puls");void el.offsetWidth;el.querySelector(".bz2").classList.add("puls")}
+        else fx.popAn(b,lpZuf(["Richtig!","Genau!"]),"#0f7a5f",0,-40);
+        serie();el.querySelector("#bzl").children[d.i].className="ok neu";
+        if(d.serie>=3)agentSag(`${d.serie} richtig hintereinander!`,"gut")}
+      else{b.classList.add("falsch");rk.classList.add("loesung");d.serie=0;serie();ctx.fehler();
+        const i=el.querySelector("#bzi");i.innerHTML=`<b>Richtig wäre:</b> ${rk.querySelector(".bz2-t").innerHTML}`;i.className="bz2-info falsch";
+        el.querySelector("#bzl").children[d.i].className="nein";agentSag("Nicht ganz – schau, was richtig ist.","oops")}
+      if(typeof lpBeispiel==="function"&&o.fragen[d.i][3])lpBeispiel(el,o.fragen[d.i][3],rk);
+      d.i++;ctx.speichern();
+      setTimeout(()=>{if(d.i>=F.length){ende();const p=Math.max(Math.ceil((o.punkte||10)/2),Math.round((o.punkte||10)*d.ohne/F.length));ctx.daten.letzterFehler=null;ctx.geschafft(p)}else zeig()},+b.dataset.k===r?1100:2600)})};
   if(ctx.geloest)ende();else zeig();
   ctx.pruefer=()=>{if(ctx.geloest)return true;toast("Beantworte erst alle Fragen.");return false};
   ctx.loesung=()=>{const b=el.querySelectorAll("#bza button")[F[d.i]?.[2]];b&&b.click()};

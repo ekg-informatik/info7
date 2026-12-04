@@ -139,16 +139,23 @@ function memoryPaare({titel,punkte=10,merke,auftrag,paare:PAARE_,art="Memory"}){
   const d=ctx.daten.lp||(ctx.daten.lp={});d.ok=d.ok||[];
   if(!d.mix||d.mix.length!==paare.length*2){const k=paare.flatMap((p,i)=>[[i,0],[i,1]]);for(let i=k.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[k[i],k[j]]=[k[j],k[i]]}d.mix=k;d.ok=[];ctx.speichern()}
   const FARB=["#ff9fb8","#ffbf7a","#8fe0a8","#8fb8ff","#c3a6ff","#ffe07a"];let offen=[],sperr=false;
-  const vorne=(p,s)=>{const t=paare[p][s];if(s)return`<div class="mm6-v txt"><small>Bedeutung</small><b>${esc(t)}</b></div>`;const m=t.match(/^(\S+)\s(.+)$/u);return`<div class="mm6-v wort"><span>${m?m[1]:""}</span><b>${esc(m?m[2]:t)}</b></div>`};
-  el.innerHTML=laptop(`<div class="kb-feld mm6"><div class="mm6-gitter" style="--n:${Math.ceil(d.mix.length/2)}">${d.mix.map(([p,s],k)=>`<button class="mm6-k${d.ok.includes(p)?" auf weg":""}" data-k="${k}" style="--f:${FARB[p%FARB.length]}">${vorne(p,s)}<div class="mm6-r"><span>?</span></div></button>`).join("")}</div></div>`,{leiste:"Memory",fort:[d.ok.length,paare.length]});
+  /* Memory v2 (Talib 04.12.): Rückseite mit Info7-Motiv, echtes 3D-Drehen, Begriff- und Bedeutungskarte sehen verschieden aus,
+     beim Paar leuchten beide Karten und echter Code erscheint. */
+  const vorne=(p,s)=>{const t=paare[p][s];if(s)return`<div class="mm7-v txt"><small>Bedeutung</small><b>${esc(t)}</b></div>`;const m=t.match(/^(\S+)\s(.+)$/u);
+    return`<div class="mm7-v wort"><small>Begriff</small>${m?i7Medaille(m[1],"var(--f)"):""}<b>${esc(m?m[2]:t)}</b></div>`};
+  const RUECK=`<div class="mm7-r"><span class="mm7-logo"><svg viewBox="0 0 13 13"><rect width="13" height="13" rx="2.6" fill="#7a5af5"/>${[[4,3],[5,3],[6,3],[7,3],[8,3],[8,4],[7,5],[7,6],[6,7],[6,8],[6,9]].map(([x,y])=>`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="#fff"/>`).join("")}</svg></span><i>&lt;/&gt;</i></div>`;
+  el.innerHTML=laptop(`<div class="kb-feld mm6 mm7"><div class="mm7-kopf"><span class="mm7-hinw"><b>Begriff</b> + <b class="b2">Bedeutung</b> = Paar</span><span class="mm7-zahl" id="mmz">${d.ok.length} / ${paare.length} Paare</span></div><div class="mm6-gitter" style="--n:${Math.ceil(d.mix.length/2)}">${d.mix.map(([p,s],k)=>`<button class="mm6-k mm7-k${d.ok.includes(p)?" auf weg":""}" data-k="${k}" style="--f:${FARB[p%FARB.length]};--v:${k*35}ms"><div class="mm7-innen">${RUECK}${vorne(p,s)}</div></button>`).join("")}</div></div>`,{leiste:"Memory",fort:[d.ok.length,paare.length]});
   const fx=lpFx(el),karte=k=>el.querySelector(`.mm6-k[data-k="${k}"]`);
-  const dreh=(b,auf)=>{b.classList.remove("dreh");void b.offsetWidth;b.classList.add("dreh");setTimeout(()=>b.classList.toggle("auf",auf),140)};
+  const dreh=(b,auf)=>b.classList.toggle("auf",auf);
   if(d.ok.length>=paare.length)tfFertig(el,"Alle Paare! 🧠");
   el.querySelectorAll(".mm6-k").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,[p]=d.mix[k];if(sperr||d.ok.includes(p)||offen.includes(k))return;dreh(b,true);offen.push(k);
     if(offen.length===2){const [a,c]=offen.map(x=>d.mix[x]);sperr=true;
-      if(a[0]===c[0]){setTimeout(()=>{d.ok.push(a[0]);ctx.speichern();offen.forEach(x=>karte(x).classList.add("weg"));fx.jubel(b,"Paar!");offen=[];sperr=false;
-        const dt=el.querySelector(".lp-dots");if(dt)dt.outerHTML=lpDots(d.ok.length,paare.length);if(d.ok.length>=paare.length){setTimeout(()=>tfFertig(el,"Alle Paare! 🧠"),600);ctx.geschafft(punkte)}},450)}
-      else setTimeout(()=>{offen.forEach(x=>{const e=karte(x);fx.wackel(e);setTimeout(()=>dreh(e,false),250)});offen=[];setTimeout(()=>sperr=false,450)},1300)}});
+      if(a[0]===c[0]){setTimeout(()=>{d.ok.push(a[0]);ctx.speichern();const e1=karte(offen[0]),e2=karte(offen[1]);[e1,e2].forEach(e=>e.classList.add("weg","paar"));
+        const r1=fx.rel(e1),r2=fx.rel(e2);lpFunken(el,r1.x,r1.y,10,"#ffd23f");lpFunken(el,r2.x,r2.y,10,"#ffd23f");fx.jubel(b,"Paar!");
+        if(paare[a[0]][2]&&typeof lpBeispiel==="function")lpBeispiel(el,paare[a[0]][2],el.querySelector(".mm6-gitter"));
+        el.querySelector("#mmz").textContent=`${d.ok.length} / ${paare.length} Paare`;offen=[];sperr=false;
+        const dt=el.querySelector(".lp-dots");if(dt)dt.outerHTML=lpDots(d.ok.length,paare.length);if(d.ok.length>=paare.length){setTimeout(()=>tfFertig(el,"Alle Paare! 🧠"),1400);ctx.geschafft(punkte)}},650)}
+      else setTimeout(()=>{offen.forEach(x=>{const e=karte(x);e.classList.add("nein");setTimeout(()=>{e.classList.remove("nein");dreh(e,false)},420)});offen=[];setTimeout(()=>sperr=false,900)},1300)}});
   ctx.pruefer=()=>{if(d.ok.length>=paare.length){ctx.geschafft(punkte);return true}meldung(el,false,"Finde alle Paare.");return false};
   ctx.loesung=()=>{d.ok=paare.map((p,i)=>i);ctx.speichern()};
 }}}

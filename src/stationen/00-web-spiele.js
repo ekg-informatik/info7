@@ -112,12 +112,20 @@ function codePuzzle({titel,punkte=10,merke,auftrag,runden:R_,art="Code bauen"}){
 
 /* ===== 4. Web-Wisch: Karte mit Code oder Dateiname → links / rechts. karten:[[anzeige(HTML), rechts?, grund]] ===== */
 const wwText=h=>String(h).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
-const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen",oben=""})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",fertigText:"Alles geprüft! 🔍",kls:"ww-karte",stapelCls:"ww-stapel",
-  links,rechts,html:k=>`${k[3]?`<div class="ww-oben bild"><span class="ww-bild">${k[3]}</span><em>Das zeigt das Bild</em></div>`:oben?`<div class="ww-oben">${typeof oben==="function"?oben(k):oben}</div>`:""}<div class="ww-box"><small>${klein}</small><code class="ww-code">${lbFarbe(wwText(k[0])).replace(/\n$/,"")}</code></div>`,istRechts:k=>k[1],grund:k=>k[2],
-  nachWahl:(el,k,ok,w)=>{const st=el.querySelector(".dc");if(!st)return;st.querySelector(".ww-erkl")?.remove();const e=document.createElement("div");
+const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],rechts=["✅","klappt"],klein="Code",art="Prüfen",oben="",zeigeMs=0})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste:"Code-Check",zeigeMs,fertigText:"Alles geprüft! 🔍",kls:"ww-karte",stapelCls:"ww-stapel",
+  links,rechts,html:k=>`${k[3]?`<div class="ww-oben bild"><span class="ww-bild">${k[3]}</span><em>Das zeigt das Bild</em></div>`:oben?`<div class="ww-oben">${typeof oben==="function"?oben(k):oben}</div>`:""}<div class="ww-box"><small>${i7Ico("datei","mini")} ${klein}</small><code class="ww-code">${lbFarbe(wwText(k[0])).replace(/\n$/,"")}</code></div>`,istRechts:k=>k[1],grund:k=>k[2],
+  nachWahl:(el,k,ok,w)=>{const st=el.querySelector(".dc-stapel");if(!st)return;st.querySelector(".ww-erkl")?.remove();const e=document.createElement("div");
     e.className="ww-erkl "+(ok?"gut":"bad");e.innerHTML=ok?`<b>${k[1]?(rechts[0]+" "+rechts[1]):(links[0]+" "+links[1])}</b><span>${k[2]||""}</span>`:`<b>🤔 Nicht ganz</b><span>Schau noch mal genau auf den Code.</span>`;
     st.append(e);requestAnimationFrame(()=>e.classList.add("an"));setTimeout(()=>{e.classList.remove("an");setTimeout(()=>e.remove(),300)},ok?2300:1600)},
   okText:w=>w?lpZuf(["Klappt! ✅","Richtig!"]):lpZuf(["Erwischt! 💥","Kaputt erkannt!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Schau noch mal genau hin."});
+
+/* Code-Check-Bilder: Handy-Breite und Ordner – zeigen nach der Wahl, WARUM es passt oder nicht */
+function wwHandy(code){const t=wwText(code),m=t.match(/width\s*[=:]\s*"?(\d+)/i),w=m?+m[1]:null,mx=/max-width\s*:\s*100%/i.test(t),txt=/<p/i.test(t);
+  const anteil=mx?100:w?Math.round(w/400*100):100,zu=!mx&&!txt&&w>400;
+  const obj=txt?`<span class="wwh-text"><i></i><i></i><i></i><i></i></span>`:`<span class="wwh-obj${zu?" zu":""}" style="--w:${Math.min(anteil,300)}%"><b>${mx?"100%":w+" px"}</b></span>`;
+  return`<div class="wwh"><div class="wwh-handy"><span class="wwh-mass">400 px</span><div class="wwh-schirm">${obj}</div></div><span class="wwh-frage">${i7Ico("ziel","mini")} Passt das hinein?</span></div>`}
+function wwOrdner(dateien,code){const z=(wwText(code).match(/href="([^"]*)"/)||[])[1]||"",da=dateien.includes(z);
+  return`<div class="wwo"><div class="wwo-kopf">${i7Ico("ordner")}<b>meine-seite</b></div><div class="wwo-dateien">${dateien.map(n=>`<span class="wwo-d${n===z?" treffer":""}">${i7Ico("datei")}<i>${n}</i></span>`).join("")}${da?"":`<span class="wwo-d fehlt">${i7Ico("kaputt")}<i>${wsEsc(z)}</i></span>`}</div></div>`}
 
 /* ===== 5. Code-Invasion: UFOs tragen Code-Stücke. Abtippen = Laser. Übt die Sonderzeichen < > / = " ===== */
 /* Tasten-Tipp: nur die nächste schwierige Taste, als kleine Tasten-Bilder (PC). Auf dem iPad gibt es stattdessen eine Code-Tastatur. */
@@ -182,8 +190,11 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
 }}}
 
 /* ===== Beispiel-Zeile: nach einer richtigen Antwort erscheint kurz echter Code (Talib 04.12.) ===== */
-function lpBeispiel(el,code){const s=el.querySelector("#oss");if(!s||!code)return;const r=s.getBoundingClientRect();
+function lpBeispiel(el,code,anker){const s=el.querySelector("#oss");if(!s||!code)return;const r=s.getBoundingClientRect();
+  /* Talib 04.12.: nah am gelösten Teil, ruhig ein- und ausblenden, lange genug zum Lesen (3,8 s oder bis zur nächsten Antwort) */
   document.querySelectorAll(".lp-bsp").forEach(x=>x.remove());const b=document.createElement("div");b.className="lp-bsp";
   b.innerHTML=`<small>So sieht das im Code aus</small><code>${lbFarbe(code).replace(/\n$/,"")}</code>`;
-  b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.bottom-74)+"px";document.body.append(b);
-  requestAnimationFrame(()=>b.classList.add("an"));setTimeout(()=>{b.classList.remove("an");setTimeout(()=>b.remove(),300)},2200)}
+  let x=r.left+r.width/2,y=r.top+r.height*.62;
+  if(anker&&anker.isConnected){const a=anker.getBoundingClientRect();if(a.width){x=Math.min(r.right-160,Math.max(r.left+160,a.left+a.width/2));y=Math.min(r.bottom-90,a.bottom+12)}}
+  b.style.left=x+"px";b.style.top=y+"px";document.body.append(b);
+  requestAnimationFrame(()=>b.classList.add("an"));clearTimeout(lpBeispiel.t);lpBeispiel.t=setTimeout(()=>{b.classList.remove("an");setTimeout(()=>b.remove(),500)},3800)}

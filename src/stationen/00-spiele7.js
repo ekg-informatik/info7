@@ -28,7 +28,7 @@ function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortier
     const zb=lpZiehbar(c,{ziele:()=>kisten,beimLoslassen:t=>{wirf(t);return"halten"}});akt.zb=zb};
   const wirf=kiste=>{if(!live||!akt)return;const {i,el:c}=akt;
     if(kiste.dataset.k!==karten[i][2]){d.f++;combo=0;ctx.speichern();fx.nein(kiste,"Falsche Kiste!");akt.zb?.zurueck();return}
-    akt=null;d.ok.push(i);ctx.speichern();if(karten[i][3]&&typeof lpBeispiel==="function")lpBeispiel(el,karten[i][3]);lpFlug(el,c,kiste,{cls:"pf-flug fb-flieg"});c.remove();fx.hopp(kiste);const m=fx.rel(kiste);lpFunken(el,m.x,m.y-20,8);zaehl();
+    akt=null;d.ok.push(i);ctx.speichern();if(karten[i][3]&&typeof lpBeispiel==="function")lpBeispiel(el,karten[i][3],kiste);lpFlug(el,c,kiste,{cls:"pf-flug fb-flieg"});c.remove();fx.hopp(kiste);const m=fx.rel(kiste);lpFunken(el,m.x,m.y-20,8);zaehl();
     combo++;if(combo===3||combo===5||combo===8)lpSchrei(el,`${combo}er-COMBO!`,"","#f2a20c",true);else fx.pop(m.x,m.y-60,lpZuf(["Rein damit!","Passt!","Zack!","Genau!"]),"#0f7a5f");
     z.innerHTML=`📦 <b>${d.ok.length}</b> / ${karten.length}`;tempo+=L?1.5:3;
     if(fertig()){live=false;lpSchrei(el,"BAND LEER!","Alles sortiert!","#19b48f");setTimeout(()=>{if(aus)return;tfFertig(el,"Alles sortiert! ✅");ctx.geschafft(tfStrafe(punkte,d.f))},1300)}
