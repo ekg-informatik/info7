@@ -46,6 +46,9 @@ import os
 os.makedirs('lehrer',exist_ok=True)
 open('lehrer/index.html','w').write(html.replace('<head>','<head>\n<base href="../">',1).replace('<link rel="manifest" href="manifest.webmanifest">','<link rel="manifest" href="manifest-lehrer.webmanifest">')
   .replace('<title>Informatik 7</title>','<title>Informatik 7 · Lehrkraft</title>').replace('content="Informatik 7">','content="IF7 Lehrkraft">'))
-# alte Adresse lehrer.html: nur noch Weiterleitung
-open('lehrer.html','w').write('<!doctype html><meta charset="utf-8"><title>Informatik 7 · Lehrkraft</title><script>(function(){var p=location.pathname;if(/\\/lehrer\\/$/.test(p))return;location.replace(p.replace(/lehrer\\.html$/,"")+"lehrer/"+(location.hash||"#lehrer"))})()</script><a href="./lehrer/">Zur Lehrer-Ansicht</a>\n')
+# alte Adresse lehrer.html gibt es nicht mehr: GitHub Pages liefert sonst lehrer.html auch fuer /lehrer/ aus.
+# 404.html leitet alte Links (lehrer.html, #lehrer) auf lehrer/ um.
+if os.path.exists('lehrer.html'):os.remove('lehrer.html')
+open('404.html','w').write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Informatik 7</title><script>(function(){var p=location.pathname,i=p.indexOf("/info7/"),w=i>=0?p.slice(0,i+7):"/";if(/lehrer/.test(p)&&p!==w+"lehrer/")location.replace(w+"lehrer/"+(location.hash||"#lehrer"));else if(p!==w)location.replace(w+location.hash)})()</script><p style="font-family:sans-serif">Weiter zu <a href="/info7/">Informatik 7</a></p>\n')
+
 print(VER)

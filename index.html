@@ -3744,6 +3744,19 @@ body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{overflow:hidden}
 @media (max-height:720px){.fb2-band::before,.fb2-band::after{display:none}}
 .fb2-band{height:100%;max-height:200px;min-height:110px;align-self:end;margin-top:0}
 .fb2-band::after{display:none}
+/* Labor: Knöpfe zeigen (04.12. abends) */
+.lb-ruf{position:relative;animation:lb-knopf 1.1s ease-in-out infinite;z-index:2}
+@keyframes lb-knopf{0%,100%{box-shadow:0 0 0 0 rgba(242,100,59,.75)}50%{box-shadow:0 0 0 7px rgba(242,100,59,0)}}
+.lb-geraet button.lb-ruf{background:var(--i7-koralle)!important;color:#fff!important}
+#lbbild.lb-ruf{background:var(--i7-koralle);color:#fff;border-color:var(--i7-koralle-dunkel)}
+.lb-schritte li.jetzt.zeigbar{cursor:pointer}
+.lb-schritte li.jetzt.zeigbar::after{content:"👆 zeigen";margin-left:8px;font:800 .72rem var(--sans);color:#fff;background:var(--i7-koralle);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.lb-spot{position:fixed;z-index:9000;border-radius:14px;box-shadow:0 0 0 9999px rgba(20,22,45,.62),0 0 0 4px var(--i7-sonne);cursor:pointer;animation:lb-spot-an .35s ease-out}
+@keyframes lb-spot-an{from{box-shadow:0 0 0 9999px rgba(20,22,45,0),0 0 0 30px rgba(255,210,63,0)}}
+.lb-spot-b{position:absolute;right:0;bottom:calc(100% + 14px);background:#fff;color:var(--i7-tinte);font:700 1.05rem var(--sans);padding:10px 16px;border-radius:14px;white-space:nowrap;border:3px solid var(--i7-tinte);box-shadow:0 6px 0 var(--i7-sonne);animation:ws2-pop .4s ease-out}
+.lb-spot-b.unten{bottom:auto;top:calc(100% + 14px)}
+.lb-bbody.handy .lb-handy{width:340px}
+.lb-warn.an{white-space:normal}
 </style>
 </head>
 <body>
@@ -3758,7 +3771,7 @@ body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{overflow:hidden}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="715e4e89b0";
+const VERSION="03877cdfc7";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6017,8 +6030,29 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     o.schritte.forEach(([t,f],k)=>{if(!d.sOk.includes(k)&&(fertig()||f(F,st)))d.sOk.push(k)});
     const jetzt=fertig()?-1:o.schritte.findIndex((_,k)=>!d.sOk.includes(k));
     e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok":k===jetzt?"jetzt":""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
-    const datei=jetzt>=0?o.schritte[jetzt][2]:null;el.querySelectorAll(".lb-tab").forEach(x=>x.classList.toggle("ruf",!!datei&&x.dataset.d===datei&&x.dataset.d!==offen))};
+    const datei=jetzt>=0?o.schritte[jetzt][2]:null;el.querySelectorAll(".lb-tab").forEach(x=>x.classList.toggle("ruf",!!datei&&x.dataset.d===datei&&x.dataset.d!==offen));
+    /* Knopf, den der aktuelle Schritt braucht (Handy/PC, Bilder-Ordner), leuchtet; Klick auf den Schritt zeigt ihn */
+    el.querySelectorAll(".lb-ruf").forEach(x=>x.classList.remove("lb-ruf"));const zk=jetzt>=0?lbZiel(o.schritte[jetzt][0]):null;if(zk)zk.classList.add("lb-ruf");
+    const li=e.querySelector("li.jetzt");if(li&&zk){li.classList.add("zeigbar");li.onclick=()=>lbSpot(zk,lbZielText(zk))}};
+  const lbZiel=t=>{t=String(t);
+    if(o.geraet&&/Handy/.test(t)&&geraet!=="handy")return el.querySelector('.lb-geraet button[data-g="handy"]');
+    if(o.geraet&&/\bPC\b/.test(t)&&geraet!=="pc")return el.querySelector('.lb-geraet button[data-g="pc"]');
+    if(/Bild|🖼/.test(t)&&el.querySelector("#lbbild")&&!d.galerie)return el.querySelector("#lbbild");
+    return null};
+  const lbZielText=z=>z.dataset.g==="handy"?"Hier umschalten auf 📱 Handy":z.dataset.g==="pc"?"Hier zurück auf 💻 PC":z.id==="lbbild"?"Hier siehst du alle Bilder im Ordner":"Hier klicken";
   const ta=el.querySelector("#lbta");
+  /* Spotlight: alles abdunkeln außer dem Knopf, Sprechblase dazu (Talib 04.12.: Kinder sehen die Knöpfe sonst nicht) */
+  const lbSpot=(z,text,ms=2600)=>new Promise(fertig=>{if(!z||!z.isConnected)return fertig();document.querySelector(".lb-spot")?.remove();const r=z.getBoundingClientRect(),s=document.createElement("div");s.className="lb-spot";
+    s.style.cssText=`left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px`;
+    const unten=r.top<160;s.innerHTML=`<div class="lb-spot-b${unten?" unten":""}">👆 ${text}</div>`;document.body.append(s);
+    const weg=()=>{if(!s.isConnected)return;s.remove();fertig()};s.onclick=weg;setTimeout(weg,ms)});
+  ctx.beimVerlassen(()=>document.querySelector(".lb-spot")?.remove());
+  const lbEinfuehrung=async()=>{let gesehen={};try{gesehen=JSON.parse(localStorage.getItem("if7-lbtour")||"{}")}catch(e){}
+    const L=[];if(o.geraet&&!gesehen.geraet)L.push(["geraet",el.querySelector('.lb-geraet button[data-g="handy"]'),"Hier schaltest du zwischen 💻 PC und 📱 Handy um"]);
+    if(el.querySelector("#lbbild")&&!gesehen.bild)L.push(["bild",el.querySelector("#lbbild"),"Hier findest du die Bilder für deine Seite"]);
+    if(Object.keys(F).length>1&&!gesehen.tabs)L.push(["tabs",el.querySelector(".lb-tab[data-d]:not(.an)")||el.querySelector(".lb-tab[data-d]"),"Oben wechselst du zwischen deinen Dateien"]);
+    for(const [k,z,t] of L){await new Promise(r=>setTimeout(r,350));if(!el.isConnected)return;await lbSpot(z,t,2800);gesehen[k]=1;try{localStorage.setItem("if7-lbtour",JSON.stringify(gesehen))}catch(e){}}};
+  if(o.geraet||o.assets)setTimeout(()=>{if(el.isConnected)lbEinfuehrung()},900);
   const hinweis=(t,k="")=>{const h=el.querySelector("#lbh");h.className="lb-hinweis "+k;h.innerHTML=t||""};
   const tabs=neu=>{const darf=o.neueDatei&&!fertig();
     el.querySelector("#lbtabs").innerHTML=`<div class="lb-ampel"><i></i><i></i><i></i></div>`+Object.keys(F).map(n=>`<button class="lb-tab${n===offen?" an":""}${n===neu?" neu":""}" data-d="${lbEsc(n)}"><span class="lb-ic"></span>${lbEsc(n)}</button>`).join("")
@@ -6075,13 +6109,13 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   const geraetSetzen=()=>{if(!o.geraet)return;const bb=el.querySelector("#lbbb"),f=el.querySelector("#lbifr");
     el.querySelectorAll(".lb-geraet button").forEach(b=>b.classList.toggle("an",b.dataset.g===geraet));
     bb.classList.toggle("handy",geraet==="handy");
-    const hh=Math.max(340,Math.min(600,bb.clientHeight-24)),ph=el.querySelector("#lbhandy");ph.style.height=geraet==="handy"?hh+"px":"";const ih=hh-20;
-    if(geraet==="handy"&&!hatViewport()){f.style.width="980px";f.style.height=(ih*980/280)+"px";f.style.transform=`scale(${280/980})`}
-    else if(geraet==="handy"){f.style.width="280px";f.style.height=ih+"px";f.style.transform=""}
+    const hh=Math.max(240,Math.min(600,bb.clientHeight-24)),ph=el.querySelector("#lbhandy");ph.style.height=geraet==="handy"?hh+"px":"";const ih=hh-20;
+    if(geraet==="handy"&&!hatViewport()){f.style.width="980px";f.style.height=(ih*980/320)+"px";f.style.transform=`scale(${320/980})`}
+    else if(geraet==="handy"){f.style.width="320px";f.style.height=ih+"px";f.style.transform=""}
     else{f.style.width="";f.style.height="";f.style.transform=""}
     warnung()};
   const warnung=()=>{const w=el.querySelector("#lbwarn");if(!w)return;
-    w.textContent=geraet==="handy"&&mass&&mass.breit>mass.sicht+2?"↔ Die Seite ist breiter als das Handy!":"";w.classList.toggle("an",!!w.textContent)};
+    w.textContent=geraet==="handy"&&mass&&mass.breit>mass.sicht+2?"↔ Die Seite ist breiter als das Handy!":geraet==="handy"&&!hatViewport()?"🔍 Alles winzig? Im <head> fehlt die viewport-Zeile.":"";w.classList.toggle("an",!!w.textContent)};
   const pflichtZeigen=()=>{const e=el.querySelector("#lbpf");if(!e)return;const L=lbPflicht(F);e.innerHTML=`<b>Pflichtliste ${L.filter(x=>x[1]).length}/${L.length}</b>`+L.map(([t,ok])=>`<span class="${ok?"ok":""}">${ok?"✓":"○"} ${t}</span>`).join("")};
   const pruefen=()=>{pflichtZeigen();schritteZeigen();if(fertig())return;
     if(o.pruef(F,{geraet,mass,hatViewport})){
@@ -6099,7 +6133,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}});
   el.querySelector("#lbzur").onclick=()=>{if(verlauf.length>1){verlauf.pop();ansicht=verlauf[verlauf.length-1];lade(true)}};
   el.querySelector("#lbneu").onclick=()=>lade(true);
-  const bb=el.querySelector("#lbbild");if(bb)bb.onclick=()=>{if(el.querySelector(".lb-galerie"))return el.querySelector(".lb-galerie").remove();
+  const bb=el.querySelector("#lbbild");if(bb)bb.onclick=()=>{if(!d.galerie){d.galerie=1;ctx.speichern();schritteZeigen()}if(el.querySelector(".lb-galerie"))return el.querySelector(".lb-galerie").remove();
     el.querySelector(".lb-editor").insertAdjacentHTML("beforeend",`<div class="lb-galerie"><div class="lb-gk"><b>Bilder im Ordner meine-seite</b><button class="lb-pf" id="lbgz">✕</button></div><div class="lb-gg">${o.assets.map(n=>`<figure><img src="${LB_ASSETS[n]}" alt=""><figcaption>${n}</figcaption></figure>`).join("")}</div></div>`);
     el.querySelector("#lbgz").onclick=()=>el.querySelector(".lb-galerie").remove()};
   el.querySelectorAll(".lb-geraet button").forEach(b=>b.onclick=()=>{geraet=b.dataset.g;d.geraet=geraet;lade(true);setTimeout(pruefen,450)});
