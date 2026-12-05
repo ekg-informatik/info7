@@ -213,3 +213,34 @@ function lpBeispiel(el,code,anker){const s=el.querySelector("#oss");if(!s||!code
   if(anker&&anker.isConnected){const a=anker.getBoundingClientRect();if(a.width){x=Math.min(r.right-160,Math.max(r.left+160,a.left+a.width/2));y=Math.min(r.bottom-90,a.bottom+12)}}
   b.style.left=x+"px";b.style.top=y+"px";document.body.append(b);
   requestAnimationFrame(()=>b.classList.add("an"));clearTimeout(lpBeispiel.t);lpBeispiel.t=setTimeout(()=>{b.classList.remove("an");setTimeout(()=>b.remove(),500)},3800)}
+
+/* ===== 6. Vorlese-Check (05.12.): echtes Bild links, rechts ein Bildschirmleser. Das Kind wählt den alt-Text,
+   der Leser „liest“ ihn vor (Sprechblase, auf Wunsch echte Stimme). Richtig: das Bild wird dunkel – so erlebt es ein blinder Mensch,
+   und trotzdem weiß man, was zu sehen ist. runden:[{bild:"ball.png", gut:"…", schlecht:[["text","warum schlecht"],…]}] ===== */
+function vorleseCheck({titel,punkte=10,merke,auftrag,runden:R_,art="Barrierefrei"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const R=weniger(R_,.7,3),d=ctx.daten.lp||(ctx.daten.lp={});d.i=d.i||0;let warte=false,tipp=0;
+  const fertig=()=>d.i>=R.length;let laut=false;try{laut=localStorage.getItem("if7-vorlesen")==="1"}catch(e){}
+  const sprich=t=>{if(!laut||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=1.05;speechSynthesis.speak(u)}catch(e){}};
+  ctx.beimVerlassen(()=>{clearInterval(tipp);try{speechSynthesis.cancel()}catch(e){}});
+  const zeichne=()=>{if(fertig()){el.innerHTML=laptop(`<div class="kb-feld vl"></div>`,{leiste:"Vorlese-Check",fort:[R.length,R.length]});tfFertig(el,"Alle Bilder gut beschrieben! 🔊");return}
+    const r=R[d.i],opt=r.mix||(r.mix=lpMisch([[r.gut,null],...r.schlecht]));
+    el.innerHTML=laptop(`<div class="kb-feld vl"><div class="vl-bild"><div class="vl-rahmen"><img src="${LB_ASSETS[r.bild]||""}" alt=""><div class="vl-dunkel"><span>🙈</span><b>So „sieht“ es ein blinder Mensch</b></div></div>
+        <small>Bild ${d.i+1} von ${R.length} · <code>${wsEsc(r.bild)}</code></small></div>
+      <div class="vl-leser"><div class="vl-kopf"><span class="vl-lsp"><i></i><i></i><i></i></span><b>Bildschirmleser</b><button class="vl-laut${laut?" an":""}" id="vll">${laut?"🔊 Stimme an":"🔈 Stimme aus"}</button></div>
+        <div class="vl-blase" id="vlb"><em>Welchen alt-Text soll ich vorlesen?</em></div>
+        <div class="vl-opt">${opt.map(([t],k)=>`<button class="vl-o" data-k="${k}"><code>alt="<b>${wsEsc(t)}</b>"</code></button>`).join("")}</div></div></div>`,{leiste:"Vorlese-Check",fort:[d.i,R.length]});
+    const B=el.querySelector("#vlb"),fx=lpFx(el);
+    el.querySelector("#vll").onclick=e=>{laut=!laut;try{localStorage.setItem("if7-vorlesen",laut?"1":"0")}catch(x){}e.target.classList.toggle("an",laut);e.target.textContent=laut?"🔊 Stimme an":"🔈 Stimme aus"};
+    const tippe=(text,fertigFn)=>{clearInterval(tipp);let n=0;B.innerHTML=`<span class="vl-sagt">🔊 </span><span class="vl-txt"></span>`;const T=B.querySelector(".vl-txt");el.querySelector(".vl-lsp").classList.add("an");
+      tipp=setInterval(()=>{n++;T.textContent=text.slice(0,n);if(n>=text.length){clearInterval(tipp);el.querySelector(".vl-lsp")?.classList.remove("an");fertigFn&&fertigFn()}},28)};
+    el.querySelectorAll(".vl-o").forEach(b=>b.onclick=()=>{if(warte||b.disabled)return;warte=true;const [t,warum]=opt[+b.dataset.k],gesagt=t.trim()?`Bild: ${t}`:"(Stille – der Leser sagt gar nichts)";
+      el.querySelectorAll(".vl-o").forEach(x=>x.classList.remove("liest"));b.classList.add("liest");sprich(t.trim()?"Bild, "+t:"");
+      tippe(`„${gesagt}“`,()=>{b.classList.remove("liest");
+        if(warum==null){b.classList.add("gut");el.querySelector(".vl-bild").classList.add("blind");B.insertAdjacentHTML("beforeend",`<p class="vl-urteil gut">✓ Jetzt weiß man, was auf dem Bild ist – auch ohne es zu sehen.</p>`);
+          const m=fx.rel(b);lpFunken(el,m.x,m.y,10);fx.popAn(b,lpZuf(["Genau!","Gut beschrieben!","Stark!"]),"#0f7a5f",0,-30);d.i++;ctx.speichern();
+          setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES VORGELESEN!","","#19b48f");ctx.geschafft(punkte)}},2600)}
+        else{ctx.fehler();b.classList.add("schlecht");b.disabled=true;B.insertAdjacentHTML("beforeend",`<p class="vl-urteil">✗ ${warum}</p>`);fx.wackel(b);warte=false}})})};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(punkte);return true}meldung(el,false,"Wähl zuerst für jedes Bild einen alt-Text.");return false};
+  ctx.loesung=()=>{d.i=R.length;ctx.speichern();zeichne()};
+}}}
