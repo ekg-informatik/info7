@@ -3895,6 +3895,27 @@ body.lb-weit .os-schirm .kb-feld.vl,.kb-feld.vl{position:absolute!important;inse
 .fig-mini{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.35em;line-height:0}
 .lp-tier:has(.fig-svg){display:inline-grid;place-items:center;width:42px;height:42px;line-height:0;flex:none}
 td.t .e:has(.fig-svg){display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:6px;line-height:0}
+
+/* Rätsel-Akte: Lösung bleibt stehen (05.12.) */
+.bq2-hinten{gap:6px;padding:10px}
+.bqd{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.bqd small{font:600 .78rem var(--sans);text-transform:none;letter-spacing:0;opacity:.8}
+.bqd-alt{display:flex;align-items:center;gap:8px;border:2px dashed #9aa3b5;border-radius:10px;padding:8px 12px;background:#fff;font:600 1rem var(--sans)}
+.bqd-kaputt{filter:grayscale(1);opacity:.5}
+.bqd-handys{display:flex;gap:14px;justify-content:center}
+.bqd-h{display:flex;flex-direction:column;align-items:center;gap:3px}
+.bqd-s{position:relative;width:52px;height:84px;border:3px solid var(--i7-tinte);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:4px;box-sizing:border-box}
+.bqd-s i{font:700 .8rem/1.1 var(--sans);font-style:normal;text-align:center}.bqd-s i.mini{font-size:.38rem}
+.bqd-bild{display:block;width:100%;height:30px;border-radius:4px;background:linear-gradient(#8fd3ff 55%,#19b48f 55%)}
+.bqd-bild.zu{width:84px;flex:none;margin-left:28px;outline:2px dashed var(--i7-rot);outline-offset:1px}
+.bqd-src{display:flex;align-items:center;gap:8px}.bqd-src code{padding:4px 8px!important;font-size:.85rem!important}.bqd-src img{width:56px;height:40px;object-fit:cover;border-radius:8px;border:2px solid var(--i7-tinte)}
+.bq2-antw.erklaert{grid-template-columns:1fr auto;align-items:stretch}
+.bq2-erkl{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:18px;border:3px solid var(--i7-minze-dunkel);background:var(--i7-minze-hell);animation:ws2-sanft .3s ease-out}
+.bq2-erkl span{font-size:1.6rem}.bq2-erkl p{margin:0;font:600 1.1rem/1.35 var(--sans);color:var(--i7-tinte)}.bq2-erkl b{font-family:"Hyperlegible Mono",monospace;color:var(--i7-minze-dunkel)}
+.bq2-weiter{align-self:center;font-size:1.15rem;padding:14px 22px;white-space:nowrap}
+@media (max-height:720px){.bq2-erkl p{font-size:.98rem}.bq2-erkl{padding:7px 12px}.bq2-weiter{padding:10px 16px}.bqd-s{width:44px;height:70px}.bq2-hinten code{padding:6px 8px;font-size:.8rem}}
+.bq2-hinten code{overflow-wrap:normal;word-break:normal;white-space:normal;font-size:.8rem}
+.bq2-hinten b{overflow-wrap:normal;hyphens:none}
 </style>
 </head>
 <body>
@@ -3909,7 +3930,7 @@ td.t .e:has(.fig-svg){display:inline-block;width:28px;height:28px;vertical-align
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="d14ba53e5d";
+const VERSION="6bed015bfd";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -9046,7 +9067,7 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
   const raetsel=(q,antw)=>{const N=q.hinweise.length,sterne=()=>Math.max(1,N+1-h);
     el.innerHTML=laptop(`<div class="kb-feld bq2"><div class="bq2-akte"><div class="bq2-geheim"><div class="bq2-gi">
         <div class="bq2-vorn"><small>Rätsel ${d.i+1} von ${fragen.length}</small><span class="bq2-frage">?</span><b>Was bin ich?</b><div class="bq2-sterne" id="bqs"></div></div>
-        <div class="bq2-hinten"><small>Gelöst!</small><b>${esc(q.richtig)}</b>${q.code?`<code>${lbFarbe(q.code)}</code>`:""}</div></div></div>
+        <div class="bq2-hinten"><small>Gelöst!</small><b>${esc(q.richtig)}</b>${q.code?`<code>${lbFarbe(q.code)}</code>`:""}${q.demo?`<div class="bqd">${q.demo}</div>`:""}</div></div></div>
       <div class="bq2-hinweise">${q.hinweise.map((x,i)=>`<button class="bq2-h${i<h?" offen":""}" data-h="${i}"><span class="bq2-hi"><span class="bq2-hv"><i>${i+1}</i><b>Hinweis ${i+1}</b><em>${i===h?"Tippen zum Aufdecken":"🔒"}</em></span><span class="bq2-hh"><i>${i+1}</i><p>${x}</p></span></span></button>`).join("")}</div></div>
       <div class="bq2-antw">${antw.map((a,i)=>`<button class="bq2-a" style="--v:${i*80}ms" data-r="${a===q.richtig?1:0}"><i>${"ABC"[i]}</i>${esc(a)}</button>`).join("")}</div></div>`,{leiste:"Quiz",fort:[d.i,fragen.length]});
     const fx=lpFx(el),S=el.querySelector("#bqs");
@@ -9057,8 +9078,13 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
       if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");el.querySelectorAll(".bq2-h").forEach(x=>x.classList.add("offen"));
         el.querySelector(".bq2-geheim").classList.add("geloest");const m=fx.rel(el.querySelector(".bq2-geheim"));lpFunken(el,m.x,m.y,14);
         fx.popAn(b,`${"★".repeat(sterne())} ${lpZuf(["Richtig!","Genau!","Stark!"])}`,"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();
-        setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},2800)}
-      else{ctx.fehler();b.classList.add("falsch");b.disabled=true;fx.wackel(el.querySelector(".bq2-geheim"))}})};
+        /* Talib 05.12.: Lösung bleibt stehen, bis das Kind „Weiter“ tippt – mit Erklärung in einem Satz und Mini-Vorführung */
+        {const r=document.querySelector(".lp-auftrag .lp-reakt");if(r)r.className="lp-reakt";clearTimeout(agentSag.t)}
+        const unten=el.querySelector(".bq2-antw");unten.classList.add("erklaert");
+        unten.innerHTML=`<div class="bq2-erkl"><span>💡</span><p><b>${esc(q.richtig)}</b> ${q.erkl||"– so sieht es im Code aus."}</p></div><button class="btn bq2-weiter" id="bqw">${d.i>=fragen.length?"Fertig ✓":"Nächstes Rätsel ▶"}</button>`;
+        el.querySelector("#bqw").onclick=()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}}}
+      else{ctx.fehler();b.classList.add("falsch");b.disabled=true;fx.wackel(el.querySelector(".bq2-geheim"));
+        agentSag(`„${b.textContent.slice(1)}“ passt nicht zu allen Hinweisen.${h<N?" Deck noch einen Hinweis auf!":""}`,"oops")}})};
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(punkte);return true}meldung(el,false,"Beantworte zuerst alle Fragen.");return false};
   ctx.loesung=()=>{d.i=fragen.length;zeichne()};
@@ -10047,10 +10073,10 @@ station({
       gut:"Alle Seiten passen jetzt aufs Handy.",
       loesung:F=>Object.keys(F).forEach(n=>{if(!vp(F[n]))F[n]=F[n].replace("</title>","</title>\n    "+VP)})}),
     blitzQuiz({titel:"Was bin ich?",punkte:10,auftrag:"Lies die Hinweise. Was bin ich?",
-      fragen:[{hinweise:["Ich stehe im img-Tag.","Blinde Menschen hören mich.","Ich erscheine, wenn das Bild fehlt."],richtig:"alt",falsch:["src","href"],code:'<img src="hund.png" alt="Mein Hund">'},
-        {hinweise:["Ich stehe im head.","Ohne mich ist auf dem Handy alles winzig.","Ich beginne mit <meta."],richtig:"die viewport-Zeile",falsch:["der title","das img"],code:'<meta name="viewport" content="width=device-width">'},
-        {hinweise:["Ich bin eine Regel im style-Bereich.","Ich passe Bilder an jeden Bildschirm an.","Ich ende mit 100%."],richtig:"max-width",falsch:["width","color"],code:"img { max-width: 100%; }"},
-        {hinweise:["Ich stehe im img-Tag.","In mir steht ein Dateiname.","Ich bin nicht href!"],richtig:"src",falsch:["alt","width"],code:'<img src="ball.png" alt="Ball">'}]}),
+      fragen:[{hinweise:["Ich stehe im img-Tag.","Blinde Menschen hören mich.","Ich erscheine, wenn das Bild fehlt."],richtig:"alt",falsch:["src","href"],code:'<img src="hund.png" alt="Mein Hund">',erkl:"ist der Text, der erscheint oder vorgelesen wird, wenn man das Bild nicht sehen kann.",demo:'<div class="bqd-alt"><span class="bqd-kaputt">🖼️</span><span>Mein Hund</span></div><small>Bild lädt nicht → der alt-Text steht da</small>'},
+        {hinweise:["Ich stehe im head.","Ohne mich ist auf dem Handy alles winzig.","Ich beginne mit &lt;meta."],richtig:"die viewport-Zeile",falsch:["der title","das img"],code:'<meta name="viewport" content="width=device-width">',erkl:"sagt dem Handy: Nimm deine echte Breite – dann ist die Schrift groß genug.",demo:'<div class="bqd-handys"><div class="bqd-h"><div class="bqd-s"><i class="mini">Hallo! Das ist meine Seite.</i></div><small>ohne</small></div><div class="bqd-h"><div class="bqd-s"><i>Hallo!</i></div><small>mit</small></div></div>'},
+        {hinweise:["Ich bin eine Regel im style-Bereich.","Ich passe Bilder an jeden Bildschirm an.","Ich ende mit 100%."],richtig:"max-width",falsch:["width","color"],code:"img { max-width: 100%; }",erkl:"sorgt dafür, dass ein Bild nie breiter wird als der Platz – es ragt nicht mehr aus dem Handy.",demo:'<div class="bqd-handys"><div class="bqd-h"><div class="bqd-s"><span class="bqd-bild zu"></span></div><small>ohne</small></div><div class="bqd-h"><div class="bqd-s"><span class="bqd-bild"></span></div><small>mit</small></div></div>'},
+        {hinweise:["Ich stehe im img-Tag.","In mir steht ein Dateiname.","Ich bin nicht href!"],richtig:"src",falsch:["alt","width"],code:'<img src="ball.png" alt="Ball">',erkl:"sagt dem Browser, welche Bilddatei er zeigen soll.",demo:'<div class="bqd-src"><code>ball.png</code><span>➜</span><img src="'+LB_ASSETS["ball.png"]+'" alt=""></div>'}]}),
     bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Hier stecken vier Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","bild.png","foto.png","urlaub.png"],
       code:['<meta name="viewport" content=[["width=300"|"width=device-width"|Das Handy soll seine echte Breite nehmen: device-width.]]>','<img src=[[bild.png"|"bild.png"|Vor bild.png fehlt ein Anführungszeichen.]] alt="Mein Hund">','<img [[scr|src|Es heißt src (source = Quelle), nicht scr.]]="foto.png" alt="Mein Foto">','<img src="urlaub.png" [[alt=""|alt="Urlaub am Meer"|Ein leerer alt-Text hilft niemandem. Schreib hinein, was man sieht.]]>','<p>Das ist mein Hund.</p>']}),
     labor({titel:"Profi: Deine Bildergalerie",punkte:20,files:START,erbe:"seiten",offen:"hobbys.html",ansicht:"hobbys.html",geraet:true,assets:["ball.png","gitarre.png","controller.png","katze.png","auto.png","erde.png"],

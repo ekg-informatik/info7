@@ -407,7 +407,7 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
   const raetsel=(q,antw)=>{const N=q.hinweise.length,sterne=()=>Math.max(1,N+1-h);
     el.innerHTML=laptop(`<div class="kb-feld bq2"><div class="bq2-akte"><div class="bq2-geheim"><div class="bq2-gi">
         <div class="bq2-vorn"><small>Rätsel ${d.i+1} von ${fragen.length}</small><span class="bq2-frage">?</span><b>Was bin ich?</b><div class="bq2-sterne" id="bqs"></div></div>
-        <div class="bq2-hinten"><small>Gelöst!</small><b>${esc(q.richtig)}</b>${q.code?`<code>${lbFarbe(q.code)}</code>`:""}</div></div></div>
+        <div class="bq2-hinten"><small>Gelöst!</small><b>${esc(q.richtig)}</b>${q.code?`<code>${lbFarbe(q.code)}</code>`:""}${q.demo?`<div class="bqd">${q.demo}</div>`:""}</div></div></div>
       <div class="bq2-hinweise">${q.hinweise.map((x,i)=>`<button class="bq2-h${i<h?" offen":""}" data-h="${i}"><span class="bq2-hi"><span class="bq2-hv"><i>${i+1}</i><b>Hinweis ${i+1}</b><em>${i===h?"Tippen zum Aufdecken":"🔒"}</em></span><span class="bq2-hh"><i>${i+1}</i><p>${x}</p></span></span></button>`).join("")}</div></div>
       <div class="bq2-antw">${antw.map((a,i)=>`<button class="bq2-a" style="--v:${i*80}ms" data-r="${a===q.richtig?1:0}"><i>${"ABC"[i]}</i>${esc(a)}</button>`).join("")}</div></div>`,{leiste:"Quiz",fort:[d.i,fragen.length]});
     const fx=lpFx(el),S=el.querySelector("#bqs");
@@ -418,8 +418,13 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
       if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");el.querySelectorAll(".bq2-h").forEach(x=>x.classList.add("offen"));
         el.querySelector(".bq2-geheim").classList.add("geloest");const m=fx.rel(el.querySelector(".bq2-geheim"));lpFunken(el,m.x,m.y,14);
         fx.popAn(b,`${"★".repeat(sterne())} ${lpZuf(["Richtig!","Genau!","Stark!"])}`,"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();
-        setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},2800)}
-      else{ctx.fehler();b.classList.add("falsch");b.disabled=true;fx.wackel(el.querySelector(".bq2-geheim"))}})};
+        /* Talib 05.12.: Lösung bleibt stehen, bis das Kind „Weiter“ tippt – mit Erklärung in einem Satz und Mini-Vorführung */
+        {const r=document.querySelector(".lp-auftrag .lp-reakt");if(r)r.className="lp-reakt";clearTimeout(agentSag.t)}
+        const unten=el.querySelector(".bq2-antw");unten.classList.add("erklaert");
+        unten.innerHTML=`<div class="bq2-erkl"><span>💡</span><p><b>${esc(q.richtig)}</b> ${q.erkl||"– so sieht es im Code aus."}</p></div><button class="btn bq2-weiter" id="bqw">${d.i>=fragen.length?"Fertig ✓":"Nächstes Rätsel ▶"}</button>`;
+        el.querySelector("#bqw").onclick=()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}}}
+      else{ctx.fehler();b.classList.add("falsch");b.disabled=true;fx.wackel(el.querySelector(".bq2-geheim"));
+        agentSag(`„${b.textContent.slice(1)}“ passt nicht zu allen Hinweisen.${h<N?" Deck noch einen Hinweis auf!":""}`,"oops")}})};
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(punkte);return true}meldung(el,false,"Beantworte zuerst alle Fragen.");return false};
   ctx.loesung=()=>{d.i=fragen.length;zeichne()};

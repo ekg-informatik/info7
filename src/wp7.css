@@ -905,3 +905,24 @@ body.lb-weit .os-schirm .kb-feld.vl,.kb-feld.vl{position:absolute!important;inse
 .fig-mini{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.35em;line-height:0}
 .lp-tier:has(.fig-svg){display:inline-grid;place-items:center;width:42px;height:42px;line-height:0;flex:none}
 td.t .e:has(.fig-svg){display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:6px;line-height:0}
+
+/* Rätsel-Akte: Lösung bleibt stehen (05.12.) */
+.bq2-hinten{gap:6px;padding:10px}
+.bqd{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.bqd small{font:600 .78rem var(--sans);text-transform:none;letter-spacing:0;opacity:.8}
+.bqd-alt{display:flex;align-items:center;gap:8px;border:2px dashed #9aa3b5;border-radius:10px;padding:8px 12px;background:#fff;font:600 1rem var(--sans)}
+.bqd-kaputt{filter:grayscale(1);opacity:.5}
+.bqd-handys{display:flex;gap:14px;justify-content:center}
+.bqd-h{display:flex;flex-direction:column;align-items:center;gap:3px}
+.bqd-s{position:relative;width:52px;height:84px;border:3px solid var(--i7-tinte);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:4px;box-sizing:border-box}
+.bqd-s i{font:700 .8rem/1.1 var(--sans);font-style:normal;text-align:center}.bqd-s i.mini{font-size:.38rem}
+.bqd-bild{display:block;width:100%;height:30px;border-radius:4px;background:linear-gradient(#8fd3ff 55%,#19b48f 55%)}
+.bqd-bild.zu{width:84px;flex:none;margin-left:28px;outline:2px dashed var(--i7-rot);outline-offset:1px}
+.bqd-src{display:flex;align-items:center;gap:8px}.bqd-src code{padding:4px 8px!important;font-size:.85rem!important}.bqd-src img{width:56px;height:40px;object-fit:cover;border-radius:8px;border:2px solid var(--i7-tinte)}
+.bq2-antw.erklaert{grid-template-columns:1fr auto;align-items:stretch}
+.bq2-erkl{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:18px;border:3px solid var(--i7-minze-dunkel);background:var(--i7-minze-hell);animation:ws2-sanft .3s ease-out}
+.bq2-erkl span{font-size:1.6rem}.bq2-erkl p{margin:0;font:600 1.1rem/1.35 var(--sans);color:var(--i7-tinte)}.bq2-erkl b{font-family:"Hyperlegible Mono",monospace;color:var(--i7-minze-dunkel)}
+.bq2-weiter{align-self:center;font-size:1.15rem;padding:14px 22px;white-space:nowrap}
+@media (max-height:720px){.bq2-erkl p{font-size:.98rem}.bq2-erkl{padding:7px 12px}.bq2-weiter{padding:10px 16px}.bqd-s{width:44px;height:70px}.bq2-hinten code{padding:6px 8px;font-size:.8rem}}
+.bq2-hinten code{overflow-wrap:normal;word-break:normal;white-space:normal;font-size:.8rem}
+.bq2-hinten b{overflow-wrap:normal;hyphens:none}
