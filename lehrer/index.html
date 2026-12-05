@@ -4041,6 +4041,7 @@ body.lb-weit .os-schirm .kb-feld.wk,.kb-feld.wk{position:absolute!important;inse
 @media (min-height:900px){.kb-feld.wk-design{grid-template-columns:350px minmax(0,1fr)}.wk-css{font-size:.92rem}.wk-unter{grid-template-columns:minmax(0,1fr) 250px}}
 .os-schirm .btn.ghost,body.agent .os-schirm .btn.ghost{background:#fff;color:#1f2340;border:2px solid #1f2340;box-shadow:0 4px 0 #1f2340}
 .os-schirm.mit-auftrag .os-wolke.w1,.os-schirm.mit-auftrag .os-vogel{display:none}
+@media (min-height:900px){.wk-unter{grid-template-columns:minmax(0,1fr) 210px}}
 </style>
 </head>
 <body>
@@ -4055,7 +4056,7 @@ body.lb-weit .os-schirm .kb-feld.wk,.kb-feld.wk{position:absolute!important;inse
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="766ea71c1e";
+const VERSION="7ad52b0028";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -10044,7 +10045,7 @@ function designStudio({titel,punkte=15,merke,auftrag,art="Design"}){return{titel
   const zeile=(k,titel)=>`<div class="wk-dz"><small>${titel}</small><div class="wk-swa">${WK_FARBEN[k].map(([n,h])=>`<button class="wk-sw${D[k]===n&&d.gew[k]?" an":""}" data-k="${k}" data-n="${n}" style="background:${h}" title="${n}"></button>`).join("")}</div></div>`;
   const meter=(a,b,min,was)=>{const r=wkKontrast(a,b),p=Math.min(100,r/10*100),g=r>=min?(r>=7?"super":"gut"):r>=min*.66?"mau":"schlecht";
     return`<div class="wk-meter ${g}"><span>${was}</span><i><u style="width:${p}%"></u></i><b>${g==="super"?"😎 super lesbar":g==="gut"?"🙂 gut lesbar":g==="mau"?"😕 schwer lesbar":"😵 kaum lesbar"}</b></div>`};
-  const css=()=>{const m=k=>zuletzt===k?' class="neu"':"";return`&lt;<span class="c-t">style</span>&gt;\n  body { background-color: <span${m("bg")}>${D.bg}</span>;\n         color: <span${m("fg")}>${D.fg}</span>;\n         font-family: <span${m("font")}>${D.font}</span>; }\n  h1 { color: <span${m("h1")}>${D.h1}</span>; }\n&lt;/<span class="c-t">style</span>&gt;`};
+  const css=()=>{const m=k=>zuletzt===k?' class="neu"':"";return`&lt;<span class="c-t">style</span>&gt;\n  body {\n    background-color: <span${m("bg")}>${D.bg}</span>;\n    color: <span${m("fg")}>${D.fg}</span>;\n    font-family: <span${m("font")}>${D.font}</span>;\n  }\n  h1 { color: <span${m("h1")}>${D.h1}</span>; }\n&lt;/<span class="c-t">style</span>&gt;`};
   const zeichne=()=>{
     el.innerHTML=laptop(`<div class="kb-feld wk wk-design"><div class="wk-regler">${zeile("bg","🎨 Hintergrund")}${zeile("fg","✏️ Textfarbe")}${zeile("h1","🔠 Überschrift")}
         <div class="wk-dz"><small>🔤 Schrift</small><div class="wk-fonts">${WK_SCHRIFT.map(f=>`<button class="wk-font${D.font===f&&d.gew.font?" an":""}" data-f="${f}" style="font-family:'${f}'">${f.replace(" New","").replace(" MS","")}</button>`).join("")}</div></div>
