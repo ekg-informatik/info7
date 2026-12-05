@@ -127,10 +127,18 @@ const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],re
   okText:w=>w?lpZuf(["Klappt! ✅","Richtig!"]):lpZuf(["Erwischt! 💥","Kaputt erkannt!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Schau noch mal genau hin."});
 
 /* Code-Check-Bilder: Handy-Breite und Ordner – zeigen nach der Wahl, WARUM es passt oder nicht */
-function wwHandy(code){const t=wwText(code),m=t.match(/width\s*[=:]\s*"?(\d+)/i),w=m?+m[1]:null,mx=/max-width\s*:\s*100%/i.test(t),txt=/<p/i.test(t);
-  const anteil=mx?100:w?Math.round(w/400*100):100,zu=!mx&&!txt&&w>400;
-  const obj=txt?`<span class="wwh-text"><i></i><i></i><i></i><i></i></span>`:`<span class="wwh-obj${zu?" zu":""}" style="--w:${Math.min(anteil,300)}%"><b>${mx?"100%":w+" px"}</b></span>`;
-  return`<div class="wwh"><div class="wwh-handy"><span class="wwh-mass">400 px</span><div class="wwh-schirm">${obj}</div></div><span class="wwh-frage">${i7Ico("ziel","mini")} Passt das hinein?</span></div>`}
+/* Code-Check „Passt aufs Handy?“: echtes Smartphone (Rahmen, Dynamic Island, Statusleiste, Mini-Browser).
+   Vor der Wahl nur ein „?“-Platzhalter; nach der richtigen Wahl wächst das Element auf seine echte Breite – und ragt sichtbar heraus. */
+function wwHandy(code){const t=wwText(code),m=t.match(/width\s*[=:]\s*"?(\d+)/i),w=m?+m[1]:null,mx=/max-width\s*:\s*100%/i.test(t),txt=/<p/i.test(t),img=/<img|img\s*\{/i.test(t);
+  const src=(t.match(/src="([^"]+)"/)||[])[1]||"ball.png",bild=typeof LB_ASSETS!=="undefined"&&LB_ASSETS[src]?LB_ASSETS[src]:null;
+  const breite=mx?88:w?w/400*88:88,zu=!mx&&!txt&&w>400,cut=zu?(88/breite*100):100,raus=zu?w-400:0;
+  const inhalt=txt?`<span class="wwh2-text"><i></i><i></i><i></i><i></i><i></i></span>`
+    :`<span class="wwh2-obj${zu?" zu":""}${img?" img":""}" style="--w:${breite}%;--cut:${cut}%">${img&&bild?`<img src="${bild}" alt="">`:`<em>div</em>`}<b>${mx?"max-width: 100%":w+" px"}</b><span class="wwh2-raus"></span></span>`;
+  return`<div class="wwh2"><div class="wwh2-mass"><span>400 px</span></div><div class="wwh2-handy"><div class="wwh2-schirm">
+      <div class="wwh2-status"><b>9:41</b><span class="wwh2-insel"></span><i class="wwh2-akku"></i></div>
+      <div class="wwh2-url">meine-seite.de</div><div class="wwh2-seite"><span class="wwh2-h"></span>${inhalt}<span class="wwh2-fz"></span><span class="wwh2-fz k"></span></div>
+      <div class="wwh2-home"></div></div><span class="wwh2-frage">?</span></div>
+    <div class="wwh2-urteil ${zu?"zu":"ok"}">${zu?`↔ ragt ${raus} px heraus`:txt?"Text bricht um ✓":"passt ✓"}</div></div>`}
 function wwOrdner(dateien,code){const z=(wwText(code).match(/href="([^"]*)"/)||[])[1]||"",da=dateien.includes(z);
   return`<div class="wwo"><div class="wwo-kopf">${i7Ico("ordner")}<b>meine-seite</b></div><div class="wwo-dateien">${dateien.map(n=>`<span class="wwo-d${n===z?" treffer":""}">${i7Ico("datei")}<i>${n}</i></span>`).join("")}${da?"":`<span class="wwo-d fehlt">${i7Ico("kaputt")}<i>${wsEsc(z)}</i></span>`}</div></div>`}
 

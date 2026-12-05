@@ -3758,6 +3758,50 @@ body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{overflow:hidden}
 .lb-spot-b.unten{bottom:auto;top:calc(100% + 14px)}
 .lb-bbody.handy .lb-handy{width:340px}
 .lb-warn.an{white-space:normal}
+/* ===== Code-Check Handy v3 (05.12.): realistisches Smartphone ===== */
+.dc-stapel.ww-stapel:has(.wwh2){width:600px!important;max-width:52vw;height:360px!important}
+.ww-oben:has(.wwh2){padding:26px 10px 8px!important;overflow:visible;background:radial-gradient(120% 90% at 50% 0,#fff,var(--i7-lila-hell))!important}
+.wwh2{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wwh2-mass{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:118px;height:10px;border:2px solid var(--i7-lila);border-top:0;border-radius:0 0 3px 3px;display:flex;justify-content:center}
+.wwh2-mass span{position:absolute;top:-8px;background:#fff;padding:0 5px;font:700 .7rem "Hyperlegible Mono",monospace;color:var(--i7-lila-dunkel)}
+.wwh2-handy{position:relative;width:118px;height:216px;border-radius:24px;padding:5px;box-sizing:border-box;background:linear-gradient(135deg,#4a4f6a,#14162a 45%,#2b2e45);box-shadow:inset 0 0 0 1.5px #6d7190,0 14px 22px -10px rgba(20,20,60,.55)}
+.wwh2-handy::before{content:"";position:absolute;left:-3px;top:52px;width:3px;height:22px;border-radius:2px 0 0 2px;background:#2b2e45;box-shadow:0 30px 0 #2b2e45}
+.wwh2-handy::after{content:"";position:absolute;right:-3px;top:62px;width:3px;height:34px;border-radius:0 2px 2px 0;background:#2b2e45}
+.wwh2-schirm{position:relative;width:100%;height:100%;border-radius:19px;background:#fff;display:flex;flex-direction:column}
+.wwh2-status{display:flex;align-items:center;justify-content:space-between;padding:5px 10px 0;height:16px}
+.wwh2-status b{font:700 .52rem var(--sans);color:#111}
+.wwh2-insel{position:absolute;left:50%;top:5px;transform:translateX(-50%);width:34px;height:10px;border-radius:6px;background:#0b0c14}
+.wwh2-akku{width:13px;height:6px;border:1.2px solid #111;border-radius:2px;position:relative;background:linear-gradient(90deg,#111 70%,transparent 70%);background-clip:content-box;padding:.6px}
+.wwh2-url{margin:4px 8px 0;background:#eef0f6;border-radius:6px;font:600 .48rem var(--sans);color:#6b6880;text-align:center;padding:2px 0}
+.wwh2-seite{position:relative;flex:1;padding:7px 0 0;display:flex;flex-direction:column;gap:5px}
+.wwh2-h{display:block;margin:0 6%;width:55%;height:7px;border-radius:4px;background:var(--i7-tinte)}
+.wwh2-fz{display:block;margin:0 6%;height:4px;border-radius:3px;background:#d5d9e6}.wwh2-fz.k{width:50%}
+.wwh2-home{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:38px;height:3px;border-radius:3px;background:#111}
+.wwh2-obj{position:relative;z-index:3;display:block;margin-left:6%;width:30%;height:64px;flex:none;border-radius:6px;background:repeating-linear-gradient(45deg,#d5d9e6 0 6px,#eef0f6 6px 12px);border:2px dashed var(--i7-grau2);box-sizing:border-box;transition:width 1s cubic-bezier(.3,1.3,.5,1)}
+.wwh2-obj img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;opacity:0;transition:opacity .4s}
+.wwh2-obj em{position:absolute;inset:0;display:grid;place-items:center;font:700 .7rem "Hyperlegible Mono",monospace;color:#fff;opacity:0}
+.wwh2-obj b{position:absolute;left:50%;top:-16px;transform:translateX(-50%);white-space:nowrap;font:700 .66rem "Hyperlegible Mono",monospace;color:#fff;background:var(--i7-tinte);padding:1px 6px;border-radius:5px;opacity:0;transition:opacity .3s .6s}
+.wwh2-raus{position:absolute;top:-2px;bottom:-2px;left:var(--cut);right:-2px;background:repeating-linear-gradient(45deg,rgba(255,90,79,.55) 0 6px,rgba(255,90,79,.25) 6px 12px);border:2px solid var(--i7-rot);border-left:2px dashed var(--i7-rot);border-radius:0 6px 6px 0;opacity:0;transition:opacity .4s 1s}
+.wwh2-text{display:flex;flex-direction:column;gap:5px;margin:0 6%;opacity:.25;transition:opacity .4s}
+.wwh2-text i{display:block;height:5px;border-radius:3px;background:var(--i7-tinte2)}.wwh2-text i:nth-child(5){width:55%}
+.wwh2-frage{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);width:36px;height:36px;border-radius:50%;background:var(--i7-sonne);border:2.5px solid var(--i7-tinte);display:grid;place-items:center;font:400 1.3rem "Lilita One",sans-serif;color:var(--i7-tinte);z-index:4;transition:opacity .2s}
+.wwh2-urteil{font:700 .85rem var(--sans);padding:3px 12px;border-radius:999px;opacity:0;transform:scale(.6);transition:opacity .3s 1s,transform .3s 1s}
+.wwh2-urteil.ok{background:var(--i7-minze-hell);color:var(--i7-minze-dunkel)}.wwh2-urteil.zu{background:var(--i7-rot);color:#fff}
+.gezeigt .wwh2-frage{opacity:0}
+.gezeigt .wwh2-obj{width:var(--w);border:0;background:var(--i7-blau)}
+.gezeigt .wwh2-obj.img{background:none}
+.gezeigt .wwh2-obj img,.gezeigt .wwh2-obj em,.gezeigt .wwh2-obj b{opacity:1}
+.gezeigt .wwh2-obj.zu .wwh2-raus{opacity:1}
+.gezeigt .wwh2-obj.zu{animation:wwh2-wack .4s 1.2s 2}
+@keyframes wwh2-wack{50%{transform:translateX(4px)}}
+.gezeigt .wwh2-text{opacity:1}
+.gezeigt .wwh2-urteil{opacity:1;transform:none}
+@media (max-height:720px){.dc-stapel.ww-stapel:has(.wwh2){height:318px!important}.wwh2-handy{width:104px;height:186px}.wwh2-mass{width:104px}.wwh2-obj{height:52px}.ww-oben:has(.wwh2){padding-top:24px!important}}
+@media (max-height:720px){.dc-stapel.ww-stapel:has(.wwh2){height:286px!important}.wwh2-handy{width:96px;height:166px;border-radius:20px}.wwh2-schirm{border-radius:16px}.wwh2-mass{width:96px}.wwh2-obj{height:44px}.ww-oben:has(.wwh2){padding-top:22px!important}.wwh2-urteil{font-size:.78rem;padding:2px 10px}}
+.wwh2-obj img{object-fit:contain;background:#bfe3ff}
+@media (max-height:720px){.dc-stapel.ww-stapel:has(.wwh2){height:262px!important}.wwh2-handy{width:90px;height:150px;border-radius:18px;padding:4px}.wwh2-mass{width:90px}.wwh2-obj{height:38px}.wwh2-url{display:none}.ww-oben:has(.wwh2){padding:20px 10px 6px!important}}
+@media (min-height:900px){.dc-stapel.ww-stapel:has(.wwh2){height:440px!important;width:680px!important}.wwh2-handy{width:150px;height:272px;border-radius:30px;padding:6px}.wwh2-schirm{border-radius:24px}.wwh2-mass{width:150px}.wwh2-obj{height:80px}.wwh2-status b{font-size:.66rem}.wwh2-url{font-size:.6rem}.wwh2-h{height:9px}.wwh2-text i{height:7px}.wwh2-urteil{font-size:1rem}}
+@media (max-height:720px){.ww-oben:has(.wwh2){padding-top:26px!important}.wwh2-mass{top:-14px;height:8px}.wwh2-mass span{top:-7px;font-size:.62rem}}
 </style>
 </head>
 <body>
@@ -3772,7 +3816,7 @@ body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{overflow:hidden}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="03877cdfc7";
+const VERSION="e60c74cab1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -9285,10 +9329,18 @@ const webWisch=({titel,punkte=10,merke,auftrag,karten,links=["💥","kaputt"],re
   okText:w=>w?lpZuf(["Klappt! ✅","Richtig!"]):lpZuf(["Erwischt! 💥","Kaputt erkannt!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Schau noch mal genau hin."});
 
 /* Code-Check-Bilder: Handy-Breite und Ordner – zeigen nach der Wahl, WARUM es passt oder nicht */
-function wwHandy(code){const t=wwText(code),m=t.match(/width\s*[=:]\s*"?(\d+)/i),w=m?+m[1]:null,mx=/max-width\s*:\s*100%/i.test(t),txt=/<p/i.test(t);
-  const anteil=mx?100:w?Math.round(w/400*100):100,zu=!mx&&!txt&&w>400;
-  const obj=txt?`<span class="wwh-text"><i></i><i></i><i></i><i></i></span>`:`<span class="wwh-obj${zu?" zu":""}" style="--w:${Math.min(anteil,300)}%"><b>${mx?"100%":w+" px"}</b></span>`;
-  return`<div class="wwh"><div class="wwh-handy"><span class="wwh-mass">400 px</span><div class="wwh-schirm">${obj}</div></div><span class="wwh-frage">${i7Ico("ziel","mini")} Passt das hinein?</span></div>`}
+/* Code-Check „Passt aufs Handy?“: echtes Smartphone (Rahmen, Dynamic Island, Statusleiste, Mini-Browser).
+   Vor der Wahl nur ein „?“-Platzhalter; nach der richtigen Wahl wächst das Element auf seine echte Breite – und ragt sichtbar heraus. */
+function wwHandy(code){const t=wwText(code),m=t.match(/width\s*[=:]\s*"?(\d+)/i),w=m?+m[1]:null,mx=/max-width\s*:\s*100%/i.test(t),txt=/<p/i.test(t),img=/<img|img\s*\{/i.test(t);
+  const src=(t.match(/src="([^"]+)"/)||[])[1]||"ball.png",bild=typeof LB_ASSETS!=="undefined"&&LB_ASSETS[src]?LB_ASSETS[src]:null;
+  const breite=mx?88:w?w/400*88:88,zu=!mx&&!txt&&w>400,cut=zu?(88/breite*100):100,raus=zu?w-400:0;
+  const inhalt=txt?`<span class="wwh2-text"><i></i><i></i><i></i><i></i><i></i></span>`
+    :`<span class="wwh2-obj${zu?" zu":""}${img?" img":""}" style="--w:${breite}%;--cut:${cut}%">${img&&bild?`<img src="${bild}" alt="">`:`<em>div</em>`}<b>${mx?"max-width: 100%":w+" px"}</b><span class="wwh2-raus"></span></span>`;
+  return`<div class="wwh2"><div class="wwh2-mass"><span>400 px</span></div><div class="wwh2-handy"><div class="wwh2-schirm">
+      <div class="wwh2-status"><b>9:41</b><span class="wwh2-insel"></span><i class="wwh2-akku"></i></div>
+      <div class="wwh2-url">meine-seite.de</div><div class="wwh2-seite"><span class="wwh2-h"></span>${inhalt}<span class="wwh2-fz"></span><span class="wwh2-fz k"></span></div>
+      <div class="wwh2-home"></div></div><span class="wwh2-frage">?</span></div>
+    <div class="wwh2-urteil ${zu?"zu":"ok"}">${zu?`↔ ragt ${raus} px heraus`:txt?"Text bricht um ✓":"passt ✓"}</div></div>`}
 function wwOrdner(dateien,code){const z=(wwText(code).match(/href="([^"]*)"/)||[])[1]||"",da=dateien.includes(z);
   return`<div class="wwo"><div class="wwo-kopf">${i7Ico("ordner")}<b>meine-seite</b></div><div class="wwo-dateien">${dateien.map(n=>`<span class="wwo-d${n===z?" treffer":""}">${i7Ico("datei")}<i>${n}</i></span>`).join("")}${da?"":`<span class="wwo-d fehlt">${i7Ico("kaputt")}<i>${wsEsc(z)}</i></span>`}</div></div>`}
 
