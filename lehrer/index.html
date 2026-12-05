@@ -3885,7 +3885,7 @@ body.lb-weit .os-schirm .kb-feld.vl,.kb-feld.vl{position:absolute!important;inse
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="e5ba40d1ed";
+const VERSION="cc5dddffbe";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -4463,7 +4463,11 @@ if(!LEHRER_SEITE&&!/\/lehrer\//.test(location.pathname)&&/^#lehrer(\/|$)/.test(l
 /* In lehrer/ gilt <base href="../">: Links wie href="#v" würden sonst die Schüler-Seite laden */
 if(LEHRER_SEITE)document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&!a.target){e.preventDefault();location.hash=a.getAttribute("href")}});
 if(LEHRER_SEITE&&!location.hash)history.replaceState(null,"",location.pathname+location.search+"#lehrer");
+/* Die Lehrer-Seite zeigt nie die Schüler-Ansicht: nur #lehrer… oder die Vorschau #v… */
+function lehrerHash(){if(LEHRER_SEITE&&!/^#(lehrer|v)(\/|$)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#lehrer")}
+lehrerHash();
 function render(){
+  lehrerHash();
   aufraeumen();
   document.body.dataset.seite=location.hash.startsWith("#lehrer")?"lehrer":"kind";
   /* WP7: auch Anmeldung und Lernpfad im bunten Stil (die Stationen setzen ihn selbst) */
@@ -4995,7 +4999,7 @@ function lehrerLogin(){
   <form id="f"><label class="f" for="e">E-Mail</label><input type="text" id="e" autocomplete="username" inputmode="email">
   <div style="height:12px"></div><label class="f" for="p">Passwort</label><input type="password" id="p" autocomplete="current-password" class="pw">
   <div style="height:18px"></div><button class="btn wide">Anmelden</button><div id="m"></div></form>
-  <p class="muted small login-fuss"><a class="link" href="#">Zur Schüler-Seite</a> · Version ${VERSION}</p>`;
+  <p class="muted small login-fuss"><a class="link" href="${location.pathname.replace(/lehrer\/(index\.html)?$/,"")}">Zur Schüler-Seite</a> · Version ${VERSION}</p>`;
   $("#f").onsubmit=async e=>{e.preventDefault();try{await db.lAnmelden($("#e").value.trim(),$("#p").value);seiteLehrer()}catch(err){const m=$("#m");m.className="msg no";m.textContent="Anmeldung fehlgeschlagen."}};
 }
 
