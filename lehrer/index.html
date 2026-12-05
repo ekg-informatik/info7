@@ -3802,6 +3802,44 @@ body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{overflow:hidden}
 @media (max-height:720px){.dc-stapel.ww-stapel:has(.wwh2){height:262px!important}.wwh2-handy{width:90px;height:150px;border-radius:18px;padding:4px}.wwh2-mass{width:90px}.wwh2-obj{height:38px}.wwh2-url{display:none}.ww-oben:has(.wwh2){padding:20px 10px 6px!important}}
 @media (min-height:900px){.dc-stapel.ww-stapel:has(.wwh2){height:440px!important;width:680px!important}.wwh2-handy{width:150px;height:272px;border-radius:30px;padding:6px}.wwh2-schirm{border-radius:24px}.wwh2-mass{width:150px}.wwh2-obj{height:80px}.wwh2-status b{font-size:.66rem}.wwh2-url{font-size:.6rem}.wwh2-h{height:9px}.wwh2-text i{height:7px}.wwh2-urteil{font-size:1rem}}
 @media (max-height:720px){.ww-oben:has(.wwh2){padding-top:26px!important}.wwh2-mass{top:-14px;height:8px}.wwh2-mass span{top:-7px;font-size:.62rem}}
+/* ===== „Was bin ich?“ v2 (05.12.): Rätsel-Akte ===== */
+body.lb-weit .os-schirm .kb-feld.bq2,.kb-feld.bq2{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:grid!important;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:12px 18px 16px!important;align-items:stretch!important;justify-content:stretch!important}
+.bq2-akte{display:grid;grid-template-columns:minmax(200px,30%) 1fr;gap:16px;min-height:0}
+.bq2-geheim{perspective:900px;min-height:0}
+.bq2-gi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.bq2-geheim.geloest .bq2-gi{transform:rotateY(180deg)}
+.bq2-vorn,.bq2-hinten{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;border:3px solid var(--i7-tinte);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;box-sizing:border-box;text-align:center;box-shadow:0 8px 0 -2px var(--i7-tinte)}
+.bq2-vorn{background:radial-gradient(circle at 50% 35%,#4a3fa8,var(--i7-code) 70%);color:#fff}
+.bq2-vorn small,.bq2-hinten small{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.bq2-frage{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:400 4rem/1 "Lilita One",sans-serif;color:var(--i7-sonne);background:rgba(255,255,255,.08);border:3px dashed rgba(255,210,63,.6);animation:bq2-puls 2.2s ease-in-out infinite}
+@keyframes bq2-puls{50%{transform:scale(1.06);box-shadow:0 0 30px rgba(255,210,63,.35)}}
+.bq2-vorn>b{font:400 1.5rem "Lilita One",sans-serif}
+.bq2-sterne{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:1.6rem;color:rgba(255,255,255,.2)}.bq2-sterne span.an{color:var(--i7-sonne);text-shadow:0 0 10px rgba(255,210,63,.6)}
+.bq2-sterne small{flex-basis:100%;font:600 .72rem var(--sans);color:#c3c0e0;margin-top:2px}
+.bq2-hinten{transform:rotateY(180deg);background:radial-gradient(circle at 50% 30%,#fff,var(--i7-minze-hell));color:var(--i7-tinte);border-color:var(--i7-minze-dunkel)}
+.bq2-hinten b{font:400 2rem/1.1 "Lilita One",sans-serif;color:var(--i7-minze-dunkel)}
+.bq2-hinten code{display:block;max-width:100%;background:var(--i7-code);color:#fff;border-radius:12px;padding:10px 12px;font:600 .9rem/1.4 "Hyperlegible Mono",monospace;overflow-wrap:anywhere;text-align:left}
+.bq2-hinweise{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;min-height:0}
+.bq2-h{border:0;padding:0;background:none;perspective:900px;cursor:pointer;min-height:0;text-align:left}
+.bq2-hi{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.bq2-h.offen .bq2-hi{transform:rotateX(180deg)}
+.bq2-hv,.bq2-hh{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;border:3px solid var(--i7-tinte);display:flex;align-items:center;gap:14px;padding:0 18px;box-sizing:border-box}
+.bq2-hv{background:repeating-linear-gradient(135deg,var(--i7-lila) 0 14px,var(--i7-lila-dunkel) 14px 28px);color:#fff;box-shadow:0 5px 0 var(--i7-tinte)}
+.bq2-hv b{font:400 1.25rem "Lilita One",sans-serif}.bq2-hv em{margin-left:auto;font:700 .85rem var(--sans);font-style:normal;background:rgba(0,0,0,.25);padding:4px 12px;border-radius:999px}
+.bq2-h:not(.offen) .bq2-hv:has(em:not(:empty)) em{white-space:nowrap}
+.bq2-hh{transform:rotateX(180deg);background:#fff;box-shadow:0 5px 0 var(--i7-sonne)}
+.bq2-hv i,.bq2-hh i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:400 1.3rem "Lilita One",sans-serif;font-style:normal;background:var(--i7-sonne);color:var(--i7-tinte);border:2.5px solid var(--i7-tinte)}
+.bq2-hh p{margin:0;font:600 clamp(1rem,1.6vw,1.35rem)/1.3 var(--sans);color:var(--i7-tinte)}
+.bq2-h:not(.offen):hover .bq2-hi{transform:rotateX(-12deg)}
+.bq2-antw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bq2-a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;border:3px solid var(--i7-tinte);background:#fff;font:400 1.3rem "Lilita One",sans-serif;color:var(--i7-tinte);cursor:pointer;box-shadow:0 6px 0 var(--i7-tinte);animation:bq2-rein .4s var(--v) both;transition:transform .15s}
+@keyframes bq2-rein{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.bq2-a i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--i7-koralle);color:#fff;font-style:normal;font-size:1.1rem}
+.bq2-a:hover{transform:translateY(-3px)}
+.bq2-a.richtig{background:var(--i7-minze);color:#fff}.bq2-a.richtig i{background:#fff;color:var(--i7-minze-dunkel)}
+.bq2-a.falsch{background:var(--i7-rot-hell);color:var(--i7-rot-dunkel);border-color:var(--i7-rot);box-shadow:0 6px 0 var(--i7-rot);animation:fb2-nein .4s;opacity:.7}.bq2-a.falsch i{background:var(--i7-rot)}
+@media (max-height:720px){.kb-feld.bq2{gap:10px;padding:8px 14px 10px!important}.bq2-frage{width:70px;height:70px;font-size:3rem}.bq2-a{padding:9px 14px;font-size:1.1rem}.bq2-hinweise{gap:8px}.bq2-hv i,.bq2-hh i{width:32px;height:32px}.bq2-hinten b{font-size:1.6rem}.bq2-sterne{font-size:1.3rem}.bq2-sterne small{display:none}}
+@media (min-height:900px){.bq2-hh p{font-size:1.7rem}.bq2-hv b{font-size:1.6rem}.bq2-hv i,.bq2-hh i{width:50px;height:50px;font-size:1.6rem}.bq2-a{font-size:1.7rem;padding:20px}.bq2-hinten b{font-size:2.8rem}.bq2-hinten code{font-size:1.1rem}.bq2-frage{width:130px;height:130px;font-size:5.5rem}.bq2-vorn>b{font-size:2rem}.bq2-sterne{font-size:2.2rem}}
 </style>
 </head>
 <body>
@@ -3816,7 +3854,7 @@ body.lb-weit .os-schirm .kb-feld.fb2,.kb-feld.fb2{overflow:hidden}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="e60c74cab1";
+const VERSION="675787d497";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8811,6 +8849,7 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
   const zeichne=()=>{const q=fragen[d.i];
     if(fertig()){el.innerHTML=laptop(`<div class="kb-feld aw"></div>`,{leiste:"Quiz",fort:[fragen.length,fragen.length]});tfFertig(el,"Alles gewusst! 🧠");return}
     const antw=q.antw||(q.mix??=[q.richtig,...q.falsch].sort(()=>Math.random()-.5));q.antw=antw;
+    if(q.hinweise)return raetsel(q,antw);
     el.innerHTML=laptop(`<div class="kb-feld aw bq"><div class="aw-buehne rein">${q.hinweise?`<div class="bq-hinw">${q.hinweise.slice(0,h).map((x,i)=>`<p style="--v:${i*80}ms">💡 ${x}</p>`).join("")}</div>${h<q.hinweise.length?`<button class="btn ghost bq-mehr" id="bqm">Noch ein Hinweis</button>`:""}`:`<div class="aw-frage"><b>${q.frage}</b></div>`}
       <div class="aw-blasen">${antw.map((a,i)=>`<button class="aw-blase" style="--f:${FARB[i%4]};--v:${i*70}ms" data-r="${a===q.richtig?1:0}">${esc(a)}</button>`).join("")}</div></div></div>`,{leiste:"Quiz",fort:[d.i,fragen.length]});
     const fx=lpFx(el);el.querySelector("#bqm")?.addEventListener("click",()=>{h++;zeichne()});
@@ -8818,6 +8857,24 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
       if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");fx.popAn(b,lpZuf(["Richtig!","Genau!","Stark!"]),"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();const bsp=q.code&&typeof lpBeispiel==="function";if(bsp)lpBeispiel(el,q.code,b);
         setTimeout(()=>{const bu=el.querySelector(".aw-buehne");bu.classList.remove("rein");bu.classList.add("raus");setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},220)},bsp?1700:650)}
       else{ctx.fehler();b.classList.add("falsch");b.disabled=true}})};
+  /* „Was bin ich?“ v2 (05.12.): Rätsel-Akte über die ganze Fläche. Links die geheime Karte, rechts Hinweis-Karten zum Umdrehen,
+     unten die Antworten. Richtig: die geheime Karte dreht sich um und zeigt Begriff + Code. Weniger Hinweise = mehr Sterne. */
+  const raetsel=(q,antw)=>{const N=q.hinweise.length,sterne=()=>Math.max(1,N+1-h);
+    el.innerHTML=laptop(`<div class="kb-feld bq2"><div class="bq2-akte"><div class="bq2-geheim"><div class="bq2-gi">
+        <div class="bq2-vorn"><small>Rätsel ${d.i+1} von ${fragen.length}</small><span class="bq2-frage">?</span><b>Was bin ich?</b><div class="bq2-sterne" id="bqs"></div></div>
+        <div class="bq2-hinten"><small>Gelöst!</small><b>${esc(q.richtig)}</b>${q.code?`<code>${lbFarbe(q.code)}</code>`:""}</div></div></div>
+      <div class="bq2-hinweise">${q.hinweise.map((x,i)=>`<button class="bq2-h${i<h?" offen":""}" data-h="${i}"><span class="bq2-hi"><span class="bq2-hv"><i>${i+1}</i><b>Hinweis ${i+1}</b><em>${i===h?"Tippen zum Aufdecken":"🔒"}</em></span><span class="bq2-hh"><i>${i+1}</i><p>${x}</p></span></span></button>`).join("")}</div></div>
+      <div class="bq2-antw">${antw.map((a,i)=>`<button class="bq2-a" style="--v:${i*80}ms" data-r="${a===q.richtig?1:0}"><i>${"ABC"[i]}</i>${esc(a)}</button>`).join("")}</div></div>`,{leiste:"Quiz",fort:[d.i,fragen.length]});
+    const fx=lpFx(el),S=el.querySelector("#bqs");
+    const stern=()=>{S.innerHTML=Array.from({length:N},(_,k)=>`<span class="${k<sterne()?"an":""}">★</span>`).join("")+`<small>${h===1?"Ohne Hilfe lösen = 3 Sterne":"Jeder Hinweis kostet einen Stern"}</small>`};stern();
+    el.querySelectorAll(".bq2-h").forEach(b=>b.onclick=()=>{const i=+b.dataset.h;if(i!==h||warte)return;h++;b.classList.add("offen");stern();
+      el.querySelectorAll(".bq2-h").forEach(x=>{const k=+x.dataset.h;if(k===h)x.querySelector("em").textContent="Tippen zum Aufdecken"})});
+    el.querySelectorAll(".bq2-a").forEach(b=>b.onclick=()=>{if(warte)return;
+      if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");el.querySelectorAll(".bq2-h").forEach(x=>x.classList.add("offen"));
+        el.querySelector(".bq2-geheim").classList.add("geloest");const m=fx.rel(el.querySelector(".bq2-geheim"));lpFunken(el,m.x,m.y,14);
+        fx.popAn(b,`${"★".repeat(sterne())} ${lpZuf(["Richtig!","Genau!","Stark!"])}`,"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();
+        setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},2800)}
+      else{ctx.fehler();b.classList.add("falsch");b.disabled=true;fx.wackel(el.querySelector(".bq2-geheim"))}})};
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(punkte);return true}meldung(el,false,"Beantworte zuerst alle Fragen.");return false};
   ctx.loesung=()=>{d.i=fragen.length;zeichne()};

@@ -394,6 +394,7 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
   const zeichne=()=>{const q=fragen[d.i];
     if(fertig()){el.innerHTML=laptop(`<div class="kb-feld aw"></div>`,{leiste:"Quiz",fort:[fragen.length,fragen.length]});tfFertig(el,"Alles gewusst! 🧠");return}
     const antw=q.antw||(q.mix??=[q.richtig,...q.falsch].sort(()=>Math.random()-.5));q.antw=antw;
+    if(q.hinweise)return raetsel(q,antw);
     el.innerHTML=laptop(`<div class="kb-feld aw bq"><div class="aw-buehne rein">${q.hinweise?`<div class="bq-hinw">${q.hinweise.slice(0,h).map((x,i)=>`<p style="--v:${i*80}ms">💡 ${x}</p>`).join("")}</div>${h<q.hinweise.length?`<button class="btn ghost bq-mehr" id="bqm">Noch ein Hinweis</button>`:""}`:`<div class="aw-frage"><b>${q.frage}</b></div>`}
       <div class="aw-blasen">${antw.map((a,i)=>`<button class="aw-blase" style="--f:${FARB[i%4]};--v:${i*70}ms" data-r="${a===q.richtig?1:0}">${esc(a)}</button>`).join("")}</div></div></div>`,{leiste:"Quiz",fort:[d.i,fragen.length]});
     const fx=lpFx(el);el.querySelector("#bqm")?.addEventListener("click",()=>{h++;zeichne()});
@@ -401,6 +402,24 @@ function blitzQuiz({titel,punkte=10,merke,auftrag,fragen:F_,art="Quiz"}){return{
       if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");fx.popAn(b,lpZuf(["Richtig!","Genau!","Stark!"]),"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();const bsp=q.code&&typeof lpBeispiel==="function";if(bsp)lpBeispiel(el,q.code,b);
         setTimeout(()=>{const bu=el.querySelector(".aw-buehne");bu.classList.remove("rein");bu.classList.add("raus");setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},220)},bsp?1700:650)}
       else{ctx.fehler();b.classList.add("falsch");b.disabled=true}})};
+  /* „Was bin ich?“ v2 (05.12.): Rätsel-Akte über die ganze Fläche. Links die geheime Karte, rechts Hinweis-Karten zum Umdrehen,
+     unten die Antworten. Richtig: die geheime Karte dreht sich um und zeigt Begriff + Code. Weniger Hinweise = mehr Sterne. */
+  const raetsel=(q,antw)=>{const N=q.hinweise.length,sterne=()=>Math.max(1,N+1-h);
+    el.innerHTML=laptop(`<div class="kb-feld bq2"><div class="bq2-akte"><div class="bq2-geheim"><div class="bq2-gi">
+        <div class="bq2-vorn"><small>Rätsel ${d.i+1} von ${fragen.length}</small><span class="bq2-frage">?</span><b>Was bin ich?</b><div class="bq2-sterne" id="bqs"></div></div>
+        <div class="bq2-hinten"><small>Gelöst!</small><b>${esc(q.richtig)}</b>${q.code?`<code>${lbFarbe(q.code)}</code>`:""}</div></div></div>
+      <div class="bq2-hinweise">${q.hinweise.map((x,i)=>`<button class="bq2-h${i<h?" offen":""}" data-h="${i}"><span class="bq2-hi"><span class="bq2-hv"><i>${i+1}</i><b>Hinweis ${i+1}</b><em>${i===h?"Tippen zum Aufdecken":"🔒"}</em></span><span class="bq2-hh"><i>${i+1}</i><p>${x}</p></span></span></button>`).join("")}</div></div>
+      <div class="bq2-antw">${antw.map((a,i)=>`<button class="bq2-a" style="--v:${i*80}ms" data-r="${a===q.richtig?1:0}"><i>${"ABC"[i]}</i>${esc(a)}</button>`).join("")}</div></div>`,{leiste:"Quiz",fort:[d.i,fragen.length]});
+    const fx=lpFx(el),S=el.querySelector("#bqs");
+    const stern=()=>{S.innerHTML=Array.from({length:N},(_,k)=>`<span class="${k<sterne()?"an":""}">★</span>`).join("")+`<small>${h===1?"Ohne Hilfe lösen = 3 Sterne":"Jeder Hinweis kostet einen Stern"}</small>`};stern();
+    el.querySelectorAll(".bq2-h").forEach(b=>b.onclick=()=>{const i=+b.dataset.h;if(i!==h||warte)return;h++;b.classList.add("offen");stern();
+      el.querySelectorAll(".bq2-h").forEach(x=>{const k=+x.dataset.h;if(k===h)x.querySelector("em").textContent="Tippen zum Aufdecken"})});
+    el.querySelectorAll(".bq2-a").forEach(b=>b.onclick=()=>{if(warte)return;
+      if(b.dataset.r==="1"){warte=true;b.classList.add("richtig");el.querySelectorAll(".bq2-h").forEach(x=>x.classList.add("offen"));
+        el.querySelector(".bq2-geheim").classList.add("geloest");const m=fx.rel(el.querySelector(".bq2-geheim"));lpFunken(el,m.x,m.y,14);
+        fx.popAn(b,`${"★".repeat(sterne())} ${lpZuf(["Richtig!","Genau!","Stark!"])}`,"#0f7a5f",0,-30);d.i++;h=1;ctx.speichern();
+        setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES GEWUSST!","","#19b48f");ctx.geschafft(punkte)}},2800)}
+      else{ctx.fehler();b.classList.add("falsch");b.disabled=true;fx.wackel(el.querySelector(".bq2-geheim"))}})};
   zeichne();
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(punkte);return true}meldung(el,false,"Beantworte zuerst alle Fragen.");return false};
   ctx.loesung=()=>{d.i=fragen.length;zeichne()};
