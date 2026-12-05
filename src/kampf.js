@@ -1,0 +1,460 @@
+/* ---------- Zufallskämpfe (seit 05.12.2026) ----------
+   Nach einem geschafften Teil kann überraschend ein kurzer Kampf aufpoppen: Duell (Tag-Sprint oder Klingen-Wirbel)
+   oder alle gemeinsam gegen einen Boss. Zählt nicht für die Note. Kein Text zwischen Kindern, nur Figuren und Zahlen.
+   Online: Die Datenbank (kampf_puls) entscheidet, wer gegen wen kämpft; während des Kampfs schicken sich die Geräte
+   nur Spielstände über Supabase Realtime (Kanal „if7k-<id>“). Vorschau/Lehrer: Gegner ist der COM.
+   Ablauf: kampfStart → Ansage (… FORDERT DICH HERAUS!) → 3-2-1-LOS → Spiel → Sieg/Niederlage → zurück zur Aufgabe.
+   Die Aufgabe darunter bleibt unangetastet (kein Neuzeichnen), „Weiter“ zählt während des Kampfs nicht herunter. */
+const KAMPF={an:false,takt:"normal",bereitBis:0,aktiv:null,letzte:null,fehlerBis:0,vsTeile:0,vsLetzt:0};
+const KAMPF_ARTEN={
+  sprint:{titel:"TAG-SPRINT",ic:"⌨️",regel:"Tippe schneller als dein Gegner!",farbe:"#7a5af5",dauer:50},
+  klinge:{titel:"KLINGEN-WIRBEL",ic:"⚔️",regel:"Wisch durch die Kristalle. Keine Viren!",farbe:"#19b48f",dauer:40},
+  boss:{titel:"BOSS-ALARM",ic:"👾",regel:"Tippt alle auf die leuchtenden Kerne!",farbe:"#f2643b",dauer:45},
+};
+const kampfAktiv=()=>!!KAMPF.aktiv;
+const kampfZufall=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const kampfRuhig=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function kampfFigur(tier){try{if(typeof figurBild==="function"){const b=figurBild(tier);if(b)return b}}catch(e){}
+  return`<span class="kf-emo">${tierInfo(tier).emoji}</span>`}
+const kampfName=t=>tierInfo(t).name.toUpperCase();
+
+/* ---- Lokale Einstellungen (Vorschau) und COM-Stärke ---- */
+const kampfRegelLokal=()=>lsGet("if7-kampfregel")||{an:true,takt:"normal",arten:{sprint:true,klinge:true,boss:true}};
+const comStufe=()=>Math.max(0,Math.min(6,lsGet("if7-com")??1));
+const comStufeSetzen=sieg=>lsSet("if7-com",Math.max(0,Math.min(6,comStufe()+(sieg?1:-1))));
+
+/* ---- Auslöser: ein Teil ist geschafft ---- */
+function kampfTeilGeschafft(){
+  if(KAMPF.aktiv)return;
+  if(VS){   // Lehrer-Vorschau „Durchspielen“: ab und zu ein Kampf gegen den COM, damit man ihn testen kann
+    const r=kampfRegelLokal();if(!r.an)return;
+    KAMPF.vsTeile++;const n=KAMPF.vsTeile-KAMPF.vsLetzt,p={selten:.15,normal:.3,viel:.5}[r.takt]||.3;
+    if(n>=2&&(Math.random()<p||n>=({selten:7,normal:4,viel:2}[r.takt]||4))){KAMPF.vsLetzt=KAMPF.vsTeile;setTimeout(()=>kampfCom(),1900)}
+    return}
+  if(!sitzung||!db.online)return;
+  KAMPF.bereitBis=Date.now()+170000;kampfPuls();
+}
+
+/* ---- Puls zur Datenbank: alle 5 Sekunden, solange ein Kind angemeldet ist ---- */
+function kampfStandDaten(){const s=meineStaende(),P=PFAD();
+  return{stand:P.reduce((a,x)=>a+Object.keys(s[x.id]?.punkte||{}).length,0),stoff:P.filter(x=>s[x.id]?.fertig).map(x=>x.id)}}
+function kampfZeitOk(){if(!sitzung)return false;const b=berlin();
+  const s=STUNDENPLAN.find(x=>x.klasse===sitzung.klasse&&x.tag===b.tag&&b.min>=hm(x.von)-PUFFER&&b.min<hm(x.von)+x.min);
+  if(!s)return true;const v=b.min-hm(s.von);return v>=10&&v<s.min-5}
+let kampfPulsLaeuft=false;
+async function kampfPuls(){
+  if(!sitzung||!db.online||!sb||kampfPulsLaeuft||Date.now()<KAMPF.fehlerBis)return;
+  kampfPulsLaeuft=true;
+  try{const d=kampfStandDaten();
+    const {data,error}=await sb.rpc("kampf_puls",{p_token:sitzung.token,p_bereit:!KAMPF.aktiv&&Date.now()<KAMPF.bereitBis&&kampfZeitOk()&&!document.hidden,p_stand:d.stand,p_stoff:d.stoff,p_hinten:false});
+    if(error)throw error;
+    KAMPF.an=!!data?.an;KAMPF.takt=data?.takt||"normal";
+    if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Die Lehrkraft hat die Kämpfe gestoppt.");
+    const k=data?.kampf;
+    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;kampfStart({...k,online:true})}
+  }catch(e){KAMPF.fehlerBis=Date.now()+5*60000}   // Datenbank-Teil fehlt noch o. Ä.: 5 Minuten Ruhe
+  finally{kampfPulsLaeuft=false}
+}
+setInterval(()=>{if(sitzung&&!VS&&!document.hidden)kampfPuls()},5000);
+
+/* ---- Kampf gegen den COM (Vorschau, Lehrer-Test) ---- */
+function kampfCom(art,ich){
+  const r=kampfRegelLokal(),erlaubt=Object.keys(KAMPF_ARTEN).filter(a=>r.arten?.[a]!==false);
+  art=art||erlaubt[Math.floor(Math.random()*erlaubt.length)]||"sprint";
+  ich=ich||agentTier();
+  const andere=TIERE.map(t=>t[1]).filter(t=>t!==ich).sort(()=>Math.random()-.5);
+  const wer=[{tier:ich,slot:0,bonus:0}];
+  if(art==="boss")for(let k=0;k<3;k++)wer.push({tier:andere[k],slot:k+1,com:true});
+  else wer.push({tier:andere[0],slot:1,com:true,bonus:0});
+  kampfStart({id:"com-"+Date.now(),art,seed:Math.floor(Math.random()*2e9),ich:0,wer,in:7200,stoff:[],online:false});
+}
+
+/* ---- Der Kampf ---- */
+function kampfStart(info){
+  if(KAMPF.aktiv)return;
+  const A=KAMPF_ARTEN[info.art];if(!A)return;
+  const ich=info.wer.find(w=>w.slot===info.ich);if(!ich)return;
+  const gegner=info.wer.filter(w=>w.slot!==info.ich);
+  const team=info.art==="boss";
+  const el=document.createElement("div");el.className="kf";el.setAttribute("role","dialog");el.setAttribute("aria-label",A.titel);
+  document.body.append(el);document.body.classList.add("kf-offen");
+  ["keydown","keyup","keypress"].forEach(t=>el.addEventListener(t,e=>e.stopPropagation()));   // Tasten nicht an die Aufgabe darunter
+  const aktivVorher=document.activeElement;try{aktivVorher?.blur()}catch(e){}
+  /* Werte aller Teilnehmer (Punkte bzw. Schaden), Zeitpunkt der letzten Meldung, COM-Ersatz für weggefallene */
+  const W={},zuletzt={},com={};info.wer.forEach(w=>{W[w.slot]=0;zuletzt[w.slot]=0;if(w.com)com[w.slot]=true});
+  const K={info,A,el,ich,gegner,team,W,beendet:false,online:!!info.online,timer:[],
+    abbruch(t){if(K.beendet)return;K.beendet=true;K.aufraeumen();toast(t);schliessen()}};
+  KAMPF.aktiv=K;
+  let kanal=null,sendeTimer=null,letzterSend=-1;
+  K.aufraeumen=()=>{K.timer.forEach(clearTimeout);clearInterval(sendeTimer);K.spielStopp?.();if(kanal){try{sb.removeChannel(kanal)}catch(e){}kanal=null}};
+  const senden=(extra={})=>{if(!kanal)return;try{kanal.send({type:"broadcast",event:"z",payload:{s:info.ich,v:Math.round(W[info.ich]),...extra}})}catch(e){}};
+  if(K.online&&sb){
+    kanal=sb.channel("if7k-"+info.id,{config:{broadcast:{self:false}}});
+    kanal.on("broadcast",{event:"z"},({payload:p})=>{if(!p||typeof p.s!=="number"||p.s===info.ich||!(p.s in W))return;
+      if(p.n){com[p.s]=true;K.gegnerWeg?.(p.s,"nein");return}   // hat „Nicht jetzt“ gedrückt: COM übernimmt
+      if(!com[p.s]){W[p.s]=Math.max(W[p.s],Math.min(+p.v||0,99999));zuletzt[p.s]=Date.now()}
+      if(p.f)K.gegnerFertig?.(p.s)});
+    kanal.subscribe();
+    sendeTimer=setInterval(()=>{const v=Math.round(W[info.ich]);if(v!==letzterSend){letzterSend=v;senden()}},250);
+  }
+  /* COM-Werte: Spiele melden ihren COM über K.comTick(slot,dt) */
+  const vonCom=s=>com[s]||(K.online&&K.laeuft&&Date.now()-Math.max(zuletzt[s],K.startZeit||0)>7000);
+  K.istCom=vonCom;
+
+  /* 1. Ansage */
+  const bossNr=Math.floor(kampfZufall(info.seed)()*BOSSE.length);
+  const gross=team?`<div class="kf-titel">${BOSSE[bossNr].name} GREIFT AN!</div>`
+    :`<div class="kf-titel"><span class="kf-wer">${esc(kampfName(gegner[0].tier))}${gegner[0].com&&!K.online?` <small>COM</small>`:""}</span> FORDERT DICH HERAUS!</div>`;
+  const bonusChip=w=>w.bonus?`<span class="kf-chip gut">+${w.bonus} Sek. Vorsprung</span>`:w.hinten&&team?`<span class="kf-chip gut">Treffer ×2</span>`:"";
+  el.innerHTML=`<div class="kf-blitz"></div><div class="kf-strahlen"></div>
+   <div class="kf-ansage ${team?"team":"duell"}" style="--kf-farbe:${A.farbe}">
+    <div class="kf-band">⚡ ZUFALLSKAMPF ⚡</div>${gross}
+    ${team?`<div class="kf-teamreihe">${[ich,...gegner].slice(0,8).map((w,k)=>`<div class="kf-tm${w.slot===info.ich?" ich":""}" style="--d:${.5+k*.1}s"><div class="kf-port">${kampfFigur(w.tier)}</div><b>${w.slot===info.ich?"DU":esc(tierInfo(w.tier).name)}</b></div>`).join("")}${info.wer.length>8?`<div class="kf-tm mehr" style="--d:1.3s"><div class="kf-port">+${info.wer.length-8}</div><b>&nbsp;</b></div>`:""}</div>
+       <div class="kf-vs">VS</div><canvas class="kf-bossbild"></canvas>`
+     :`<div class="kf-seite links"><div class="kf-port gross">${kampfFigur(ich.tier)}</div><div class="kf-name">DU</div>${bonusChip(ich)}</div>
+       <div class="kf-vs">VS</div>
+       <div class="kf-seite rechts"><div class="kf-port gross">${kampfFigur(gegner[0].tier)}</div><div class="kf-name">${esc(tierInfo(gegner[0].tier).name)}</div>${bonusChip(gegner[0])}</div>`}
+    <div class="kf-karte"><div class="kf-ic">${A.ic}</div><div><b>${A.titel}</b><span>${A.regel}</span></div><div class="kf-demo kf-demo-${info.art}"></div></div>
+    <div class="kf-zahl" aria-live="polite"></div>
+    ${K.online&&!lsGet("if7-nein-"+heuteTag())?`<button class="kf-nein" type="button">Nicht jetzt</button>`:""}
+   </div>
+   <div class="kf-spiel" hidden></div><div class="kf-ende" hidden></div>`;
+  if(team){const c=el.querySelector(".kf-bossbild"),gg=c.getContext("2d"),d=Math.min(2,devicePixelRatio||1),t0=performance.now();
+    const malen=()=>{if(!c.isConnected||K.laeuft)return;const w=c.clientWidth,h=c.clientHeight;if(c.width!==w*d){c.width=w*d;c.height=h*d}
+      gg.setTransform(d,0,0,d,0,0);gg.clearRect(0,0,w,h);const z=performance.now()-t0;bossMalen(gg,BOSSE[bossNr],w/2,h*.5+Math.sin(z/500)*6,Math.min(w,h)*.38,z,z%1400<180?.25:0,true);requestAnimationFrame(malen)};
+    requestAnimationFrame(malen)}
+  const vorlauf=Math.max(4800,Math.min(14000,info.in||7000)),t0=Date.now();
+  const nein=el.querySelector(".kf-nein");
+  if(nein)nein.onclick=async()=>{lsSet("if7-nein-"+heuteTag(),1);senden({n:1});
+    try{await sb.rpc("kampf_ende",{p_token:sitzung.token,p_kampf:info.id,p_nein:true,p_sieg:false,p_wert:0})}catch(e){}
+    K.beendet=true;K.aufraeumen();schliessen()};
+  /* Countdown: die letzten 3 Sekunden 3-2-1, dann LOS */
+  const zahl=el.querySelector(".kf-zahl");
+  const zeigeZahl=(t,cls="")=>{zahl.textContent=t;zahl.className="kf-zahl an "+cls;void zahl.offsetWidth;zahl.classList.add("pop")};
+  [3,2,1].forEach(n=>K.timer.push(setTimeout(()=>{if(!K.beendet){el.querySelector(".kf-ansage").classList.add("zaehlt");zeigeZahl(n)}},vorlauf-n*1000)));
+  el.addEventListener("scroll",()=>{el.scrollTop=0;el.scrollLeft=0});   // Fokus im Tipp-Feld darf nichts verschieben
+  K.timer.push(setTimeout(()=>{if(K.beendet)return;zeigeZahl("LOS!","los");nein?.remove();
+    K.timer.push(setTimeout(()=>spielStart(),450))},vorlauf));
+
+  /* 2. Spiel */
+  function spielStart(){if(K.beendet)return;
+    el.querySelector(".kf-ansage").classList.add("weg");
+    const sp=el.querySelector(".kf-spiel");sp.hidden=false;sp.addEventListener("scroll",()=>{sp.scrollTop=0},{passive:true});
+    K.startZeit=Date.now();K.laeuft=true;
+    const dauer=A.dauer*1000;
+    sp.innerHTML=`<div class="kf-hud">${team
+      ?`<div class="kf-bosshp"><i></i><span></span></div>`
+      :`<div class="kf-spieler ich"><div class="kf-port">${kampfFigur(ich.tier)}</div><div class="kf-wert">0</div></div>
+        <div class="kf-uhr"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="r" cx="22" cy="22" r="19"/></svg><b></b></div>
+        <div class="kf-spieler geg"><div class="kf-wert">0</div><div class="kf-port">${kampfFigur(gegner[0].tier)}</div></div>`}
+      ${team?`<div class="kf-uhr"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="r" cx="22" cy="22" r="19"/></svg><b></b></div>`:""}</div>
+      <div class="kf-feld"></div>`;
+    const feld=sp.querySelector(".kf-feld"),uhrB=sp.querySelector(".kf-uhr b"),uhrR=sp.querySelector(".kf-uhr .r");
+    const api={feld,seed:info.seed,info,K,dauer,
+      ich:info.ich,wert:v=>{W[info.ich]=v},W,istCom:vonCom,
+      fertig:()=>{senden({f:1});ende()}};
+    const spiel=KAMPF_SPIELE[info.art](api);K.spiel=spiel;
+    K.spielStopp=spiel.stopp;
+    K.gegnerFertig=s=>{if(!team)spiel.gegnerFertig?.(s)};
+    K.gegnerWeg=s=>{};
+    /* Takt: Uhr, HUD, COM */
+    let letzt=performance.now(),raf=0;
+    const hudIch=sp.querySelector(".kf-spieler.ich .kf-wert"),hudGeg=sp.querySelector(".kf-spieler.geg .kf-wert");
+    const tick=now=>{if(K.beendet||!K.laeuft)return;const dt=Math.min(.1,(now-letzt)/1000);letzt=now;
+      const rest=Math.max(0,dauer-(Date.now()-K.startZeit));
+      uhrB.textContent=Math.ceil(rest/1000);uhrR.style.strokeDashoffset=String(119.4*(1-rest/dauer));
+      sp.querySelector(".kf-uhr").classList.toggle("knapp",rest<10000);
+      info.wer.forEach(w=>{if(w.slot!==info.ich&&vonCom(w.slot))W[w.slot]=spiel.com(w,dt,W[w.slot])});
+      if(hudIch){hudIch.textContent=Math.round(W[info.ich]);hudGeg.textContent=Math.round(W[gegner[0].slot])}
+      spiel.tick?.(dt,rest);
+      if(rest<=0||spiel.vorbei?.())return ende();
+      raf=requestAnimationFrame(tick)};
+    raf=requestAnimationFrame(tick);
+    const altStopp=K.spielStopp;K.spielStopp=()=>{cancelAnimationFrame(raf);altStopp?.()};
+  }
+
+  /* 3. Ende: Sieg oder Niederlage */
+  function ende(){if(K.beendet)return;K.beendet=true;K.laeuft=false;
+    senden({f:1});setTimeout(()=>K.aufraeumen(),600);
+    let sieg,knapp=false,remis=false;
+    if(team)sieg=!!K.spiel?.vorbei?.();
+    else{const a=W[info.ich],b=W[gegner[0].slot];sieg=a>b;remis=a===b;knapp=Math.abs(a-b)<=Math.max(3,Math.max(a,b)*.12)}
+    if(!K.online)comStufeSetzen(sieg);
+    if(sieg)lsSet("if7-siege",(lsGet("if7-siege")||0)+1);
+    if(K.online&&sitzung)sb.rpc("kampf_ende",{p_token:sitzung.token,p_kampf:info.id,p_nein:false,p_sieg:!!sieg,p_wert:Math.round(W[info.ich])}).then(()=>{},()=>{});
+    const e=el.querySelector(".kf-ende");e.hidden=false;
+    const sp=el.querySelector(".kf-spiel");sp.classList.add("aus");
+    const titel=team?(sieg?"BOSS BESIEGT!":"BOSS ENTKOMMEN!"):remis?"UNENTSCHIEDEN!":sieg?"SIEG!":knapp?"KNAPP VERLOREN!":"VERLOREN!";
+    const sieger=team?null:remis?null:sieg?ich:gegner[0];
+    e.innerHTML=`<div class="kf-erg ${sieg?"sieg":remis?"remis":"nieder"}">
+      <div class="kf-erg-titel">${titel}</div>
+      ${team?`<div class="kf-teamreihe end">${info.wer.map(w=>`<div class="kf-tm${w.slot===info.ich?" ich":""}"><div class="kf-port">${kampfFigur(w.tier)}</div><b>${Math.round(W[w.slot])}</b></div>`).join("")}</div>
+        <div class="kf-erg-zeile">${sieg?"Ihr habt zusammen gewonnen!":"Fast! Beim nächsten Mal schafft ihr ihn."}</div>`
+      :`<div class="kf-podest">
+        <div class="kf-pp ${sieger===ich?"erster":remis?"":"zweiter"}"><div class="kf-krone">${sieger===ich?"👑":""}</div><div class="kf-port gross">${kampfFigur(ich.tier)}</div><b>DU</b><span class="kf-pz">${Math.round(W[info.ich])}</span></div>
+        <div class="kf-pp ${sieger===gegner[0]?"erster":remis?"":"zweiter"}"><div class="kf-krone">${sieger===gegner[0]?"👑":""}</div><div class="kf-port gross">${kampfFigur(gegner[0].tier)}</div><b>${esc(tierInfo(gegner[0].tier).name)}</b><span class="kf-pz">${Math.round(W[gegner[0].slot])}</span></div>
+       </div>
+       <div class="kf-erg-zeile">${sieg?`🏆 ${lsGet("if7-siege")||1}. Sieg!`:remis?"Gleich stark!":knapp?"So knapp! Revanche kommt bestimmt.":"Nächstes Mal holst du ihn!"}</div>`}
+      <button class="kf-weiter" type="button">Weiter lernen</button>
+      <div class="kf-hinweis">Zählt nicht für die Note.</div></div>`;
+    if(sieg&&typeof agentKonfetti==="function")setTimeout(()=>agentKonfetti(160),250);
+    const w=e.querySelector(".kf-weiter");w.onclick=()=>schliessen();
+    let n=9;const zaehl=setInterval(()=>{n--;if(!w.isConnected)return clearInterval(zaehl);w.textContent=`Weiter lernen (${n})`;if(n<=0){clearInterval(zaehl);schliessen()}},1000);
+  }
+  function schliessen(){K.aufraeumen();el.classList.add("zu");document.body.classList.remove("kf-offen");
+    setTimeout(()=>{el.remove();if(KAMPF.aktiv===K)KAMPF.aktiv=null},380)}
+  return K;
+}
+
+/* ============ Die Minispiele ============
+   Jedes Spiel: f(api) → {stopp, com(w,dt,wert), tick?, vorbei?}. Beim Boss heißt vorbei() = besiegt. */
+const KAMPF_SPIELE={};
+
+/* --- 1) TAG-SPRINT: beide tippen dieselben Zeilen, zwei Figuren rasen über die Rennbahn --- */
+const SPRINT_ZEILEN={
+  basis:["<h1>Mars</h1>","<p>Hallo Welt</p>","<b>stark</b>","<li>Saturn</li>","<ul>","<body>","<title>Mond</title>","<h2>Sterne</h2>","<i>leise</i>","<br>","<p>Die Erde ist rund.</p>","<h1>Weltall</h1>","<li>Jupiter</li>","<head>","</html>"],
+  seiten:['<a href="mars.html">Mars</a>','<a href="index.html">Start</a>','<a href="mond.html">Zum Mond</a>'],
+  handy:['<img src="erde.png">','<img src="mond.jpg" alt="Mond">','alt="Rakete"'],
+};
+KAMPF_SPIELE.sprint=api=>{
+  const r=kampfZufall(api.seed),pool=[...SPRINT_ZEILEN.basis,...(api.info.stoff||[]).flatMap(s=>SPRINT_ZEILEN[s]||[])];
+  const zeilen=[];while(zeilen.join("").length<150){const z=pool[Math.floor(r()*pool.length)];if(zeilen[zeilen.length-1]!==z)zeilen.push(z)}
+  const text=zeilen,ziel=text.join("").length;
+  const meins=api.info.wer.find(w=>w.slot===api.ich),geg=api.info.wer.find(w=>w.slot!==api.ich);
+  const vorsprung=w=>Math.round((w.bonus||0)*2.6);
+  let z=0,pos=0,wert=vorsprung(meins),fehler=0,serie=0;
+  api.wert(wert);api.W[geg.slot]=vorsprung(geg);
+  api.feld.classList.add("sp");
+  api.feld.innerHTML=`<div class="sp-bahn">
+      <div class="sp-spur ich"><div class="sp-figur"><div class="kf-port">${kampfFigur(meins.tier)}</div></div></div>
+      <div class="sp-spur geg"><div class="sp-figur"><div class="kf-port">${kampfFigur(geg.tier)}</div></div></div>
+      <div class="sp-ziel"></div></div>
+    <div class="sp-karte"><div class="sp-nr"></div><div class="sp-code" aria-live="off"></div><div class="sp-naechste"></div>
+      <div class="sp-hilfe">Einfach lostippen. <span class="sp-taste">&lt;</span> = <span class="sp-taste">Shift</span>+<span class="sp-taste">&lt;</span>&nbsp;&nbsp;<span class="sp-taste">&gt;</span> = <span class="sp-taste">Shift</span>+<span class="sp-taste">&gt;</span>&nbsp;&nbsp;<span class="sp-taste">/</span> = <span class="sp-taste">Shift</span>+<span class="sp-taste">7</span></div></div>
+    <input class="sp-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Hier tippen">`;
+  const code=api.feld.querySelector(".sp-code"),nr=api.feld.querySelector(".sp-nr"),nae=api.feld.querySelector(".sp-naechste"),inp=api.feld.querySelector(".sp-in");
+  const figIch=api.feld.querySelector(".sp-spur.ich .sp-figur"),figGeg=api.feld.querySelector(".sp-spur.geg .sp-figur");
+  const malen=()=>{const t=text[z]||"";
+    code.innerHTML=[...t].map((c,k)=>`<span class="${k<pos?"ok":k===pos?"jetzt":""}${c===" "?" leer":""}">${c===" "?"":esc(c)}</span>`).join("");
+    nr.textContent=`Zeile ${Math.min(z+1,text.length)} von ${text.length}`;nae.innerHTML=text[z+1]?`danach: <code>${esc(text[z+1])}</code>`:"letzte Zeile!"};
+  malen();
+  const fokus=()=>{try{inp.focus({preventScroll:true})}catch(e){}};fokus();
+  api.feld.addEventListener("pointerdown",()=>setTimeout(fokus,0));
+  const zeichen=c=>{if(z>=text.length)return;const soll=text[z][pos];
+    if(c===soll){pos++;wert++;serie++;api.wert(wert);
+      if(pos>=text[z].length){z++;pos=0;code.classList.remove("zeile");void code.offsetWidth;code.classList.add("zeile");if(z>=text.length){malen();return api.fertig()}}
+      malen()}
+    else{fehler++;serie=0;code.classList.remove("wack");void code.offsetWidth;code.classList.add("wack")}};
+  inp.addEventListener("input",()=>{const v=inp.value;inp.value="";for(const c of v)zeichen(c)});
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Tab")e.preventDefault()});
+  inp.addEventListener("blur",()=>{if(!api.K.beendet)setTimeout(fokus,30)});
+  /* COM: Tempo nach Stufe, mit kleinen Zögerern und Endspurt */
+  const st=comStufe(),cps=1.5+st*.42;let pauseBis=0;
+  return{
+    stopp(){inp.blur()},
+    com(w,dt,v){const t=Date.now();if(t<pauseBis)return v;if(Math.random()<dt*.6)pauseBis=t+300+Math.random()*700;
+      const rest=api.dauer-(t-api.K.startZeit);return Math.min(ziel,v+cps*dt*(rest<8000?1.25:1)*(.75+Math.random()*.5))},
+    tick(){const a=Math.min(1,api.W[api.ich]/ziel),b=Math.min(1,api.W[geg.slot]/ziel);
+      figIch.style.transform=`translateX(calc(${a} * (var(--bahn) - 100%)))`;figGeg.style.transform=`translateX(calc(${b} * (var(--bahn) - 100%)))`},
+    vorbei:()=>api.W[geg.slot]>=ziel||api.W[api.ich]>=ziel,
+  }};
+
+/* --- 2) KLINGEN-WIRBEL: Kristalle fliegen hoch, wer mehr zerschneidet, gewinnt. Viren (rot) kosten Punkte. --- */
+KAMPF_SPIELE.klinge=api=>{
+  api.feld.classList.add("kl");const cv=document.createElement("canvas");cv.className="kl-cv";api.feld.append(cv);
+  api.feld.insertAdjacentHTML("beforeend",`<div class="kl-tipp">${matchMedia("(pointer:coarse)").matches?"Wisch mit dem Finger":"Fahr schnell mit der Maus"} durch die Kristalle!</div>`);
+  const g=cv.getContext("2d");let W=0,H=0,dpr=1;
+  const groesse=()=>{const b=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};
+  groesse();addEventListener("resize",groesse);
+  const r=kampfZufall(api.seed),FARBEN=["#7a5af5","#2f9bff","#19b48f","#ffd23f","#ff7ac8","#ff9a2e"];
+  /* Wurfplan aus dem gemeinsamen Zufall: beide sehen dieselben Kristalle zur selben Zeit */
+  const plan=[];let t=600;
+  while(t<api.dauer){const welle=2+Math.floor(r()*(t>api.dauer*.6?3:2));
+    for(let k=0;k<welle;k++){const art=r()<.13?"virus":r()<.06?"gold":"kristall";
+      plan.push({t:t+k*140,x:.12+r()*.76,vx:(r()-.5)*.34,vy:-(.98+r()*.2),dreh:(r()-.5)*5,f:FARBEN[Math.floor(r()*FARBEN.length)],art,form:Math.floor(r()*3)})}
+    t+=700+r()*500}
+  let flug=[],stuecke=[],funken=[],texte=[],spur=[],wert=0,naechster=0,wack=0;
+  const pkt=a=>a==="gold"?5:a==="virus"?-5:1;
+  /* Klinge: Maus schnell bewegt oder gedrückt; Finger nur beim Wischen */
+  let unten=false,lx=null,ly=null,lt=0;
+  const zug=(x,y)=>{const now=performance.now();if(lx!==null){const d=Math.hypot(x-lx,y-ly),v=d/Math.max(1,now-lt);
+      if(unten||v>.45){spur.push({x,y,l:1});schneide(lx,ly,x,y)}}
+    lx=x;ly=y;lt=now};
+  const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.addEventListener("pointerdown",e=>{unten=true;const [x,y]=pos(e);lx=x;ly=y;lt=performance.now();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener("pointermove",e=>{const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of evs){const [x,y]=pos(q);zug(x,y)}});
+  const hoch=()=>{unten=false;if(matchMedia("(pointer:coarse)").matches){lx=null}};
+  cv.addEventListener("pointerup",hoch);cv.addEventListener("pointercancel",hoch);
+  let combo=0,comboT=0;
+  function schneide(x1,y1,x2,y2){for(const o of flug){if(o.weg)continue;const R=o.r;
+      const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1,u=Math.max(0,Math.min(1,((o.x-x1)*dx+(o.y-y1)*dy)/l2)),px=x1+u*dx-o.x,py=y1+u*dy-o.y;
+      if(px*px+py*py<R*R){o.weg=true;const winkel=Math.atan2(dy,dx),p=pkt(o.art);wert=Math.max(0,wert+p);api.wert(wert);
+        if(o.art==="virus"){wack=.35;for(let k=0;k<14;k++)funken.push({x:o.x,y:o.y,vx:(Math.random()-.5)*520,vy:(Math.random()-.5)*520,l:.6,f:"#ff5a4f"});texte.push({x:o.x,y:o.y,t:"−5",f:"#ff5a4f",l:1});combo=0;continue}
+        [-1,1].forEach(s=>stuecke.push({x:o.x,y:o.y,vx:o.vx+Math.cos(winkel+s*Math.PI/2)*140,vy:o.vy+Math.sin(winkel+s*Math.PI/2)*140,a:o.a,va:o.va+s*4,f:o.f,r:R,s,w:winkel,art:o.art,form:o.form,l:1}));
+        for(let k=0;k<(kampfRuhig()?0:8);k++)funken.push({x:o.x,y:o.y,vx:(Math.random()-.5)*420,vy:(Math.random()-.5)*420,l:.5,f:o.f});
+        const n=performance.now();combo=n-comboT<260?combo+1:1;comboT=n;
+        texte.push({x:o.x,y:o.y-10,t:o.art==="gold"?"+5":combo>=3?`COMBO ×${combo}!`:"+1",f:o.art==="gold"?"#ffd23f":combo>=3?"#fff":"#fff",l:1,gross:combo>=3||o.art==="gold"})}}}
+  const zeichneKristall=(o,halb)=>{const R=o.r;g.save();g.translate(o.x,o.y);g.rotate(o.a);
+    if(halb){g.rotate(o.w-o.a);g.beginPath();g.rect(-R*1.4,o.s<0?-R*1.4:0,R*2.8,R*1.4);g.clip();g.rotate(o.a-o.w)}
+    if(o.art==="virus"){g.fillStyle="#ff5a4f";g.strokeStyle="#1f2340";g.lineWidth=4;g.beginPath();
+      for(let k=0;k<16;k++){const a=k/16*Math.PI*2,rr=k%2?R*.72:R;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill();g.stroke();
+      g.fillStyle="#fff";g.beginPath();g.arc(-R*.25,-R*.1,R*.18,0,7);g.arc(R*.25,-R*.1,R*.18,0,7);g.fill();g.fillStyle="#1f2340";g.beginPath();g.arc(-R*.22,-R*.06,R*.08,0,7);g.arc(R*.28,-R*.06,R*.08,0,7);g.fill();
+      g.strokeStyle="#1f2340";g.lineWidth=3;g.beginPath();g.moveTo(-R*.4,-R*.38);g.lineTo(-R*.1,-R*.25);g.moveTo(R*.4,-R*.38);g.lineTo(R*.1,-R*.25);g.stroke()}
+    else{const f=o.art==="gold"?"#ffd23f":o.f;g.fillStyle=f;g.strokeStyle="#1f2340";g.lineWidth=4;g.beginPath();
+      const ecken=o.art==="gold"?10:[6,4,8][o.form];
+      for(let k=0;k<ecken;k++){const a=k/ecken*Math.PI*2-Math.PI/2,rr=o.art==="gold"?(k%2?R*.5:R):R;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}
+      g.closePath();g.fill();g.stroke();
+      g.fillStyle="rgba(255,255,255,.55)";g.beginPath();g.ellipse(-R*.28,-R*.3,R*.22,R*.12,-.6,0,7);g.fill();
+      if(o.art!=="gold"){g.fillStyle="rgba(31,35,64,.85)";g.font=`700 ${Math.round(R*.62)}px "Hyperlegible Mono",monospace`;g.textAlign="center";g.textBaseline="middle";g.fillText("</>",0,R*.08)}}
+    g.restore()};
+  let zeit=0;
+  return{
+    stopp(){removeEventListener("resize",groesse)},
+    tick(dt){zeit+=dt*1000;const R=Math.max(26,Math.min(46,W*.04));
+      while(naechster<plan.length&&plan[naechster].t<=zeit){const p=plan[naechster++];
+        flug.push({x:p.x*W,y:H+R,vx:p.vx*W*.5,vy:p.vy*Math.sqrt(H*2*980)*1.0,a:0,va:p.dreh,f:p.f,art:p.art,form:p.form,r:p.art==="gold"?R*.9:R})}
+      const grav=980;
+      for(const o of flug){o.vy+=grav*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.a+=o.va*dt}
+      flug=flug.filter(o=>!o.weg&&o.y<H+R*2);
+      for(const s of stuecke){s.vy+=grav*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.a+=s.va*dt;s.l-=dt*.9}
+      stuecke=stuecke.filter(s=>s.l>0&&s.y<H+80);
+      for(const f of funken){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.92;f.vy*=.92;f.l-=dt}
+      funken=funken.filter(f=>f.l>0);
+      for(const q of texte){q.y-=50*dt;q.l-=dt*1.1}texte=texte.filter(q=>q.l>0);
+      for(const s of spur)s.l-=dt*5;spur=spur.filter(s=>s.l>0).slice(-14);
+      wack=Math.max(0,wack-dt);
+      g.save();g.clearRect(0,0,W,H);if(wack>0&&!kampfRuhig())g.translate((Math.random()-.5)*14*wack/.35,(Math.random()-.5)*14*wack/.35);
+      for(const s of stuecke){g.globalAlpha=Math.max(0,s.l);zeichneKristall(s,true)}g.globalAlpha=1;
+      for(const o of flug)zeichneKristall(o,false);
+      for(const f of funken){g.globalAlpha=Math.max(0,f.l*2);g.fillStyle=f.f;g.fillRect(f.x-3,f.y-3,6,6)}g.globalAlpha=1;
+      if(spur.length>1){g.lineCap="round";g.lineJoin="round";
+        for(let k=1;k<spur.length;k++){const a=spur[k-1],b=spur[k];g.strokeStyle=`rgba(255,255,255,${b.l})`;g.lineWidth=2+10*b.l*(k/spur.length);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+        g.strokeStyle="rgba(122,240,255,.5)";g.lineWidth=3;g.beginPath();spur.forEach((p,k)=>k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke()}
+      for(const q of texte){g.globalAlpha=Math.min(1,q.l*2);g.font=`${q.gross?34:26}px "Lilita One",sans-serif`;g.textAlign="center";g.lineWidth=6;g.strokeStyle="#1f2340";g.strokeText(q.t,q.x,q.y);g.fillStyle=q.f;g.fillText(q.t,q.x,q.y)}
+      g.globalAlpha=1;g.restore()},
+    /* COM: trifft je nach Stufe einen Teil der Kristalle, ab und zu ein Virus */
+    com(w,dt,v){w._z=(w._z||0)+dt*1000;w._n=w._n||0;const st=comStufe();
+      while(w._n<plan.length&&plan[w._n].t+700<=w._z){const p=plan[w._n++],rr=Math.random();
+        if(p.art==="virus"){if(rr<.22-st*.025)v=Math.max(0,v-5)}else if(rr<.5+st*.075)v+=pkt(p.art)}
+      return v},
+  }};
+
+/* --- 3) BOSS-ALARM: Alle tippen auf die leuchtenden Kerne am Boss. Spam-Raketen abfangen, sonst heilt er sich. --- */
+const BOSSE=[{name:"BUG-KÖNIG",f:"#4a2fb0",f2:"#7a5af5",hut:"krone"},{name:"GLITCH-GOLEM",f:"#1f6f8b",f2:"#35b6d6",hut:"hoerner"},{name:"SPAM-TITAN",f:"#b0372f",f2:"#ff7a5a",hut:"antenne"}];
+function bossMalen(g,B,x,y,s,zeit,flinch,wut){const fl=flinch>0?(Math.random()-.5)*12:0;
+  g.save();g.translate(x+fl,y);const sk=1-flinch*.15;g.scale(sk,2-sk);
+  g.fillStyle="rgba(0,0,0,.18)";g.beginPath();g.ellipse(0,s*1.15,s*.9,s*.12,0,0,7);g.fill();
+  g.strokeStyle="#1f2340";g.lineWidth=7;g.lineCap="round";
+  for(let k=-1;k<=1;k+=2)for(let j=0;j<3;j++){g.beginPath();g.moveTo(k*s*.6,s*(.05+j*.3));g.lineTo(k*s*(1.05+.08*Math.sin(zeit/200+j)),s*(.1+j*.32));g.lineTo(k*s*1.15,s*(.35+j*.32));g.stroke()}
+  g.fillStyle=B.f;g.beginPath();g.ellipse(0,s*.35,s*.78,s*.72,0,0,7);g.fill();g.stroke();
+  g.fillStyle=B.f2;[[-.35,.25,.16],[.3,.55,.2],[.25,.05,.11],[-.25,.7,.12]].forEach(([a,b,c])=>{g.beginPath();g.arc(a*s,b*s,c*s,0,7);g.fill()});
+  g.fillStyle=B.f;g.beginPath();g.ellipse(0,-s*.42,s*.55,s*.4,0,0,7);g.fill();g.stroke();
+  if(B.hut==="krone"){g.fillStyle="#ffd23f";g.beginPath();g.moveTo(-s*.4,-s*.72);[-.3,-.15,0,.15,.3].forEach((a,k)=>g.lineTo(a*s,-s*(k%2?.82:1.08)));g.lineTo(s*.4,-s*.72);g.closePath();g.fill();g.stroke()}
+  else if(B.hut==="hoerner"){g.fillStyle="#f6f5fb";[-1,1].forEach(k=>{g.beginPath();g.moveTo(k*s*.3,-s*.75);g.quadraticCurveTo(k*s*.7,-s*1.05,k*s*.62,-s*1.25);g.quadraticCurveTo(k*s*.48,-s*.95,k*s*.12,-s*.8);g.closePath();g.fill();g.stroke()})}
+  else{[-1,1].forEach(k=>{g.beginPath();g.moveTo(k*s*.2,-s*.78);g.lineTo(k*s*.45,-s*1.15);g.stroke();g.fillStyle="#ffd23f";g.beginPath();g.arc(k*s*.45,-s*1.15,s*.08,0,7);g.fill();g.stroke()})}
+  [-1,1].forEach(k=>{g.fillStyle="#fff";g.beginPath();g.ellipse(k*s*.2,-s*.45,s*.14,s*.13,0,0,7);g.fill();g.lineWidth=5;g.stroke();
+    g.fillStyle=wut?"#ff5a4f":"#ffd23f";g.beginPath();g.arc(k*s*.18,-s*.42,s*.065,0,7);g.fill();
+    g.lineWidth=7;g.beginPath();g.moveTo(k*s*.36,-s*(wut?.66:.62));g.lineTo(k*s*.06,-s*.56);g.stroke()});
+  g.fillStyle="#fff";g.lineWidth=4;g.beginPath();g.moveTo(-s*.2,-s*.25);for(let k=0;k<=6;k++)g.lineTo(-s*.2+k*s*.4/6,-s*(k%2?.17:.25));g.lineTo(s*.2,-s*.25);g.closePath();g.fill();g.stroke();
+  g.restore()}
+KAMPF_SPIELE.boss=api=>{
+  const r=kampfZufall(api.seed),B=BOSSE[Math.floor(r()*BOSSE.length)],n=api.info.wer.length;
+  const HP=Math.round(400*n);
+  const meins=api.info.wer.find(w=>w.slot===api.ich),mal=meins?.hinten?2:1;
+  api.feld.innerHTML=`<canvas class="kl-cv"></canvas><div class="bo-name">${B.name}</div>
+    <div class="bo-team">${api.info.wer.map(w=>`<div class="bo-tm${w.slot===api.ich?" ich":""}" data-s="${w.slot}"><div class="kf-port">${kampfFigur(w.tier)}</div><b>0</b></div>`).join("")}</div>
+    <div class="kl-tipp">Tipp auf die leuchtenden Kerne!</div>`;
+  const cv=api.feld.querySelector("canvas"),g=cv.getContext("2d");let W=0,H=0;
+  const groesse=()=>{const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
+  groesse();addEventListener("resize",groesse);
+  const hpBar=api.K.el.querySelector(".kf-bosshp i"),hpTxt=api.K.el.querySelector(".kf-bosshp span");
+  let kerne=[],raketen=[],funken=[],texte=[],wert=0,heil=0,flinch=0,zeit=0,nK=0,nR=0;
+  const schaden=()=>Object.values(api.W).reduce((a,b)=>a+b,0)-heil;
+  const bx=()=>W/2,by=()=>H*.42,bs=()=>Math.min(W*.22,H*.36);
+  cv.addEventListener("pointerdown",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+    for(const k of kerne)if(!k.weg&&Math.hypot(x-k.x,y-k.y)<k.r+10){k.weg=true;const d=Math.round((8+12*(k.l/k.max))*mal);wert+=d;api.wert(wert);flinch=.25;
+        for(let q=0;q<(kampfRuhig()?0:12);q++)funken.push({x:k.x,y:k.y,vx:(Math.random()-.5)*600,vy:(Math.random()-.5)*600,l:.5,f:q%2?"#ffd23f":"#fff"});
+        texte.push({x:k.x,y:k.y,t:"−"+d,l:1});return}
+    for(const q of raketen)if(!q.weg&&Math.hypot(x-q.x,y-q.y)<34){q.weg=true;wert+=4*mal;api.wert(wert);texte.push({x:q.x,y:q.y,t:"ABGEFANGEN",l:1,klein:true});
+        for(let k=0;k<8;k++)funken.push({x:q.x,y:q.y,vx:(Math.random()-.5)*400,vy:(Math.random()-.5)*400,l:.4,f:"#ff9a2e"});return}});
+  const zeichneBoss=()=>bossMalen(g,B,bx(),by()+Math.sin(zeit/600)*8,bs(),zeit,flinch,schaden()/HP>.6);
+  return{
+    stopp(){removeEventListener("resize",groesse)},
+    tick(dt){zeit+=dt*1000;flinch=Math.max(0,flinch-dt);const s=bs();
+      /* Kerne: wechseln schnell den Platz, werden kleiner, je länger sie leuchten */
+      const takt=Math.max(380,900-zeit/90);
+      while(nK*takt<zeit){nK++;const a=r()*Math.PI*2,d=r()*.62;
+        kerne.push({x:bx()+Math.cos(a)*s*.7*d,y:by()+s*.2+Math.sin(a)*s*.62*d,r:Math.max(20,s*.13),l:1700,max:1700})}
+      for(const k of kerne)k.l-=dt*1000;kerne=kerne.filter(k=>!k.weg&&k.l>0);
+      /* Spam-Raketen: fallen nach unten; kommen sie an, heilt sich der Boss */
+      while(nR*3800+2500<zeit){nR++;raketen.push({x:bx()+(r()-.5)*s*1.2,y:by()+s*.3,vx:(r()-.5)*160,vy:90+r()*60})}
+      for(const q of raketen){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=30*dt;if(!q.weg&&q.y>H-20){q.weg=true;heil+=15;texte.push({x:q.x,y:H-60,t:"+15 ❤",l:1,heil:true})}}
+      raketen=raketen.filter(q=>!q.weg);
+      for(const f of funken){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.9;f.vy*=.9;f.l-=dt}funken=funken.filter(f=>f.l>0);
+      for(const q of texte){q.y-=60*dt;q.l-=dt*1.2}texte=texte.filter(q=>q.l>0);
+      const hp=Math.max(0,HP-schaden());
+      if(hpBar){hpBar.style.transform=`scaleX(${hp/HP})`;hpTxt.textContent=`${B.name}: ${Math.ceil(hp)} / ${HP}`}
+      api.feld.querySelectorAll(".bo-tm").forEach(e=>{e.querySelector("b").textContent=Math.round(api.W[+e.dataset.s]||0)});
+      g.clearRect(0,0,W,H);zeichneBoss();
+      for(const k of kerne){const p=k.l/k.max,R=k.r*(.6+.4*p),puls=1+Math.sin(zeit/80)*.08;
+        g.save();g.translate(k.x,k.y);g.scale(puls,puls);g.fillStyle="rgba(255,210,63,.35)";g.beginPath();g.arc(0,0,R*1.6,0,7);g.fill();
+        g.fillStyle="#ffd23f";g.strokeStyle="#1f2340";g.lineWidth=4;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.stroke();
+        g.fillStyle="#fff";g.beginPath();g.arc(-R*.3,-R*.3,R*.25,0,7);g.fill();
+        g.strokeStyle="#ff5a4f";g.lineWidth=4;g.beginPath();g.arc(0,0,R+7,-Math.PI/2,-Math.PI/2+p*Math.PI*2);g.stroke();g.restore()}
+      for(const q of raketen){g.save();g.translate(q.x,q.y);g.rotate(Math.atan2(q.vy,q.vx)-Math.PI/2);
+        g.fillStyle="#ff9a2e";g.beginPath();g.moveTo(-6,-20);g.lineTo(6,-20);g.lineTo(0,-34-Math.random()*8);g.fill();
+        g.fillStyle="#f6f5fb";g.strokeStyle="#1f2340";g.lineWidth=3.5;g.beginPath();g.moveTo(0,22);g.lineTo(12,6);g.lineTo(12,-18);g.lineTo(-12,-18);g.lineTo(-12,6);g.closePath();g.fill();g.stroke();
+        g.fillStyle="#ff5a4f";g.font='700 14px "Hyperlegible Mono",monospace';g.textAlign="center";g.fillText("@",0,0);g.restore()}
+      for(const f of funken){g.globalAlpha=Math.max(0,f.l*2);g.fillStyle=f.f;g.fillRect(f.x-3,f.y-3,6,6)}g.globalAlpha=1;
+      for(const q of texte){g.globalAlpha=Math.min(1,q.l*2);g.font=`${q.klein?22:34}px "Lilita One",sans-serif`;g.textAlign="center";g.lineWidth=6;g.strokeStyle="#1f2340";g.strokeText(q.t,q.x,q.y);g.fillStyle=q.heil?"#ff7a8a":"#ffd23f";g.fillText(q.t,q.x,q.y)}
+      g.globalAlpha=1},
+    vorbei:()=>schaden()>=HP,
+    /* COM-Mitspieler: gleichmäßiger Schaden mit Schwankung, je nach Stufe */
+    com(w,dt,v){return v+dt*(7+comStufe()*1.5)*(.6+Math.random()*.8)},
+  }};
+
+/* ---------- Lehrer-Ansicht: Karte „Zufallskämpfe“ ---------- */
+let kampfLRegel=null,kampfLFehlt=false;
+const KAMPF_TAKT={selten:"Selten (≈1 pro Stunde)",normal:"Normal (≈2–3 pro Stunde)",viel:"Viel (≈5 pro Stunde)"};
+function kampfLehrerBox(kl){
+  const r=kampfLRegel&&kampfLRegel.klasse===kl?kampfLRegel:db.online?{klasse:kl,an:false,takt:"normal",arten:{sprint:true,klinge:true,boss:true}}:{klasse:kl,...kampfRegelLokal()};
+  const art=(a,t)=>`<label class="kfl-art"><input type="checkbox" data-art="${a}" ${r.arten?.[a]!==false?"checked":""}> ${KAMPF_ARTEN[a].ic} ${t}</label>`;
+  return`<details class="block kfl" id="kfl" ${lsGet("if7-kfl-offen")?"open":""}><summary><h2 style="display:inline">⚡ Zufallskämpfe</h2> <span class="chip ${r.an?"good":""}">${r.an?"an":"aus"}</span></summary>
+    ${kampfLFehlt?`<div class="msg no" style="margin-top:10px">Die Datenbank-Ergänzung fehlt noch. Öffne Supabase → SQL-Editor und führe die Datei <b>supabase/2026-12-05-kaempfe.sql</b> aus. Bis dahin gibt es Kämpfe nur in der Vorschau (gegen den COM).</div>`:""}
+    <p class="muted small" style="margin:8px 0 12px">Nach einem geschafften Teil kann ein kurzer Kampf aufpoppen (40–50 Sekunden): Duell oder alle gegen einen Boss. Zählt nicht für die Note. Kein Chat, nur Figuren. Nie in den ersten 10 und letzten 5 Minuten.</p>
+    <div class="kfl-reihe"><button class="btn ${r.an?"":"ghost"}" id="kfl-an">${r.an?"✓ Kämpfe an":"Kämpfe aus"}</button>
+      <select id="kfl-takt" aria-label="Wie oft">${Object.entries(KAMPF_TAKT).map(([k,t])=>`<option value="${k}" ${r.takt===k?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="kfl-reihe">${art("sprint","Tag-Sprint")}${art("klinge","Klingen-Wirbel")}${art("boss","Boss-Alarm")}</div>
+    <div class="kfl-reihe"><button class="btn ghost" id="kfl-boss" ${db.online?"":"disabled"}>👾 Boss für alle (jetzt)</button><button class="btn ghost" id="kfl-stopp" ${db.online?"":"disabled"}>✋ Alle Kämpfe stoppen</button></div>
+    <div class="kfl-reihe"><span class="muted small">Selbst ausprobieren (gegen den COM):</span>${Object.entries(KAMPF_ARTEN).map(([a,x])=>`<button class="btn ghost kfl-test" data-test="${a}">${x.ic} ${x.titel}</button>`).join("")}</div>
+    <div id="kfl-live" class="muted small"></div></details>`}
+async function kampfLehrerLaden(kl){if(!db.online||!sb)return;
+  try{const {data,error}=await sb.from("kampf_regel").select("*").eq("klasse",kl).maybeSingle();if(error)throw error;
+    const neu=data||{klasse:kl,an:false,takt:"normal",arten:{sprint:true,klinge:true,boss:true}};
+    const anders=JSON.stringify(neu)!==JSON.stringify(kampfLRegel)||kampfLFehlt;kampfLRegel=neu;kampfLFehlt=false;
+    if(anders){const b=$("#kfl");if(b){b.outerHTML=kampfLehrerBox(kl);kampfLehrerAktiv(kl,true)}}
+    const heute=new Date();heute.setHours(0,0,0,0);
+    const {data:kf}=await sb.from("kaempfe").select("art,erstellt,start,teilnehmer,ergebnis").eq("klasse",kl).gte("erstellt",heute.toISOString()).order("erstellt",{ascending:false}).limit(60);
+    const live=$("#kfl-live");if(live&&kf){const jetzt=Date.now(),lauf=kf.filter(k=>jetzt-new Date(k.start)<70000);
+      live.innerHTML=`Heute ${kf.length} Kämpfe.${lauf.length?" Gerade: "+lauf.map(k=>`${KAMPF_ARTEN[k.art]?.ic||""} ${(k.teilnehmer||[]).map(t=>tierInfo(t.tier).emoji).join(k.art==="boss"?" ":" gegen ")}`).join(" · "):""}`}
+  }catch(e){if(!kampfLFehlt){kampfLFehlt=true;const b=$("#kfl");if(b){b.outerHTML=kampfLehrerBox(kl);kampfLehrerAktiv(kl,true)}}}}
+async function kampfRegelSpeichern(kl,aend){
+  if(!db.online){lsSet("if7-kampfregel",{...kampfRegelLokal(),...aend});const b=$("#kfl");if(b){b.outerHTML=kampfLehrerBox(kl);kampfLehrerAktiv(kl,true)}return}
+  const r={...(kampfLRegel||{klasse:kl,an:false,takt:"normal",arten:{sprint:true,klinge:true,boss:true}}),...aend,klasse:kl};
+  try{const {error}=await sb.from("kampf_regel").upsert({klasse:kl,an:r.an,takt:r.takt,arten:r.arten,geaendert:new Date().toISOString()});if(error)throw error;
+    kampfLRegel=null;await kampfLehrerLaden(kl);toast(aend.an===true?"Kämpfe sind an.":aend.an===false?"Kämpfe sind aus.":"Gespeichert.")}
+  catch(e){toast("Hat nicht geklappt: "+(e.message||e))}}
+let kampfLTimer=null;
+function kampfLehrerAktiv(kl,nurKnoepfe){const b=$("#kfl");if(!b)return;
+  b.ontoggle=()=>lsSet("if7-kfl-offen",b.open);
+  const r=()=>kampfLRegel||(db.online?{an:false,takt:"normal",arten:{}}:kampfRegelLokal());
+  $("#kfl-an").onclick=()=>kampfRegelSpeichern(kl,{an:!r().an});
+  $("#kfl-takt").onchange=e=>kampfRegelSpeichern(kl,{takt:e.target.value});
+  b.querySelectorAll("[data-art]").forEach(c=>c.onchange=()=>{const a={...(r().arten||{})};a[c.dataset.art]=c.checked;
+    if(!Object.values({sprint:true,klinge:true,boss:true,...a}).some(Boolean)){c.checked=true;return toast("Mindestens eine Kampfart muss an bleiben.")}
+    kampfRegelSpeichern(kl,{arten:a})});
+  $("#kfl-boss").onclick=async()=>{try{const {error}=await sb.rpc("kampf_boss_alle",{p_klasse:kl});if(error)throw error;toast("👾 Boss kommt! Alle angemeldeten Kinder steigen in 15 Sekunden ein.")}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}};
+  $("#kfl-stopp").onclick=async()=>{try{const {error}=await sb.rpc("kampf_stopp",{p_klasse:kl});if(error)throw error;toast("Alle Kämpfe gestoppt.")}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}};
+  b.querySelectorAll("[data-test]").forEach(x=>x.onclick=()=>kampfCom(x.dataset.test,"Drache"));
+  if(!nurKnoepfe){kampfLehrerLaden(kl);clearInterval(kampfLTimer);kampfLTimer=setInterval(()=>{if($("#kfl")&&!document.hidden)kampfLehrerLaden(kl);else if(!$("#kfl"))clearInterval(kampfLTimer)},10000)}
+}
