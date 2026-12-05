@@ -221,3 +221,30 @@ function designStudio({titel,punkte=15,merke,auftrag,art="Design"}){return{titel
 /* Endergebnis der Stunde: die fertige Seite (für die Ergebnis-Seite) */
 function wkErgebnis(daten){let id=null,bl=null,des=null;for(const x of Object.values(daten||{})){if(x?.planet)id=x.planet;if(x?.bl_index)bl=x.bl_index;if(x?.design)des=x.design}
   if(!id||!bl?.length)return"";return`<div class="wk-erg"><b>🚀 Deine Infoseite: ${esc(wkP(id).h1)}</b><div class="wk-browser"><div class="wk-rahmen">${wkSeiteHTML(bl,"index.html",id,des)}</div></div></div>`}
+
+/* ===================== Stunde 20 (05.12.): die eigene Planetenseite selbst coden ===================== */
+/* Labor mit Inhalten, die erst beim Öffnen feststehen (Planet und Sätze des Kindes aus Stunde 19) */
+function wkLabor(o){const w=x=>typeof x==="function"?x():x;
+  return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:o.art||"Code schreiben",labor:true,
+    get auftrag(){return w(o.auftrag)},get tipp(){return w(o.tipp)},
+    zeige(el,ctx){labor({...o,auftrag:w(o.auftrag),tipp:w(o.tipp),assets:w(o.assets),schritte:w(o.schritte)}).zeige(el,ctx)}}}
+const wkDes=()=>wkFinde("design")||{bg:"midnightblue",fg:"white",h1:"gold",font:"Verdana"};
+const wkSpick=(titel,zeilen)=>`<div class="wk-spick"><b>📋 ${titel}</b>${zeilen.map(z=>`<code>${lbEsc(z)}</code>`).join("")}</div>`;
+
+/* ===== Lücken-Code: das Grundgerüst mit Lücken, Kind tippt die fehlenden Stücke. runden:["Code mit [[Antwort]]-Lücken", …] ===== */
+function lueckenCode({titel,punkte=10,merke,auftrag,runden:R,art="Lücken"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.r=d.r||0;d.f=d.f||0;const fertig=()=>d.r>=R.length;
+  const zeichne=()=>{if(fertig()){el.innerHTML=laptop(`<div class="kb-feld lc"></div>`,{leiste:"Lücken-Code",fort:[R.length,R.length]});tfFertig(el,"Alle Lücken gefüllt! 🧩");return}
+    const teile=R[d.r].split(/\[\[|\]\]/);let n=0;
+    const html=teile.map((t,k)=>k%2?`<input class="lc-in" data-a="${lbEsc(t)}" data-n="${n++}" style="width:${t.length+1.5}ch" autocomplete="off" autocapitalize="off" spellcheck="false">`:lbEsc(t).replace(/&lt;(\/?)([a-zA-Z!]+)/g,'&lt;$1<span class="lc-t">$2</span>')).join("");
+    el.innerHTML=laptop(`<div class="kb-feld lc"><div class="lc-kopf"><span>Runde ${d.r+1} von ${R.length}</span><b>${n} Lücken</b></div><pre class="lc-code">${html}</pre><div class="lc-tipp">⌨️ Tipp in jede Lücke das fehlende Stück. Richtig = grün, dann springt der Cursor weiter.</div></div>`,{leiste:"Lücken-Code",fort:[d.r,R.length]});
+    const ins=[...el.querySelectorAll(".lc-in")],fx=lpFx(el);ins[0]?.focus();
+    ins.forEach((i,k)=>{let falschGemeldet=false;i.oninput=()=>{const a=i.dataset.a,v=i.value;
+      if(v.trim().toLowerCase()===a.toLowerCase()){i.value=a;i.disabled=true;i.classList.add("ok");const n2=ins.find(x=>!x.disabled);if(n2)n2.focus();
+        if(ins.every(x=>x.disabled)){fx.banner("Gerüst steht!");d.r++;ctx.speichern();setTimeout(()=>{zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f))},1100)}}
+      else if(v.length>=a.length&&!falschGemeldet){falschGemeldet=true;d.f++;ctx.speichern();fx.wackel(i);i.classList.add("falsch");agentSag("Schau genau: Klammern, Schrägstrich, Schreibweise.","oops")}
+      else if(v.length<a.length){falschGemeldet=false;i.classList.remove("falsch")}}})};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Füll zuerst alle Lücken.");return false};
+  ctx.loesung=()=>{d.r=R.length;ctx.speichern();zeichne()};
+}}}

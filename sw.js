@@ -1,6 +1,6 @@
 /* Informatik 7: Offline-Kopie der Seite. Netz zuerst (immer beim Server nachfragen, Seiten höchstens 8, Rest 3 Sekunden), sonst gespeicherte Kopie.
    Alle Apps teilen sich talib47.github.io: hier werden nur Caches mit dem Präfix „if7-“ gelöscht. */
-const CACHE="if7-v28";
+const CACHE="if7-v29";
 const CORE=["./","index.html","lehrer/","manifest-lehrer.webmanifest","manifest.webmanifest","icon.svg","favicon.ico","fonts/ahl-latin.woff2","fonts/ahm-latin.woff2","fonts/lilita-latin.woff2","fonts/fredoka-latin-500.woff2","fonts/fredoka-latin-600.woff2","fonts/fredoka-latin-700.woff2","vendor/supabase.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("if7-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

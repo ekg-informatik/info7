@@ -1052,3 +1052,16 @@ body.lb-weit .os-schirm .kb-feld.wk,.kb-feld.wk{position:absolute!important;inse
 .os-schirm .btn.ghost,body.agent .os-schirm .btn.ghost{background:#fff;color:#1f2340;border:2px solid #1f2340;box-shadow:0 4px 0 #1f2340}
 .os-schirm.mit-auftrag .os-wolke.w1,.os-schirm.mit-auftrag .os-vogel{display:none}
 @media (min-height:900px){.wk-unter{grid-template-columns:minmax(0,1fr) 210px}}
+/* Lücken-Code + Spickzettel (Stunde 20) */
+body.lb-weit .os-schirm .kb-feld.lc,.kb-feld.lc{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:flex!important;flex-direction:column;gap:10px;padding:12px 18px!important;align-items:stretch!important;justify-content:center!important}
+.lc-kopf{display:flex;justify-content:space-between;font:700 .85rem var(--sans);color:var(--i7-tinte);text-transform:uppercase;letter-spacing:.06em}
+.lc-code{margin:0;background:var(--i7-code);color:#e6e8f5;border-radius:16px;border:3px solid var(--i7-tinte);padding:14px 20px;font:600 1.15rem/1.7 "Hyperlegible Mono",monospace;white-space:pre;overflow:hidden;box-shadow:0 8px 0 -2px #0d0f22}
+.lc-in{font:inherit;line-height:1.2;background:#fff;color:var(--i7-tinte);border:2px dashed var(--i7-sonne);border-radius:6px;padding:0 4px;margin:0 1px;outline:none;box-sizing:content-box}
+.lc-in:focus{border-style:solid;box-shadow:0 0 0 3px rgba(255,210,63,.45)}
+.lc-in.ok{background:var(--i7-minze-hell);border:2px solid var(--i7-minze);color:#0f7a5f}
+.lc-in.falsch{border-color:var(--i7-rot);background:#ffe9e6}
+.lc-tipp{font:600 .95rem var(--sans);color:var(--i7-tinte);text-align:center}
+@media (max-height:720px){.lc-code{font-size:.95rem;line-height:1.55;padding:10px 16px}}
+@media (min-height:900px){.lc-code{font-size:1.45rem}}
+.wk-spick{display:inline-flex;flex-direction:column;gap:3px;margin-top:4px}.wk-spick b{font-size:.85rem}.wk-spick code{white-space:pre-wrap;overflow-wrap:normal}
+.lc-t{color:#ff8fb1}

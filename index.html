@@ -4041,6 +4041,19 @@ body.lb-weit .os-schirm .kb-feld.wk,.kb-feld.wk{position:absolute!important;inse
 .os-schirm .btn.ghost,body.agent .os-schirm .btn.ghost{background:#fff;color:#1f2340;border:2px solid #1f2340;box-shadow:0 4px 0 #1f2340}
 .os-schirm.mit-auftrag .os-wolke.w1,.os-schirm.mit-auftrag .os-vogel{display:none}
 @media (min-height:900px){.wk-unter{grid-template-columns:minmax(0,1fr) 210px}}
+/* Lücken-Code + Spickzettel (Stunde 20) */
+body.lb-weit .os-schirm .kb-feld.lc,.kb-feld.lc{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:flex!important;flex-direction:column;gap:10px;padding:12px 18px!important;align-items:stretch!important;justify-content:center!important}
+.lc-kopf{display:flex;justify-content:space-between;font:700 .85rem var(--sans);color:var(--i7-tinte);text-transform:uppercase;letter-spacing:.06em}
+.lc-code{margin:0;background:var(--i7-code);color:#e6e8f5;border-radius:16px;border:3px solid var(--i7-tinte);padding:14px 20px;font:600 1.15rem/1.7 "Hyperlegible Mono",monospace;white-space:pre;overflow:hidden;box-shadow:0 8px 0 -2px #0d0f22}
+.lc-in{font:inherit;line-height:1.2;background:#fff;color:var(--i7-tinte);border:2px dashed var(--i7-sonne);border-radius:6px;padding:0 4px;margin:0 1px;outline:none;box-sizing:content-box}
+.lc-in:focus{border-style:solid;box-shadow:0 0 0 3px rgba(255,210,63,.45)}
+.lc-in.ok{background:var(--i7-minze-hell);border:2px solid var(--i7-minze);color:#0f7a5f}
+.lc-in.falsch{border-color:var(--i7-rot);background:#ffe9e6}
+.lc-tipp{font:600 .95rem var(--sans);color:var(--i7-tinte);text-align:center}
+@media (max-height:720px){.lc-code{font-size:.95rem;line-height:1.55;padding:10px 16px}}
+@media (min-height:900px){.lc-code{font-size:1.45rem}}
+.wk-spick{display:inline-flex;flex-direction:column;gap:3px;margin-top:4px}.wk-spick b{font-size:.85rem}.wk-spick code{white-space:pre-wrap;overflow-wrap:normal}
+.lc-t{color:#ff8fb1}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -4238,7 +4251,7 @@ body.kf-offen{overflow:hidden}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="7020c26727";
+const VERSION="0bc12aa6e5";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6617,7 +6630,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   el.innerHTML=lbRahmen(lbKopf(o)+`<div class="lb${o.geraet?" mit-geraet":""}${o.pflicht?" mit-pf":""}">
     <div class="lb-fenster lb-editor"><div class="lb-tabs" id="lbtabs"></div>
       <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><div class="lb-mess" id="lbmess" aria-hidden="true"></div><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
-      <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?(Array.isArray(o.assets)?`<button class="lb-bilder" id="lbbild">🖼️ ${o.assets.length} Bilder im Ordner</button>`:`<span>🖼️ bild.png</span>`):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
+      <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?(Array.isArray(o.assets)?`<button class="lb-bilder" id="lbbild">🖼️ ${o.assets.length} ${o.assets.length===1?"Bild":"Bilder"} im Ordner</button>`:`<span>🖼️ bild.png</span>`):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
     <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button><div class="lb-adr" id="lbadr"></div>
       ${o.geraet?`<div class="lb-geraet"><button data-g="pc">💻 PC</button><button data-g="handy">📱 Handy</button></div>`:""}</div>
       <div class="lb-bbody" id="lbbb"><div class="lb-handy" id="lbhandy"><iframe id="lbifr" sandbox="allow-scripts" title="Vorschau"></iframe></div><div class="lb-warn" id="lbwarn"></div></div></div>
@@ -10253,6 +10266,33 @@ function designStudio({titel,punkte=15,merke,auftrag,art="Design"}){return{titel
 function wkErgebnis(daten){let id=null,bl=null,des=null;for(const x of Object.values(daten||{})){if(x?.planet)id=x.planet;if(x?.bl_index)bl=x.bl_index;if(x?.design)des=x.design}
   if(!id||!bl?.length)return"";return`<div class="wk-erg"><b>🚀 Deine Infoseite: ${esc(wkP(id).h1)}</b><div class="wk-browser"><div class="wk-rahmen">${wkSeiteHTML(bl,"index.html",id,des)}</div></div></div>`}
 
+/* ===================== Stunde 20 (05.12.): die eigene Planetenseite selbst coden ===================== */
+/* Labor mit Inhalten, die erst beim Öffnen feststehen (Planet und Sätze des Kindes aus Stunde 19) */
+function wkLabor(o){const w=x=>typeof x==="function"?x():x;
+  return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:o.art||"Code schreiben",labor:true,
+    get auftrag(){return w(o.auftrag)},get tipp(){return w(o.tipp)},
+    zeige(el,ctx){labor({...o,auftrag:w(o.auftrag),tipp:w(o.tipp),assets:w(o.assets),schritte:w(o.schritte)}).zeige(el,ctx)}}}
+const wkDes=()=>wkFinde("design")||{bg:"midnightblue",fg:"white",h1:"gold",font:"Verdana"};
+const wkSpick=(titel,zeilen)=>`<div class="wk-spick"><b>📋 ${titel}</b>${zeilen.map(z=>`<code>${lbEsc(z)}</code>`).join("")}</div>`;
+
+/* ===== Lücken-Code: das Grundgerüst mit Lücken, Kind tippt die fehlenden Stücke. runden:["Code mit [[Antwort]]-Lücken", …] ===== */
+function lueckenCode({titel,punkte=10,merke,auftrag,runden:R,art="Lücken"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.r=d.r||0;d.f=d.f||0;const fertig=()=>d.r>=R.length;
+  const zeichne=()=>{if(fertig()){el.innerHTML=laptop(`<div class="kb-feld lc"></div>`,{leiste:"Lücken-Code",fort:[R.length,R.length]});tfFertig(el,"Alle Lücken gefüllt! 🧩");return}
+    const teile=R[d.r].split(/\[\[|\]\]/);let n=0;
+    const html=teile.map((t,k)=>k%2?`<input class="lc-in" data-a="${lbEsc(t)}" data-n="${n++}" style="width:${t.length+1.5}ch" autocomplete="off" autocapitalize="off" spellcheck="false">`:lbEsc(t).replace(/&lt;(\/?)([a-zA-Z!]+)/g,'&lt;$1<span class="lc-t">$2</span>')).join("");
+    el.innerHTML=laptop(`<div class="kb-feld lc"><div class="lc-kopf"><span>Runde ${d.r+1} von ${R.length}</span><b>${n} Lücken</b></div><pre class="lc-code">${html}</pre><div class="lc-tipp">⌨️ Tipp in jede Lücke das fehlende Stück. Richtig = grün, dann springt der Cursor weiter.</div></div>`,{leiste:"Lücken-Code",fort:[d.r,R.length]});
+    const ins=[...el.querySelectorAll(".lc-in")],fx=lpFx(el);ins[0]?.focus();
+    ins.forEach((i,k)=>{let falschGemeldet=false;i.oninput=()=>{const a=i.dataset.a,v=i.value;
+      if(v.trim().toLowerCase()===a.toLowerCase()){i.value=a;i.disabled=true;i.classList.add("ok");const n2=ins.find(x=>!x.disabled);if(n2)n2.focus();
+        if(ins.every(x=>x.disabled)){fx.banner("Gerüst steht!");d.r++;ctx.speichern();setTimeout(()=>{zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f))},1100)}}
+      else if(v.length>=a.length&&!falschGemeldet){falschGemeldet=true;d.f++;ctx.speichern();fx.wackel(i);i.classList.add("falsch");agentSag("Schau genau: Klammern, Schrägstrich, Schreibweise.","oops")}
+      else if(v.length<a.length){falschGemeldet=false;i.classList.remove("falsch")}}})};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Füll zuerst alle Lücken.");return false};
+  ctx.loesung=()=>{d.r=R.length;ctx.speichern();zeichne()};
+}}}
+
 /* WP7 · Wort-Karten (Talib 04.12.2026): Fachwörter im Auftrag werden markiert. Zeigen oder Tippen erklärt sie.
    Beim ersten Mal öffnet sich die Erklärung von selbst. */
 const WP7_WOERTER=[
@@ -10805,37 +10845,106 @@ station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapi
         {ziel:[["📋","Liste","2 Punkte"]],teile:["<ul>","<li>2 Monde</li>","<li>687 Tage</li>","</ul>"],extra:["</ol>"],warum:"Eine Liste, die mit <ul> beginnt, endet mit </ul>.",vorschau:"<ul style=\"text-align:left\"><li>2 Monde</li><li>687 Tage</li></ul>"}]}),
   ]});
 
-station({id:"projekt2",nr:20,ico:"🏗️",titel:"Projekt II: Bauen",kapitel:"projekt",
-  kurz:"Alle drei Seiten anlegen, mit einem Menü verbinden und mit Inhalt füllen",
-  klp:"Informatiksysteme: Hyperlink-Struktur einer Website umsetzen",
+/* Stunde 20 neu (05.12.2026): Die Seite aus dem Baukasten jetzt selbst coden – Schritt für Schritt, mit den eigenen Inhalten aus Stunde 19. */
+const W20=()=>{const id=wkMein(),P=wkP(id);return{id,P,S:wkSaetze(),D:wkDes(),bild:wkDatei(id)}};
+const IX="index.html",RK="rekorde.html";
+const d20=F=>lbDoc(F[IX]||"");
+const hatGeruest=h=>{const d=lbDoc(h);return/<!doctype html>/i.test(h)&&/<html/i.test(h)&&/<head/i.test(h)&&/<body/i.test(h)&&!!d.querySelector("title")?.textContent.trim()};
+const h1Ok=F=>{const t=(d20(F).querySelector("h1")?.textContent||"").toLowerCase();return t.includes(W20().P.name.toLowerCase())};
+const bildOk=(F,alt)=>[...d20(F).querySelectorAll("img")].some(i=>(i.getAttribute("src")||"").trim()===W20().bild&&(!alt||(i.getAttribute("alt")||"").trim().length>1));
+const absaetze=F=>[...d20(F).querySelectorAll("p")].filter(p=>!p.querySelector("a")&&p.textContent.trim().length>=15).length;
+const listeOk=F=>[...d20(F).querySelectorAll("ul")].some(u=>u.querySelectorAll("li").length>=3);
+const css20=h=>[...lbDoc(h||"").querySelectorAll("style")].map(x=>x.textContent).join("\n");
+const regel=(c,sel,eig)=>{const m=c.match(new RegExp("(^|[^a-z0-9-])"+sel+"\\s*\\{([^}]*)\\}","i"));return!!m&&new RegExp("(^|[;\\s{])"+eig+"\\s*:","i").test(m[2])};
+const designOk=F=>{const c=css20(F[IX]);return regel(c,"body","background-color")&&regel(c,"body","color")&&regel(c,"body","font-family")&&regel(c,"h1","color")};
+const leer20=()=>({[IX]:""});
+const seite20=(F,body)=>{F[IX]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>${W20().P.name}</title>\n  </head>\n  <body>\n${body}\n  </body>\n</html>`};
+station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",kapitel:"projekt",
+  kurz:"Die Planetenseite aus dem Baukasten jetzt selbst in HTML und CSS schreiben",
+  klp:"Informatiksysteme: eine geplante Website mit HTML umsetzen und mit CSS gestalten",
   schritte:[
-    labor({titel:"Die anderen zwei Seiten",punkte:10,files:NOTSTART,erbe:"projekt1",offen:"index.html",ansicht:"index.html",neueDatei:true,pflicht:true,
-      get auftrag(){const n=plan2();return`Leg mit ＋ deine zwei weiteren Seiten an, so wie du sie geplant hast: ${n.join(" und ")}.`},
-      tipp:"Klick oben auf ＋, tipp den Dateinamen ein und drück Enter. Die neue Datei ist eine Kopie – ändere title und h1.",
-      pruef:F=>Object.keys(F).length>=3,teil:F=>Object.keys(F).length===2?"Eine Seite fehlt noch.":"",
-      gut:"Drei Dateien. Jetzt fehlt noch der Weg zwischen ihnen.",
-      loesung:F=>{const [a,b]=plan2();F[a]=F["index.html"];F[b]=F["index.html"]}}),
-    labor({titel:"Das Menü",punkte:15,files:NOTSTART,erbe:"projekt1",offen:"index.html",ansicht:"index.html",pflicht:true,
-      auftrag:"Schreib ganz oben in den body von ALLEN drei Seiten das gleiche Menü. Dann klick dich einmal durch alle Seiten.",
-      tipp:"Menü: <code>&lt;p&gt;&lt;a href=\"index.html\"&gt;Start&lt;/a&gt; | &lt;a href=\"…\"&gt;…&lt;/a&gt; | &lt;a href=\"…\"&gt;…&lt;/a&gt;&lt;/p&gt;</code> – einmal schreiben, dann kopieren.",
-      pruef:F=>pf(F,"3 Seiten verlinkt"),
-      teil:F=>{const n=Object.keys(F),f=n.filter(d=>!n.every(z=>lbLink(F,d,z)));return f.length&&f.length<n.length?`Noch nicht komplett: <code>${f.join("</code>, <code>")}</code>`:""},
-      gut:"Von jeder Seite kommst du zu jeder anderen.",
-      loesung:F=>{const n=Object.keys(F),m="<p>"+n.map(z=>`<a href="${z}">${z.replace(".html","")}</a>`).join(" | ")+"</p>";n.forEach(d=>F[d]=F[d].replace("<body>","<body>\n    "+m))}}),
-    labor({titel:"Jede Seite bekommt Inhalt",punkte:15,files:NOTSTART,erbe:"projekt1",offen:"index.html",ansicht:"index.html",pflicht:true,
-      auftrag:"Gib jeder Seite eine eigene h1 und mindestens einen eigenen Absatz – so wie du es geplant hast.",
-      pruef:F=>{const n=Object.keys(F);if(n.length<3)return false;const h=n.map(k=>lbDoc(F[k]).querySelector("h1")?.textContent.trim()||"");return h.every(Boolean)&&new Set(h).size===n.length&&n.every(k=>[...lbDoc(F[k]).querySelectorAll("p")].some(p=>!p.querySelector("a")&&p.textContent.trim().length>=10))},
-      teil:F=>{const n=Object.keys(F),h=n.map(k=>lbDoc(F[k]).querySelector("h1")?.textContent.trim()||"");return new Set(h).size<n.length?"Zwei Seiten haben noch dieselbe Überschrift.":""},
-      gut:"Jede Seite hat ihren eigenen Inhalt.",
-      loesung:F=>{Object.keys(F).forEach((k,i)=>{F[k]=F[k].replace(/<h1>[\s\S]*?<\/h1>/,`<h1>Seite ${i+1}</h1>\n    <p>Hier steht etwas Eigenes auf Seite ${i+1}.</p>`)})}}),
-    labor({titel:"Ein Link ins Internet",punkte:10,files:NOTSTART,erbe:"projekt1",offen:"index.html",ansicht:"index.html",pflicht:true,
-      auftrag:"Bau auf einer Seite einen Link zu einer echten Website, die zu deinem Thema passt – mit https:// vorne.",
-      tipp:"Zum Beispiel: <code>&lt;a href=\"https://www.blinde-kuh.de\"&gt;Mehr zum Thema&lt;/a&gt;</code>",
-      pruef:F=>pf(F,"Link ins Internet"),klickExtern:true,
-      gut:"Dein Link führt ins Internet.",
-      loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="https://de.wikipedia.org">Mehr auf Wikipedia</a></p>\n  </body>')}}),
-    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Projektseite hat fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","regeln.html","teams.html"],
-      code:['<h1>Basketball[[</h2>|</h1>|h1 auf, h2 zu – das passt nicht.]]','<p><a href="index.html">Start</a> | <a href=[["Regeln.html"|"regeln.html"|Dateinamen klein: regeln.html.]]>Regeln</a></p>','<p>Basketball ist ein Teamsport.[[<p>|</p>|Der Absatz wird nie geschlossen: </p>.]]','<ul>','  <li>Ball</li>','  <li>Korb</li>','[[</ol>|</ul>|Die Liste fängt mit <ul> an, also endet sie mit </ul>.]]','<a href=[["www.nba.com"|"https://www.nba.com"|Ein Link ins Internet braucht https:// vorne.]]>NBA</a>']}),
+    codePuzzle({titel:"Das Grundgerüst",punkte:10,auftrag:"Jede Seite steht auf einem Grundgerüst. Bau es aus den Stücken – in der richtigen Reihenfolge!",
+      runden:[{ziel:[["📄","Datei","HTML"],["🗂️","Tab-Titel","Mars"]],teile:["<!DOCTYPE html>","<html>","<head>","<title>Mars</title>","</head>"],extra:["<body>"],warum:"Erst kommt der Kopf (head) – der Körper (body) danach.",vorschau:'<div class="cp2-hin">🗂️ Im Browser-Tab steht: <b>Mars</b></div>'},
+        {ziel:[["👀","Sichtbar","Überschrift"],["🔚","Ende","Datei zu"]],teile:["<body>","<h1>Der Mars</h1>","</body>","</html>"],extra:["</head>"],warum:"Der head ist schon zu – jetzt kommt nur noch der body und das Ende.",vorschau:'<b style="font:400 1.6rem \'Lilita One\',sans-serif">Der Mars</b>'}],
+      merke:"Grundgerüst: <b>DOCTYPE</b> → <b>html</b> → <b>head</b> (mit title) → <b>body</b> (alles Sichtbare)."}),
+    lueckenCode({titel:"Lücken im Gerüst",punkte:10,auftrag:"Im Grundgerüst fehlen Stücke. Tipp sie in die Lücken!",
+      runden:["<!DOCTYPE html>\n<[[html]]>\n  <head>\n    <[[title]]>Mars</title>\n  </[[head]]>\n  <body>\n    <h1>Der Mars</h1>\n  </body>\n</html>",
+        "<!DOCTYPE html>\n<html>\n  <[[head]]>\n    <title>Saturn</[[title]]>\n  </head>\n  <[[body]]>\n    <h1>Der Saturn</h1>\n  </[[body]]>\n</[[html]]>",
+        "<![[DOCTYPE]] html>\n<[[html]]>\n  <[[head]]>\n    <[[title]]>Jupiter</[[title]]>\n  </[[head]]>\n  <[[body]]>\n    <[[h1]]>Der Jupiter</[[h1]]>\n  </[[body]]>\n</[[html]]>"],
+      merke:"Was aufgeht, geht wieder zu: <code>&lt;head&gt;</code> … <code>&lt;/head&gt;</code>."}),
+    codeInvasion({titel:"Gerüst-Invasion",punkte:10,auftrag:"Die UFOs tragen das Grundgerüst. Abtippen, dann feuert dein Laser!",
+      wellen:[{s:"ANGRIFF!",sub:"Gerüst-Teile!",woerter:["<html>","<head>","<body>","</head>","</body>","<title>"],n:6},{s:"WELLE 2!",sub:"Jetzt ganz!",woerter:["<!DOCTYPE html>","</html>","</title>","<h1>","</h1>"],n:5}],
+      boss:"<!DOCTYPE html>",merke:"Wer das Grundgerüst blind tippen kann, ist in 30 Sekunden startklar."}),
+    wkLabor({titel:"Das Grundgerüst – ganz allein",punkte:15,files:leer20,offen:IX,ansicht:IX,
+      auftrag:"Deine index.html ist leer. Schreib das Grundgerüst – ganz ohne Vorlage!",
+      schritte:()=>[["Erste Zeile: `<!DOCTYPE html>`",F=>/<!doctype html>/i.test(F[IX]||"")],["`<html>` mit `<head>` und `<body>` darin",F=>/<html/i.test(F[IX]||"")&&/<head/i.test(F[IX]||"")&&/<body/i.test(F[IX]||"")],[`Im head: \`<title>${W20().P.name}</title>\``,F=>!!d20(F).querySelector("title")?.textContent.trim()]],
+      tipp:()=>`Das Grundgerüst: <code>${lbEsc(SPICK).replace(/\n/g," ")}</code>`,
+      pruef:F=>hatGeruest(F[IX]||""),gut:"Das Grundgerüst steht – ganz allein. Stark!",
+      loesung:F=>seite20(F,"")}),
+    wkLabor({titel:"Deine Überschrift",punkte:10,files:leer20,offen:IX,ansicht:IX,
+      auftrag:()=>`Jetzt kommt Inhalt. Deine Überschrift aus dem Baukasten: „${W20().P.h1}“.`,
+      schritte:()=>[[`Schreib in den body: \`<h1>${W20().P.h1}</h1>\``,h1Ok]],
+      pruef:h1Ok,gut:"Da ist sie – deine Überschrift!",
+      loesung:F=>{if(!hatGeruest(F[IX]||""))seite20(F,"");F[IX]=F[IX].replace("</body>",`  <h1>${W20().P.h1}</h1>\n  </body>`)}}),
+    wkLabor({titel:"Dein Planetenbild",punkte:10,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
+      auftrag:()=>`Im Ordner liegt ${W20().bild}. Bau es unter die Überschrift – mit alt-Text!`,
+      schritte:()=>[[`Unter die h1: \`<img src="${W20().bild}" alt="...">\``,F=>bildOk(F)],["Schreib bei alt, was man sieht",F=>bildOk(F,true)]],
+      tipp:()=>`So: <code>&lt;img src="${W20().bild}" alt="${lbEsc(W20().P.h1)}"&gt;</code>`,
+      pruef:F=>bildOk(F,true),teil:F=>bildOk(F)?"Das Bild ist da. Jetzt noch der alt-Text.":"",gut:"Dein Planet ist auf der Seite!",
+      loesung:F=>{F[IX]=F[IX].replace("</body>",`  <img src="${W20().bild}" alt="${W20().P.h1}">\n  </body>`)}}),
+    wkLabor({titel:"Zwei Absätze",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
+      auftrag:"Deine Sätze aus der Satz-Werkstatt kommen auf die Seite. Jeder Satz bekommt einen eigenen Absatz.",
+      schritte:()=>W20().S.slice(0,2).map((t,k)=>[`Absatz ${k+1}: \`<p>${t}</p>\``,F=>absaetze(F)>k]),
+      pruef:F=>absaetze(F)>=2,gut:"Zwei Absätze – jetzt hat deine Seite echte Infos.",
+      loesung:F=>{F[IX]=F[IX].replace("</body>",W20().S.slice(0,2).map(t=>`  <p>${t}</p>\n`).join("")+"  </body>")}}),
+    wkLabor({titel:"Der Steckbrief",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
+      auftrag:"Jetzt der Steckbrief als Liste mit drei Punkten.",
+      schritte:()=>{const L=WK_SEITEN[IX].liste(W20().P);return[["Beginn die Liste: `<ul>` … `</ul>`",F=>/<ul/i.test(F[IX]||"")&&/<\/ul>/i.test(F[IX]||"")],...L.map(([,l,w],k)=>[`Punkt ${k+1}: \`<li>${l}: ${w}</li>\``,F=>[...d20(F).querySelectorAll("ul li")].length>k])]},
+      pruef:listeOk,gut:"Der Steckbrief steht!",
+      loesung:F=>{const L=WK_SEITEN[IX].liste(W20().P);F[IX]=F[IX].replace("</body>",`  <ul>\n${L.map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>\n  </body>`)}}),
+    promptDuell({titel:"Prompt-Duell: Code-Hilfe",punkte:10,
+      runden:[{a:"Mein Code geht nicht.",b:"{ziel:Meine Überschrift wird nicht angezeigt.} {detail:Ich habe <h1>Der Mars</h2> geschrieben.} {aufbau:Was ist falsch und wie schreibe ich es richtig?}",besser:"b",
+          ea:pmSeite({schlicht:true,titel:"KI",text:"Was genau geht nicht? Zeig mir deinen Code."}),eb:pmSeite({farbe:"#19b48f",emoji:"✅",titel:"Gefunden!",text:"Du öffnest h1, schließt aber h2. Richtig: <h1>Der Mars</h1>"}),
+          warum:[["🎯","was passiert"],["📋","der Code"],["❓","klare Frage"]],lehre:"Zeig der KI deinen Code und sag, was passieren soll – dann findet sie den Fehler."},
+        {a:"{ziel:Erklär mir in zwei Sätzen}, {detail:was <ul> und <li> machen}, {wer:für ein Kind in Klasse 7}.",b:"html liste??",besser:"a",
+          ea:pmSeite({farbe:"#7a5af5",emoji:"📋",titel:"Listen",text:"<ul> macht eine Liste mit Punkten. Jeder Punkt steht in einem <li>."}),eb:pmSeite({schlicht:true,titel:"KI",text:"Meinst du ul, ol, dl oder eine Python-Liste?"}),
+          warum:[["🔢","wie lang"],["🏷️","welche Tags"],["👥","für wen"]],lehre:"Zwei Fragezeichen sind keine Frage. Sag genau, was du wissen willst."},
+        {a:"Schreib mir meine ganze Seite.",b:"{ziel:Prüf meinen Code} {detail:und sag mir nur, wo ein Fehler ist – nicht die Lösung}, {aufbau:damit ich ihn selbst finde}.",besser:"b",
+          ea:pmSeite({farbe:"#9a98b0",emoji:"🤖",titel:"Fertig!",text:"Hier ist eine Seite. Gelernt hast du dabei nichts."}),eb:pmSeite({farbe:"#f2643b",emoji:"🔍",titel:"Tipp",text:"Schau in Zeile 7: Da fehlt ein Schrägstrich."}),
+          warum:[["🧠","selbst lernen"],["🔍","nur Hinweis"],["🎯","klarer Auftrag"]],lehre:"Profis nutzen KI als Trainer, nicht als Abschreib-Maschine."}],
+      merke:"Bei Code-Fragen an eine KI: <b>Code zeigen</b>, sagen <b>was passieren soll</b> und <b>was stattdessen passiert</b>."}),
+    wkLabor({titel:"Dein Design",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
+      auftrag:"Jetzt das Design aus deinem Design-Studio: Schreib einen style-Bereich in den head.",
+      schritte:()=>{const D=W20().D;return[["Im head: `<style>` … `</style>`",F=>/<style/i.test(F[IX]||"")],[`\`body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; }\``,F=>{const c=css20(F[IX]);return regel(c,"body","background-color")&&regel(c,"body","color")&&regel(c,"body","font-family")}],[`\`h1 { color: ${D.h1}; }\``,F=>regel(css20(F[IX]),"h1","color")]]},
+      pruef:designOk,gut:"Jetzt sieht deine Seite aus wie im Design-Studio!",
+      loesung:F=>{const D=W20().D;F[IX]=F[IX].replace("</head>",`  <style>\n      body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; }\n      h1 { color: ${D.h1}; }\n    </style>\n  </head>`)}}),
+    wkLabor({titel:"Die Rekorde-Seite",punkte:20,files:leer20,offen:IX,ansicht:IX,neueDatei:true,assets:()=>[W20().bild],
+      auftrag:"Deine Website bekommt eine zweite Seite: rekorde.html. Verbinde beide Seiten mit Links.",
+      schritte:()=>[["Leg mit ＋ die Datei `rekorde.html` an",F=>F[RK]!=null],[`In rekorde.html: \`<h1>Zahlen und Rekorde</h1>\``,F=>!!lbDoc(F[RK]||"").querySelector("h1")?.textContent.trim()],["In rekorde.html: `<a href=\"index.html\">Zurück</a>`",F=>lbLink(F,RK,IX)],["In index.html unten: `<a href=\"rekorde.html\">Zu den Rekorden</a>`",F=>lbLink(F,IX,RK),IX]],
+      pruef:F=>F[RK]!=null&&!!lbDoc(F[RK]).querySelector("h1")&&lbLink(F,RK,IX)&&lbLink(F,IX,RK),gut:"Zwei Seiten, hin und zurück verbunden!",
+      loesung:F=>{F[RK]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n    <h1>Zahlen und Rekorde</h1>\n    <a href="index.html">Zurück</a>\n  </body>\n</html>`;F[IX]=F[IX].replace("</body>",'  <a href="rekorde.html">Zu den Rekorden</a>\n  </body>')}}),
+    bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Jupiter-Seite hat fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","jupiter.png","rekorde.html"],
+      code:["<!DOCTYPE html>","<html>","  <head>","    <title>Jupiter[[</titel>|</title>|Es heißt title, nicht titel.]]","  </head>","  <body>","    <h1>Der Jupiter</h1>",'    <img src=[["jupiter.jpg"|"jupiter.png"|Die Datei heißt jupiter.png.]] alt="Der Jupiter">',"    <p>Der Jupiter ist riesig.[[</b>|</p>|Ein Absatz endet mit </p>.]]","    <ul>","      <li>Monde: über 90</li>","    [[</ol>|</ul>|Die Liste beginnt mit <ul>, also endet sie mit </ul>.]]",'    <a [[herf|href|Es heißt href.]]="rekorde.html">Rekorde</a>',"  </body>","</html>"]}),
+    blitz({titel:"Blitzrunde",punkte:10,auftrag:"Acht schnelle Fragen. Wie viele schaffst du ohne Fehler?",fragen:[
+      ["Womit beginnt jede HTML-Datei?",["<code>&lt;html&gt;</code>","<code>&lt;!DOCTYPE html&gt;</code>","<code>&lt;head&gt;</code>"],1],
+      ["Wo steht der title?",["im head","im body","ganz unten"],0],
+      ["Wo steht alles, was man auf der Seite sieht?",["im head","im body","im title"],1],
+      ["Welche Zeile zeigt ein Bild?",["<code>&lt;img src=\"mars.png\"&gt;</code>","<code>&lt;a href=\"mars.png\"&gt;</code>","<code>&lt;p&gt;mars.png&lt;/p&gt;</code>"],0],
+      ["Welcher Tag ist ein Listenpunkt?",["<code>&lt;ul&gt;</code>","<code>&lt;li&gt;</code>","<code>&lt;p&gt;</code>"],1],
+      ["Wo steht der style-Bereich?",["im head","in der h1","im Bild"],0],
+      ["Welche CSS-Zeile färbt den Hintergrund?",["<code>color: navy;</code>","<code>background-color: navy;</code>","<code>font-family: navy;</code>"],1],
+      ["Wie kommst du von rekorde.html zurück?",["mit einem Link zu index.html","mit einem Bild","gar nicht"],0]]}),
+    wkLabor({titel:"Profi: Fürs Handy",punkte:15,files:leer20,offen:IX,ansicht:IX,geraet:true,assets:()=>[W20().bild],
+      auftrag:"Deine Seite soll auch auf dem Handy gut aussehen.",
+      schritte:()=>[["In den head: `<meta name=\"viewport\" content=\"width=device-width\">`",F=>/name=["']viewport["'][^>]*width=device-width/i.test(F[IX]||"")],["Im style: `img { max-width: 100%; }`",F=>regel(css20(F[IX]),"img","max-width")],["Prüf die Seite auf dem 📱 Handy",(F,s)=>s.geraet==="handy"]],
+      pruef:F=>/name=["']viewport["'][^>]*width=device-width/i.test(F[IX]||"")&&regel(css20(F[IX]),"img","max-width"),gut:"Deine Seite passt jetzt auf jedes Handy.",
+      loesung:F=>{F[IX]=F[IX].replace("</title>",'</title>\n    <meta name="viewport" content="width=device-width">');if(/<\/style>/.test(F[IX]))F[IX]=F[IX].replace("</style>","  img { max-width: 100%; }\n    </style>");else F[IX]=F[IX].replace("</head>","  <style> img { max-width: 100%; } </style>\n  </head>")}}),
+    wkLabor({titel:"Profi: Rekorde füllen",punkte:15,files:leer20,offen:RK,ansicht:RK,assets:()=>[W20().bild],
+      auftrag:"Füll die Rekorde-Seite: eine Liste mit Zahlen und derselbe style wie auf der Startseite.",
+      schritte:()=>{const L=WK_SEITEN[RK].liste(W20().P);return[[`In rekorde.html eine Liste: \`<li>${L[0][1]}: ${L[0][2]}</li>\` und zwei weitere`,F=>[...lbDoc(F[RK]||"").querySelectorAll("ul li")].length>=3,RK],["Kopier deinen style-Bereich aus index.html in den head von rekorde.html",F=>{const c=css20(F[RK]);return regel(c,"body","background-color")},RK]]},
+      pruef:F=>[...lbDoc(F[RK]||"").querySelectorAll("ul li")].length>=3&&regel(css20(F[RK]),"body","background-color"),gut:"Beide Seiten sehen jetzt gleich gut aus.",
+      loesung:F=>{const L=WK_SEITEN[RK].liste(W20().P),D=W20().D;if(F[RK]==null)F[RK]="<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n  </body>\n</html>";
+        F[RK]=F[RK].replace("</head>",`  <style> body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; } </style>\n  </head>`).replace("</body>",`  <ul>\n${L.map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>\n  </body>`)}}),
   ]});
 
 station({id:"projekt3",nr:21,ico:"🎨",titel:"Projekt III: Fertig und zeigen",kapitel:"projekt",
