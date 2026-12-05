@@ -18,11 +18,11 @@ const sb=CLOUD?window.supabase.createClient(ONLINE.url,ONLINE.key):null;
 /* Figuren für WP7 (Talib 04.12.2026): nur Jungs, 12–13 Jahre → coole Tiere und Fantasy-Figuren.
    Bewusst nichts, was zum Schimpfwort oder Witz taugt (kein Schwein, Esel, Kuh, Huhn, Hund, Affe, nichts Niedliches).
    Die Lehrkraft teilt die Figur zu; der Name steht in kinder.tier (max. 20 Zeichen). */
-const TIERE=[["🐉","Drache"],["🧙","Zauberer"],["🛡️","Ritter"],["🔥","Phönix"],["🏴‍☠️","Pirat"],["⚔️","Krieger"],["🤖","Roboter"],["👨‍🚀","Astronaut"],
-  ["💻","Hacker"],["🦾","Cyborg"],["🧛","Vampir"],["🦅","Adler"],["🐺","Wolf"],["🦁","Löwe"],["🐯","Tiger"],["🦈","Hai"],
-  ["🐆","Panther"],["🐻","Grizzly"],["🦂","Skorpion"],["🐊","Krokodil"],["🦖","T-Rex"],["🦉","Eule"],["🐙","Krake"],["🦌","Hirsch"],
-  ["☄️","Komet"],["⚡","Blitz"],["🌋","Vulkan"],["🦊","Fuchs"]];
-const tierInfo=n=>{const t=TIERE.find(x=>x[1]===n);return t?{emoji:t[0],name:t[1]}:{emoji:"❓",name:n}};
+const TIERE=[["🐉","Drache"],["🔮","Magier"],["🕵️","Detektiv"],["🛡️","Ritter"],["🔥","Phönix"],["🦈","Hai"],["🦁","Löwe"],["🧛","Vampir"],
+  ["💻","Hacker"],["🧙","Zauberer"],["⚓","Kapitän"],["🦎","Basilisk"],["⚔️","Krieger"],["🦂","Skorpion"],["👨‍🚀","Astronaut"],["🦾","Cyborg"],
+  ["⚗️","Alchemist"],["🤖","Roboter"],["🦖","T-Rex"],["🐊","Krokodil"],["🦖","Raptor"],["🪓","Wikinger"],["🥷","Ninja"]];
+/* bild = gezeichnetes Porträt (00-figuren.js) als HTML; emoji bleibt für Text, PDF und Dialoge */
+const tierInfo=n=>{const t=TIERE.find(x=>x[1]===n)||(n==="Fuchs"?["🦊","Fuchs"]:null),e=t?t[0]:"❓";return{emoji:e,name:t?t[1]:n,get bild(){return(typeof figurBild==="function"&&figurBild(this.name))||e}}};
 const WEIBLICH=new Set(["Eule","Fledermaus","Krabbe"]),SAECHLICH=new Set(["Zebra","Känguru","Eichhörnchen","Krokodil","Pferd"]);
 const artikel=n=>WEIBLICH.has(n)?"die":SAECHLICH.has(n)?"das":"der";
 
