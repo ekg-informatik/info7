@@ -19,8 +19,8 @@
 .ws-leiste{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--i7-papier2);border-bottom:1px solid var(--i7-linie)}
 .ws-zur{border:0;background:#fff;border-radius:10px;width:36px;height:32px;font:700 1.1rem Fredoka,sans-serif;cursor:pointer;color:var(--i7-tinte);box-shadow:0 2px 0 var(--i7-linie)}.ws-zur:disabled{opacity:.3;cursor:default}
 .ws-adr{flex:1;background:#fff;border-radius:999px;padding:5px 14px;font:500 .95rem "Hyperlegible Mono",monospace;color:var(--i7-grau2)}.ws-adr b{color:var(--i7-tinte)}
-.ws-inhalt{flex:1;overflow:auto;color:var(--i7-tinte)}
-.ws-inhalt.rein{animation:ws-rein .3s ease-out}
+.ws-inhalt{flex:1;min-height:0;overflow:hidden;color:var(--i7-tinte);display:flex;flex-direction:column}
+.ws-inhalt.rein>*{animation:ws-rein .26s ease-out both}
 @keyframes ws-rein{from{opacity:0;transform:translateX(24px)}}
 .ws-menue{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:var(--f)}
 .ws-menue a{color:#fff;font:700 1rem Fredoka,sans-serif;padding:5px 12px;border-radius:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ws-menue a:hover{background:rgba(255,255,255,.25)}
@@ -881,3 +881,21 @@ body.lb-weit .os-schirm .kb-feld.vl,.kb-feld.vl{position:absolute!important;inse
 .vl-o code{background:none!important;padding:0!important;border:0!important;white-space:normal}
 .vl-rahmen{max-height:none}
 .vl-o.schlecht code,.vl-o.schlecht code b{color:#ff9a92}
+
+/* Finde die Seite, ruhiger (Talib 05.12.): nur transform/opacity animieren, keine Platzhalter-Kacheln, Türen füllen die Seite */
+.ws-seite{flex:1;min-height:0}
+.ws2-tueren{flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr);max-height:300px;align-content:stretch}
+.ws2-tuer{min-height:0;transition:transform .16s ease-out;will-change:auto}
+.ws2-tuer .i7-ico{transition:transform .2s ease-out}
+.ws2-tuer:hover{box-shadow:0 4px 0 var(--i7-blau-hell)}
+.ws2-tuer:hover .i7-ico{filter:none}
+.ws2-k.hier{animation:ws2-sanft .22s ease-out}
+@keyframes ws2-sanft{from{opacity:0;transform:scale(.9)}}
+.ws-browser.treffer{animation:none}
+.ws-browser::after{content:"";position:absolute;inset:0;border-radius:inherit;border:4px solid var(--i7-minze);opacity:0;pointer-events:none}
+.ws-browser.treffer::after{animation:ws2-ring .7s ease-out}
+@keyframes ws2-ring{0%{opacity:1}100%{opacity:0}}
+.ws2-artikel{flex:1 1 auto;min-height:0;max-height:300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;margin:10px 14px 14px}
+.ws2-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;border-radius:16px;background:#fff;border:2px solid var(--i7-linie);text-align:center;min-height:0;overflow:hidden}
+.ws2-art span{font-size:2.2rem;line-height:1}.ws2-art b{font:400 1.2rem "Lilita One",sans-serif;color:var(--f)}.ws2-art p{margin:0!important;font:500 .95rem/1.3 var(--sans)!important;color:#4b4f6b}
+@media (max-height:720px){.ws2-art span{font-size:1.7rem}.ws2-art b{font-size:1.05rem}}

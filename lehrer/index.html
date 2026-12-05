@@ -3009,8 +3009,8 @@ body.agent.wp7-bunt{background:radial-gradient(900px 520px at 6% -6%,#cfeaff 0,t
 .ws-leiste{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--i7-papier2);border-bottom:1px solid var(--i7-linie)}
 .ws-zur{border:0;background:#fff;border-radius:10px;width:36px;height:32px;font:700 1.1rem Fredoka,sans-serif;cursor:pointer;color:var(--i7-tinte);box-shadow:0 2px 0 var(--i7-linie)}.ws-zur:disabled{opacity:.3;cursor:default}
 .ws-adr{flex:1;background:#fff;border-radius:999px;padding:5px 14px;font:500 .95rem "Hyperlegible Mono",monospace;color:var(--i7-grau2)}.ws-adr b{color:var(--i7-tinte)}
-.ws-inhalt{flex:1;overflow:auto;color:var(--i7-tinte)}
-.ws-inhalt.rein{animation:ws-rein .3s ease-out}
+.ws-inhalt{flex:1;min-height:0;overflow:hidden;color:var(--i7-tinte);display:flex;flex-direction:column}
+.ws-inhalt.rein>*{animation:ws-rein .26s ease-out both}
 @keyframes ws-rein{from{opacity:0;transform:translateX(24px)}}
 .ws-menue{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:var(--f)}
 .ws-menue a{color:#fff;font:700 1rem Fredoka,sans-serif;padding:5px 12px;border-radius:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ws-menue a:hover{background:rgba(255,255,255,.25)}
@@ -3871,6 +3871,24 @@ body.lb-weit .os-schirm .kb-feld.vl,.kb-feld.vl{position:absolute!important;inse
 .vl-o code{background:none!important;padding:0!important;border:0!important;white-space:normal}
 .vl-rahmen{max-height:none}
 .vl-o.schlecht code,.vl-o.schlecht code b{color:#ff9a92}
+
+/* Finde die Seite, ruhiger (Talib 05.12.): nur transform/opacity animieren, keine Platzhalter-Kacheln, Türen füllen die Seite */
+.ws-seite{flex:1;min-height:0}
+.ws2-tueren{flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr);max-height:300px;align-content:stretch}
+.ws2-tuer{min-height:0;transition:transform .16s ease-out;will-change:auto}
+.ws2-tuer .i7-ico{transition:transform .2s ease-out}
+.ws2-tuer:hover{box-shadow:0 4px 0 var(--i7-blau-hell)}
+.ws2-tuer:hover .i7-ico{filter:none}
+.ws2-k.hier{animation:ws2-sanft .22s ease-out}
+@keyframes ws2-sanft{from{opacity:0;transform:scale(.9)}}
+.ws-browser.treffer{animation:none}
+.ws-browser::after{content:"";position:absolute;inset:0;border-radius:inherit;border:4px solid var(--i7-minze);opacity:0;pointer-events:none}
+.ws-browser.treffer::after{animation:ws2-ring .7s ease-out}
+@keyframes ws2-ring{0%{opacity:1}100%{opacity:0}}
+.ws2-artikel{flex:1 1 auto;min-height:0;max-height:300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;margin:10px 14px 14px}
+.ws2-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;border-radius:16px;background:#fff;border:2px solid var(--i7-linie);text-align:center;min-height:0;overflow:hidden}
+.ws2-art span{font-size:2.2rem;line-height:1}.ws2-art b{font:400 1.2rem "Lilita One",sans-serif;color:var(--f)}.ws2-art p{margin:0!important;font:500 .95rem/1.3 var(--sans)!important;color:#4b4f6b}
+@media (max-height:720px){.ws2-art span{font-size:1.7rem}.ws2-art b{font-size:1.05rem}}
 </style>
 </head>
 <body>
@@ -3885,7 +3903,7 @@ body.lb-weit .os-schirm .kb-feld.vl,.kb-feld.vl{position:absolute!important;inse
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="cc5dddffbe";
+const VERSION="4b1e5b98c9";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -9330,7 +9348,7 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
     return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}">${s.menue?`<nav class="ws-menue">${s.menue.map(([t,z])=>`<a data-z="${wsEsc(z)}"${z===n?' class="akt"':""}>${esc(t)}</a>`).join("")}</nav>`:""}
       <div class="ws2-hero">${i7Medaille(s.emoji||"📄",s.farbe||"#7a5af5","ws2-hm")}<div><h3>${esc(s.titel)}</h3><p>${s.text||""}</p></div></div>
       ${s.links?.length?`<div class="ws2-tueren">${s.links.map(([t,z])=>`<a data-z="${wsEsc(z)}" class="ws2-tuer">${i7Ico("tuer")}<span>${esc(t)}</span><i>›</i></a>`).join("")}</div>`:""}
-      <div class="ws2-deko" aria-hidden="true">${[0,1,2].map(()=>`<div><i></i><b></b><b></b><b class="k"></b></div>`).join("")}</div></div>`};
+      ${s.artikel?.length?`<div class="ws2-artikel">${s.artikel.map(([e,t,x])=>`<div class="ws2-art"><span>${e}</span><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("")}</div>`:""}</div>`};
   const zeichne=()=>{
     el.innerHTML=laptop(`<div class="kb-feld ws"><div id="wsm">${mission()}</div>
       <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">${i7Ico("schloss","mini")} <b id="wsadr">${wsEsc(akt)}</b></div></div>
@@ -9339,12 +9357,14 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
     binde()};
   const binde=()=>{const tp=el.querySelector("#wstipp"),br=el.querySelector(".ws-browser");
     el.querySelectorAll(".ws-inhalt a").forEach(a=>{
-      a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`${i7Ico("tuer","mini")} führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=(r.bottom-b.top+6)+"px";tp.classList.add("an")};
+      a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`${i7Ico("tuer","mini")} führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=Math.min(r.bottom-b.top+6,b.height-46)+"px";tp.classList.add("an")};
       a.onmouseleave=()=>tp.classList.remove("an");
       a.onclick=()=>{if(warte)return;tp.classList.remove("an");akt=a.dataset.z;verlauf.push(akt);klicks++;neu()}});
     el.querySelector("#wszur").onclick=()=>{if(verlauf.length<2||warte)return;verlauf.pop();akt=verlauf[verlauf.length-1];klicks++;neu()}};
   const neu=()=>{const i=el.querySelector("#wsin");i.innerHTML=seite(akt);i.classList.remove("rein");void i.offsetWidth;i.classList.add("rein");
-    el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;el.querySelector("#wsm").innerHTML=mission();el.querySelector("#wssp").innerHTML=spur();binde();pruef()};
+    el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;
+    /* Nur die Klick-Spuren der Mission ändern, nicht die ganze Karte neu zeichnen (sonst springt die schwebende Medaille, Talib 05.12.) */
+    {const m=M[d.m]||{},k=el.querySelector(".ws2-klicks");if(k&&m.max){k.querySelector("small").textContent=`Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks`;k.querySelectorAll(".ws-spuren i").forEach((x,j)=>x.classList.toggle("weg",j<klicks))}}el.querySelector("#wssp").innerHTML=spur();binde();pruef()};
   const pruef=()=>{const m=M[d.m];
     if(m.kaputt?!seiten[akt]:akt===m.ziel){warte=true;if(m.max&&klicks>m.max){d.f++}
       el.querySelector("#wsm").innerHTML=mission(true);el.querySelector(".ws-browser").classList.add("treffer");lpSchrei(el,m.kaputt?"KAPUTTEN LINK GEFUNDEN!":"GEFUNDEN!",m.kaputt?"So sieht ein Fehler 404 aus.":"","#19b48f",true);
@@ -9607,10 +9627,10 @@ const GAMER={
   "geheim.html":{titel:"Geheimer Raum",emoji:"🗝️",farbe:"#1f2340",text:"Du hast ihn gefunden! Links sind Türen.",links:[["Zurück zum Team","team.html"]]}};
 const NEWS_M=[["Start","index.html"],["Sport","sport.html"],["Musik","musik.html"],["Witze","witze.html"]];
 const NEWS={
-  "index.html":{titel:"EKG-News",emoji:"📰",farbe:"#2f6fd6",text:"Die Schülerzeitung. Oben ist das Menü – auf jeder Seite gleich.",menue:NEWS_M},
-  "sport.html":{titel:"Sport",emoji:"⚽",farbe:"#2f6fd6",text:"Die 7b gewinnt das Fußball-Turnier!",menue:[["Start","index.html"],["Sport","sport.html"],["Musik","Musik.html"],["Witze","witze.html"]]},
-  "musik.html":{titel:"Musik",emoji:"🎧",farbe:"#2f6fd6",text:"Die Schulband sucht einen Schlagzeuger.",menue:NEWS_M},
-  "witze.html":{titel:"Witze",emoji:"😂",farbe:"#2f6fd6",text:"Was macht ein Pirat am Computer? Er drückt die Enter-Taste.",menue:NEWS_M}};
+  "index.html":{titel:"EKG-News",emoji:"📰",farbe:"#2f6fd6",text:"Die Schülerzeitung. Oben ist das Menü – auf jeder Seite gleich.",menue:NEWS_M,artikel:[["⚽","Sport","Die 7b holt den Pokal."],["🎧","Musik","Die Schulband probt."],["😂","Witze","Lachen erlaubt!"]]},
+  "sport.html":{titel:"Sport",emoji:"⚽",farbe:"#2f6fd6",text:"Die 7b gewinnt das Fußball-Turnier!",menue:[["Start","index.html"],["Sport","sport.html"],["Musik","Musik.html"],["Witze","witze.html"]],artikel:[["🏆","Endspiel","3 : 2 in der letzten Minute."],["👟","Sportfest","Am Freitag auf dem Platz."]]},
+  "musik.html":{titel:"Musik",emoji:"🎧",farbe:"#2f6fd6",text:"Die Schulband sucht einen Schlagzeuger.",menue:NEWS_M,artikel:[["🥁","Gesucht","Schlagzeug, ab Klasse 6."],["🎤","Konzert","Im Mai in der Aula."]]},
+  "witze.html":{titel:"Witze",emoji:"😂",farbe:"#2f6fd6",text:"Was macht ein Pirat am Computer? Er drückt die Enter-Taste.",menue:NEWS_M,artikel:[["🐟","Witz 2","Welcher Fisch kann tanzen? Der Discus."],["🖨️","Witz 3","Warum ist der Drucker sauer? Er hat Papierstau."]]}};
 const LABY={
   "index.html":{titel:"Eingang",emoji:"🏰",farbe:"#7a5af5",text:"Willkommen im Link-Labyrinth. Irgendwo liegt ein Schatz.",links:[["Linker Gang","gang1.html"],["Rechter Gang","gang2.html"],["Treppe runter","keller.html"]]},
   "gang1.html":{titel:"Linker Gang",emoji:"🕯️",farbe:"#a0522d",text:"Hier ist es dunkel. Ein Gang führt nach oben.",links:[["Zum Eingang","index.html"],["Wendeltreppe","turm.html"],["Weiter geradeaus","sackgasse.html"]]},

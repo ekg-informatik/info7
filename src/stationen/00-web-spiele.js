@@ -36,7 +36,7 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
     return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}">${s.menue?`<nav class="ws-menue">${s.menue.map(([t,z])=>`<a data-z="${wsEsc(z)}"${z===n?' class="akt"':""}>${esc(t)}</a>`).join("")}</nav>`:""}
       <div class="ws2-hero">${i7Medaille(s.emoji||"📄",s.farbe||"#7a5af5","ws2-hm")}<div><h3>${esc(s.titel)}</h3><p>${s.text||""}</p></div></div>
       ${s.links?.length?`<div class="ws2-tueren">${s.links.map(([t,z])=>`<a data-z="${wsEsc(z)}" class="ws2-tuer">${i7Ico("tuer")}<span>${esc(t)}</span><i>›</i></a>`).join("")}</div>`:""}
-      <div class="ws2-deko" aria-hidden="true">${[0,1,2].map(()=>`<div><i></i><b></b><b></b><b class="k"></b></div>`).join("")}</div></div>`};
+      ${s.artikel?.length?`<div class="ws2-artikel">${s.artikel.map(([e,t,x])=>`<div class="ws2-art"><span>${e}</span><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("")}</div>`:""}</div>`};
   const zeichne=()=>{
     el.innerHTML=laptop(`<div class="kb-feld ws"><div id="wsm">${mission()}</div>
       <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">${i7Ico("schloss","mini")} <b id="wsadr">${wsEsc(akt)}</b></div></div>
@@ -45,12 +45,14 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
     binde()};
   const binde=()=>{const tp=el.querySelector("#wstipp"),br=el.querySelector(".ws-browser");
     el.querySelectorAll(".ws-inhalt a").forEach(a=>{
-      a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`${i7Ico("tuer","mini")} führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=(r.bottom-b.top+6)+"px";tp.classList.add("an")};
+      a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`${i7Ico("tuer","mini")} führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=Math.min(r.bottom-b.top+6,b.height-46)+"px";tp.classList.add("an")};
       a.onmouseleave=()=>tp.classList.remove("an");
       a.onclick=()=>{if(warte)return;tp.classList.remove("an");akt=a.dataset.z;verlauf.push(akt);klicks++;neu()}});
     el.querySelector("#wszur").onclick=()=>{if(verlauf.length<2||warte)return;verlauf.pop();akt=verlauf[verlauf.length-1];klicks++;neu()}};
   const neu=()=>{const i=el.querySelector("#wsin");i.innerHTML=seite(akt);i.classList.remove("rein");void i.offsetWidth;i.classList.add("rein");
-    el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;el.querySelector("#wsm").innerHTML=mission();el.querySelector("#wssp").innerHTML=spur();binde();pruef()};
+    el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;
+    /* Nur die Klick-Spuren der Mission ändern, nicht die ganze Karte neu zeichnen (sonst springt die schwebende Medaille, Talib 05.12.) */
+    {const m=M[d.m]||{},k=el.querySelector(".ws2-klicks");if(k&&m.max){k.querySelector("small").textContent=`Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks`;k.querySelectorAll(".ws-spuren i").forEach((x,j)=>x.classList.toggle("weg",j<klicks))}}el.querySelector("#wssp").innerHTML=spur();binde();pruef()};
   const pruef=()=>{const m=M[d.m];
     if(m.kaputt?!seiten[akt]:akt===m.ziel){warte=true;if(m.max&&klicks>m.max){d.f++}
       el.querySelector("#wsm").innerHTML=mission(true);el.querySelector(".ws-browser").classList.add("treffer");lpSchrei(el,m.kaputt?"KAPUTTEN LINK GEFUNDEN!":"GEFUNDEN!",m.kaputt?"So sieht ein Fehler 404 aus.":"","#19b48f",true);

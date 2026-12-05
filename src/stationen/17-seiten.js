@@ -31,10 +31,10 @@ const GAMER={
   "geheim.html":{titel:"Geheimer Raum",emoji:"🗝️",farbe:"#1f2340",text:"Du hast ihn gefunden! Links sind Türen.",links:[["Zurück zum Team","team.html"]]}};
 const NEWS_M=[["Start","index.html"],["Sport","sport.html"],["Musik","musik.html"],["Witze","witze.html"]];
 const NEWS={
-  "index.html":{titel:"EKG-News",emoji:"📰",farbe:"#2f6fd6",text:"Die Schülerzeitung. Oben ist das Menü – auf jeder Seite gleich.",menue:NEWS_M},
-  "sport.html":{titel:"Sport",emoji:"⚽",farbe:"#2f6fd6",text:"Die 7b gewinnt das Fußball-Turnier!",menue:[["Start","index.html"],["Sport","sport.html"],["Musik","Musik.html"],["Witze","witze.html"]]},
-  "musik.html":{titel:"Musik",emoji:"🎧",farbe:"#2f6fd6",text:"Die Schulband sucht einen Schlagzeuger.",menue:NEWS_M},
-  "witze.html":{titel:"Witze",emoji:"😂",farbe:"#2f6fd6",text:"Was macht ein Pirat am Computer? Er drückt die Enter-Taste.",menue:NEWS_M}};
+  "index.html":{titel:"EKG-News",emoji:"📰",farbe:"#2f6fd6",text:"Die Schülerzeitung. Oben ist das Menü – auf jeder Seite gleich.",menue:NEWS_M,artikel:[["⚽","Sport","Die 7b holt den Pokal."],["🎧","Musik","Die Schulband probt."],["😂","Witze","Lachen erlaubt!"]]},
+  "sport.html":{titel:"Sport",emoji:"⚽",farbe:"#2f6fd6",text:"Die 7b gewinnt das Fußball-Turnier!",menue:[["Start","index.html"],["Sport","sport.html"],["Musik","Musik.html"],["Witze","witze.html"]],artikel:[["🏆","Endspiel","3 : 2 in der letzten Minute."],["👟","Sportfest","Am Freitag auf dem Platz."]]},
+  "musik.html":{titel:"Musik",emoji:"🎧",farbe:"#2f6fd6",text:"Die Schulband sucht einen Schlagzeuger.",menue:NEWS_M,artikel:[["🥁","Gesucht","Schlagzeug, ab Klasse 6."],["🎤","Konzert","Im Mai in der Aula."]]},
+  "witze.html":{titel:"Witze",emoji:"😂",farbe:"#2f6fd6",text:"Was macht ein Pirat am Computer? Er drückt die Enter-Taste.",menue:NEWS_M,artikel:[["🐟","Witz 2","Welcher Fisch kann tanzen? Der Discus."],["🖨️","Witz 3","Warum ist der Drucker sauer? Er hat Papierstau."]]}};
 const LABY={
   "index.html":{titel:"Eingang",emoji:"🏰",farbe:"#7a5af5",text:"Willkommen im Link-Labyrinth. Irgendwo liegt ein Schatz.",links:[["Linker Gang","gang1.html"],["Rechter Gang","gang2.html"],["Treppe runter","keller.html"]]},
   "gang1.html":{titel:"Linker Gang",emoji:"🕯️",farbe:"#a0522d",text:"Hier ist es dunkel. Ein Gang führt nach oben.",links:[["Zum Eingang","index.html"],["Wendeltreppe","turm.html"],["Weiter geradeaus","sackgasse.html"]]},
