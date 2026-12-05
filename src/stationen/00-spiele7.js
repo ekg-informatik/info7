@@ -20,6 +20,10 @@ const fbCode=t=>{let e=wsEsc(t);
 const fbVorschau=(k,code)=>{code=code||"";
   if(k==="l"){const h=(code.match(/href="([^"]*)"/)||[])[1]||"seite.html",t=(code.match(/>([^<]+)</)||[])[1]||"Link";return`<div class="fbv-l"><u>${wsEsc(t)}</u><small>klick → ${wsEsc(h)}</small></div>`}
   if(k==="b"){const al=(code.match(/alt="([^"]*)"/)||[])[1]||"Bild",w=(code.match(/width="(\d+)"/)||[])[1];return`<div class="fbv-b"><svg viewBox="0 0 60 40"><rect x="1" y="1" width="58" height="38" rx="5" fill="#bfe3ff" stroke="#1f2340" stroke-width="2"/><circle cx="44" cy="12" r="5" fill="#ffd23f"/><path d="M2 36l16-18 12 12 8-7 20 15z" fill="#19b48f" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/></svg><small>${w?w+" px breit":wsEsc(al)}</small></div>`}
+  const txt=(code.replace(/<[^>]*>/g," ").trim()||"…");
+  if(k==="ue")return`<div class="fbv-t"><b style="font:400 1.25rem 'Lilita One',sans-serif">${wsEsc(txt)}</b><small>große Überschrift</small></div>`;
+  if(k==="ab")return`<div class="fbv-t"><span>${wsEsc(txt)}</span><small>ein Absatz</small></div>`;
+  if(k==="li")return`<div class="fbv-t"><span>• ${wsEsc(txt)}</span><small>Liste</small></div>`;
   return`<div class="fbv-h"><span></span><small>passt aufs Handy</small></div>`};
 const FB_ZAHN=`<svg viewBox="0 0 40 40"><path d="M20 3l3 5 5-2 1 5 5 1-2 5 5 3-5 3 2 5-5 1-1 5-5-2-3 5-3-5-5 2-1-5-5-1 2-5-5-3 5-3-2-5 5-1 1-5 5 2z" fill="currentColor" stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#fff" stroke="#1f2340" stroke-width="1.6"/></svg>`;
 function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50,welle:WN=4}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){

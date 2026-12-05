@@ -3916,6 +3916,131 @@ td.t .e:has(.fig-svg){display:inline-block;width:28px;height:28px;vertical-align
 @media (max-height:720px){.bq2-erkl p{font-size:.98rem}.bq2-erkl{padding:7px 12px}.bq2-weiter{padding:10px 16px}.bqd-s{width:44px;height:70px}.bq2-hinten code{padding:6px 8px;font-size:.8rem}}
 .bq2-hinten code{overflow-wrap:normal;word-break:normal;white-space:normal;font-size:.8rem}
 .bq2-hinten b{overflow-wrap:normal;hyphens:none}
+
+/* ===== Weltraum-Baukasten (Stunde 19, 05.12.) ===== */
+body.lb-weit .os-schirm .kb-feld.wk,.kb-feld.wk{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:grid!important;gap:14px;padding:12px 16px!important;align-items:stretch!important;justify-content:stretch!important;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 80% 10%,#3a2f86 0,transparent 45%),radial-gradient(circle at 10% 90%,#1d3d7a 0,transparent 50%),#121634;isolation:isolate}
+.wk-sterne{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 72%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 26%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 77% 64%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90% 14%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 46% 92%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 48%,#cfe0ff 50%,transparent 51%),radial-gradient(1px 1px at 68% 8%,#fff 50%,transparent 51%);background-size:340px 260px}
+.wk-planet{display:block;overflow:visible}
+/* Planet wählen */
+.kb-feld.wk-wahl{grid-template-rows:auto minmax(0,1fr)}
+.wk-bahn{position:relative;display:flex;align-items:center;justify-content:space-around;gap:4px;padding:4px 8px 0 70px}
+.wk-bahn::before{content:"";position:absolute;left:0;right:0;top:44%;border-top:2px dashed rgba(255,255,255,.18)}
+.wk-sonne{position:absolute;left:-70px;top:50%;width:140px;height:140px;margin-top:-70px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0,#ffd23f 35%,rgba(255,160,40,.5) 55%,transparent 72%)}
+.wk-pl{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px;cursor:pointer;color:#fff;font:700 .9rem var(--sans);border-radius:14px;transition:transform .2s ease-out}
+.wk-pl svg{width:calc(62px * var(--g));height:calc(62px * var(--g))}
+.wk-pl:hover{transform:translateY(-4px)}
+.wk-pl.an{background:rgba(255,255,255,.12)}.wk-pl.an span{color:var(--i7-sonne)}
+.wk-pl.mein::after{content:"★";position:absolute;top:0;right:2px;color:var(--i7-sonne);font-size:1.1rem}
+.wk-unten{min-height:0;display:flex}
+.wk-leer{margin:auto;color:#dfe4ff;font:700 1.25rem var(--sans)}
+.wk-akte{flex:1;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:#fff;border-radius:20px;border:3px solid var(--i7-tinte);padding:12px 20px;box-shadow:0 7px 0 var(--pf);animation:ws2-sanft .25s ease-out;min-height:0}
+.wk-akte-bild svg{width:170px;height:170px}
+.wk-akte-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wk-akte-text small,.wk-mini small,.wk-kasten>small,.wk-plan small,.wk-meine small,.wk-dz small{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--i7-grau)}
+.wk-akte-text>b{font:400 2rem/1 "Lilita One",sans-serif;color:var(--i7-tinte)}
+.wk-akte ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.wk-akte li,.wk-mini li{display:flex;align-items:baseline;gap:6px;font:500 .98rem var(--sans);color:#4b4f6b;padding:3px 0;border-bottom:1px solid var(--i7-linie)}
+.wk-akte li em,.wk-mini li em{margin-left:auto;font-style:normal;font-weight:700;color:var(--i7-tinte);text-align:right}
+.wk-nimm{align-self:flex-start;margin-top:4px}.wk-nimm.gewaehlt{background:var(--i7-minze);box-shadow:0 4px 0 #0f7a5f}
+/* Satz-Werkstatt */
+.kb-feld.wk-satz{grid-template-columns:minmax(220px,29%) 1fr}
+.wk-mini{background:#fff;border-radius:18px;border:3px solid var(--i7-tinte);padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-height:0;box-shadow:0 6px 0 var(--pf)}
+.wk-mini svg{align-self:center}.wk-mini>b{text-align:center;font:400 1.3rem "Lilita One",sans-serif;color:var(--i7-tinte);margin-bottom:2px}
+.wk-mini ul{list-style:none;margin:0;padding:0}.wk-mini li{font-size:.85rem;padding:2px 0}
+.wk-werk{display:flex;flex-direction:column;gap:10px;min-height:0}
+.wk-satzkarte{background:#fff;border-radius:18px;border:3px solid var(--i7-tinte);padding:12px 18px;box-shadow:0 6px 0 var(--i7-sonne)}
+.wk-satzkarte small{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--i7-grau)}
+.wk-satzkarte p{margin:4px 0 0;font:600 1.35rem/1.4 var(--sans);color:var(--i7-tinte)}
+.wk-luecke{display:inline-block;min-width:160px;border-bottom:3px dashed var(--i7-lila);color:var(--i7-lila)}
+.wk-luecke.voll{border-bottom-color:transparent;color:#0f8c6d;animation:ws2-sanft .3s ease-out}
+.wk-enden{display:grid;gap:8px}
+.wk-ende{text-align:left;padding:10px 16px;border-radius:14px;border:3px solid var(--i7-tinte);background:#f4f1ff;font:600 1.08rem/1.3 var(--sans);color:var(--i7-tinte);cursor:pointer;box-shadow:0 4px 0 var(--i7-tinte);transition:transform .12s}
+.wk-ende:hover{transform:translateY(-2px)}.wk-ende.gut{background:var(--i7-minze-hell);border-color:#0f8c6d}.wk-ende.falsch{opacity:.45;text-decoration:line-through;cursor:default}
+.wk-meine{flex:1;min-height:0;overflow:hidden;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:16px;padding:8px 14px}
+.wk-meine small{color:#c9d0f5}.wk-meine p{margin:3px 0;color:#fff;font:500 .95rem/1.3 var(--sans)}.wk-meine p.leer{color:#aab3e0}
+.wk-satzfertig{background:#fff;border-radius:18px;padding:22px;text-align:center;font:400 1.6rem "Lilita One",sans-serif;color:#0f8c6d}
+/* Baukasten */
+.kb-feld.wk-bau{grid-template-columns:230px minmax(0,1fr)}
+.wk-kasten{background:#fff;border-radius:18px;border:3px solid var(--i7-tinte);padding:10px;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.wk-stein{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;border:2px solid var(--i7-linie);background:linear-gradient(#fff,#f6f4ff);cursor:grab;touch-action:none;user-select:none;font:700 1rem var(--sans);color:var(--i7-tinte);box-shadow:0 3px 0 var(--i7-linie);text-align:left}
+.wk-stein:hover{border-color:var(--i7-lila)}.wk-stein span{font-size:1.2rem}.wk-stein code{font:700 .78rem "Hyperlegible Mono",monospace;color:var(--i7-lila)}
+.wk-plan{margin-top:4px;padding-top:6px;border-top:2px dashed var(--i7-linie)}
+.wk-plan p{margin:3px 0;font:600 .85rem/1.25 var(--sans);color:#4b4f6b}.wk-plan p.ok{color:#0f8c6d}
+.wk-browser{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;border:3px solid var(--i7-tinte);min-height:0;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.wk-bl{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#eef0f7;border-bottom:2px solid var(--i7-linie)}
+.wk-bl>i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wk-bl>i+i{background:#febc2e}.wk-bl>i+i+i{background:#28c840}
+.wk-adr{flex:1;margin-left:6px;background:#fff;border-radius:999px;padding:3px 12px;font:600 .8rem "Hyperlegible Mono",monospace;color:#4b4f6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-cb{border:2px solid var(--i7-tinte);background:var(--i7-code);color:#fff;border-radius:10px;padding:3px 10px;font:700 .82rem var(--sans);cursor:pointer}.wk-cb.an{background:var(--i7-sonne);color:var(--i7-tinte)}
+.wk-rahmen{position:relative;flex:1;min-height:0;overflow:hidden}
+.wk-rahmen.ziel{box-shadow:inset 0 0 0 3px var(--i7-koralle)}
+.wk-web{transform-origin:0 0;min-height:100%;box-sizing:border-box;padding:12px 18px}
+.wk-web h1{margin:0;font-size:2rem;line-height:1.15}.wk-web p{margin:0;font-size:1.05rem;line-height:1.4}.wk-web ul{margin:0;padding-left:22px;font-size:1rem;line-height:1.4}
+.wk-web a{color:#2f6fd6;text-decoration:underline}
+.wk-web-img svg{width:110px;height:110px}
+.wk-web-leer{margin:40px auto;max-width:300px;text-align:center;padding:24px;border:3px dashed #b9c0d0;border-radius:16px;color:#6b6880;font:700 1.15rem var(--sans)}.wk-web-leer small{font-weight:500}
+.wk-blk{position:relative;padding:4px 70px 4px 8px;margin:2px 0;border:2px dashed transparent;border-radius:10px;cursor:grab;touch-action:none;user-select:none}
+.wk-blk:hover{border-color:rgba(122,90,245,.55)}.wk-blk.weg{opacity:.3}
+.wk-blk-tag{position:absolute;right:30px;top:6px;font:700 .72rem "Hyperlegible Mono",monospace;background:var(--i7-lila);color:#fff;padding:1px 6px;border-radius:6px;opacity:.85}
+.wk-x{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;border:0;background:#ffe1dc;color:#c23b2e;font:700 .75rem var(--sans);cursor:pointer}
+.wk-marke{position:absolute;left:8px;right:8px;top:0;height:4px;border-radius:2px;background:var(--i7-koralle);pointer-events:none;box-shadow:0 0 0 3px rgba(242,100,59,.25)}
+.wk-geist{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:.92;background:#fff;border-radius:12px;box-shadow:0 14px 30px -8px rgba(0,0,0,.5)}
+.wk-code{margin:0;min-height:100%;box-sizing:border-box;padding:12px 16px;background:var(--i7-code);color:#fff;font:600 .9rem/1.5 "Hyperlegible Mono",monospace;white-space:pre;transform-origin:0 0}
+/* Design-Studio */
+.kb-feld.wk-design{grid-template-columns:290px minmax(0,1fr)}
+.wk-regler{background:#fff;border-radius:18px;border:3px solid var(--i7-tinte);padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.wk-swa{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.wk-sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--i7-tinte);cursor:pointer;transition:transform .12s}
+.wk-sw:hover{transform:scale(1.12)}.wk-sw.an{transform:scale(1.15);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--i7-koralle)}
+.wk-fonts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:3px}
+.wk-font{padding:5px 6px;border-radius:10px;border:2px solid var(--i7-linie);background:#fff;font-size:.95rem;cursor:pointer;color:var(--i7-tinte)}.wk-font.an{border-color:var(--i7-koralle);background:#fff3ef}
+.wk-meters{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:2px dashed var(--i7-linie)}
+.wk-meter{display:grid;grid-template-columns:88px 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:center;font:700 .8rem var(--sans);color:#4b4f6b}
+.wk-meter i{height:9px;border-radius:5px;background:var(--i7-linie);overflow:hidden}.wk-meter u{display:block;height:100%;border-radius:5px;transition:width .3s ease-out}
+.wk-meter b{grid-column:2;font-size:.82rem}
+.wk-meter.super u,.wk-meter.gut u{background:var(--i7-minze)}.wk-meter.mau u{background:var(--i7-sonne)}.wk-meter.schlecht u{background:var(--i7-rot)}
+.wk-meter.schlecht b,.wk-meter.mau b{color:var(--i7-rot-dunkel)}.wk-meter.gut b,.wk-meter.super b{color:#0f8c6d}
+.wk-rechts{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;min-height:0}
+.wk-css{margin:0;padding:8px 14px;border-radius:14px;background:var(--i7-code);color:#e6e8f5;font:600 .85rem/1.45 "Hyperlegible Mono",monospace;border:2px solid #000}
+.wk-css .neu{background:var(--i7-sonne);color:var(--i7-tinte);border-radius:4px;padding:0 3px}
+.wk-css .c-t{color:#ff8fb1}
+/* Ergebnis-Seite */
+.wk-erg{display:flex;flex-direction:column;gap:8px}.wk-erg>b{font:400 1.3rem "Lilita One",sans-serif}
+.wk-erg .wk-browser{height:320px}
+@media (max-height:720px){.wk-pl svg{width:calc(50px * var(--g));height:calc(50px * var(--g))}.wk-akte-bild svg{width:120px;height:120px}.wk-akte{padding:8px 16px;gap:14px}.wk-akte-text>b{font-size:1.6rem}.wk-akte li{font-size:.88rem;padding:1px 0}
+  .wk-mini svg{width:48px;height:48px}.wk-mini li{font-size:.78rem}.wk-satzkarte p{font-size:1.15rem}.wk-ende{padding:7px 12px;font-size:.98rem}.wk-meine p{font-size:.85rem}
+  .wk-stein{padding:4px 8px}.wk-plan p{font-size:.78rem}.wk-regler{gap:5px;padding:8px 10px}.wk-sw{width:22px;height:22px}.wk-css{font-size:.76rem;padding:6px 10px}.wk-font{padding:3px 4px;font-size:.85rem}}
+@media (min-height:900px){.wk-pl svg{width:calc(84px * var(--g));height:calc(84px * var(--g))}.wk-akte-bild svg{width:220px;height:220px}.wk-akte-text>b{font-size:2.5rem}.wk-akte li{font-size:1.1rem}.wk-satzkarte p{font-size:1.6rem}.wk-ende{font-size:1.25rem;padding:14px 18px}.wk-stein{padding:10px 12px;font-size:1.1rem}.wk-plan p{font-size:1rem}.wk-sw{width:32px;height:32px}.wk-css{font-size:1rem}}
+.fbv-t{background:#fff;border-radius:8px;padding:5px 12px;text-align:center;max-width:220px}.fbv-t span{font:600 .95rem var(--sans);color:var(--i7-tinte)}.fbv-t small{display:block;color:var(--i7-grau)!important}
+/* Nachbesserung 657 px */
+.wk-steine{display:flex;flex-direction:column;gap:6px}
+.wk-rechts{grid-template-rows:minmax(0,1fr) auto}
+.wk-unter{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:8px}
+.wk-unter .wk-meters{margin:0;border:0;padding:8px 10px;background:#fff;border-radius:14px;border:2px solid var(--i7-tinte);justify-content:center}
+.wk-meter{grid-template-columns:82px 1fr}
+.wk-design .wk-blk-tag,.wk-design .wk-x{display:none}.wk-design .wk-blk{padding-right:8px;cursor:default}
+.wk-web-img svg{width:90px;height:90px}
+.wk-web h1{font-size:1.8rem}
+.wk-akte-text{gap:4px}
+@media (max-height:720px){
+  .wk-steine{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .wk-stein{grid-template-columns:auto 1fr;padding:4px 6px;font-size:.85rem;gap:4px}.wk-stein code{grid-column:1/-1;font-size:.7rem}.wk-stein span{font-size:1rem}
+  .wk-plan{margin-top:2px;padding-top:4px}.wk-plan p{margin:1px 0}
+  .wk-werk:not(.fertig) .wk-meine{display:none}
+  .wk-satzkarte{padding:8px 14px}
+  .wk-nimm{padding:7px 16px;font-size:1rem}.wk-akte-text small{display:none}
+  .wk-css{font-size:.72rem;line-height:1.35}.wk-unter{grid-template-columns:minmax(0,1fr) 200px}
+  .wk-web-img svg{width:70px;height:70px}.wk-web h1{font-size:1.5rem}.wk-web p,.wk-web ul{font-size:.95rem}
+}
+.wk-cssb{display:none}
+@media (max-height:720px){
+  .wk-stein code{display:none}.wk-stein{padding:5px 8px}
+  .wk-cssb{display:inline-block}.wk-unter{grid-template-columns:1fr}.wk-unter .wk-css{display:none}
+  .wk-unter .wk-meters{flex-direction:row;align-items:center;gap:14px;padding:6px 10px}.wk-unter .wk-meters>small{display:none}
+  .wk-unter .wk-meter{flex:1;grid-template-columns:auto 1fr;grid-template-rows:auto;gap:6px}.wk-unter .wk-meter b{grid-column:auto;white-space:nowrap}
+}
+@media (min-height:900px){.kb-feld.wk-design{grid-template-columns:350px minmax(0,1fr)}.wk-css{font-size:.92rem}.wk-unter{grid-template-columns:minmax(0,1fr) 250px}}
+.os-schirm .btn.ghost,body.agent .os-schirm .btn.ghost{background:#fff;color:#1f2340;border:2px solid #1f2340;box-shadow:0 4px 0 #1f2340}
+.os-schirm.mit-auftrag .os-wolke.w1,.os-schirm.mit-auftrag .os-vogel{display:none}
 </style>
 </head>
 <body>
@@ -3930,7 +4055,7 @@ td.t .e:has(.fig-svg){display:inline-block;width:28px;height:28px;vertical-align
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="6bed015bfd";
+const VERSION="766ea71c1e";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -9112,6 +9237,10 @@ const fbCode=t=>{let e=wsEsc(t);
 const fbVorschau=(k,code)=>{code=code||"";
   if(k==="l"){const h=(code.match(/href="([^"]*)"/)||[])[1]||"seite.html",t=(code.match(/>([^<]+)</)||[])[1]||"Link";return`<div class="fbv-l"><u>${wsEsc(t)}</u><small>klick → ${wsEsc(h)}</small></div>`}
   if(k==="b"){const al=(code.match(/alt="([^"]*)"/)||[])[1]||"Bild",w=(code.match(/width="(\d+)"/)||[])[1];return`<div class="fbv-b"><svg viewBox="0 0 60 40"><rect x="1" y="1" width="58" height="38" rx="5" fill="#bfe3ff" stroke="#1f2340" stroke-width="2"/><circle cx="44" cy="12" r="5" fill="#ffd23f"/><path d="M2 36l16-18 12 12 8-7 20 15z" fill="#19b48f" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/></svg><small>${w?w+" px breit":wsEsc(al)}</small></div>`}
+  const txt=(code.replace(/<[^>]*>/g," ").trim()||"…");
+  if(k==="ue")return`<div class="fbv-t"><b style="font:400 1.25rem 'Lilita One',sans-serif">${wsEsc(txt)}</b><small>große Überschrift</small></div>`;
+  if(k==="ab")return`<div class="fbv-t"><span>${wsEsc(txt)}</span><small>ein Absatz</small></div>`;
+  if(k==="li")return`<div class="fbv-t"><span>• ${wsEsc(txt)}</span><small>Liste</small></div>`;
   return`<div class="fbv-h"><span></span><small>passt aufs Handy</small></div>`};
 const FB_ZAHN=`<svg viewBox="0 0 40 40"><path d="M20 3l3 5 5-2 1 5 5 1-2 5 5 3-5 3 2 5-5 1-1 5-5-2-3 5-3-5-5 2-1-5-5-1 2-5-5-3 5-3-2-5 5-1 1-5 5 2z" fill="currentColor" stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#fff" stroke="#1f2340" stroke-width="1.6"/></svg>`;
 function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50,welle:WN=4}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
@@ -9714,6 +9843,230 @@ function vorleseCheck({titel,punkte=10,merke,auftrag,runden:R_,art="Barrierefrei
   ctx.loesung=()=>{d.i=R.length;ctx.speichern();zeichne()};
 }}}
 
+/* ===== Weltraum-Baukasten (WP7 Stunde 19, 05.12.2026) =====
+   Festes Thema (Talib 04.12.): jedes Kind wählt einen Planeten oder den Mond und baut daraus eine Infoseite.
+   Alle Texte sind vorbereitet – kein freier Text. Bausteine per Ziehen (oder Tippen, fürs iPad). */
+const WK={
+  merkur:{name:"Merkur",h1:"Der Merkur",farbe:"#9a948c",
+    steck:[["📍","Platz","1. Planet"],["📏","Durchmesser","4.879 km"],["🌗","Ein Tag","176 Erdtage"],["🔄","Ein Jahr","88 Erdtage"],["🌑","Monde","keine"],["🌡️","Temperatur","−170 bis 430 °C"]],
+    saetze:[["Der Merkur ist","der kleinste Planet und der Sonne am nächsten."],["Ein Jahr auf dem Merkur dauert","nur 88 Erdtage."],["Besonders am Merkur ist:","Tagsüber ist es über 400 °C heiß, nachts minus 170 °C kalt."],["Ein Tag auf dem Merkur dauert","176 Erdtage – länger als sein Jahr!"]]},
+  venus:{name:"Venus",h1:"Die Venus",farbe:"#e0a94a",
+    steck:[["📍","Platz","2. Planet"],["📏","Durchmesser","12.104 km"],["🌗","Ein Tag","117 Erdtage"],["🔄","Ein Jahr","225 Erdtage"],["🌑","Monde","keine"],["🌡️","Temperatur","etwa 465 °C"]],
+    saetze:[["Die Venus ist","der heißeste Planet im Sonnensystem."],["Ein Jahr auf der Venus dauert","225 Erdtage."],["Besonders an der Venus ist:","Sie dreht sich andersherum als fast alle anderen Planeten."],["Ein Tag auf der Venus dauert","117 Erdtage."]]},
+  erde:{name:"Erde",h1:"Die Erde",farbe:"#2a78d0",
+    steck:[["📍","Platz","3. Planet"],["📏","Durchmesser","12.742 km"],["🌗","Ein Tag","24 Stunden"],["🔄","Ein Jahr","365 Tage"],["🌑","Monde","1"],["🌡️","Temperatur","etwa 15 °C"]],
+    saetze:[["Die Erde ist","der einzige Planet, auf dem wir Leben kennen."],["Ein Jahr auf der Erde dauert","365 Tage."],["Besonders an der Erde ist:","Fast drei Viertel sind mit Wasser bedeckt."],["Ein Tag auf der Erde dauert","24 Stunden."]]},
+  mars:{name:"Mars",h1:"Der Mars",farbe:"#cf5530",
+    steck:[["📍","Platz","4. Planet"],["📏","Durchmesser","6.779 km"],["🌗","Ein Tag","24 Std. 37 Min."],["🔄","Ein Jahr","687 Erdtage"],["🌑","Monde","2"],["🌡️","Temperatur","etwa −63 °C"]],
+    saetze:[["Der Mars ist","der rote Planet – sein Boden ist voller Rost."],["Ein Jahr auf dem Mars dauert","687 Erdtage."],["Besonders am Mars ist:","Dort steht der höchste Vulkan im Sonnensystem, der Olympus Mons."],["Ein Tag auf dem Mars dauert","24 Stunden und 37 Minuten."]]},
+  jupiter:{name:"Jupiter",h1:"Der Jupiter",farbe:"#c98e5a",
+    steck:[["📍","Platz","5. Planet"],["📏","Durchmesser","139.820 km"],["🌗","Ein Tag","knapp 10 Stunden"],["🔄","Ein Jahr","fast 12 Erdjahre"],["🌑","Monde","über 90"],["🌡️","Temperatur","etwa −110 °C"]],
+    saetze:[["Der Jupiter ist","der größte Planet im Sonnensystem."],["Ein Jahr auf dem Jupiter dauert","fast 12 Erdjahre."],["Besonders am Jupiter ist:","Der Große Rote Fleck ist ein Sturm, größer als die Erde."],["Ein Tag auf dem Jupiter dauert","nur knapp 10 Stunden."]]},
+  saturn:{name:"Saturn",h1:"Der Saturn",farbe:"#d6b36a",
+    steck:[["📍","Platz","6. Planet"],["📏","Durchmesser","116.460 km"],["🌗","Ein Tag","etwa 10,5 Stunden"],["🔄","Ein Jahr","etwa 29 Erdjahre"],["🌑","Monde","über 200"],["🌡️","Temperatur","etwa −140 °C"]],
+    saetze:[["Der Saturn ist","der Planet mit den größten Ringen aus Eis und Gestein."],["Ein Jahr auf dem Saturn dauert","etwa 29 Erdjahre."],["Besonders am Saturn ist:","Er ist so leicht, dass er in einer riesigen Badewanne schwimmen würde."],["Ein Tag auf dem Saturn dauert","etwa zehneinhalb Stunden."]]},
+  uranus:{name:"Uranus",h1:"Der Uranus",farbe:"#5fc1cc",
+    steck:[["📍","Platz","7. Planet"],["📏","Durchmesser","50.724 km"],["🌗","Ein Tag","etwa 17 Stunden"],["🔄","Ein Jahr","84 Erdjahre"],["🌑","Monde","über 25"],["🌡️","Temperatur","etwa −195 °C"]],
+    saetze:[["Der Uranus ist","ein eisblauer Planet, der auf der Seite liegt."],["Ein Jahr auf dem Uranus dauert","84 Erdjahre."],["Besonders am Uranus ist:","Dort wird es bis zu minus 224 °C kalt."],["Ein Tag auf dem Uranus dauert","etwa 17 Stunden."]]},
+  neptun:{name:"Neptun",h1:"Der Neptun",farbe:"#3557d6",
+    steck:[["📍","Platz","8. Planet"],["📏","Durchmesser","49.244 km"],["🌗","Ein Tag","etwa 16 Stunden"],["🔄","Ein Jahr","165 Erdjahre"],["🌑","Monde","über 10"],["🌡️","Temperatur","etwa −200 °C"]],
+    saetze:[["Der Neptun ist","der Planet, der am weitesten von der Sonne entfernt ist."],["Ein Jahr auf dem Neptun dauert","165 Erdjahre."],["Besonders am Neptun ist:","Dort wehen die stärksten Winde im Sonnensystem, über 2.000 km/h."],["Ein Tag auf dem Neptun dauert","etwa 16 Stunden."]]},
+  mond:{name:"Mond",h1:"Der Mond",farbe:"#9b9b9b",
+    steck:[["📍","Platz","Begleiter der Erde"],["📏","Durchmesser","3.474 km"],["🌗","Ein Tag","etwa 29 Erdtage"],["🔄","Runde um die Erde","etwa 27 Tage"],["🛰️","Abstand zur Erde","384.400 km"],["🌡️","Temperatur","−170 bis 120 °C"]],
+    saetze:[["Der Mond ist","der einzige Ort im All, den Menschen schon betreten haben."],["Eine Runde um die Erde dauert","etwa 27 Tage."],["Besonders am Mond ist:","Er zeigt uns immer dieselbe Seite."],["Ein Tag auf dem Mond dauert","etwa einen Monat."]]}};
+const WK_IDS=Object.keys(WK);
+const wkP=id=>WK[id]||WK.mars;
+const wkDatei=id=>id+".png";
+
+/* ---------- Planeten-Zeichnungen (SVG, eigens gezeichnet) ---------- */
+let wkZ=0;
+function planetSVG(id,px){const u="wk"+(++wkZ),K='stroke="#1f2340" stroke-width="2.2"';
+  const R=id==="saturn"?34:44,clip=`clip-path="url(#${u}c)"`;
+  const licht=`<circle cx="60" cy="60" r="${R}" fill="url(#${u}s)"/><circle cx="60" cy="60" r="${R}" fill="none" ${K}/>`;
+  const defs=`<defs><radialGradient id="${u}s" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><clipPath id="${u}c"><circle cx="60" cy="60" r="${R}"/></clipPath><clipPath id="${u}v"><rect x="0" y="60" width="120" height="60"/></clipPath></defs>`;
+  const krater=(l)=>l.map(([x,y,r,f="#000",o=.18])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/><circle cx="${x-r*.15}" cy="${y-r*.15}" r="${r*.7}" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/>`).join("");
+  const streifen=(l)=>l.map(([y,h,f,o=1])=>`<rect x="0" y="${y}" width="120" height="${h}" fill="${f}" opacity="${o}"/>`).join("");
+  let innen="",hinten="",vorn="";
+  switch(id){
+    case"merkur":innen=`<circle cx="60" cy="60" r="44" fill="#a7a097"/>${krater([[44,44,8],[72,38,5],[70,70,10],[42,76,6],[86,58,4],[56,90,5]])}`;break;
+    case"venus":innen=`<circle cx="60" cy="60" r="44" fill="#e5b866"/><path d="M10 40q25-10 50 0t50 0v10q-25 8-50-2t-50 2z" fill="#f4d89a" opacity=".8"/><path d="M10 66q25-12 50-2t50-2v10q-25 10-50 0t-50 2z" fill="#f4d89a" opacity=".6"/><path d="M10 86q30-8 60 0t40 0v8H10z" fill="#c99645" opacity=".5"/>`;break;
+    case"erde":innen=`<circle cx="60" cy="60" r="44" fill="#2a78d0"/><path d="M30 34q10-10 22-4q6 8-2 14q-8 2-6 10q-6 8-14 2q-6-10 0-22z" fill="#3ba55c"/><path d="M64 46q14-6 24 4q6 12-4 18q-4 10-12 8q-10-4-8-14q-6-8 0-16z" fill="#3ba55c"/><path d="M44 80q10-4 16 4q-2 8-10 8q-8-4-6-12z" fill="#3ba55c"/><path d="M24 54q20-6 36 0M58 30q16-4 30 4M40 70q20 6 44-4" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"/><ellipse cx="60" cy="17" rx="20" ry="5" fill="#fff"/>`;break;
+    case"mars":innen=`<circle cx="60" cy="60" r="44" fill="#d2582f"/><path d="M18 50q14-8 26 0t20 6q8 10-4 14q-16 2-24-6q-14 0-18-14z" fill="#a8401f" opacity=".75"/><path d="M66 74q12-6 26 2q8 10-2 14q-14 2-24-16z" fill="#a8401f" opacity=".6"/><path d="M40 62q20 4 46-4" stroke="#8f3417" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="19" rx="16" ry="5" fill="#fff"/>${krater([[80,40,4],[34,82,5]])}`;break;
+    case"jupiter":innen=`<circle cx="60" cy="60" r="44" fill="#e8cfa6"/>${streifen([[16,8,"#c98e5a"],[30,6,"#f3e3c6"],[38,8,"#b9774a"],[52,6,"#f3e3c6"],[62,8,"#c98e5a"],[76,5,"#e2b98a"],[84,8,"#b9774a"],[96,8,"#d9a877"]])}<ellipse cx="76" cy="72" rx="11" ry="6.5" fill="#c4452b" stroke="#8f2d1b" stroke-width="1.6"/>`;break;
+    case"saturn":hinten=`<ellipse cx="60" cy="60" rx="58" ry="15" fill="none" stroke="#c9ad73" stroke-width="7" transform="rotate(-14 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="11" fill="none" stroke="#e8d4a2" stroke-width="4" transform="rotate(-14 60 60)"/>`;
+      innen=`<circle cx="60" cy="60" r="34" fill="#e6c98a"/>${streifen([[30,6,"#cfa560"],[42,5,"#f2dfae"],[52,7,"#cfa560"],[66,5,"#f2dfae"],[76,6,"#c39350"]])}`;
+      vorn=`<g clip-path="url(#${u}v)"><ellipse cx="60" cy="60" rx="58" ry="15" fill="none" stroke="#c9ad73" stroke-width="7" transform="rotate(-14 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="11" fill="none" stroke="#e8d4a2" stroke-width="4" transform="rotate(-14 60 60)"/></g>`;break;
+    case"uranus":hinten=`<ellipse cx="60" cy="60" rx="9" ry="56" fill="none" stroke="#bfeaf0" stroke-width="2.5" opacity=".8" transform="rotate(8 60 60)"/>`;
+      innen=`<circle cx="60" cy="60" r="44" fill="#8ad4dc"/><path d="M48 16q6 44 0 88" stroke="#a9e3ea" stroke-width="10" fill="none" opacity=".7"/><path d="M74 18q-6 42 2 86" stroke="#72c3cd" stroke-width="7" fill="none" opacity=".6"/>`;
+      vorn=`<g clip-path="url(#${u}v)"><ellipse cx="60" cy="60" rx="9" ry="56" fill="none" stroke="#bfeaf0" stroke-width="2.5" opacity=".8" transform="rotate(8 60 60)"/></g>`;break;
+    case"neptun":innen=`<circle cx="60" cy="60" r="44" fill="#3157d4"/>${streifen([[28,6,"#4a72ea",.8],[48,8,"#2546b8",.7],[70,6,"#4a72ea",.8],[86,8,"#2546b8",.6]])}<ellipse cx="44" cy="58" rx="9" ry="5.5" fill="#1d3590"/><path d="M36 50q10-5 20 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/><path d="M66 80q10-4 18 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".6"/>`;break;
+    default:innen=`<circle cx="60" cy="60" r="44" fill="#cfcfcf"/><path d="M30 40q12-8 22 0q4 10-6 14q-14 2-16-14z" fill="#a8a8a8"/><path d="M62 58q14-6 22 4q2 12-10 12q-12-2-12-16z" fill="#a8a8a8"/><path d="M42 74q8-2 12 4q-2 8-10 6q-6-4-2-10z" fill="#a8a8a8"/>${krater([[78,34,5],[30,64,4],[66,88,6],[88,72,3]])}`}
+  return`<svg class="wk-planet" viewBox="0 0 120 120"${px?` width="${px}" height="${px}"`:""} aria-hidden="true">${defs}${hinten}<g ${clip}>${innen}</g>${licht}${vorn}</svg>`}
+/* Planetenbilder auch als Dateien im Ordner (für Stunde 20/21: <img src="mars.png">) */
+WK_IDS.forEach(id=>{LB_ASSETS[wkDatei(id)]="data:image/svg+xml;utf8,"+encodeURIComponent(planetSVG(id,240).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))});
+
+/* ---------- gespeicherte Wahl über die Teile hinweg ---------- */
+const wkStand=()=>laufend?.st?.id==="projekt1"?laufend.prog:meineStaende().projekt1;
+const wkFinde=k=>{const d=wkStand()?.daten||{};for(const x of Object.values(d))if(x&&x[k]!=null)return x[k];return null};
+const wkMein=()=>wkFinde("planet")||"mars";
+const wkSaetze=()=>{const s=wkFinde("saetze");const P=wkP(wkMein());return s&&s.length?s:P.saetze.map(([a,b])=>a+" "+b)};
+
+/* Kopf-Karte mit Weltraum-Hintergrund */
+const WK_STERNE=`<div class="wk-sterne" aria-hidden="true"></div>`;
+
+/* ===== 1. Planet wählen ===== */
+function planetWahl({titel,punkte=5,merke,auftrag,art="Mission"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;let blick=d.planet||null;
+  const karte=id=>{const P=wkP(id);return`<div class="wk-akte" style="--pf:${P.farbe}"><div class="wk-akte-bild">${planetSVG(id)}</div>
+      <div class="wk-akte-text"><small>Steckbrief</small><b>${P.h1}</b><ul>${P.steck.map(([i,l,w])=>`<li><span>${i}</span>${l}<em>${w}</em></li>`).join("")}</ul>
+      <button class="btn wk-nimm${d.planet===id?" gewaehlt":""}" id="wkn">${d.planet===id?"✓ Dein Planet":`🚀 ${P.name} nehme ich`}</button></div></div>`};
+  const zeichne=()=>{el.innerHTML=laptop(`<div class="kb-feld wk wk-wahl">${WK_STERNE}<div class="wk-bahn"><span class="wk-sonne"></span>${WK_IDS.map(id=>`<button class="wk-pl${blick===id?" an":""}${d.planet===id?" mein":""}" data-p="${id}" style="--g:${id==="jupiter"||id==="saturn"?1.25:id==="uranus"||id==="neptun"?1.05:id==="merkur"||id==="mond"?.7:.88}">${planetSVG(id)}<span>${wkP(id).name}</span></button>`).join("")}</div>
+      <div class="wk-unten" id="wku">${blick?karte(blick):`<div class="wk-leer">👆 Tipp einen Planeten an und lies seinen Steckbrief.</div>`}</div></div>`,{leiste:"Weltraum-Agentur"});
+    el.querySelectorAll(".wk-pl").forEach(b=>b.onclick=()=>{blick=b.dataset.p;el.querySelectorAll(".wk-pl").forEach(x=>x.classList.toggle("an",x===b));const u=el.querySelector("#wku");u.innerHTML=karte(blick);binde()});
+    binde()};
+  const binde=()=>{const n=el.querySelector("#wkn");if(!n)return;n.onclick=()=>{d.planet=blick;d.thema=wkP(blick).name;ctx.speichern();
+      el.querySelectorAll(".wk-pl").forEach(x=>x.classList.toggle("mein",x.dataset.p===blick));n.classList.add("gewaehlt");n.textContent="✓ Dein Planet";
+      const fx=lpFx(el),m=fx.rel(n);lpFunken(el,m.x,m.y,12);lpSchrei(el,"MISSION: "+wkP(blick).name.toUpperCase(),"Du baust die Infoseite","#7a5af5",true);ctx.geschafft(punkte)}};
+  zeichne();
+  ctx.pruefer=()=>{if(d.planet){ctx.geschafft(punkte);return true}meldung(el,false,"Wähl zuerst deinen Planeten.");return false};
+  ctx.loesung=()=>{blick="mars";zeichne();el.querySelector("#wkn").click()};
+}}}
+
+/* ===== 2. Satz-Werkstatt: Satzanfang + passendes Ende. Falsche Enden gehören zu anderen Planeten. ===== */
+function satzWerkstatt({titel,punkte=10,merke,auftrag,art="Sätze bauen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.i=d.i||0;d.f=d.f||0;let warte=false;
+  const id=wkMein(),P=wkP(id),N=P.saetze.length;
+  if(d.fuer!==id){d.fuer=id;d.i=0;d.saetze=[];d.mix=null}
+  d.saetze=d.saetze||[];
+  if(!d.mix){d.mix=P.saetze.map((s,k)=>{const andere=lpMisch(WK_IDS.filter(x=>x!==id&&wkP(x).saetze[k][1]!==s[1])).slice(0,2);return lpMisch([[s[1],null],...andere.map(x=>[wkP(x).saetze[k][1],x])])});ctx.speichern()}
+  const fertig=()=>d.i>=N;
+  const zeichne=()=>{const s=P.saetze[Math.min(d.i,N-1)];
+    el.innerHTML=laptop(`<div class="kb-feld wk wk-satz">${WK_STERNE}<div class="wk-mini" style="--pf:${P.farbe}">${planetSVG(id,64)}<b>${P.h1}</b><ul>${P.steck.map(([i,l,w])=>`<li><span>${i}</span>${l}<em>${w}</em></li>`).join("")}</ul></div>
+      <div class="wk-werk${fertig()?" fertig":""}">${fertig()?`<div class="wk-satzfertig">🎉 Vier Sätze für deine Seite!</div>`:`<div class="wk-satzkarte"><small>Satz ${d.i+1} von ${N}</small><p><b>${s[0]}</b> <span class="wk-luecke" id="wkl">…</span></p></div>
+        <div class="wk-enden">${d.mix[d.i].map(([t,x],k)=>`<button class="wk-ende" data-k="${k}">${t}</button>`).join("")}</div>`}
+        <div class="wk-meine"><small>Deine Sätze</small>${d.saetze.map(t=>`<p>📝 ${t}</p>`).join("")||`<p class="leer">Noch keiner – such das passende Ende!</p>`}</div></div></div>`,{leiste:"Satz-Werkstatt",fort:[d.i,N]});
+    const fx=lpFx(el);
+    el.querySelectorAll(".wk-ende").forEach(b=>b.onclick=()=>{if(warte||b.disabled)return;const [t,x]=d.mix[d.i][+b.dataset.k];
+      if(x==null){warte=true;b.classList.add("gut");const l=el.querySelector("#wkl");l.textContent=t;l.classList.add("voll");
+        const m=fx.rel(b);lpFunken(el,m.x,m.y,8);fx.jubel(b);d.saetze.push(s[0]+" "+t);d.i++;ctx.speichern();
+        setTimeout(()=>{warte=false;zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))},1300)}
+      else{d.f++;ctx.speichern();ctx.fehler();b.disabled=true;b.classList.add("falsch");fx.wackel(b);agentSag(`Das stimmt für ${wkP(x).h1.replace(/^(Der|Die) /,"")}, nicht für ${P.name}. Schau in den Steckbrief!`,"oops")}})};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Bau zuerst alle vier Sätze.");return false};
+  ctx.loesung=()=>{d.saetze=P.saetze.map(([a,b])=>a+" "+b);d.i=N;ctx.speichern();zeichne()};
+}}}
+
+/* ===== Seite aus Bausteinen: Inhalt, HTML-Code und Design ===== */
+const WK_BAU={
+  h1:{ico:"🔠",name:"Überschrift",tag:"<h1>"},
+  img:{ico:"🖼️",name:"Bild",tag:"<img>"},
+  p:{ico:"📝",name:"Absatz",tag:"<p>"},
+  ul:{ico:"📋",name:"Liste",tag:"<ul>"},
+  a:{ico:"🔗",name:"Link",tag:"<a>"}};
+const WK_SEITEN={
+  "index.html":{titel:P=>P.name,h1:P=>P.h1,liste:P=>[P.steck[0],P.steck[4],P.steck[5]],link:["rekorde.html","Zu den Rekorden →"],satz0:0},
+  "rekorde.html":{titel:P=>"Rekorde: "+P.name,h1:P=>"Zahlen und Rekorde",liste:P=>[P.steck[1],P.steck[2],P.steck[3]],link:["index.html","← Zurück zur Startseite"],satz0:2}};
+const WK_DESIGN_START={bg:"white",fg:"black",h1:"black",font:"Times New Roman"};
+function wkInhalt(b,seite,P,S){const W=WK_SEITEN[seite];
+  if(b.t==="h1")return W.h1(P);if(b.t==="p")return S[(b.i||0)%S.length];if(b.t==="a")return W.link[1];return""}
+function wkSeiteHTML(bl,seite,id,des){const P=wkP(id),S=wkSaetze(),W=WK_SEITEN[seite],D=des||WK_DESIGN_START;
+  return`<div class="wk-web" style="background:${D.bg};color:${D.fg};font-family:${D.font==="Times New Roman"?'"Times New Roman",Times,serif':D.font+",sans-serif"}">${bl.map((b,k)=>{let h;
+    if(b.t==="h1")h=`<h1 style="color:${D.h1}">${esc(W.h1(P))}</h1>`;
+    else if(b.t==="img")h=`<div class="wk-web-img">${planetSVG(id)}</div>`;
+    else if(b.t==="p")h=`<p>${esc(wkInhalt(b,seite,P,S))}</p>`;
+    else if(b.t==="ul")h=`<ul>${W.liste(P).map(([,l,w])=>`<li>${esc(l)}: ${esc(w)}</li>`).join("")}</ul>`;
+    else h=`<p><a>${esc(W.link[1])}</a></p>`;
+    return`<div class="wk-blk" data-k="${k}" data-t="${b.t}">${h}<span class="wk-blk-tag">${esc(WK_BAU[b.t].tag)}</span><button class="wk-x" data-x="${k}" aria-label="Entfernen">✕</button></div>`}).join("")||`<div class="wk-web-leer">⬅ Zieh Bausteine hierher<br><small>oder tipp sie an</small></div>`}</div>`}
+function wkCode(bl,seite,id,des){const P=wkP(id),S=wkSaetze(),W=WK_SEITEN[seite];
+  const st=des?`\n    <style>\n      body { background-color: ${des.bg}; color: ${des.fg}; font-family: ${des.font}; }\n      h1 { color: ${des.h1}; }\n    </style>`:"";
+  const body=bl.map(b=>b.t==="h1"?`<h1>${W.h1(P)}</h1>`:b.t==="img"?`<img src="${wkDatei(id)}" alt="${P.h1}">`:b.t==="p"?`<p>${wkInhalt(b,seite,P,S)}</p>`:b.t==="ul"?`<ul>\n${W.liste(P).map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>`:`<a href="${W.link[0]}">${W.link[1]}</a>`).map(z=>"    "+z).join("\n");
+  return`<!DOCTYPE html>\n<html>\n  <head>\n    <title>${W.titel(P)}</title>${st}\n  </head>\n  <body>\n${body}\n  </body>\n</html>`}
+/* Seite so verkleinern, dass alles ohne Scrollen hineinpasst */
+function wkEinpassen(rahmen){const w=rahmen.firstElementChild;if(!w)return;w.style.transform="";w.style.width="";
+  const h=w.scrollHeight,H=rahmen.clientHeight;if(h>H&&H>0){const s=Math.max(.45,H/h);w.style.transform=`scale(${s})`;w.style.width=(100/s)+"%"}}
+
+/* ===== 3. Seiten-Baukasten: Bausteine ziehen (oder antippen), sortieren, entfernen; Bauplan hakt sich selbst ab ===== */
+function seitenBaukasten({titel,punkte=20,merke,auftrag,seite="index.html",bauplan,art="Baukasten"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten,K="bl_"+seite.replace(".html","");d[K]=d[K]||[];const bl=d[K];let code=false;
+  const id=wkMein(),des=wkFinde("design");
+  const plan=()=>bauplan.map(([t,f])=>[t,f(bl)]);
+  const zeichne=()=>{const P=wkP(id);
+    el.innerHTML=laptop(`<div class="kb-feld wk wk-bau"><div class="wk-kasten"><small>Bausteine</small><div class="wk-steine">${Object.entries(WK_BAU).map(([t,b])=>`<button class="wk-stein" data-t="${t}"><span>${b.ico}</span><b>${b.name}</b><code>${esc(b.tag)}</code></button>`).join("")}</div>
+        <div class="wk-plan" id="wkpl"></div></div>
+      <div class="wk-browser"><div class="wk-bl"><i></i><i></i><i></i><span class="wk-adr">🔒 weltraum-agentur.de/${id}/${seite}</span><button class="wk-cb${code?" an":""}" id="wkcb">${code?"👀 Seite":"&lt;/&gt; Code"}</button></div>
+        <div class="wk-rahmen" id="wkr">${code?`<pre class="wk-code">${lbFarbe(wkCode(bl,seite,id,des))}</pre>`:wkSeiteHTML(bl,seite,id,des)}</div></div></div>`,{leiste:"Seiten-Baukasten · "+P.name});
+    planZeigen();requestAnimationFrame(()=>{const r=el.querySelector("#wkr");if(r)wkEinpassen(r)});binde()};
+  const planZeigen=()=>{const pl=el.querySelector("#wkpl");if(!pl)return;const p=plan();
+    pl.innerHTML=`<small>Bauplan</small>${p.map(([t,ok])=>`<p class="${ok?"ok":""}">${ok?"✅":"⬜"} ${t}</p>`).join("")}`;
+    if(p.every(x=>x[1])&&!ctx.geloest)ctx.geschafft(punkte)};
+  const neu=t=>{if(t==="h1"&&bl.some(x=>x.t==="h1")){agentSag("Eine Seite hat nur EINE Hauptüberschrift <h1>.","oops");return false}
+    if(bl.length>=7){agentSag("Mehr passt nicht auf die Seite. Nimm erst etwas weg (✕).","oops");return false}
+    const b={t};if(t==="p")b.i=WK_SEITEN[seite].satz0+bl.filter(x=>x.t==="p").length;return b};
+  const binde=()=>{const fx=lpFx(el),R=el.querySelector("#wkr");
+    el.querySelector("#wkcb").onclick=()=>{code=!code;zeichne()};
+    /* Einfügestelle aus der Zeigerhöhe */
+    const stelle=y=>{const bs=[...R.querySelectorAll(".wk-blk")];for(let k=0;k<bs.length;k++){const r=bs[k].getBoundingClientRect();if(y<r.top+r.height/2)return k}return bs.length};
+    let marke=null;const zeigeMarke=k=>{if(!marke){marke=document.createElement("div");marke.className="wk-marke";R.append(marke)}
+      const bs=[...R.querySelectorAll(".wk-blk")],rr=R.getBoundingClientRect();let y;if(!bs.length)y=8;else if(k<bs.length)y=bs[k].getBoundingClientRect().top-rr.top-3;else y=bs[bs.length-1].getBoundingClientRect().bottom-rr.top+2;marke.style.transform=`translateY(${y}px)`};
+    const ziehen=(e,quelle,{neuTyp,altK})=>{if(code)return;e.preventDefault();const x0=e.clientX,y0=e.clientY;let geist=null,bewegt=false;
+      const mv=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(!bewegt&&Math.hypot(dx,dy)<7)return;
+        if(!bewegt){bewegt=true;geist=quelle.cloneNode(true);geist.className="wk-geist";const r=quelle.getBoundingClientRect();geist.style.width=Math.min(r.width,260)+"px";document.body.append(geist);if(altK!=null)quelle.classList.add("weg")}
+        geist.style.transform=`translate(${ev.clientX-20}px,${ev.clientY-20}px) rotate(-3deg)`;
+        const rr=R.getBoundingClientRect(),drin=ev.clientX>rr.left&&ev.clientX<rr.right&&ev.clientY>rr.top&&ev.clientY<rr.bottom;
+        R.classList.toggle("ziel",drin);if(drin)zeigeMarke(stelle(ev.clientY));else if(marke){marke.remove();marke=null}};
+      const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);R.classList.remove("ziel");if(marke){marke.remove();marke=null}geist?.remove();
+        if(!bewegt){if(neuTyp){const b=neu(neuTyp);if(b){bl.push(b);ctx.speichern();zeichne();fx.jubel(R.querySelector(".wk-blk:last-child")||R,"Rein!")}}
+          else if(altK!=null&&bl[altK].t==="p"){bl[altK].i=(bl[altK].i||0)+1;ctx.speichern();zeichne()}return}
+        const rr=R.getBoundingClientRect(),drin=ev.clientX>rr.left&&ev.clientX<rr.right&&ev.clientY>rr.top&&ev.clientY<rr.bottom;
+        if(altK!=null){quelle.classList.remove("weg");if(!drin)return;let k=stelle(ev.clientY);const [b]=bl.splice(altK,1);if(k>altK)k--;bl.splice(k,0,b);ctx.speichern();zeichne();return}
+        if(drin){const b=neu(neuTyp);if(b){bl.splice(stelle(ev.clientY),0,b);ctx.speichern();zeichne()}}};
+      addEventListener("pointermove",mv);addEventListener("pointerup",up)};
+    el.querySelectorAll(".wk-stein").forEach(s=>s.onpointerdown=e=>ziehen(e,s,{neuTyp:s.dataset.t}));
+    R.querySelectorAll(".wk-blk").forEach(b=>b.onpointerdown=e=>{if(e.target.closest(".wk-x"))return;ziehen(e,b,{altK:+b.dataset.k})});
+    R.querySelectorAll(".wk-x").forEach(x=>x.onclick=()=>{bl.splice(+x.dataset.x,1);ctx.speichern();zeichne()})};
+  zeichne();
+  ctx.pruefer=()=>{const offen=plan().filter(x=>!x[1]).map(x=>x[0]);if(!offen.length){ctx.geschafft(punkte);return true}meldung(el,false,"Noch offen: "+offen.join(" · "));return false};
+  ctx.loesung=()=>{bl.length=0;bauplan.loesung.forEach(t=>{const b=neu(t);if(b)bl.push(b)});ctx.speichern();zeichne()};
+}}}
+
+/* ===== 4. Design-Studio: Farben und Schrift wählen, Kontrast-Messer passt auf ===== */
+const WK_FARBEN={bg:[["midnightblue","#191970"],["black","#000000"],["indigo","#4b0082"],["darkslategray","#2f4f4f"],["white","#ffffff"],["lightyellow","#ffffe0"],["lavender","#e6e6fa"],["lightblue","#add8e6"]],
+  fg:[["white","#ffffff"],["black","#000000"],["gold","#ffd700"],["lightblue","#add8e6"],["navy","#000080"],["gray","#808080"]],
+  h1:[["gold","#ffd700"],["orange","#ffa500"],["tomato","#ff6347"],["deepskyblue","#00bfff"],["white","#ffffff"],["purple","#800080"]]};
+const WK_SCHRIFT=["Verdana","Georgia","Courier New","Trebuchet MS"];
+const wkHex=n=>{for(const l of Object.values(WK_FARBEN)){const f=l.find(x=>x[0]===n);if(f)return f[1]}return"#000000"};
+const wkLum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const wkKontrast=(a,b)=>{const x=wkLum(wkHex(a)),y=wkLum(wkHex(b));return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function designStudio({titel,punkte=15,merke,auftrag,art="Design"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.design=d.design||{...WK_DESIGN_START};d.gew=d.gew||{};const D=d.design;let zuletzt="",zeigCss=false;
+  const id=wkMein(),bl=wkFinde("bl_index")||[{t:"h1"},{t:"img"},{t:"p",i:0},{t:"ul"}];
+  const ok=()=>["bg","fg","h1","font"].every(k=>d.gew[k])&&wkKontrast(D.bg,D.fg)>=4.5&&wkKontrast(D.bg,D.h1)>=3;
+  const zeile=(k,titel)=>`<div class="wk-dz"><small>${titel}</small><div class="wk-swa">${WK_FARBEN[k].map(([n,h])=>`<button class="wk-sw${D[k]===n&&d.gew[k]?" an":""}" data-k="${k}" data-n="${n}" style="background:${h}" title="${n}"></button>`).join("")}</div></div>`;
+  const meter=(a,b,min,was)=>{const r=wkKontrast(a,b),p=Math.min(100,r/10*100),g=r>=min?(r>=7?"super":"gut"):r>=min*.66?"mau":"schlecht";
+    return`<div class="wk-meter ${g}"><span>${was}</span><i><u style="width:${p}%"></u></i><b>${g==="super"?"😎 super lesbar":g==="gut"?"🙂 gut lesbar":g==="mau"?"😕 schwer lesbar":"😵 kaum lesbar"}</b></div>`};
+  const css=()=>{const m=k=>zuletzt===k?' class="neu"':"";return`&lt;<span class="c-t">style</span>&gt;\n  body { background-color: <span${m("bg")}>${D.bg}</span>;\n         color: <span${m("fg")}>${D.fg}</span>;\n         font-family: <span${m("font")}>${D.font}</span>; }\n  h1 { color: <span${m("h1")}>${D.h1}</span>; }\n&lt;/<span class="c-t">style</span>&gt;`};
+  const zeichne=()=>{
+    el.innerHTML=laptop(`<div class="kb-feld wk wk-design"><div class="wk-regler">${zeile("bg","🎨 Hintergrund")}${zeile("fg","✏️ Textfarbe")}${zeile("h1","🔠 Überschrift")}
+        <div class="wk-dz"><small>🔤 Schrift</small><div class="wk-fonts">${WK_SCHRIFT.map(f=>`<button class="wk-font${D.font===f&&d.gew.font?" an":""}" data-f="${f}" style="font-family:'${f}'">${f.replace(" New","").replace(" MS","")}</button>`).join("")}</div></div>
+        </div>
+      <div class="wk-rechts"><div class="wk-browser"><div class="wk-bl"><i></i><i></i><i></i><span class="wk-adr">🔒 weltraum-agentur.de/${id}/index.html</span><button class="wk-cb wk-cssb${zeigCss?" an":""}" id="wkcs">${zeigCss?"👀 Seite":"&lt;/&gt; CSS"}</button></div><div class="wk-rahmen" id="wkr">${zeigCss?`<pre class="wk-code">${css()}</pre>`:wkSeiteHTML(bl,"index.html",id,D)}</div></div>
+        <div class="wk-unter"><pre class="wk-css">${css()}</pre><div class="wk-meters"><small>👓 Lesbarkeit</small>${meter(D.bg,D.fg,4.5,"Text")}${meter(D.bg,D.h1,3,"Überschrift")}</div></div></div></div>`,{leiste:"Design-Studio"});
+    requestAnimationFrame(()=>{const r=el.querySelector("#wkr");if(r)wkEinpassen(r)});
+    el.querySelector("#wkcs").onclick=()=>{zeigCss=!zeigCss;zeichne()};
+    el.querySelectorAll(".wk-sw").forEach(b=>b.onclick=()=>{D[b.dataset.k]=b.dataset.n;d.gew[b.dataset.k]=1;zuletzt=b.dataset.k;ctx.speichern();zeichne();pruef()});
+    el.querySelectorAll(".wk-font").forEach(b=>b.onclick=()=>{D.font=b.dataset.f;d.gew.font=1;zuletzt="font";ctx.speichern();zeichne();pruef()})};
+  const pruef=()=>{if(ok()&&!ctx.geloest)ctx.geschafft(punkte)
+    else if(["bg","fg","h1"].every(k=>d.gew[k])&&wkKontrast(D.bg,D.fg)<4.5)agentSag("Den Text kann man kaum lesen. Mehr Unterschied zwischen Hintergrund und Textfarbe!","oops")};
+  zeichne();
+  ctx.pruefer=()=>{if(ok()){ctx.geschafft(punkte);return true}const f=["bg","fg","h1","font"].filter(k=>!d.gew[k]);
+    meldung(el,false,f.length?"Wähl noch: "+f.map(k=>({bg:"Hintergrund",fg:"Textfarbe",h1:"Überschrift-Farbe",font:"Schrift"})[k]).join(", "):"Der Text ist schlecht lesbar. Wähl Farben mit mehr Unterschied.");return false};
+  ctx.loesung=()=>{Object.assign(D,{bg:"midnightblue",fg:"white",h1:"gold",font:"Verdana"});d.gew={bg:1,fg:1,h1:1,font:1};ctx.speichern();zeichne();pruef()};
+}}}
+
+/* Endergebnis der Stunde: die fertige Seite (für die Ergebnis-Seite) */
+function wkErgebnis(daten){let id=null,bl=null,des=null;for(const x of Object.values(daten||{})){if(x?.planet)id=x.planet;if(x?.bl_index)bl=x.bl_index;if(x?.design)des=x.design}
+  if(!id||!bl?.length)return"";return`<div class="wk-erg"><b>🚀 Deine Infoseite: ${esc(wkP(id).h1)}</b><div class="wk-browser"><div class="wk-rahmen">${wkSeiteHTML(bl,"index.html",id,des)}</div></div></div>`}
+
 /* WP7 · Wort-Karten (Talib 04.12.2026): Fachwörter im Auftrag werden markiert. Zeigen oder Tippen erklärt sie.
    Beim ersten Mal öffnet sich die Erklärung von selbst. */
 const WP7_WOERTER=[
@@ -10188,36 +10541,82 @@ const pf=(F,t)=>lbPflicht(F).find(x=>x[0]===t)[1];
 const PROJ_ASSETS=["ball.png","gitarre.png","controller.png","katze.png","auto.png","erde.png","bild.png"];
 const plan2=()=>{const s=projektPlan();return s?s.slice(1).map(z=>z[0]).filter(Boolean):["seite2.html","seite3.html"]};
 
-station({id:"projekt1",nr:19,ico:"🗺️",titel:"Projekt I: Planen",kapitel:"projekt",
-  kurz:"Thema wählen, drei Seiten planen und die Startseite ganz allein beginnen",
-  klp:"Informatiksysteme: ein eigenes Informatiksystem (Website) planen und mit HTML umsetzen",
+/* Stunde 19 neu (05.12.2026): Weltraum-Agentur. Festes Thema, vorbereitete Bausteine – erst entwerfen, in Stunde 20 dann selbst coden. */
+const BP_START=[["Überschrift ganz oben",b=>b[0]?.t==="h1"],["Ein Bild von deinem Planeten",b=>b.some(x=>x.t==="img")],["Zwei Absätze mit Infos",b=>b.filter(x=>x.t==="p").length>=2],["Eine Liste: der Steckbrief",b=>b.some(x=>x.t==="ul")],["Ganz unten: Link zu den Rekorden",b=>b.at(-1)?.t==="a"]];
+BP_START.loesung=["h1","img","p","p","ul","a"];
+const BP_REKORDE=[["Überschrift ganz oben",b=>b[0]?.t==="h1"],["Eine Liste mit Zahlen",b=>b.some(x=>x.t==="ul")],["Ein Absatz",b=>b.some(x=>x.t==="p")],["Ein Link zurück zur Startseite",b=>b.some(x=>x.t==="a")]];
+BP_REKORDE.loesung=["h1","ul","p","a"];
+const wkCodeSeite=`<h1>Der Saturn</h1>
+<img src="saturn.png" alt="Der Saturn">
+<p>Der Saturn hat Ringe.</p>`;
+station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapitel:"projekt",
+  kurz:"Einen Planeten wählen und seine Infoseite aus Bausteinen entwerfen und gestalten",
+  klp:"Informatiksysteme: eine Website planen (Aufbau aus Elementen) und gestalten; Inhalt und Darstellung unterscheiden",
+  ergebnis:wkErgebnis,
   schritte:[
-    themaWahl({titel:"Dein Thema",punkte:5,auftrag:"In den nächsten drei Stunden baust du deine eigene Website. Wähl ein Thema, über das du etwas weißt."}),
-    seitenPlan({titel:"Drei Seiten planen",punkte:10,auftrag:"Deine Website bekommt drei Seiten. Plan für jede Seite: Dateiname, Überschrift und was darauf kommt."}),
-    labor({titel:"Das Grundgerüst – ganz allein",punkte:20,files:LEER,offen:"index.html",ansicht:"index.html",pflicht:true,
-      auftrag:"Die Datei index.html ist leer. Schreib das ganze Grundgerüst selbst: DOCTYPE, html, head mit title, body mit h1 und einem Absatz.",
-      tipp:`Das Grundgerüst: <code>${lbEsc(SPICK).replace(/\n/g," ")}</code>`,
-      pruef:F=>{const h=F["index.html"]||"",d=lbDoc(h);return/<!doctype html>/i.test(h)&&/<html/i.test(h)&&/<head/i.test(h)&&/<body/i.test(h)&&!!d.querySelector("title")?.textContent.trim()&&!!d.querySelector("h1")?.textContent.trim()&&!!d.querySelector("p")?.textContent.trim()},
-      teil:F=>{const h=F["index.html"]||"";if(h.trim().length<10)return"";const d=lbDoc(h),f=[];
-        if(!/<!doctype html>/i.test(h))f.push("&lt;!DOCTYPE html&gt;");if(!/<head/i.test(h))f.push("head");if(!d.querySelector("title")?.textContent.trim())f.push("title");
-        if(!/<body/i.test(h))f.push("body");if(!d.querySelector("h1")?.textContent.trim())f.push("h1");if(!d.querySelector("p")?.textContent.trim())f.push("p");
-        return f.length?"Es fehlt noch: <code>"+f.join("</code>, <code>")+"</code>":""},
-      gut:"Grundgerüst steht – ganz ohne Vorlage. Stark!",
-      loesung:F=>{F["index.html"]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Basketball</title>\n  </head>\n  <body>\n    <h1>Basketball</h1>\n    <p>Basketball ist ein schneller Teamsport.</p>\n  </body>\n</html>`}}),
-    labor({titel:"Mehr Inhalt",punkte:15,files:LEER,offen:"index.html",ansicht:"index.html",pflicht:true,
-      auftrag:"Füll deine Startseite: mindestens drei Absätze über dein Thema und eine Liste mit drei Punkten.",
-      tipp:"Absatz: <code>&lt;p&gt;Text&lt;/p&gt;</code> · Liste: <code>&lt;ul&gt;&lt;li&gt;Eins&lt;/li&gt;&lt;li&gt;Zwei&lt;/li&gt;&lt;li&gt;Drei&lt;/li&gt;&lt;/ul&gt;</code>",
-      pruef:F=>pf(F,"3 Absätze")&&[...lbDoc(F["index.html"]).querySelectorAll("ul,ol")].some(l=>l.querySelectorAll("li").length>=3),
-      teil:F=>pf(F,"3 Absätze")?"Jetzt noch eine Liste mit drei Punkten.":"",
-      gut:"Deine Startseite hat jetzt richtig Inhalt.",
-      loesung:F=>{F["index.html"]=F["index.html"].replace("</body>","  <p>Man spielt fünf gegen fünf.</p>\n    <p>Ein Korb zählt zwei oder drei Punkte.</p>\n    <ul><li>Ball</li><li>Korb</li><li>Team</li></ul>\n  </body>")}}),
-    blitz({titel:"Blitzrunde",punkte:10,auftrag:"Sechs schnelle Fragen zum Grundgerüst.",fragen:[
-      ["Wie heißt die Startseite?",["index.html","start.html","seite1.txt"],0],
-      ["Was gehört in den head?",["die h1","der title","die Liste"],1],
-      ["Was gehört in den body?",["alles, was man sieht","nur der title","gar nichts"],0],
-      ["Womit beginnt jede HTML-Datei?",["<code>&lt;body&gt;</code>","<code>&lt;!DOCTYPE html&gt;</code>","<code>&lt;h1&gt;</code>"],1],
-      ["Welcher Tag macht eine Liste mit Punkten?",["<code>&lt;ol&gt;</code>","<code>&lt;li&gt;</code>","<code>&lt;ul&gt;</code>"],2],
-      ["Wo erscheint der title?",["oben im Browser-Tab","ganz groß auf der Seite","gar nicht"],0]]}),
+    planetWahl({titel:"Deine Mission",punkte:5,auftrag:"Die Weltraum-Agentur braucht Infoseiten. Tipp die Planeten an, lies die Steckbriefe – und wähl deinen!"}),
+    blitzQuiz({titel:"Welcher Planet bin ich?",punkte:10,auftrag:"Agenten-Test: Lies die Hinweise. Welcher Planet ist gemeint?",
+      fragen:[{hinweise:["Ich bin ein riesiger Gasplanet.","Auf mir tobt seit Hunderten von Jahren ein Sturm.","Ich bin der größte Planet."],richtig:"Jupiter",falsch:["Saturn","Neptun"],erkl:"ist so groß, dass über 1.300 Erden hineinpassen würden.",demo:planetSVG("jupiter",96)},
+        {hinweise:["Ich bin der sechste Planet.","Ich bin leichter als Wasser.","Man erkennt mich an meinen Ringen."],richtig:"Saturn",falsch:["Uranus","Jupiter"],erkl:"hat Ringe aus Milliarden Brocken aus Eis und Gestein.",demo:planetSVG("saturn",96)},
+        {hinweise:["Ich habe zwei kleine Monde.","Auf mir steht der höchste Vulkan.","Man nennt mich den roten Planeten."],richtig:"Mars",falsch:["Venus","Merkur"],erkl:"ist rot, weil sein Boden voller Rost ist.",demo:planetSVG("mars",96)},
+        {hinweise:["Ich habe keinen Mond.","Mich umhüllen dicke Wolken.","Ich bin der heißeste Planet."],richtig:"Venus",falsch:["Merkur","Mars"],erkl:"ist heißer als der Merkur, weil ihre Wolken die Hitze festhalten.",demo:planetSVG("venus",96)},
+        {hinweise:["Ich bin tiefblau.","Ein Jahr dauert bei mir 165 Erdjahre.","Ich bin am weitesten von der Sonne entfernt."],richtig:"Neptun",falsch:["Uranus","Saturn"],erkl:"hat die stärksten Winde im ganzen Sonnensystem.",demo:planetSVG("neptun",96)}]}),
+    satzWerkstatt({titel:"Satz-Werkstatt",punkte:10,auftrag:"Deine Seite braucht Text. Such zu jedem Satzanfang das Ende, das zu DEINEM Planeten passt. Der Steckbrief hilft!"}),
+    memoryPaare({titel:"Bausteine einer Website",punkte:10,auftrag:"Jede Website besteht aus Bausteinen. Finde zu jedem Baustein, was er macht.",
+      paare:[["🔠 <h1>","große Überschrift","<h1>Der Mars</h1>"],["📝 <p>","ein Absatz Text","<p>Der Mars ist rot.</p>"],["📋 <ul>","Liste mit Punkten","<ul><li>2 Monde</li></ul>"],["• <li>","ein Punkt der Liste","<li>687 Tage</li>"],["🖼️ <img>","ein Bild","<img src=\"mars.png\" alt=\"Mars\">"],["🔗 <a>","ein Link","<a href=\"rekorde.html\">Rekorde</a>"]]}),
+    seitenBaukasten({titel:"Die Startseite bauen",punkte:20,seite:"index.html",bauplan:BP_START,
+      auftrag:"Zieh die Bausteine auf deine Seite – oder tipp sie an. Halte dich an den Bauplan links. Absatz antippen = anderer Satz.",
+      merke:"Eine Website ist aus Bausteinen gebaut: <b>&lt;h1&gt;</b> Überschrift, <b>&lt;img&gt;</b> Bild, <b>&lt;p&gt;</b> Absatz, <b>&lt;ul&gt;</b> Liste, <b>&lt;a&gt;</b> Link."}),
+    fliessband({titel:"Block-Fabrik",punkte:10,tempo:70,auftrag:"Code rollt an. Zu welchem Baustein gehört er? Klick die richtige Kiste!",leiste:"Block-Fabrik",
+      toepfe:[["ue","Überschrift","🔠"],["ab","Absatz","📝"],["li","Liste","📋"],["b","Bild","🖼️"]],
+      karten:[["<h1>Der Mars</h1>","","ue","<h1>Der Mars</h1>"],["<h1>","","ue","<h1>Saturn</h1>"],["</h1>","","ue","<h1>Venus</h1>"],
+        ["<p>Der Mars ist rot.</p>","","ab","<p>Der Mars ist rot.</p>"],["<p>","","ab","<p>Ein Tag dauert 24 Stunden.</p>"],["</p>","","ab","<p>Es ist kalt.</p>"],
+        ["<ul>","","li","<ul><li>2 Monde</li></ul>"],["<li>2 Monde</li>","","li","<li>2 Monde</li>"],["</ul>","","li","<ul><li>687 Tage</li></ul>"],
+        ["<img src=\"mars.png\">","","b","<img src=\"mars.png\" alt=\"Mars\">"],["alt=\"Der Saturn\"","","b","<img src=\"saturn.png\" alt=\"Der Saturn\">"],["src=\"erde.png\"","","b","<img src=\"erde.png\" alt=\"Erde\">"]],
+      merke:"Jeder Baustein hat seinen Tag: <b>h1</b>, <b>p</b>, <b>ul/li</b>, <b>img</b>."}),
+    designStudio({titel:"Design-Studio",punkte:15,auftrag:"Gib deiner Seite Stil: Hintergrund, Textfarbe, Überschrift und Schrift. Der Messer zeigt, ob man alles gut lesen kann!",
+      merke:"Das Aussehen steht im <b>&lt;style&gt;</b>-Bereich (CSS). Wichtig: genug <b>Kontrast</b> – heller Text auf dunklem Grund oder umgekehrt."}),
+    codeKlick({titel:"Röntgenblick",punkte:10,auftrag:"So sieht deine Seite im Code aus. Klick auf das Stück, nach dem gefragt wird.",
+      runden:[{teile:[["<h1>Der Saturn</h1>","h"],['<img src="saturn.png" alt="Der Saturn">',"i"],["<p>Der Saturn hat Ringe.</p>","p"]],
+        vorschau:`<div class="ck2-info" data-k="h"><b style="font:400 1.5rem 'Lilita One',sans-serif;color:#1f2340">Der Saturn</b></div><div class="ck2-info" data-k="i">${planetSVG("saturn",70)}</div><div class="ck2-info" data-k="p">Der Saturn hat Ringe.</div>`,
+        fragen:[["Welches Stück macht die <b>große Überschrift</b>?","h","Überschrift"],["Welches Stück zeigt das <b>Bild</b>?","i","Bild"],["Wo steht der <b>Absatz</b>?","p","Absatz"]]},
+        {teile:[["<ul>","u"],["<li>2 Monde</li>","l"],["<li>687 Tage</li>","l2"],["</ul>","e"]],
+        vorschau:`<ul class="ck2-infos"><li class="ck2-info" data-k="l">2 Monde</li><li class="ck2-info" data-k="l2">687 Tage</li></ul>`,
+        fragen:[["Welches Stück <b>beginnt</b> die Liste?","u","Anfang"],["Wo steht der Punkt <b>„687 Tage“</b>?","l2","Punkt"],["Welches Stück <b>beendet</b> die Liste?","e","Ende"]]}],
+      merke:"Was du im Baukasten ziehst, ist in Wahrheit Code. Nächste Stunde schreibst du ihn selbst."}),
+    promptDuell({titel:"Prompt-Duell: Weltraum",punkte:10,
+      runden:[{a:"Mach eine Seite über Planeten.",b:"{ziel:Mach eine Infoseite über den Mars} {wer:für Kinder in Klasse 7}: {aufbau:oben eine Überschrift, dann ein Bild, zwei Absätze und eine Liste mit Steckbrief}.",besser:"b",
+          ea:pmSeite({schlicht:true,titel:"Planeten",text:"Es gibt Planeten."}),eb:pmSeite({farbe:"#cf5530",emoji:"🪐",titel:"Der Mars",bild:"🔴",text:"Der rote Planet – sein Boden ist voller Rost.",liste:["2 Monde","687 Erdtage"]}),
+          warum:[["🎯","welcher Planet"],["👥","für wen"],["🧱","Aufbau"]],lehre:"Thema, Zielgruppe und Aufbau – dann weiß die KI, was du willst."},
+        {a:"{ziel:Gestalte meine Saturn-Seite} {farbe:mit dunkelblauem Hintergrund und weißer Schrift}, {detail:die Überschrift in Gold}, {aufbau:gut lesbar}.",b:"Mach es schön bunt.",besser:"a",
+          ea:pmSeite({farbe:"#191970",emoji:"🪐",titel:"Der Saturn",text:"Weiße Schrift auf Dunkelblau – gut lesbar."}),eb:pmSeite({farbe:"#ff00aa",emoji:"🌈",titel:"Saturn???",text:"Pink auf Gelb … man kann nichts lesen."}),
+          warum:[["🎨","welche Farben"],["🔠","Überschrift"],["👓","lesbar"]],lehre:"„Schön bunt“ kann alles heißen. Nenn die Farben – und dass man es lesen können muss."},
+        {a:"Schreib was über den Mond, irgendwas.",b:"{ziel:Schreib drei kurze Sätze über den Mond}: {detail:wie weit weg er ist, wie lange eine Runde um die Erde dauert und wer zuerst dort war}.",besser:"b",
+          ea:pmSeite({schlicht:true,titel:"Mond",text:"Der Mond ist am Himmel."}),eb:pmSeite({farbe:"#6b6880",emoji:"🌕",titel:"Der Mond",text:"384.400 km entfernt, 27 Tage pro Runde, 1969 der erste Mensch.",liste:["Abstand","Umlauf","Mondlandung"]}),
+          warum:[["🔢","wie viele Sätze"],["📋","welche Infos"],["🎯","klar"]],lehre:"Sag genau, welche Infos rein sollen – sonst kommt „irgendwas“."}],
+      verbessern:{start:"Mach eine Seite über den Jupiter",bausteine:[["für Kinder in Klasse 7","👥","wer",true],["mit Bild, zwei Absätzen und Steckbrief-Liste","🧱","aufbau",true],["auf dunklem Hintergrund mit heller Schrift","🎨","farbe",true],["mit dem Großen Roten Fleck","🔍","detail",true],["mach es mega krass","🤯","",false,"„Mega krass“ versteht jeder anders. Was genau soll drauf?"],["irgendwie halt","🤷","",false,"Dann rät die KI – und rät oft falsch."]],
+        ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Jupiter",text:"Jupiter ist ein Planet."}):pmSeite({farbe:s>=3?"#191970":"#c98e5a",emoji:"🪐",titel:"Der Jupiter",bild:s>=2?"🟠":"",text:s>=4?"Der Große Rote Fleck ist ein Sturm, größer als die Erde.":"Der größte Planet.",liste:s>=2?["Platz: 5","Monde: über 90"]:[]})},
+      merke:"Ein guter Prompt sagt: <b>was</b>, <b>für wen</b>, <b>welcher Aufbau</b> und <b>welches Aussehen</b>."}),
+    codeInvasion({titel:"Weltraum-Invasion",punkte:15,auftrag:"UFOs mit Baustein-Code! Abtippen, dann feuert dein Laser.",
+      wellen:[{s:"ANGRIFF!",sub:"Bausteine!",woerter:["<h1>","</h1>","<p>","</p>","<ul>","<li>"],n:6},{s:"WELLE 2!",sub:"Planeten-Code!",woerter:["mars.png","alt=","</ul>","<img","Saturn"],n:6}],
+      boss:"<h1>Der Saturn</h1>",
+      merke:"Wer die spitzen Klammern &lt; &gt; und den Schrägstrich / schnell findet, baut schneller Websites."}),
+    bugJagd({titel:"Bug-Jagd im All",punkte:15,auftrag:"Auf dieser Saturn-Seite stecken vier Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","saturn.png"],
+      code:["<h1>Der Saturn[[</h2>|</h1>|h1 auf – also auch h1 zu.]]",'<img [[scr|src|Es heißt src (source = Quelle), nicht scr.]]="saturn.png" alt="Saturn mit Ringen">',"<p>Der Saturn hat Ringe aus Eis.[[<p>|</p>|Ein Absatz wird mit </p> geschlossen.]]","<ul>","  [[<il>|<li>|Ein Listenpunkt heißt <li> (list item).]]über 200 Monde</li>","</ul>"]}),
+    blitz({titel:"Blitzrunde",punkte:10,auftrag:"Sechs schnelle Fragen. Wie viele schaffst du ohne Fehler?",fragen:[
+      ["Welcher Baustein macht eine große Überschrift?",["<code>&lt;p&gt;</code>","<code>&lt;h1&gt;</code>","<code>&lt;ul&gt;</code>"],1],
+      ["Welcher Baustein macht eine Liste mit Punkten?",["<code>&lt;ul&gt;</code>","<code>&lt;img&gt;</code>","<code>&lt;a&gt;</code>"],0],
+      ["Wie viele <code>&lt;h1&gt;</code> hat eine gute Seite?",["genau eine","drei","so viele wie möglich"],0],
+      ["Wo steht das Aussehen der Seite (Farben, Schrift)?",["im <code>&lt;style&gt;</code>-Bereich","im <code>&lt;h1&gt;</code>","im Dateinamen"],0],
+      ["Welche Farben sind gut lesbar?",["Weiß auf Dunkelblau","Grau auf Schwarz","Gelb auf Weiß"],0],
+      ["Welcher Planet ist der größte?",["Mars","Jupiter","Neptun"],1]]}),
+    seitenBaukasten({titel:"Profi: Die Rekorde-Seite",punkte:15,seite:"rekorde.html",bauplan:BP_REKORDE,
+      auftrag:"Deine Startseite verlinkt auf rekorde.html. Bau jetzt diese zweite Seite – mit einem Link zurück!",
+      merke:"Zwei Seiten werden mit Links verbunden: hin <b>und</b> zurück."}),
+    codePuzzle({titel:"Profi: Code-Puzzle",punkte:15,auftrag:"Bau die Bausteine aus echtem Code – Vorsicht, Fallen!",
+      runden:[{ziel:[["🔠","Überschrift","Der Mars"]],teile:["<h1>","Der Mars","</h1>"],extra:["</h2>"],warum:"Was mit h1 aufgeht, geht mit h1 zu.",vorschau:'<b style="font:400 1.6rem \'Lilita One\',sans-serif">Der Mars</b>'},
+        {ziel:[["📁","Bild","mars.png"],["💬","alt-Text","Der rote Planet"]],teile:["<img",'src="mars.png"','alt="Der rote Planet"',">"],extra:["</img>"],warum:"Ein Bild hat kein End-Tag.",vorschau:'<img class="cp2-bild" src="'+LB_ASSETS["mars.png"]+'" alt="">'},
+        {ziel:[["📋","Liste","2 Punkte"]],teile:["<ul>","<li>2 Monde</li>","<li>687 Tage</li>","</ul>"],extra:["</ol>"],warum:"Eine Liste, die mit <ul> beginnt, endet mit </ul>.",vorschau:"<ul style=\"text-align:left\"><li>2 Monde</li><li>687 Tage</li></ul>"}]}),
   ]});
 
 station({id:"projekt2",nr:20,ico:"🏗️",titel:"Projekt II: Bauen",kapitel:"projekt",
