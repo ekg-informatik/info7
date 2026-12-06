@@ -4873,7 +4873,7 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 /* ---------- Kinder: Eingang (Klasse, „keine Stunde“, Tier/Figur wählen) ---------- */
 .w-eingang{display:flex;flex-direction:column;gap:12px}
 .w-klassen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.w-klasse{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px 18px 14px;border-radius:22px;border:2.5px solid #1f2340;box-shadow:0 5px 0 #1f2340;
+.w-klasse{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 18px 11px;border-radius:22px;border:2.5px solid #1f2340;box-shadow:0 5px 0 #1f2340;
   background:var(--kc,#e9f2ff);color:#1f2340;cursor:pointer;text-align:left;transition:transform .12s,box-shadow .12s;overflow:hidden}
 .w-klasse:hover{transform:translateY(-2px);box-shadow:0 7px 0 #1f2340}
 .w-klasse:active{transform:translateY(3px);box-shadow:0 2px 0 #1f2340}
@@ -4889,13 +4889,13 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 .w-zeit b{font:400 1.25rem var(--serif);min-width:5.5em}
 .w-zeit span{font:600 .98rem var(--sans)}
 /* Vorschau: der Weg (kleine Kreise wie auf der Startseite) */
-.w-weg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--sp,9),minmax(0,1fr));row-gap:8px}
+.w-weg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--sp,9),minmax(0,1fr));row-gap:20px}
 .w-weg li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.w-weg li::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:var(--w-grau);border-radius:4px;z-index:0}
+.w-weg li::before{content:"";position:absolute;top:19px;left:-50%;width:100%;height:4px;background:var(--w-grau);border-radius:4px;z-index:0}
 .w-weg li.erst::before{display:none}
-.w-weg i{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);font-style:normal}
+.w-weg i{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);font-style:normal}
 .w-weg i em{position:absolute;left:-12px;top:-9px;min-width:21px;height:21px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .66rem/17px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
-.w-weg small{font:600 .8rem/1.12 var(--sans);text-align:center;color:var(--ink);opacity:.85;min-height:2.3em;overflow-wrap:normal;hyphens:manual}
+.w-weg small{padding:0 4px;font:600 .8rem/1.12 var(--sans);text-align:center;color:var(--ink);opacity:.85;min-height:2.3em;overflow-wrap:normal;hyphens:manual}
 /* Tier-/Figurenwahl */
 .w-tierkopf{grid-template-columns:auto 1fr auto;padding:14px 20px}
 .w-tierkopf h1{font-size:2rem}
@@ -5272,7 +5272,7 @@ body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-spac
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="c04075788b";
+const VERSION="e698762ebb";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
