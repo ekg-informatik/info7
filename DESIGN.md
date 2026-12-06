@@ -71,3 +71,14 @@ Nicht erlaubt, weil es nach Baukasten aussieht: lila Verlaufsflächen, Karten mi
 ## Abnahme
 
 Vor jeder Veröffentlichung: alle Stationen automatisch als Kind durchspielen, Bildschirmfotos bei 1366×768, 390 px und im Dunkelmodus ansehen, auf Überlauf prüfen. Was nicht geprüft wurde, wird benannt.
+
+## „Spielwelt“: ein Look für alles außerhalb der Stationen (seit 06.12.2026)
+
+Talib: Startseite, Anmeldung, „keine Stunde“, Ergebnis und Lehreransicht sahen aus wie aus verschiedenen Produkten. Darum gibt es jetzt **ein** Designsystem für Informatik 5 und 7:
+
+- `src/welt.css` und `src/welt.js` sind in beiden Repos **identisch** (immer beide gleich ändern). Was sich unterscheidet (Name, „Tier“/„Figur“, Bilder, Nummern), steht in `APP` in `src/app.js`.
+- Welt der Stationen: Pastell-Wand mit Punkten, Lilita One für Überschriften, Fredoka für Text, Koralle = Handlung, Minze = offen/richtig. Das Wichtigste einer Seite ist die „Bühne“ (Himmel-Verlauf, dunkler Umriss, harter Schatten); alles andere sind ruhige weiße Karten.
+- Noten haben überall dieselben Farben (`.w-note.n1` … `.n6`); vorläufige Noten sind gestrichelt, eigene Noten der Lehrkraft umrandet.
+- Lehreransicht: Statuskarte der Klasse (offen/zu, Zahlen des Tages) und fünf Reiter: Heute · Noten · Stationen · Klasse & Namen · Spiele & Belohnungen. Alles zu einem Kind steht im Kind-Fenster (Klick auf Tier/Figur oder ⋯).
+- Startseite Info5 (`seiteStart`, `src/start.css`) und Info7 nutzen dieselben `.sn-*`-Bausteine.
+- Pflicht: Kinderseiten passen auf 1366×657 ohne Scrollen; iPad hoch/quer; Lehreransicht am iPhone; Dunkelmodus.

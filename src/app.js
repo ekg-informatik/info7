@@ -355,7 +355,8 @@ function render(){
   document.body.dataset.seite=location.hash.startsWith("#lehrer")?"lehrer":"kind";
   /* WP7: auch Anmeldung und Lernpfad im bunten Stil (die Stationen setzen ihn selbst) */
   document.body.classList.toggle("agent",!location.hash.startsWith("#lehrer")&&!LEHRER_SEITE);document.body.classList.toggle("wp7-bunt",!location.hash.startsWith("#lehrer")&&!LEHRER_SEITE);
-  if(ONLINE.url&&/github\.io$/.test(location.hostname)&&!db.online){$("#app").innerHTML=`<div class="msg no">Die Verbindung zur Datenbank konnte nicht geladen werden. Lade die Seite neu. Wenn das nicht hilft, sag deiner Lehrkraft Bescheid.</div>`;return}
+  welt(false);
+  if(ONLINE.url&&/github\.io$/.test(location.hostname)&&!db.online)return weltFehler();
   let h=location.hash.slice(1);
   if(h==="lehrer"||h.startsWith("lehrer/"))return seiteLehrer();
   const vs=h==="v"||h.startsWith("v/");if(vs!==VS){VS=vs;laufend=null}
@@ -403,6 +404,10 @@ PIX.lampen=["0011100","0111110","0111110","0111110","0011100","0011100","0001000
 const pix=(id,px=28,kl="")=>{const m=PIX[id]||PIX.pixel;
   return`<svg class="pix ${kl}" width="${px}" height="${px}" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges">${m.map((r,y)=>[...r].map((c,x)=>c==="1"?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="currentColor"/>`:"").join("")).join("")}</svg>`};
 const LOGO=pix("logo",26,"blau");
+/* Was Informatik 7 und 5 in der gemeinsamen Datei src/welt.js unterscheidet */
+const APP={name:"Informatik 7",pre:"if7",klasse:"Klasse",tier:"Figur",tiere:"Figuren",einTier:"eine Figur",welches:"Welche Figur bist du?",deins:"deine Figur",deinsG:"Deine Figur",maskottchen:"🦊",
+  bild:(n,px=48)=>(typeof figurBild==="function"&&figurBild(n,px))||`<span class="w-emo" style="font-size:${Math.round(px*.84)}px">${tierInfo(n).emoji}</span>`,
+  schueler:()=>location.pathname.replace(/lehrer\/(index\.html)?$/,""),id:(st,p)=>st.id,nr:(st,i)=>st.nr||i+1};
 const ich=()=>{if(VS)return"Lehrkraft";const t=tierInfo(sitzung.tier);return`<span class="fig-mini">${t.bild}</span> ${esc(t.name)}`};
 const kopf=()=>`<div class="top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>${VS?`<div class="row"><span class="who">Vorschau für Lehrkräfte</span><a class="link" href="#lehrer">Zur Lehrer-Ansicht</a></div>`:sitzung?`<div class="row"><span class="who">${ich()}, ${esc(sitzung.klasse)}</span><button class="link" id="raus">Abmelden</button></div>`:""}</div>`;
 function kopfAktiv(){const b=$("#raus");if(b)b.onclick=async()=>{
@@ -424,147 +429,74 @@ function naechsteKurz(klasse){   // {wann:"heute"|"morgen"|"Mo 23.11.", von:"09:
   return null}
 const grussText=()=>{const h=berlin().min/60;return h<11?"Guten Morgen":h<17?"Hallo":"Guten Abend"};
 const datumHeute=()=>new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
-function pfadVorschau(){const P=PFAD();if(!P.length)return"";
-  return`<details class="block pfad-vorschau"><summary><b>Was dich erwartet</b> <span class="muted small">· ${P.length} Stationen, eine nach der anderen</span></summary>
-    ${Object.keys(KAPITEL).filter(k=>P.some(st=>st.kapitel===k)).map(k=>`<p class="eyebrow" style="margin:14px 0 6px">${esc(KAPITEL_NAME[k])}</p>
-      <div class="pv-reihe">${P.filter(st=>st.kapitel===k).map(st=>`<div class="pv-st">${pix(st.id,34)}<span>${esc(st.titel)}</span></div>`).join("")}</div>`).join("")}
-    <p class="muted small" style="margin:12px 0 0">Die Stationen öffnest du in deiner Informatik-Stunde. Für jede gibt es ein Abzeichen 🥇🥈🥉.</p></details>`}
-async function seiteKlasse(direkt=true){
-  let offen=[];try{offen=await db.offeneKlassen()}catch(e){}
-  if(direkt&&offen.length===1)return seiteTier(offen[0]);
-  document.body.dataset.seite="kompakt";
-  const karten=[...KLASSEN].sort((a,b)=>(offen.includes(b)-offen.includes(a))).map(k=>{const auf=offen.includes(k),n=auf?null:naechsteKurz(k);
-    return`<button class="kl-karte${auf?" auf":""}" data-k="${esc(k)}"><span class="kl-name">${esc(k)}</span>
-      <span class="kl-status">${auf?`<i class="punkt"></i>jetzt offen`:n?`nächste Stunde<br><b>${esc(n.wann)} ${esc(n.von)}</b>`:"kein Unterricht eingetragen"}</span></button>`}).join("");
-  $("#app").innerHTML=kopf()+`
-  <div class="plate"><p class="eyebrow">${grussText()} · ${esc(datumHeute())}</p>
-    <h1>${offen.length?"In welche Klasse gehst du?":"Gerade ist keine Informatik-Stunde"}</h1>
-    ${offen.length?"":`<p style="margin:6px 0 0">Hier siehst du, wann es weitergeht. Anmelden kannst du dich ${PUFFER} Minuten vor deiner Stunde.</p>`}</div>
-  <div class="kl-karten">${karten}</div>
-  ${pfadVorschau()}${vorschauHinweis()}`;
-  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>seiteTier(b.dataset.k));
-}
-
 /* 2. Tier wählen (oder neu anlegen) */
-async function seiteTier(klasse){
-  document.body.dataset.seite="kind";
-  $("#app").innerHTML=kopf()+`<button class="link" id="zur">Andere Klasse</button>
-  <div class="plate"><p class="eyebrow">Klasse ${esc(klasse)}</p><h1>Welche Figur bist du?</h1></div><div id="liste"><p class="muted">Einen Moment …</p></div>`;
-  $("#zur").onclick=()=>seiteKlasse(false);
-  let r;try{r=await db.tiere(klasse)}catch(e){$("#liste").innerHTML=`<div class="msg no">Keine Verbindung. Versuch es gleich noch mal.</div><button class="btn ghost" id="neu" style="margin-top:12px">Noch mal</button>`;$("#neu").onclick=()=>seiteTier(klasse);return}
-  if(!r.offen){document.body.dataset.seite="kompakt";
-    const gr=[...new Set(STUNDENPLAN.filter(x=>x.klasse===klasse).map(x=>x.gruppe||0))].sort();
-    const zeilen=gr.map(g=>{const z=STUNDENPLAN.filter(x=>x.klasse===klasse&&(x.gruppe||0)===g).sort((a,b)=>a.tag-b.tag||hm(a.von)-hm(b.von));
-      return`<div class="zu-zeile"><b>${g?"Gruppe "+g:"Unterricht"}</b><span>${z.map(x=>`${TAGNAME[x.tag]} ${x.von}`).join(" und ")}</span></div>`}).join("");
-    const n=naechsteKurz(klasse);
-    const h1=document.querySelector(".plate h1");if(h1)h1.textContent=n?`Weiter geht es ${n.wann} um ${n.von} Uhr`:"Gerade ist keine Stunde";
-    $("#liste").innerHTML=`<div class="block zu-box"><p class="muted" style="margin:0 0 12px">Anmelden kannst du dich ${PUFFER} Minuten vor deiner Informatik-Stunde.</p>${zeilen}
-      <div class="row" style="margin-top:14px"><button class="btn" id="neu">Noch mal schauen</button></div></div>${pfadVorschau()}`;
-    $("#neu").onclick=()=>seiteTier(klasse);return}
-  /* Auf diesem PC war zuletzt dieses Tier angemeldet: groß vorschlagen (die meisten sitzen am selben Platz) */
-  const zl=lsGet("if7-zuletzt"),zt=zl&&zl.klasse===klasse&&r.liste.find(x=>x.tier===zl.tier&&!x.besetzt);
-  $("#liste").innerHTML=(zt?`<div class="block vorschlag"><span class="e">${tierInfo(zt.tier).bild}</span><div><p class="eyebrow">Letztes Mal an diesem Platz</p><h2 style="margin:0">Bist du ${artikel(zt.tier)} ${esc(zt.tier)}?</h2></div><button class="btn" id="dasbinich">Ja, das bin ich</button></div><p class="muted" style="margin:6px 2px 10px">Nein? Dann tippe auf deine Figur:</p>`:"")+
-    (r.liste.length?`<div class="tiere">${r.liste.map(x=>{const t=tierInfo(x.tier);
-    return`<button class="tier${x.besetzt?" zu":""}" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}><span class="e">${t.bild}</span><span>${esc(t.name)}</span>${x.besetzt?`<span class="chip">besetzt</span>`:""}</button>`}).join("")}</div>
-    <p class="muted small" style="margin-top:12px">Deine Figur ist grau? Dann sag sofort deiner Lehrkraft Bescheid.</p>`:`<p class="muted">In dieser Klasse gibt es noch keine Figuren.</p>`)+
-    `<p class="muted" style="margin-top:16px">Du hast noch keine Figur oder weißt es nicht mehr? Frag deine Lehrkraft.</p><div id="m"></div>`;
-  const rein=async tier=>{document.querySelectorAll("#app button").forEach(x=>x.disabled=true);
-    let r;try{r=await db.anmelden(klasse,tier)}catch(e){r={fehler:"netz"}}
-    anmeldeErgebnis(klasse,tier,r,()=>seiteTier(klasse))};
-  if(zt)$("#dasbinich").onclick=()=>rein(zt.tier);
-  /* Fremdes Tier? Einmal nachfragen – Kinder tippen gern auf das Tier, das ihnen gefällt */
-  document.querySelectorAll(".tier[data-t]:not([disabled])").forEach(b=>b.onclick=()=>{
-    if(zt&&b.dataset.t===zt.tier)return rein(zt.tier);
-    const t=tierInfo(b.dataset.t);
-    $("#app").innerHTML=kopf()+`<div class="plate gross-tier"><span class="e">${t.bild}</span><h1>Bist du ${artikel(t.name)} ${esc(t.name)}?</h1>
-      <p>Tippe nur auf „Ja“, wenn das <b>deine</b> Figur ist. Mit einer fremden Figur sammelst du Punkte für jemand anderen.</p></div>
-      <div class="row"><button class="btn" id="ja">Ja, das bin ich</button><button class="btn ghost" id="nein">Nein, zurück</button></div><div id="m"></div>`;
-    $("#nein").onclick=()=>seiteTier(klasse);$("#ja").onclick=()=>rein(b.dataset.t)});
-}
-
 /* Neu: eigenes Tier aussuchen (in der Klasse noch frei) */
-function seiteNeuTier(klasse,vergeben){
-  $("#app").innerHTML=kopf()+`<button class="link" id="zur">Zurück</button>
-  <div class="plate"><p class="eyebrow">Neu · Klasse ${esc(klasse)}</p><h1>Such dir deine Figur aus</h1><p>Das ist ab jetzt dein Name hier. Graue Figuren sind schon vergeben.</p></div>
-  <div class="msg no" style="margin:0 0 14px">Nur wenn du <b>zum ersten Mal</b> hier bist! Hast du schon eine Figur? Dann tippe oben auf „Zurück“.</div>
-  <div class="tiere klein">${TIERE.map(([e,n])=>`<button class="tier${vergeben.has(n)?" zu":""}" data-w="${esc(n)}" ${vergeben.has(n)?"disabled":""}><span class="e">${tierInfo(n).bild}</span><span>${esc(n)}</span></button>`).join("")}</div><div id="m"></div>`;
-  $("#zur").onclick=()=>seiteTier(klasse);
-  document.querySelectorAll("[data-w]:not([disabled])").forEach(b=>b.onclick=()=>{const t=tierInfo(b.dataset.w);
-    $("#app").innerHTML=kopf()+`<div class="plate"><p class="eyebrow">Merk dir gut</p><h1>Du bist ab jetzt: <span class="fig-mini">${t.bild}</span> ${esc(t.name)}</h1><p>Merk es dir gut! Nächstes Mal tippst du einfach auf deine Figur.</p></div>
-      <div class="row"><button class="btn" id="ok">Ja, das bin ich!</button><button class="btn ghost" id="nein">Andere Figur</button></div><div id="m"></div>`;
-    $("#nein").onclick=()=>seiteNeuTier(klasse,vergeben);
-    $("#ok").onclick=async()=>{$("#ok").disabled=true;let r;try{r=await db.neu(klasse,b.dataset.w)}catch(e){r={fehler:"netz"}}
-      anmeldeErgebnis(klasse,b.dataset.w,r,()=>{$("#ok").disabled=false})};
-  });
-}
-
-function anmeldeErgebnis(klasse,tier,r,nochmal){
-  const t=tierInfo(tier);
-  if(r.token){sitzung={klasse,tier,token:r.token};ssSet("if7-sitzung",sitzung);lsSet("if7-zuletzt",{klasse,tier});staende=r.staende||{};
-    /* Liegt auf diesem PC noch ein nicht gesendeter Stand von dieser Figur? Dann jetzt nachreichen. */
-    const un=(lsGet("if7-ungesendet")||[]).find(x=>x.klasse===klasse&&x.tier===tier);
-    if(un){Object.entries(un.staende).forEach(([id,p])=>{if(weiterAls(p,staende[id])){staende[id]=p;pushWarte.add(id)}});
-      lsSet("if7-ungesendet",(lsGet("if7-ungesendet")||[]).filter(x=>x!==un&&!(x.klasse===klasse&&x.tier===tier)));setTimeout(hochladen,500)}
-    staendeLokal();toast(`Hallo ${t.name}!`);ssSet("if7-lz-erinnern",1);location.hash="";render();planLaden();return}
-  const T={besetzt:"Diese Figur ist schon an einem anderen Platz angemeldet. Sag deiner Lehrkraft Bescheid.",zu:"Die Klasse ist gerade geschlossen.",
-    unbekannt:"Diese Figur gibt es nicht mehr.",vergeben:"Diese Figur hat sich gerade jemand anderes genommen. Such dir ein anderes aus.",voll:"Die Klasse ist voll. Sag deiner Lehrkraft Bescheid.",netz:"Keine Verbindung. Versuch es noch mal."};
-  const m=$("#m");m.className="msg no";m.textContent=T[r.fehler]||"Das hat nicht geklappt.";m.scrollIntoView({block:"center",behavior:"smooth"});
-  if(r.fehler==="netz")nochmal();else if(r.fehler==="vergeben"||r.fehler==="besetzt")setTimeout(nochmal,2500);
-}
-
 /* Aufwärmen: kleines Spiel zu Stundenbeginn, immer offen, ohne Note */
 const aufwaermKarte=()=>{const r=spielRekord("aufwaermen");return STATIONEN.some(x=>x.id==="aufwaermen")?`<button class="aufwaerm-karte" data-sp="aufwaermen"><span class="aw-flamme">🔥</span><span><b>Aufwärmen</b><small>90 Sekunden Blitz-Fragen${r!=null?` · Rekord ⭐ ${r}`:""}</small></span><em>Los ›</em></button>`:""};
+/* Startseite im Laptop-Look wie Informatik 5 (06.12.2026, Talib: Übersicht „katastrophal“, soll ein Produkt mit Info5 sein).
+   Alles auf einen Bildschirm (1366×657): links die Mission von heute + der Weg durch alle Stationen,
+   rechts der eigene Rang und der Spielplatz (Herausfordern). WP7 hat keine Lernzeit-Karten und kein Aufwärmen. */
 function seiteStart(){
   const s=meineStaende(),pfad=PFAD(),fertig=pfad.filter(x=>!unfertig(s[x.id])).length;
-  const n=sterne(),[,,rName]=rang(n),nr=naechsterRang(n);
-  /* Oben steht die Station der Woche: die neueste offene, noch nicht fertige Station. Ältere offene, nicht fertige = Nachholen. */
+  const n=sterne(),[rAb,rEmo,rName]=rang(n),nr=naechsterRang(n);
   const offenUnfertig=VS?[]:pfad.filter(x=>unfertig(s[x.id])&&status(x)==="offen");
   const akt=offenUnfertig[offenUnfertig.length-1]||pfad.find(x=>unfertig(s[x.id])&&status(x)!=="vorbei");
   const nachholen=offenUnfertig.filter(x=>x!==akt);
   const stAkt=akt?status(akt):null,spOffen=spielplatzOffen();
-  const spielListe=`<div class="spiele">${SPIELE().map(x=>`<button class="spiel" data-sp="${x.id}">${pix(x.id,24)}<b>${esc(x.titel)}</b>${spielRekord(x.id)!=null?`<span class="rek" title="Dein Rekord">★ ${spielRekord(x.id)}</span>`:""}</button>`).join("")}</div>`;
-  /* Oben steht genau eine Sache: die Station von heute – oder, wenn sie geschafft ist, der Spielplatz als Belohnung */
-  const heute=VS?"":!akt?`<div class="heute-karte">${pix("pixel",56,"blau")}<div><p class="eyebrow">Alles geschafft</p><h2>Du hast alle ${pfad.length} Stationen geschafft.</h2><p class="muted">Starke Leistung. Der Spielplatz gehört dir.</p></div></div>`
-    :stAkt==="schluss"?`<div class="heute-karte">${pix(akt.id,56)}<div><p class="eyebrow">Gleich ist Schluss</p><h2>Die Stunde ist gleich vorbei.</h2><p class="muted">Dein Stand ist gespeichert. Gut gemacht für heute!</p></div></div>`
-    :stAkt==="morgen"&&!heuteFertig().length?`<div class="heute-karte">${pix(akt.id,56)}<div><p class="eyebrow">Gleich geht es weiter</p><h2>Deine nächste Station ist noch zu.</h2><p class="muted">„${esc(akt.titel)}“ öffnet bald. Wenn du willst, kannst du eine fertige Station unten im Lernpfad verbessern.</p></div></div>`
-    :stAkt==="morgen"?`<div class="heute-karte">${pix(akt.id,56)}<div><p class="eyebrow">Für heute fertig</p><h2>Deine Station ist geschafft.</h2><p class="muted">${false?"":plusHeute()?kartenHinweis():stoppZeit()?"Die Stunde ist gleich vorbei.":"Für den Spielplatz brauchst du ein +. Du kannst deine Station verbessern: Tippe sie unten im Lernpfad an."} Nächste Stunde geht es weiter mit „${esc(akt.titel)}“</p></div></div>`
-    :`<button class="heute-karte" data-id="${akt.id}">${pix(akt.id,56,"blau")}<div><p class="eyebrow">${s[akt.id]?"Hier machst du weiter":"Deine Station heute"}</p><h2>${esc(akt.titel)}</h2><p class="muted">${esc(akt.kurz)}</p></div><span class="btn">${s[akt.id]?"Weitermachen":"Anfangen"}</span></button>`;
-  const nachholBox=VS||!nachholen.length?"":`<div class="nachholen"><b>Wieder offen</b> <span class="muted small">Deine Lehrkraft hat diese Station noch einmal geöffnet.</span><div class="nh-liste">${nachholen.map(x=>`<button class="nh" data-id="${x.id}">${pix(x.id,20)}<span>${pfad.indexOf(x)+1}. ${esc(x.titel)}</span>${s[x.id]?`<small>angefangen</small>`:""}</button>`).join("")}</div></div>`;
+  const t=VS?{name:"Lehrkraft"}:tierInfo(sitzung.tier);
+  const rangBar=nr?Math.round((n-rAb)/(nr[0]-rAb)*100):100;
+  const pAkt=akt?s[akt.id]:null,teile=akt?akt.schritte.length:0,gemacht=pAkt?Object.keys(pAkt.punkte||{}).length:0;
+  const heroText=!akt?["Alles geschafft",`Du hast alle ${pfad.length} Stationen geschafft!`,"Starke Leistung. Fordere jemanden auf dem Spielplatz heraus."]
+    :stAkt==="schluss"?["Gleich ist Schluss","Die Stunde ist gleich vorbei.","Dein Stand ist gespeichert. Gut gemacht für heute!"]
+    :stAkt==="morgen"&&!heuteFertig().length?["Gleich geht es weiter","Deine Station ist noch zu.",`„${akt.titel}“ öffnet bald. Du kannst eine fertige Station unten im Weg verbessern.`]
+    :stAkt==="morgen"?["Für heute fertig","Deine Station ist geschafft!",(plusHeute()?kartenHinweis().replace("im Lernpfad","im Weg"):"Du kannst deine Station unten im Weg verbessern.")+` Nächstes Mal: „${akt.titel}“.`]
+    :null;
+  const blase=VS?"So sieht die Startseite für deinen Kurs aus.":!akt?"Stark, alles geschafft!":heroText?"Gut gemacht!":pAkt?`Weiter geht's, ${esc(t.name)}!`:`Hallo ${esc(t.name)}! Bereit?`;
+  const figur=VS?`<span class="sn-tier">🧑‍🏫</span>`:`<span class="sn-tier sn-fig">${APP.bild(sitzung.tier,104)}</span>`;
+  const hero=`<section class="sn-hero${heroText?" ruhig":""}"${heroText?"":` data-id="${akt.id}"`}>
+    <div class="sn-figur" aria-hidden="true"><span class="sn-blase">${blase}</span>${figur}</div>
+    <div class="sn-mission">
+      ${heroText?`<p class="sn-eyebrow">${heroText[0]}</p><h1>${esc(heroText[1])}</h1><p class="sn-kurz">${esc(heroText[2])}</p>`
+      :`<p class="sn-eyebrow">${pAkt?"Hier machst du weiter":"Deine Mission heute"} · Stunde ${akt.nr||pfad.indexOf(akt)+1}</p>
+      <h1><span class="sn-pix">${pix(akt.id,34)}</span>${esc(akt.titel)}</h1><p class="sn-kurz">${esc(akt.kurz)}</p>
+      <div class="sn-los"><button class="btn sn-start">${pAkt?"Weitermachen":"Los geht's"}<span aria-hidden="true">›</span></button>
+      ${pAkt&&!VS?`<span class="sn-teile"><i style="width:${Math.round(gemacht/teile*100)}%"></i></span><span class="sn-teile-t">${gemacht} von ${teile} Teilen</span>`:""}</div>`}
+      ${nachholen.length?`<div class="sn-nach"><b>Wieder offen:</b> ${nachholen.map(x=>`<button class="sn-chip" data-id="${x.id}">${pix(x.id,16)}${x.nr||pfad.indexOf(x)+1}. ${esc(x.titel)}</button>`).join("")}</div>`:""}
+    </div></section>`;
+  const KF={web:"#2f9bd6",projekt:"#f2643b",wdh:"#8a5bd6"};
+  const weg=`<section class="sn-weg sn-weg-gross"><div class="sn-weg-kopf"><h2>${VS?"Lernpfad":"Dein Weg"}</h2><span>${fertig} von ${pfad.length} geschafft</span></div>
+    <ol class="sn-knoten" style="grid-template-columns:repeat(${Math.min(pfad.length,9)},minmax(0,1fr))">${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null;
+      const hier=x===akt&&!heroText;
+      const tip=stt==="fertig"?`Note ${bw.z}${bw.stern?" ⭐":""}`:stt==="offen"?(p?"angefangen":"offen"):stt==="vorbei"?(p?"vorbei":"vorbei"):stt==="schluss"?"nächste Stunde":"kommt noch";
+      return`<li style="--kf:${KF[x.kapitel]||"#2f9bd6"}"><button class="sn-k ${stt}${hier?" hier":""}" data-id="${x.id}" title="${x.nr||i+1}. ${esc(x.titel)}: ${tip}">
+        <span class="sn-kreis">${pix(x.id,26)}${bw?`<b class="sn-note ${zeichenKlasse(bw.z)}">${bw.z}</b>`:""}<em>${x.nr||i+1}</em></span>
+        <small>${esc(x.titel)}</small><small class="sn-k-st">${tip}</small></button></li>`}).join("")}</ol></section>`;
+  const rangKarte=VS?`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">🏅</span><span class="sn-k-text"><h3>Punkte & Rang</h3><p>Kinder sammeln in jeder Station Punkte und steigen im Rang auf.</p></span></section>`
+    :`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">${rEmo}</span><span class="sn-k-text"><h3>${esc(rName)}</h3>
+      <p><b>⭐ ${n}</b> Punkte${nr?` · noch <b>${nr[0]-n}</b> bis ${esc(nr[2])}`:" · höchster Rang"}</p><span class="sn-rbalken"><i style="width:${rangBar}%"></i></span></span></section>`;
   const platzFrei=VS||!akt||stAkt==="morgen"||stAkt==="schluss";
-  const spielplatz=!SPIELE().length?(typeof kampfPlatzKarte==="function"?`<div class="spielplatz"><h2 style="margin:18px 0 4px">Spielplatz</h2><p class="muted" style="margin:0 0 10px">${VS?"Kinder können hier andere herausfordern, sobald ihre Station von heute geschafft ist.":"Station geschafft? Fordere jemanden zum Duell heraus. Keine Note."}</p>${kampfPlatzKarte(platzFrei)}</div>`:""):VS?`<h2 style="margin:28px 0 6px">Spielplatz</h2><p class="muted">Bonus-Spiele ohne Note. Kinder sehen sie erst, wenn die Station von heute geschafft ist.</p><div class="spielplatz">${typeof kampfPlatzKarte==="function"?kampfPlatzKarte(true):""}${spielListe}</div>`
-    :spOffen?`<div class="spielplatz"><h2>Spielplatz</h2><p class="muted">Spielen, wenn deine Lehrkraft es erlaubt. Hier gibt es keine Note.</p>${typeof kampfPlatzKarte==="function"?kampfPlatzKarte(true):""}${spielListe}</div>`:"";
-  let kap="";
-  const liste=pfad.map((x,i)=>{const p=s[x.id],stt=status(x);
-    const kopf=x.kapitel!==kap?(kap=x.kapitel,`<li class="kap">${KAPITEL_NAME[x.kapitel]||""}</li>`):"";
-    const bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null,z=bw?.z;
-    const rechts=stt==="fertig"?`<span class="stand">${bw.stern?"⭐ ":""}${bw.note}</span><span class="stempel-k" title="Note ${z}">${z}</span>`
-      :stt==="offen"?`<span class="stand">${VS?"":!inWoche(regelVon(sitzung?.klasse),i)?(p?"angefangen":"extra offen"):p?"angefangen":"heute dran"}</span>`
-      :stt==="vorbei"?`<span class="stand muted">${p?"vorbei":"–"}</span>`:stt==="schluss"?`<span class="stand">nächste Stunde</span>`:stt==="morgen"?`<span class="stand muted">kommt noch</span>`:"";
-    return`${kopf}<li><button class="pfad ${stt}" data-id="${x.id}"><span class="nr">${x.nr||i+1}</span>${pix(x.id,28)}<span class="ptitel"><b>${esc(x.titel)}</b><small>${esc(x.kurz)}</small></span>${rechts}</button></li>`}).join("");
-  $("#app").innerHTML=kopf()+`
-  ${VS?`<div class="plate"><h1>Alle Stationen ansehen</h1><p>So sehen die Kinder ihren Lernpfad. In der Vorschau ist alles offen, und du kannst jeden Teil frei anklicken. Nichts wird gespeichert.</p><button class="btn ghost" id="vreset">Vorschau zurücksetzen</button></div>`
-    :`<div class="gruss"><span>Hallo <b>${ich()}</b></span><span><b>${n}</b> Punkte, <b>${fertig}</b> von ${pfad.length} Stationen, Rang <b>${rName}</b></span></div>`}
-  ${aufwaermKarte()}
-  ${heute}
-  ${nachholBox}
-  ${VS?"":spielplatz}
-  ${lernBlock()}
-  <h2 style="margin:8px 0 0">${VS?"Lernpfad":"Dein Lernpfad"}</h2>
-  <ol class="lernpfad">${liste}</ol>
-  ${VS||!SPIELE().length?spielplatz:spOffen||!akt||plusHeute()||stoppZeit()?"":`<p class="spielplatz zu-hinweis">Der Spielplatz öffnet sich am Ende der Stunde, wenn du deine Station von heute mit einem + schaffst.</p>`}
-  <p class="muted small" style="margin-top:22px">Version ${VERSION}</p>`;
+  const spiele=typeof kampfPlatzKarte==="function"?`<section class="sn-karte sn-spiele"><div class="sn-k-kopf"><h3>Spielplatz</h3><span>ohne Note</span></div>
+    <p style="margin:0">${VS?"Kinder fordern hier andere heraus, sobald ihre Station von heute geschafft ist.":platzFrei?"Station geschafft? Fordere jemanden zum Duell heraus.":"Schaff zuerst deine Station von heute. Dann kannst du andere herausfordern."}</p>
+    ${kampfPlatzKarte(platzFrei)}</section>`:"";
+  document.body.classList.add("agent","sn");aufraeumListe.push(()=>document.body.classList.remove("agent","sn"));
+  $("#app").innerHTML=`<header class="sn-top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>
+    <div class="sn-stats">${VS?`<span class="sn-pill">Vorschau für Lehrkräfte</span><button class="sn-pill knopf" id="vreset">Vorschau zurücksetzen</button><a class="sn-pill knopf" href="#lehrer">Zur Lehrer-Ansicht</a>`
+      :`<span class="sn-pill" title="Deine Punkte"><b>⭐ ${n}</b> Punkte</span>
+      <span class="sn-pill sn-ich"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(t.name)}</b> · ${esc(sitzung.klasse)}</span><button class="sn-pill knopf" id="raus">Abmelden</button>`}</div></header>
+  <div class="sn-raster">
+    <div class="sn-links">${hero}${weg}</div>
+    <div class="sn-rechts zwei">${rangKarte}${spiele}</div>
+  </div>
+  <p class="sn-version">Version ${VERSION}</p>`;
   if(!VS&&!spOffen&&plusHeute()){const t=setInterval(()=>{if(spielplatzOffen()){clearInterval(t);toast("Der Spielplatz ist jetzt offen.");render()}},20000);aufraeumListe.push(()=>clearInterval(t))}
-  kopfAktiv();if(typeof kampfPlatzAktiv==="function")kampfPlatzAktiv(SPIELE().length?VS||spOffen:platzFrei);
+  kopfAktiv();if(typeof kampfPlatzAktiv==="function")kampfPlatzAktiv(platzFrei);
   document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const x=STATIONEN.find(y=>y.id===b.dataset.id),stt=status(x);
     if(stt==="zu")return toast("Schaff zuerst die Station davor.");
-    if(stt==="vorbei")return toast("Diese Woche ist vorbei. Jetzt ist eine neue Station dran.");
+    if(stt==="vorbei")return toast("Diese Stunde ist vorbei. Jetzt ist eine neue Station dran.");
     if(stt==="morgen")return toast("Diese Station ist noch nicht dran.");
     if(stt==="schluss")return toast("Die Stunde ist gleich vorbei. Nächste Stunde geht es weiter.");
     location.hash=basis()+"s/"+x.id});
-  document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>location.hash=basis()+"s/"+b.dataset.sp);
   if($("#vreset"))$("#vreset").onclick=()=>{vStaende={};laufend=null;vLern={karten:{}};seiteStart();toast("Vorschau zurückgesetzt")};
-  lernBinden();
-  if(!VS&&ssGet("if7-lz-erinnern")){ssDel("if7-lz-erinnern");if(Object.keys(LERNZEIT).length)lernErinnern()}
 }
 /* Nach dem Anmelden: freundlich an die Lernzeit-Karte erinnern – nur wenn eine offene Karte noch nicht abgegeben ist.
    Einmal pro Anmeldung. „Hab ich nicht dabei“ schließt; abgeben geht weiter unten auf der Seite. */
@@ -775,46 +707,6 @@ function konfetti(){
     i.style.left=Math.random()*100+"%";i.style.animationDelay=Math.random()*.8+"s";i.style.fontSize=(16+Math.random()*18)+"px";box.append(i)}
   document.body.append(box);setTimeout(()=>box.remove(),3500);
 }
-function seiteErgebnis(st,prog){
-  aufraeumen();
-    const pz=prozent(st,prog);
-  const bw=bewertung(st,prog),z=bw.z,offen=VS?[]:verbesserbar(st,prog);
-  const teile=offen.length===1?"den einen Teil":`die ${offen.length} Teile`;
-  $("#app").innerHTML=kopf()+`
-  <p class="eyebrow">Ergebnis, ${esc(st.titel)}</p>
-  <div class="ergebnis result">
-    <div><h1 style="margin:0 0 4px">${ich()}</h1><p class="muted" style="margin:0">${VS?"Vorschau":"Klasse "+esc(sitzung.klasse)}</p>
-      <dl><dt>Punkte</dt><dd>${summe(prog)} von ${wertMax(st,prog)} (${bw.pz} %)</dd>
-      <dt>Fehlversuche</dt><dd>${Object.values(prog.fehler||{}).reduce((a,b)=>a+b,0)}</dd>
-      <dt>Gearbeitet</dt><dd>${zeit(prog.aktiv)}</dd>
-      <dt>Fertig am</dt><dd>${new Date(prog.fertig).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</dd></dl></div>
-    <div class="stempel"><span>Note für heute</span><span class="z note zeichen">${z}</span><span class="note16">Note ${bw.note}</span><span>${ZEICHEN_TEXT[z]}</span></div>
-  </div>
-  ${prog.gestoppt&&!bw.lehrer?`<div class="msg info stern-msg">Die Zeit war um. Deine Note zählt, was du bis dahin geschafft hast.</div>`:""}
-  ${bw.lehrer?`<div class="msg info stern-msg">Diese Note hat deine Lehrkraft festgelegt.</div>`:""}
-  ${bw.stern?`<div class="msg ok stern-msg">⭐ Deine Lehrkraft hat gesehen, wie viel Mühe du dir gegeben hast. Darum ist deine Note eine Stufe besser.</div>`:""}
-  <p style="font-weight:700">Zeig dieses Ergebnis deiner Lehrkraft.${st.kreativ?" Die Note für Kreativität gibt die Lehrkraft.":""}</p>
-  ${st.ergebnis?`<div class="block">${st.ergebnis(prog.daten)}</div>`:""}
-  ${VS?"":offen.length?`<p class="muted" style="margin:0 0 14px">Du kannst deine Note verbessern: Du machst nur ${teile} noch einmal, bei denen du Punkte verloren hast. Deine Punkte können dabei nur mehr werden.</p>`
-    :""}
-  <div class="nav noprint"><button class="btn ghost" id="zur">Zum Lernpfad</button>${offen.length?`<button class="btn${z==="+"&&spielZeit()?" ghost":""}" id="besser">Note verbessern</button>`:""}${!VS&&z==="+"&&spielZeit()?`<button class="btn" id="spielen">Zum Spielplatz</button>`:""}</div>
-  `;
-  kopfAktiv();
-  if(agentAn(st)){document.body.classList.add("agent");aufraeumListe.push(()=>document.body.classList.remove("agent"));
-    $(".ergebnis h1").insertAdjacentHTML("beforebegin",`<div class="ag-erg-figur">${agentFigur(agentTier(),"")}</div>`);
-    $(".ergebnis h1").textContent=z==="+"?`Mission erfüllt, ${agentName()}!`:z==="o"?`Gut gemacht, ${agentName()}!`:`Station beendet, ${agentName()}.`;
-    if(z==="+")agentKonfetti(70)}
-  if(st.nachErgebnis)st.nachErgebnis(prog.daten);
-  $("#zur").onclick=()=>location.hash=home();
-  if($("#besser"))$("#besser").onclick=()=>{
-    if(!prog.erst)prog.erst={p:summe(prog),pz:bw.pz};   // erstes Ergebnis merken – die Lehrkraft sieht „vorher → jetzt“
-    prog.daten=prog.daten||{};offen.forEach(k=>{prog.daten[k]={}});
-    prog.verb={offen,punkte:{},fehler:{},schritt:offen[0]};prog.versuch=(prog.versuch||1)+1;
-    laufend={st,prog};speichern(true);seiteStation(st);scrollTo(0,0)};
-  if($("#spielen"))$("#spielen").onclick=()=>{location.hash=home();setTimeout(()=>document.querySelector(".spielplatz")?.scrollIntoView({behavior:"smooth"}),100)};
-  if(VS)$(".nav").insertAdjacentHTML("beforeend",`<button class="btn ghost" id="vnochmal">Station noch mal</button>`),$("#vnochmal").onclick=()=>{delete vStaende[st.id];laufend=null;seiteStation(st)};
-}
-
 /* =====================================================================
    Lehrer-Ansicht (#lehrer). Vornamen bleiben NUR in diesem Browser.
    ===================================================================== */
@@ -836,18 +728,6 @@ async function namenHolen(){
       if(await db.lGeheimSpeichern({namen,listen})){await db.lUebergabeLoeschen();namenStand="gesichert"}}}
   catch(e){namenStand="fehler"}}
 
-async function seiteLehrer(){
-  laufend=null;clearInterval(lTimer);
-  if(!(await db.lSitzung()))return lehrerLogin();
-  document.body.dataset.seite="lehrer";
-  $("#app").innerHTML=`<div class="top noprint"><div class="brand">${LOGO}<span>Informatik 7, Lehrkraft</span></div><div class="row kopf-links"><a class="link" href="#v">Stationen ansehen</a>${db.online?`<button class="link" id="lraus">Abmelden</button>`:""}</div></div><div id="lb"><p class="muted">Lade …</p></div>`;
-  if($("#lraus"))$("#lraus").onclick=async()=>{await db.lAbmelden();seiteLehrer()};
-  if(db.online&&!lPlanGesendet){try{await db.lPlanUebertragen();lPlanGesendet=true}catch(e){toast("Stundenplan konnte nicht übertragen werden")}}
-  await namenHolen();
-  await lehrerLaden();
-  lTimer=setInterval(()=>{if(location.hash==="#lehrer"&&!document.hidden&&!document.activeElement?.matches("input"))lehrerLaden()},20000);
-}
-
 /* Notenverteilung von heute als Kreis (nur fertige Stationen, ganze Noten 1–6) */
 const N_FARBEN=["#1B7A3E","#58A55C","#E2B93B","#E8833A","#D24B3E","#8E2A2A"];
 function notenKreis(liste){if(!liste.length)return"";
@@ -857,36 +737,6 @@ function notenKreis(liste){if(!liste.length)return"";
   const schnitt=(liste.reduce((a,no)=>a+parseInt(no),0)/liste.length).toFixed(1).replace(".",",");
   return`<div class="nkreis"><svg viewBox="0 0 42 42" width="96" height="96" aria-hidden="true">${teile}<text x="21" y="20" text-anchor="middle" class="nk-z">${schnitt}</text><text x="21" y="26.5" text-anchor="middle" class="nk-t">Schnitt</text></svg>
     <ul>${n.map((a,i)=>a?`<li><i style="background:${N_FARBEN[i]}"></i><b>${a}×</b> Note ${i+1}</li>`:"").join("")}</ul></div>`}
-
-function noteDialog(kid,st,p,name){
-  let dlg=$("#ndlg");if(!dlg){dlg=document.createElement("dialog");dlg.id="ndlg";document.body.append(dlg)}
-  const auto=bewertung(st,{...p,lnote:null});
-  dlg.innerHTML=`<h2>Note festlegen</h2>
-    <p class="muted" style="margin:4px 0 14px">${esc(name)} · ${esc(st.titel)}<br>Note der App: <b>${auto.note}</b> (${auto.pz} %)${p.fertig?"":" · Station noch nicht fertig"}</p>
-    <div class="ngrid">${NOTEN.map(([,n])=>`<button class="nbtn${p.lnote===n?" an":""}" data-n="${n}">${n}</button>`).join("")}</div>
-    <p class="small muted" style="margin:14px 0">Deine Note ersetzt die Note der App. Das Kind kann sie nicht mehr verändern.${p.fertig?"":" Die Station gilt damit als abgeschlossen."}</p>
-    <div class="row" style="justify-content:space-between">${p.lnote?`<button class="btn ghost" data-n="">Wieder Note der App</button>`:"<span></span>"}<button class="btn ghost" id="nzu">Abbrechen</button></div>`;
-  dlg.querySelector("#nzu").onclick=()=>dlg.close();
-  dlg.querySelectorAll("[data-n]").forEach(b=>b.onclick=async()=>{const n=b.dataset.n;
-    try{await db.lProg(kid,st.id,pr=>{
-        if(!n){delete pr.lnote;return}
-        pr.lnote=n;delete pr.verb;pr.punkte=pr.punkte||{};
-        const pu=Object.values(pr.punkte).reduce((a,x)=>a+x,0),z=zeichenVonIndex(NOTEN.findIndex(([,x])=>x===n));
-        if(!pr.fertig){pr.fertig=Date.now();pr.erg={p:pu,max:maxPunkte(st),z,f:Object.values(pr.fehler||{}).reduce((a,x)=>a+x,0)}}
-        else pr.erg={...pr.erg,z}});
-      dlg.close();toast(n?`Note ${n} festgelegt`:"Es gilt wieder die Note der App");await lehrerLaden()}
-    catch(e){toast("Das hat nicht geklappt")}});
-  dlg.showModal()}
-
-function lehrerLogin(){
-  document.body.dataset.seite="login";
-  $("#app").innerHTML=`<div class="login-kopf">${LOGO}<div><div class="login-titel">Informatik 7</div><div class="muted small">Bereich für Lehrkräfte</div></div></div>
-  <form id="f"><label class="f" for="e">E-Mail</label><input type="text" id="e" autocomplete="username" inputmode="email">
-  <div style="height:12px"></div><label class="f" for="p">Passwort</label><input type="password" id="p" autocomplete="current-password" class="pw">
-  <div style="height:18px"></div><button class="btn wide">Anmelden</button><div id="m"></div></form>
-  <p class="muted small login-fuss"><a class="link" href="${location.pathname.replace(/lehrer\/(index\.html)?$/,"")}">Zur Schüler-Seite</a> · Version ${VERSION}</p>`;
-  $("#f").onsubmit=async e=>{e.preventDefault();try{await db.lAnmelden($("#e").value.trim(),$("#p").value);seiteLehrer()}catch(err){const m=$("#m");m.className="msg no";m.textContent="Anmeldung fehlgeschlagen."}};
-}
 
 /* Notfall-Datei: alle Noten als Tabelle (öffnet in Excel) – nur auf Knopfdruck */
 function notfallCsv(){const d=lDaten;if(!d)return"";
@@ -942,23 +792,6 @@ function stationenStand(kl){const r=regelDerKlasse(kl),heute=isoTag(new Date()),
     const wer=t=>t.g?`Gr. ${t.g}`:"Klasse";
     const info=!hand?plan:teile.filter(t=>t.hand).map(t=>`${wer(t)} ${t.offen?(spaeter?"schon offen":"wieder offen"):"geschlossen"}`).join(", ")+(spaeter?` · sonst ab ${d}`:"");
     return{st,i,auto,spaeter,teile,hand,eigen,offen:teile.some(t=>t.offen),info}})}
-function stationenBox(kl){const z=stationenStand(kl),nae=z.find(x=>x.spaeter),r=regelDerKlasse(kl);
-  return`<details class="block noprint st-box" id="stbox" ${lsGet("if7-stbox")?"open":""}><summary><b>Stationen</b> <span class="muted small">${z.filter(x=>x.auto).map(x=>` · Station ${x.i+1} diese Woche`).join("")}${nae&&r.modus==="woche"?` · Station ${nae.i+1} ab ${esc(datumDE(stAb(r.start)[nae.i]).slice(0,6))}`:""}${z.some(x=>x.hand)?" · von dir angepasst":""}</span></summary>
-    <p class="muted small" style="margin:10px 0 12px">Jede Woche öffnet automatisch die nächste Station. Ist eine Gruppe schneller, öffne ihr die nächste Station schon früher: Kinder, die die Station der Woche fertig haben, dürfen dann weitermachen. Nächste Woche geht es für alle wieder im normalen Takt weiter.</p>
-    <ol class="st-liste">${z.map(x=>`<li class="st-zeile${x.hand?" hand":""}${x.auto?" jetzt":""}"><span class="nr">${x.st.nr||x.i+1}</span>${pix(x.st.id,24)}<span class="st-t"><b>${esc(x.st.titel)}</b><small>${esc(x.info)}${x.eigen?` · <button class="link" data-auto="${x.st.id}">wie geplant</button>`:""}</small></span>
-      <span class="st-gr">${x.teile.map(t=>`<button class="gr-pille${t.offen?" an":""}" role="switch" aria-checked="${t.offen}" data-st="${x.st.id}" data-g="${t.g}" aria-label="${esc(x.st.titel)}${t.g?" Gruppe "+t.g:""} ${t.offen?"schließen":"öffnen"}"><i></i>${t.g?"Gr. "+t.g:"offen"}</button>`).join("")}</span></li>`).join("")}</ol></details>`}
-function stationenBoxAktiv(kl){
-  const box=$("#stbox");if(!box)return;box.ontoggle=()=>lsSet("if7-stbox",box.open);
-  const speichern=async(neu,text)=>{box.querySelectorAll("button").forEach(b=>b.disabled=true);
-    try{await db.lStationen(kl,neu);toast(text)}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}await lehrerLaden()};
-  box.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const x=stationenStand(kl).find(y=>y.st.id===b.dataset.st),g=+b.dataset.g,t=x.teile.find(y=>y.g===g),neu={...regelDerKlasse(kl).stationen};
-    const key=g?x.st.id+"@"+g:x.st.id,ziel=!t.offen,klasseV=g?neu[x.st.id]:undefined;
-    const planV=klasseV===undefined?x.auto:(klasseV===false?false:klasseV==="frueh"?(x.spaeter||x.auto):true);
-    if(ziel===planV)delete neu[key];else neu[key]=ziel?(x.spaeter?"frueh":true):false;
-    speichern(neu,`Station ${x.i+1}${g?" · Gruppe "+g:""}: ${ziel?"offen":"zu"}`)});
-  box.querySelectorAll("[data-auto]").forEach(b=>b.onclick=()=>{const neu={...regelDerKlasse(kl).stationen},id=b.dataset.auto;
-    Object.keys(neu).forEach(key=>{if(key===id||key.startsWith(id+"@"))delete neu[key]});speichern(neu,"Wieder wie geplant")})}
-
 /* ---------- Klasse anlegen / Unterricht ändern ----------
    Die Lehrkraft gibt nur Tag, Beginn und Dauer ein. Anmelden ab PUFFER Minuten vorher und Stopp STOPP_MIN Minuten vor Ende rechnet die App selbst. */
 const DAUERN=[45,60,90];
@@ -1013,121 +846,6 @@ function klasseDialog(kl){
       toast(neu?`Klasse ${name} angelegt`:`Unterricht von ${name} gespeichert`);await lehrerLaden()};};
   delete dlg.dataset.name;zeigen();dlg.showModal()}
 
-function lehrerZeigen(){
-  if(!lKlasse){$("#lb").innerHTML=`<div class="block"><h2 style="margin-top:0">Willkommen!</h2><p>Du hast noch keine Klasse. Leg deine erste Klasse an: Name, wann Unterricht ist, fertig.</p><button class="btn" id="kneu">Neue Klasse anlegen</button></div>`;$("#kneu").onclick=()=>klasseDialog(null);return}
-  const d=lDaten,kl=lKlasse;
-  const kinder=d.kinder.filter(k=>k.klasse===kl);
-  const fg=d.freigaben[kl]||{},nun=Date.now();
-  const offen=offenAus(kl,fg),hand=(fg.zu_bis||0)>nun?"zu":(fg.offen_bis||0)>nun?"offen":null;
-  const naechste=naechsteStunde(kl);
-  const info=hand==="offen"?`Von Hand geöffnet bis ${new Date(fg.offen_bis).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} Uhr.`
-    :hand==="zu"?`Von Hand geschlossen bis ${new Date(fg.zu_bis).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} Uhr.`
-    :offen?"Nach Stundenplan offen.":`Nach Stundenplan zu.${naechste?" Nächste Stunde: "+naechste+".":""}`;
-  const zeile=k=>{const t=tierInfo(k.tier),s=d.staende[k.id]||{};
-    const status=k.besetzt?`<span class="chip good">angemeldet</span> <button class="link" data-a="freigeben" data-id="${k.id}">abmelden</button>`:`<span class="muted small">–</span>`;
-    const zellen=PFAD().map(st=>{const p=s[st.id];if(!p)return`<td class="muted c">·</td>`;const pz=prozent(st,p);
-      return`<td class="c" title="${esc(st.titel)}: ${pz} %${p.fertig?"":" · Teil "+((p.schritt||0)+1)}">${!unfertig(p)||p.lnote?(()=>{const b=bewertung(st,p);return`<button class="chip ${zeichenKlasse(b.z)} gross-z nchip${b.lehrer?" lehrer":""}" data-ln="${k.id}|${st.id}" title="${b.lehrer?"Von dir festgelegt. ":""}Klicken: Note selbst festlegen">${b.note}${b.stern?"⭐":""}${b.lehrer?" ✎":""}</button><span class="pzk">${pz} %${p.gestoppt?" · Zeit um":""}</span>`})():offen?`<button class="nchip offen muted small" data-ln="${k.id}|${st.id}" title="Noch nicht fertig. Klicken: Note selbst festlegen">…${pz}%</button>`
-        :(()=>{const b=bewertung(st,p);return`<button class="chip ${zeichenKlasse(b.z)} gross-z nchip${b.lehrer?" lehrer":""}" data-ln="${k.id}|${st.id}" title="Nicht fertig: Note nach demselben Maßstab wie alle (höchstens 2−; mit mind. 30 Min. Arbeit nicht schlechter als 4). Das Kind sieht sie nicht. Klicken: Note selbst festlegen">${b.note}${b.stern?"⭐":""}</button><span class="pzk">${inWoche(regelDerKlasse(k.klasse),PFAD().indexOf(st))?"vorl.":"n. f."}</span>`})()}</td>`}).join("");
-    const gv=gruppeVon(k);
-    return`<tr><td class="t"><span class="e">${t.bild}</span>${esc(t.name)}</td>
-      <td><input type="text" class="vn" data-id="${k.id}" value="${esc(namen[k.id]||"")}" placeholder="Wer ist das?" list="dl-${esc(kl)}"></td><td><select class="grw" data-id="${k.id}" title="${gv.erkannt?"Automatisch erkannt. Auswählen, um es festzulegen.":"Halbgruppe"}"><option value="">–</option><option value="1" ${gv.g===1?"selected":""}>1${gv.erkannt&&gv.g===1?" ?":""}</option><option value="2" ${gv.g===2?"selected":""}>2${gv.erkannt&&gv.g===2?" ?":""}</option></select></td><td>${status}</td>${zellen}
-      <td class="small">${(()=>{const lk=(s.lernzeit||{}).karten||{},ab=Object.keys(lk).filter(n=>lk[n].am).sort();return ab.length?ab.map(n=>`<span class="lz-chip" title="abgegeben am ${new Date(lk[n].am).toLocaleDateString("de-DE")}">${n}</span>`).join(" "):`<span class="muted">–</span>`})()}</td>
-      <td class="nw"><button class="link lm${s.profil?.leicht?" an":""}" data-a="leicht" data-id="${k.id}" title="${s.profil?.leicht?"Leichter Modus ist AN (weniger Runden, mehr Zeit, mehr Hilfe). Klicken zum Ausschalten.":"Leichter Modus einschalten – das Kind merkt davon nichts"}">🌱</button> <button class="link" data-a="mehr" data-id="${k.id}" aria-label="Mehr">⋯</button></td></tr>`};
-  $("#lb").innerHTML=`
-  <div class="tabs noprint">${KLASSEN.map(k=>`<button class="${k===kl?"an":""}" data-kl="${esc(k)}">${esc(k)} <span class="muted small">${d.kinder.filter(x=>x.klasse===k).length}</span></button>`).join("")}<button class="btn-rand" id="kneu"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Neue Klasse</button></div>
-  <div class="block frei-box ${offen?"offen":""}">
-    <div><h2 style="margin:0">${offen?`${kl} ist offen`:`${kl} ist zu`}</h2><p class="muted small" style="margin:2px 0 0">${esc(info)}</p>
-      <p class="small" style="margin:6px 0 0">Unterricht: ${esc(unterrichtText(kl))} <button class="link" id="kaendern">ändern</button></p></div>
-    <div class="row">${hand?`<button class="btn ghost" id="plan">Wieder nach Stundenplan</button>`:""}<button class="btn" id="frei">${offen?"Jetzt schließen":`Jetzt öffnen (${FREIGABE_MIN} Min.)`}</button></div>
-  </div>
-  ${stationenBox(kl)}
-  ${typeof kampfLehrerBox==="function"?kampfLehrerBox(kl):""}
-  ${(()=>{const heute=new Date().toDateString(),zeilen=[];
-    kinder.forEach(k=>{const t=tierInfo(k.tier),s=d.staende[k.id]||{};
-      PFAD().forEach(st=>{const p=s[st.id];if(!p)return;
-        const tag=new Date(p.fertig||p.start||0).toDateString();if(tag!==heute)return;
-        const bw=bewertung(st,p),pz=bw.pz,z=bw.z,f=p.fehler||{},fGes=Object.values(f).reduce((a,b)=>a+b,0),fHier=f[p.schritt||0]||0,min=Math.round((p.aktiv||0)/60000);
-        const sk=Object.keys(p.skip||{}).length;
-        const hinweis=[!p.fertig&&fHier>=3?"hängt an diesem Teil":!unfertig(p)&&min<15?"sehr schnell fertig":fGes>=12?"viele Fehlversuche":"",sk?`${sk} übersprungen`:""].filter(Boolean).join(" · ");
-        zeilen.push({name:namen[k.id]||`${t.emoji} ${t.name}`,z,note:bw.note,stern:bw.stern,lehrer:bw.lehrer,kid:k.id,sid:st.id,erst:p.erst&&p.erst.pz!==pz?p.erst.pz:null,st:st.titel,pz,fertig:!unfertig(p),gestoppt:!!p.gestoppt,vorl:!!bw.vorl,teil:`Teil ${(p.schritt||0)+1} von ${st.schritte.length}`,min,fGes,hinweis,da:k.besetzt})})});
-    if(!zeilen.length)return`<div class="block"><h2 style="margin-bottom:4px">Heute</h2><p class="muted" style="margin:0">Heute hat in ${kl} noch niemand gearbeitet. Sobald Kinder anfangen, siehst du hier, wer wo ist und wer Hilfe braucht.</p></div>`;
-    zeilen.sort((a,b)=>(b.hinweis?1:0)-(a.hinweis?1:0)||a.name.localeCompare(b.name,"de"));
-    window._noten=zeilen.map(x=>`${x.name}\t${x.st}\t${x.z} (${x.note}${x.stern?" ⭐":""})${x.fertig?"":" vorläufig"}`).join("\n");
-    return`<div class="block" style="overflow-x:auto"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Heute</h2>${notenKreis(zeilen.filter(x=>x.fertig||!offen).map(x=>x.note))}<button class="btn ghost noprint" id="kopie" style="min-height:40px;padding:6px 14px">Noten kopieren</button></div>
-      <p class="muted small" style="margin:4px 0 10px">Aktualisiert sich alle 20 Sekunden. Kinder mit Hinweis stehen oben. 5 Minuten vor Schluss pausiert die App alle angefangenen Stationen – ohne Note. Alle Noten nach einem Maßstab: Punkte im Verhältnis zur ganzen Station. Nicht fertig: höchstens 2−. Wer mind. 30 Minuten gearbeitet hat, bekommt nicht schlechter als 4 – fertig oder nicht. Nicht fertige Noten siehst nur du („vorl.“, solange die Woche läuft, danach „n. f.“).</p>
-      <table class="liste heute-t"><thead><tr><th>Kind</th><th>Station</th><th>Stand</th><th class="c">Minuten</th><th class="c">Fehlversuche</th><th>Hinweis</th><th class="c" title="Mühe-Stern: hebt die Note um eine Stufe">Mühe</th><th class="c" title="Erreichte Punkte in Prozent. „81 → 93“ heißt: nach dem Verbessern">%</th><th class="c" title="Auf die Note klicken, um sie selbst festzulegen">Note</th></tr></thead><tbody>
-      ${zeilen.map(x=>`<tr class="${x.hinweis?"auff":""}"><td class="t">${esc(x.name)}</td><td>${esc(x.st)}</td><td>${x.fertig?"fertig":x.teil}</td><td class="c">${x.min}</td><td class="c">${x.fGes}</td><td>${x.hinweis?`<b>${x.hinweis}</b>`:""}</td><td class="c"><button class="stern-btn${x.stern?" an":""}" data-stern="${x.kid}|${x.sid}" title="${x.stern?"Mühe-Stern wieder wegnehmen":"Mühe-Stern geben: Note eine Stufe besser"}">⭐</button></td><td class="c pz">${x.erst!=null?`<span class="muted">${x.erst} → </span>`:""}${x.pz} %</td><td class="c"><button class="chip ${zeichenKlasse(x.z)} gross-z nchip${x.lehrer?" lehrer":""}" data-ln="${x.kid}|${x.sid}" title="${x.lehrer?"Von dir festgelegt. ":x.vorl?"Nicht fertig: Note nach demselben Maßstab wie alle. Das Kind sieht sie nicht. ":""}Klicken: Note selbst festlegen">${x.note}${x.lehrer?" ✎":""}</button>${x.vorl&&!x.lehrer?`<span class="pzk">vorl.</span>`:""}</td></tr>`).join("")}</tbody></table></div>`})()}
-  <div class="block" style="overflow-x:auto"><h2 style="margin-bottom:8px">Alle Stationen</h2>
-    ${kinder.length?`<table class="liste"><thead><tr><th>Tier</th><th>Vorname <span class="muted small">(nur hier)</span></th><th title="Halbgruppe">Gr.</th><th>Status</th>${PFAD().map((st,i)=>`<th class="c" title="${esc(st.titel)}">${st.nr||i+1}</th>`).join("")}<th title="Abgegebene Lernzeit-Karten">Lernzeit</th><th></th></tr></thead>${[1,2,0].map(g=>{const ks=kinder.filter(k=>gruppeVon(k).g===g).sort((a,b)=>(namen[a.id]||"~"+a.tier).localeCompare(namen[b.id]||"~"+b.tier,"de"));if(!ks.length)return"";
-      return`<tbody><tr class="grkopf"><th colspan="${PFAD().length+6}">${g?esc(gruppenText(kl,g)):"Ohne Gruppe"} <span class="muted small">· ${ks.length} Kinder</span></th></tr>${ks.map(zeile).join("")}</tbody>`}).join("")}</table>`
-      :`<p style="margin:0">Noch keine Kinder in ${kl}. Trag unten die Klassenliste ein, dann bekommt jedes Kind ein Tier.</p>`}
-    <datalist id="dl-${esc(kl)}">${(listen[kl]||[]).filter(n=>!kinder.some(k=>namen[k.id]===n)).map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
-    ${(listen[kl]||[]).length?`<p class="muted small" style="margin:10px 0 0">${kinder.filter(k=>namen[k.id]).length} von ${listen[kl].length} Kindern zugeordnet.${(()=>{const fehlt=listen[kl].filter(n=>!kinder.some(k=>namen[k.id]===n));return fehlt.length&&fehlt.length<=8?" Noch ohne Tier: "+fehlt.map(esc).join(", "):""})()}</p>`:""}
-  </div>
-  <details class="block noprint" ${kinder.length?"":"open"}><summary><b>Klassenliste und Tiere zuteilen</b> <span class="muted small">– ${kinder.length} Kinder haben ein Tier</span></summary>
-    <p class="small" style="margin:10px 0 6px">Ein Name pro Zeile (Vorname oder Vor- und Nachname). Jedes neue Kind bekommt ein freies Tier. Wer schon ein Tier hat, behält es. Die Namen sieht nur dein Lehrer-Konto.</p>
-    <textarea class="uebfeld" id="kliste" style="min-height:160px" spellcheck="false">${esc([...new Set([...(listen[kl]||[]),...kinder.map(k=>namen[k.id]).filter(Boolean)])].join("\n"))}</textarea>
-    <div class="row" style="margin-top:10px"><button class="btn" id="zuteilen">Speichern und Tiere zuteilen</button><span class="muted small">Danach: Kärtchen drucken und verteilen.</span></div></details>
-  ${(()=>{const mit=kinder.filter(k=>d.staende[k.id]?.spielplatz?.spiele);if(!mit.length)return"";const SP=SPIELE();
-    return`<details class="block noprint"><summary><b>Spielplatz-Statistik</b> <span class="muted small">– nur zur Info, ohne Note</span></summary>
-      <p class="small muted" style="margin:10px 0 6px">Wie oft ein Kind ein Spiel geöffnet hat und sein Rekord (★). Rechts: Minuten auf dem Spielplatz insgesamt.</p>
-      <div style="overflow-x:auto"><table class="liste"><thead><tr><th>Kind</th>${SP.map(x=>`<th class="c">${esc(x.titel)}</th>`).join("")}<th class="c">Min.</th></tr></thead><tbody>
-      ${mit.map(k=>{const t=tierInfo(k.tier),sp=d.staende[k.id].spielplatz.spiele;let ms=0;
-        return`<tr><td class="t">${esc(namen[k.id]||`${t.emoji} ${t.name}`)}</td>${SP.map(x=>{const g=sp[x.id];if(!g)return`<td class="muted c">·</td>`;ms+=g.ms||0;return`<td class="c">${g.n}×${g.best!=null?` <span class="muted">★ ${g.best}</span>`:""}</td>`}).join("")}<td class="c">${Math.round(ms/60000)}</td></tr>`}).join("")}
-      </tbody></table></div></details>`})()}
-  ${statistikBlock(kl)}
-  <div class="row noprint">
-    <button class="btn ghost" id="druck" ${kinder.length?"":"disabled"}>Kärtchen ${esc(kl)} als PDF</button>
-    <button class="btn ghost" id="berichte" ${kinder.length?"":"disabled"}>Lernberichte ${esc(kl)} drucken</button>
-    <button class="btn" id="notfall">Notfall-Datei: alle Noten speichern</button>
-    <button class="btn ghost" id="sichern">Namensliste sichern</button><label class="btn ghost">Namensliste laden<input type="file" id="laden" accept=".json" hidden></label>
-  </div>
-  <details class="block plan"><summary><b>Lernpfad & Lehrplan</b> <span class="muted small">– alle ${PFAD().length} Stationen mit Bezug zum Kernlehrplan NRW</span></summary>
-    <ol>${PFAD().map(st=>`<li><b>${esc(st.titel)}</b> <span class="chip">${KAPITEL_NAME[st.kapitel]||""}</span><br><span class="small">${esc(st.kurz)}</span>${st.klp?`<br><span class="muted small">KLP: ${esc(st.klp)}</span>`:""}</li>`).join("")}</ol>
-    <p class="muted small">Ablauf: Jede Station ist eine Doppelstunde (60 Min.). Jede Schulwoche ist genau eine Station dran, für alle Klassen gleich (Kasten „Stationen“ oben). Was in der Woche nicht fertig wird, bleibt zu und wird nach dem Geschafften benotet (gleicher Maßstab für alle); fällt die Stunde aus, gibt es für diese Station keine Note. Der Spielplatz (Bonus-Spiele, ohne Note) öffnet nur mit einem + in der Station von heute.</p></details>
-  <p class="muted small" style="margin-top:14px">${!db.online?"<b>Vorschau-Modus:</b> Alles liegt nur in diesem Browser."
-    :db.hatSchluessel()?"<b>Sicherung:</b> Jede fertige Station wird zusätzlich in ein Protokoll geschrieben, das sich nicht löschen lässt. Die Datenbank sichert sich stündlich selbst (60 Tage zurück). Eine Kopie aller Noten liegt zusätzlich in diesem Browser; die Notfall-Datei lädst du bei Bedarf mit dem Knopf herunter. Die Namen sehen nur du und dieses Konto. Sie werden mit deinem Passwort verschlüsselt gesichert und sind nach der Anmeldung auf jedem Gerät da. Kinder sehen nur Tiere."+(namenStand==="fehler"?" <b>Die Sicherung hat gerade nicht geklappt.</b>":"")
-    :"<b>Melde dich einmal ab und wieder an</b>, dann werden die Namen verschlüsselt bei deinem Konto gesichert. Bis dahin liegen sie nur in diesem Browser."}</p>`;
-
-  document.querySelectorAll("[data-kl]").forEach(b=>b.onclick=()=>{lKlasse=b.dataset.kl;lsSet("if7-lklasse",lKlasse);lehrerZeigen()});
-  $("#frei").onclick=()=>lAktion(()=>db.lFreigabe(kl,offen?{zu_bis:Date.now()+FREIGABE_MIN*60000}:{offen_bis:Date.now()+FREIGABE_MIN*60000}));
-  if($("#plan"))$("#plan").onclick=()=>lAktion(()=>db.lFreigabe(kl,{}));
-  stationenBoxAktiv(kl);
-  if(typeof kampfLehrerAktiv==="function")kampfLehrerAktiv(kl);
-  $("#kneu").onclick=()=>klasseDialog(null);$("#kaendern").onclick=()=>klasseDialog(kl);
-  document.querySelectorAll(".vn").forEach(i=>{i.oninput=()=>{const v=i.value.trim();if(v)namen[i.dataset.id]=v;else delete namen[i.dataset.id];namenMerken()};i.onchange=()=>lehrerZeigen()});
-  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const id=b.dataset.id,a=b.dataset.a;
-    if(a==="freigeben")return lAktion(()=>db.lAbmeldenKind(id));
-    if(a==="mehr")return lMehr(d.kinder.find(k=>k.id===id));
-    if(a==="leicht"){const an=!(d.staende[id]?.profil?.leicht);return lAktion(async()=>{await db.lProg(id,"profil",p=>{p.leicht=an});toast(an?"🌱 Leichter Modus an – gilt ab der nächsten Anmeldung des Kindes.":"Leichter Modus aus.")})}});
-  $("#druck").onclick=()=>kaertchenPdf(kl,kinder);
-  $("#berichte").onclick=()=>lernbericht(kinder);
-  statistikAktiv(kl);
-  document.querySelectorAll(".grw").forEach(s=>s.onchange=()=>lAktion(()=>db.lKindGruppe(s.dataset.id,parseInt(s.value)||null)));
-  $("#notfall").onclick=()=>notfallLaden(false);
-  $("#zuteilen").onclick=async()=>{const liste=[...new Set($("#kliste").value.split("\n").map(x=>x.trim()).filter(Boolean))];
-    listen[kl]=liste;namenMerken();
-    const neu=liste.filter(n=>!kinder.some(k=>namen[k.id]===n)),frei=TIERE.map(t=>t[1]).filter(t=>!kinder.some(k=>k.tier===t));
-    /* erst Kinder ohne Namen (z. B. alte Tiere) übernehmen, dann neue anlegen */
-    const ohne=kinder.filter(k=>!namen[k.id]);
-    if(neu.length-ohne.length>frei.length)return toast(`Zu viele Kinder: Es sind nur noch ${frei.length} Tiere frei.`);
-    $("#zuteilen").disabled=true;
-    try{for(const n of neu){let id;const k=ohne.shift();
-        if(k)id=k.id;else{const t=frei.splice(Math.floor(Math.random()*frei.length),1)[0];id=await db.lKindAnlegen(kl,t)}
-        namen[id]=n}
-      namenMerken();toast(neu.length?`${neu.length} Kinder haben ein Tier bekommen.`:"Liste gespeichert.");await lehrerLaden()}
-    catch(e){namenMerken();toast("Hat nicht geklappt: "+(e.message||e));await lehrerLaden()}};
-  document.querySelectorAll("[data-ln]").forEach(b=>b.onclick=()=>{const [id,stid]=b.dataset.ln.split("|"),st=STATIONEN.find(x=>x.id===stid),k=kinder.find(x=>x.id===id);
-    if(!st||!k)return;const t=tierInfo(k.tier);noteDialog(id,st,(d.staende[id]||{})[stid]||{},namen[id]||`${t.emoji} ${t.name}`)});
-  document.querySelectorAll("[data-stern]").forEach(b=>b.onclick=async()=>{const [id,stid]=b.dataset.stern.split("|"),an=!b.classList.contains("an");
-    b.disabled=true;try{await db.lStern(id,stid,an);toast(an?"⭐ Mühe-Stern vergeben":"Mühe-Stern entfernt");await lehrerLaden()}catch(e){b.disabled=false;toast("Das hat nicht geklappt")}});
-  if($("#kopie"))$("#kopie").onclick=async()=>{try{await navigator.clipboard.writeText(window._noten);toast("Noten kopiert. Du kannst sie in eine Tabelle einfügen.")}catch(e){toast("Kopieren hat nicht geklappt")}};
-  $("#sichern").onclick=()=>{const b=new Blob([JSON.stringify({art:"if7-namen",gesichert:new Date().toISOString(),namen,listen},null,1)],{type:"application/json"});
-    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`Informatik5-Namensliste-${new Date().toLocaleDateString("sv")}.json`;a.click();URL.revokeObjectURL(a.href)};
-  $("#laden").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.art!=="if7-namen")throw 0;
-    namen={...namen,...(j.namen||{})};namenMerken();if(j.listen){listen={...listen,...j.listen};namenMerken()}toast("Namensliste geladen");lehrerZeigen()}catch(err){toast("Das ist keine Namensliste")}};
-}
-
 /* ---------- Statistik je Teil: Welche Aufgabe ist zu schwer oder unklar? ---------- */
 let statStation=null,statAlle=false;
 function statistikDaten(kl,stid){const d=lDaten,st=STATIONEN.find(x=>x.id===stid);if(!st)return null;
@@ -1140,22 +858,6 @@ function statistikDaten(kl,stid){const d=lDaten,st=STATIONEN.find(x=>x.id===stid
       if(t.i in pk){t.geloest++;t.pSum+=t.max?pk[t.i]/t.max:1}
       if((p.skip||{})[t.i])t.skip++})});
   return{st,mit,teile}}
-function statistikBlock(kl){const P=PFAD();if(!lDaten?.kinder?.length)return"";
-  if(!statStation||!P.some(s=>s.id===statStation)){const z=stationenStand(kl),akt=z.find(x=>x.auto)||z.filter(x=>!x.spaeter).pop();statStation=akt?.st?.id||P[0].id}
-  const r=statistikDaten(kl,statStation);if(!r)return"";
-  const zeilen=r.teile.map(t=>{const pz=t.geloest?Math.round(t.pSum/t.geloest*100):null,fd=t.da?t.fSum/t.da:0;
-    const schwer=t.da>=3&&(fd>=2||(pz!=null&&pz<60)||t.skip>=Math.max(2,t.da/4));
-    return`<tr class="${schwer?"auff":""}"><td class="c">${t.i+1}</td><td>${esc(t.titel)}</td><td class="c">${t.da}</td><td class="c">${t.geloest}</td>
-      <td class="c">${pz==null?"–":pz+" %"}</td><td class="c">${t.da?fd.toFixed(1).replace(".",","):"–"}</td><td class="c">${t.skip||""}</td><td>${schwer?"<b>schwer oder unklar?</b>":""}</td></tr>`}).join("");
-  return`<details class="block noprint" id="statbox" ${lsGet("if7-statoffen")?"open":""}><summary><b>Statistik je Teil</b> <span class="muted small">– welche Aufgaben sind zu schwer oder unklar?</span></summary>
-    <div class="row" style="margin:10px 0"><select id="statst">${P.map((s,i)=>`<option value="${s.id}" ${s.id===statStation?"selected":""}>${i+1}. ${esc(s.titel)}</option>`).join("")}</select>
-      <label class="small"><input type="checkbox" id="statalle" ${statAlle?"checked":""}> alle Klassen</label><span class="muted small">${r.mit} Kinder mit Stand</span></div>
-    ${r.mit?`<div style="overflow-x:auto"><table class="liste"><thead><tr><th class="c">Teil</th><th>Aufgabe</th><th class="c" title="Kinder, die bis hierhin gekommen sind">erreicht</th><th class="c">gelöst</th><th class="c" title="Durchschnitt der Punkte bei denen, die gelöst haben">Ø Punkte</th><th class="c">Ø Fehlversuche</th><th class="c">übersprungen</th><th></th></tr></thead><tbody>${zeilen}</tbody></table></div>
-      <p class="muted small" style="margin:8px 0 0">Markiert, wenn mindestens 3 Kinder dort waren und im Schnitt 2 oder mehr Fehlversuche hatten, unter 60 % der Punkte bekamen oder viele übersprungen haben.</p>`
-      :`<p class="muted" style="margin:0">In dieser Station hat noch niemand gearbeitet.</p>`}</details>`}
-function statistikAktiv(kl){const b=$("#statbox");if(!b)return;b.ontoggle=()=>lsSet("if7-statoffen",b.open);
-  $("#statst").onchange=e=>{statStation=e.target.value;lehrerZeigen()};$("#statalle").onchange=e=>{statAlle=e.target.checked;lehrerZeigen()}}
-
 /* ---------- Lernbericht je Kind (Druckansicht → als PDF speichern) ---------- */
 function lernbericht(liste){const d=lDaten,P=PFAD(),heute=new Date().toLocaleDateString("de-DE");
   const seite=k=>{const t=tierInfo(k.tier),s=d.staende[k.id]||{},name=namen[k.id]||`${t.emoji} ${t.name}`;
@@ -1184,15 +886,6 @@ function lernbericht(liste){const d=lDaten,P=PFAD(),heute=new Date().toLocaleDat
   w.document.close()}
 
 async function lAktion(f){try{await f();await lehrerLaden()}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}}
-
-function lMehr(k){
-  const t=tierInfo(k.tier);
-  const wahl=prompt(`${t.emoji} ${t.name}${namen[k.id]?" ("+namen[k.id]+")":""}\n\n1 = Stand einer Station löschen\n2 = Tier ganz löschen\n3 = Lernbericht drucken`);
-  if(wahl==="3")return lernbericht([k]);
-  if(wahl==="1"){const P=PFAD(),st=P[parseInt(prompt(P.map((s,i)=>`${i+1} = ${s.titel}`).join("\n")),10)-1];
-    if(st&&confirm(`Stand „${st.titel}“ von ${t.name} löschen?`))lAktion(()=>db.lStandLoeschen(k.id,st.id))}
-  else if(wahl==="2"){if(confirm(`${t.name} mit allen Punkten löschen?`)){delete namen[k.id];namenMerken();lAktion(()=>db.lKindLoeschen(k.id))}}
-}
 
 /* Kärtchen als echte PDF-Datei (A4 hoch, 10 Kärtchen pro Seite, Schnittlinien). Jede Gruppe beginnt auf einer neuen Seite.
    Wird direkt heruntergeladen; öffnen und ganz normal drucken (100 %, „Tatsächliche Größe“). */

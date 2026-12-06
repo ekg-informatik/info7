@@ -1,0 +1,451 @@
+/* =====================================================================
+   „Spielwelt“ – alle Seiten außerhalb der Stationen in einem Look (06.12.2026)
+   Diese Datei ist in Informatik 5 und Informatik 7 IDENTISCH. Was sich unterscheidet, steht in APP (app.js).
+   Seiten: Eingang der Kinder (Klasse, „keine Stunde“, Tier/Figur wählen), Ergebnis einer Station,
+   Lehrer-Anmeldung und Lehreransicht (Reiter Heute · Noten · Stationen · Klasse · Spiele), Kind-Fenster, Noten-Fenster.
+   Aussehen: src/welt.css (body.welt).
+   ===================================================================== */
+const WELT_KF={fit:"#2f9bd6",netz:"#f2643b",daten:"#8a5bd6",algo:"#19b48f",ki:"#e0a21b",ich:"#e0508a",web:"#2f9bd6",projekt:"#f2643b",wdh:"#8a5bd6"};
+const kFarbe=(st,i)=>WELT_KF[st.kapitel]||["#2f9bd6","#f2643b","#8a5bd6","#19b48f","#e0a21b","#e0508a"][i%6];
+function welt(an=true,art=""){document.body.classList.toggle("welt",an);document.body.classList.toggle("w-lehrer",an&&art==="lehrer")}
+const wBild=(n,px=48)=>`<span class="w-bild">${APP.bild(n,px)}</span>`;
+const wEmo=(e,px)=>`<span class="w-bild w-emo" style="font-size:${px}px">${e}</span>`;
+const wKopf=(rechts="",rolle="")=>`<header class="w-top noprint"><div class="w-brand">${LOGO}<span>${APP.name}</span>${rolle?`<em>${rolle}</em>`:""}</div><div class="w-rechts">${rechts}</div></header>`;
+const istNacht=()=>{const m=berlin().min;return m<7*60||m>=17*60};
+const noteKl=n=>"n"+(parseInt(n)||6);
+function wDialog(kl=""){document.querySelectorAll("dialog.w-dlg").forEach(d=>{try{d.close()}catch(e){}d.remove()});
+  const d=document.createElement("dialog");d.className="w-dlg "+kl;document.body.append(d);
+  d.addEventListener("close",()=>d.remove());d.addEventListener("click",e=>{if(e.target===d)d.close()});return d}
+const dialogeZu=()=>document.querySelectorAll("dialog.w-dlg").forEach(d=>{try{d.close()}catch(e){}d.remove()});
+
+/* Pillen oben rechts auf Kinderseiten (Ergebnis) */
+const kindPillen=()=>VS?`<span class="w-pill">Vorschau für Lehrkräfte</span><a class="w-pill" href="#lehrer">Zur Lehrer-Ansicht</a>`
+  :sitzung?`<span class="w-pill"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(tierInfo(sitzung.tier).name)}</b> · ${esc(sitzung.klasse)}</span><button class="w-pill" id="raus">Abmelden</button>`:"";
+
+/* Datenbank nicht erreichbar */
+function weltFehler(){welt();$("#app").innerHTML=wKopf()+`<main class="w-eingang"><section class="w-buehne"><div class="w-figur">${wEmo("🔌",72)}</div>
+  <div><p class="w-eyebrow">Keine Verbindung</p><h1>Die Seite hat gerade keine Verbindung.</h1><p class="w-unter">Lade die Seite neu. Wenn das nicht hilft, sag deiner Lehrkraft Bescheid.</p>
+  <div style="margin-top:14px"><button class="w-btn gross" id="wneu">Neu laden <span class="w-pf">›</span></button></div></div></section></main>`;
+  $("#wneu").onclick=()=>location.reload()}
+
+/* ---------- Eingang der Kinder ---------- */
+function wegVorschau(){const P=PFAD();if(!P.length)return"";const sp=P.length<=9?P.length:Math.ceil(P.length/2);
+  return`<section class="w-karte"><div class="w-k-kopf"><h2>Was dich erwartet</h2><span>${P.length} Stationen · eine nach der anderen</span></div>
+    <ol class="w-weg" style="--sp:${sp}">${P.map((st,i)=>`<li class="${i%sp===0?"erst":""}" style="--kf:${kFarbe(st,i)}"><i>${pix(st.id,22)}<em>${APP.nr(st,i)}</em></i><small>${esc(st.titel)}</small></li>`).join("")}</ol></section>`}
+const vorschauFuss=()=>db.online?"":`<p class="w-hinweis" style="text-align:center">Vorschau: Alles wird nur in diesem Browser gespeichert.</p>`;
+
+async function seiteKlasse(direkt=true){
+  let offen=[];try{offen=await db.offeneKlassen()}catch(e){}
+  if(direkt&&offen.length===1)return seiteTier(offen[0]);
+  dialogeZu();welt();document.body.dataset.seite="kompakt";
+  const zu=!offen.length,nacht=zu&&istNacht();
+  const karten=[...KLASSEN].sort((a,b)=>(offen.includes(b)-offen.includes(a))).map(k=>{const auf=offen.includes(k),n=auf?null:naechsteKurz(k);
+    return`<button class="w-klasse" data-k="${esc(k)}">${auf?`<span class="w-auf">jetzt offen</span>`:""}<b>${esc(k)}</b>
+      ${auf?`<small>Hier anmelden</small><strong>Los geht's ›</strong>`:n?`<small>nächste Stunde</small><strong>${esc(n.wann)} · ${esc(n.von)} Uhr</strong>`:`<small>kein Unterricht eingetragen</small>`}</button>`}).join("");
+  $("#app").innerHTML=wKopf(`<span class="w-pill">${grussText()} · ${esc(datumHeute())}</span>`)+`<main class="w-eingang">
+    <section class="w-buehne${nacht?" nacht":""}">${nacht?`<span class="w-sterne"></span>`:""}
+      <div class="w-figur"><span class="w-blase">${zu?(nacht?"Zzz … bis bald!":"Bis gleich!"):"Hallo!"}</span>${wEmo(APP.maskottchen,78)}</div>
+      <div><p class="w-eyebrow">${zu?"Gerade ist zu":"Anmelden"}</p><h1>${zu?"Gerade ist keine Informatik-Stunde":`In welche ${APP.klasse} gehst du?`}</h1>
+        <p class="w-unter">${zu?`Anmelden kannst du dich ${PUFFER} Minuten vor deiner Stunde. Hier siehst du, wann es weitergeht.`:`Tippe auf deine ${APP.klasse}.`}</p></div></section>
+    <div class="w-klassen">${karten}</div>
+    ${wegVorschau()}${vorschauFuss()}</main>`;
+  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>seiteTier(b.dataset.k));
+}
+
+async function seiteTier(klasse){
+  dialogeZu();welt();document.body.dataset.seite="kind";
+  $("#app").innerHTML=wKopf(`<span class="w-pill">${APP.klasse} <b>${esc(klasse)}</b></span>${KLASSEN.length>1?`<button class="w-pill" id="zur">Andere ${APP.klasse}</button>`:""}`)+
+    `<main class="w-eingang" id="liste"><section class="w-karte"><p class="muted">Einen Moment …</p></section></main>`;
+  if($("#zur"))$("#zur").onclick=()=>seiteKlasse(false);
+  let r;try{r=await db.tiere(klasse)}catch(e){
+    $("#liste").innerHTML=`<section class="w-karte"><div class="w-meldung no">Keine Verbindung. Versuch es gleich noch mal.</div><div class="w-leiste"><button class="w-btn" id="neu">Noch mal</button></div></section>`;
+    $("#neu").onclick=()=>seiteTier(klasse);return}
+  if(!r.offen){document.body.dataset.seite="kompakt";
+    const n=naechsteKurz(klasse),nacht=istNacht();
+    const gr=[...new Set(STUNDENPLAN.filter(x=>x.klasse===klasse).map(x=>x.gruppe||0))].sort();
+    const zeilen=gr.map(g=>{const z=STUNDENPLAN.filter(x=>x.klasse===klasse&&(x.gruppe||0)===g).sort((a,b)=>a.tag-b.tag||hm(a.von)-hm(b.von));
+      return`<div class="w-zeit"><b>${g?"Gruppe "+g:"Unterricht"}</b><span>${z.map(x=>`${TAGNAME[x.tag]} ${x.von}`).join(" und ")}</span></div>`}).join("");
+    $("#liste").innerHTML=`<section class="w-buehne${nacht?" nacht":""}" style="grid-template-columns:auto minmax(0,1fr) minmax(0,auto)">${nacht?`<span class="w-sterne"></span>`:""}
+        <div class="w-figur"><span class="w-blase">${nacht?"Zzz …":"Gleich!"}</span>${wEmo(APP.maskottchen,78)}</div>
+        <div><p class="w-eyebrow">${APP.klasse} ${esc(klasse)} · gerade zu</p><h1>${n?`Weiter geht es ${esc(n.wann)} um ${esc(n.von)} Uhr`:"Gerade ist keine Stunde"}</h1>
+          <p class="w-unter">Anmelden kannst du dich ${PUFFER} Minuten vor deiner Informatik-Stunde.</p>
+          <div style="margin-top:14px"><button class="w-btn" id="neu">Noch mal schauen</button></div></div>
+        ${zeilen?`<div class="w-zeiten">${zeilen}</div>`:""}</section>${wegVorschau()}${vorschauFuss()}`;
+    $("#neu").onclick=()=>seiteTier(klasse);return}
+  /* Auf diesem PC war zuletzt dieses Tier angemeldet: groß vorschlagen (die meisten sitzen am selben Platz) */
+  const zl=lsGet(APP.pre+"-zuletzt"),zt=zl&&zl.klasse===klasse&&r.liste.find(x=>x.tier===zl.tier&&!x.besetzt);
+  const liste=[...r.liste].sort((a,b)=>a.tier.localeCompare(b.tier,"de"));
+  $("#liste").innerHTML=`<section class="w-buehne w-tierkopf flach">
+      <div class="w-figur">${wEmo(APP.maskottchen,58)}</div>
+      <div><p class="w-eyebrow">${APP.klasse} ${esc(klasse)} · ${grussText()}</p><h1>${APP.welches}</h1><p class="w-unter">Tippe auf ${APP.deins}.</p></div>
+      ${zt?`<div class="w-vorschlag">${wBild(zt.tier,52)}<div><p>Letztes Mal an diesem Platz</p><strong>Bist du ${artikel(zt.tier)} ${esc(tierInfo(zt.tier).name)}?</strong></div><button class="w-btn" id="dasbinich">Ja!</button></div>`:""}</section>
+    <section class="w-karte">${liste.length?`<div class="w-tiere">${liste.map(x=>{const t=tierInfo(x.tier);
+      return`<button class="w-tier" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}>${x.besetzt?`<span class="w-besetzt">besetzt</span>`:""}${wBild(x.tier,52)}<span>${esc(t.name)}</span></button>`}).join("")}</div>`
+      :`<p class="muted">In dieser ${APP.klasse} gibt es noch keine ${APP.tiere}. Frag deine Lehrkraft.</p>`}</section>
+    <div id="m" class="w-meldung no"></div>
+    <div class="w-fuss"><span>${APP.deinsG} ist grau? Dann sag sofort deiner Lehrkraft Bescheid.</span><span>Du weißt ${APP.deins} nicht mehr? Frag deine Lehrkraft.</span></div>`;
+  const rein=async(tier,knoepfe)=>{knoepfe.forEach(x=>x.disabled=true);
+    let r;try{r=await db.anmelden(klasse,tier)}catch(e){r={fehler:"netz"}}
+    anmeldeErgebnis(klasse,tier,r,()=>{knoepfe.forEach(x=>x.disabled=false)})};
+  if(zt)$("#dasbinich").onclick=()=>rein(zt.tier,[...document.querySelectorAll("#app button")]);
+  /* Fremdes Tier? Einmal nachfragen – Kinder tippen gern auf das Tier, das ihnen gefällt */
+  document.querySelectorAll(".w-tier[data-t]:not([disabled])").forEach(b=>b.onclick=()=>{
+    if(zt&&b.dataset.t===zt.tier)return rein(zt.tier,[...document.querySelectorAll("#app button")]);
+    const t=tierInfo(b.dataset.t),dlg=wDialog("w-dlg-mitte");
+    dlg.innerHTML=`${wBild(t.name,110)}<h2>Bist du ${artikel(t.name)} ${esc(t.name)}?</h2>
+      <p class="muted">Tippe nur auf „Ja“, wenn das <b>${APP.deins}</b> ist. Sonst sammelst du Punkte für jemand anderen.</p>
+      <div id="dm" class="w-meldung no" style="margin-top:12px"></div>
+      <div class="w-knoepfe gleich"><button class="w-btn zwei" id="nein">Nein, zurück</button><button class="w-btn" id="ja">Ja, das bin ich</button></div>`;
+    dlg.showModal();dlg.querySelector("#ja").focus();
+    dlg.querySelector("#nein").onclick=()=>dlg.close();
+    dlg.querySelector("#ja").onclick=()=>rein(b.dataset.t,[...dlg.querySelectorAll("button")])});
+}
+
+function anmeldeErgebnis(klasse,tier,r,nochmal){
+  const t=tierInfo(tier);
+  if(r.token){dialogeZu();sitzung={klasse,tier,token:r.token};ssSet(APP.pre+"-sitzung",sitzung);lsSet(APP.pre+"-zuletzt",{klasse,tier});staende=r.staende||{};
+    /* Liegt auf diesem PC noch ein nicht gesendeter Stand von diesem Tier? Dann jetzt nachreichen. */
+    const un=(lsGet(APP.pre+"-ungesendet")||[]).find(x=>x.klasse===klasse&&x.tier===tier);
+    if(un){Object.entries(un.staende).forEach(([id,p])=>{if(weiterAls(p,staende[id])){staende[id]=p;pushWarte.add(id)}});
+      lsSet(APP.pre+"-ungesendet",(lsGet(APP.pre+"-ungesendet")||[]).filter(x=>x!==un&&!(x.klasse===klasse&&x.tier===tier)));setTimeout(hochladen,500)}
+    staendeLokal();toast(`Hallo ${t.name}!`);ssSet(APP.pre+"-lz-erinnern",1);location.hash="";render();planLaden();return}
+  const T={besetzt:`Diese${APP.tier==="Figur"?" Figur":"s Tier"} ist schon an einem anderen Platz angemeldet. Sag deiner Lehrkraft Bescheid.`,zu:`Die ${APP.klasse} ist gerade geschlossen.`,
+    unbekannt:`Diese${APP.tier==="Figur"?" Figur":"s Tier"} gibt es nicht mehr.`,vergeben:"Das hat sich gerade jemand anderes genommen.",voll:`Die ${APP.klasse} ist voll. Sag deiner Lehrkraft Bescheid.`,netz:"Keine Verbindung. Versuch es noch mal."};
+  const m=document.querySelector("dialog[open] #dm")||$("#m");if(m){m.textContent=T[r.fehler]||"Das hat nicht geklappt.";m.scrollIntoView?.({block:"center",behavior:"smooth"})}
+  if(r.fehler==="netz")nochmal();else if(r.fehler==="vergeben"||r.fehler==="besetzt"||r.fehler==="unbekannt")setTimeout(()=>seiteTier(klasse),2800);else nochmal();
+}
+
+/* ---------- Ergebnis einer Station ---------- */
+function seiteErgebnis(st,prog){
+  aufraeumen();welt();
+  const bw=bewertung(st,prog),z=bw.z,offen=VS?[]:verbesserbar(st,prog);
+  const teile=offen.length===1?"den einen Teil":`die ${offen.length} Teile`;
+  const name=VS?"Lehrkraft":tierInfo(sitzung.tier).name;
+  const titel=z==="+"?`Mission erfüllt, ${name}!`:z==="o"?`Gut gemacht, ${name}!`:`Station beendet, ${name}.`;
+  const fz=Object.values(prog.fehler||{}).reduce((a,b)=>a+b,0);
+  const meld=[prog.gestoppt&&!bw.lehrer?`<div class="w-meldung">Die Zeit war um. Deine Note zählt, was du bis dahin geschafft hast.</div>`:"",
+    bw.lehrer?`<div class="w-meldung">Diese Note hat deine Lehrkraft festgelegt.</div>`:"",
+    bw.stern?`<div class="w-meldung gelb">⭐ Deine Lehrkraft hat gesehen, wie viel Mühe du dir gegeben hast. Darum ist deine Note eine Stufe besser.</div>`:""].filter(Boolean).join("");
+  const spiel=!VS&&z==="+"&&spielZeit();
+  $("#app").innerHTML=wKopf(kindPillen())+`<main class="w-eingang">
+    <div class="w-erg">
+      <section class="w-buehne"><div class="w-figur"><span class="w-blase">${z==="+"?"Juhu!":z==="o"?"Gut!":"Dranbleiben!"}</span>${VS?wEmo("🧑‍🏫",84):wBild(sitzung.tier,96)}</div>
+        <div><p class="w-eyebrow">Ergebnis · ${esc(st.titel)}</p><h1>${esc(titel)}</h1><p class="w-unter">${ZEICHEN_TEXT[z]||""}</p></div>
+        <div class="w-stempel ${z==="+"?"plus":z==="o"?"mitte":"minus"}" aria-label="Note ${bw.note}"><span>Note heute</span><b>${z}</b><small>Note ${bw.note}</small></div></section>
+      <section class="w-karte"><div class="w-zahlen">
+        <div class="w-zahl"><small>Punkte</small><b>${summe(prog)} <i>von ${wertMax(st,prog)} · ${bw.pz} %</i></b></div>
+        <div class="w-zahl"><small>Fehlversuche</small><b>${fz}</b></div>
+        <div class="w-zahl"><small>Gearbeitet</small><b>${zeit(prog.aktiv)}</b></div>
+        <div class="w-zahl"><small>Fertig am</small><b style="font-size:1.15rem;line-height:1.5">${new Date(prog.fertig).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</b></div></div>
+        ${meld?`<div style="display:grid;gap:8px;margin-top:10px">${meld}</div>`:""}
+        <div class="w-zeig"><span aria-hidden="true">🙋</span><div>Zeig dieses Ergebnis deiner Lehrkraft.${st.kreativ?" Die Note für Kreativität gibt die Lehrkraft.":""}</div></div></section>
+    </div>
+    ${st.ergebnis?`<section class="w-karte">${st.ergebnis(prog.daten)}</section>`:""}
+    <div class="w-leiste noprint">${offen.length?`<p class="w-hinweis">Du kannst deine Note verbessern: Du machst nur ${teile} noch einmal, bei denen du Punkte verloren hast. Deine Punkte können dabei nur mehr werden.</p>`:""}
+      <button class="w-btn zwei" id="zur">${VS?"Zur Übersicht":"Zu deinem Weg"}</button>
+      ${VS?`<button class="w-btn zwei" id="vnochmal">Station noch mal</button>`:""}
+      ${offen.length?`<button class="w-btn${spiel?" zwei":""}" id="besser">Note verbessern</button>`:""}
+      ${spiel?`<button class="w-btn" id="spielen">Zum Spielplatz</button>`:""}</div></main>`;
+  kopfAktiv();
+  if(z==="+"&&typeof agentKonfetti==="function")try{agentKonfetti(70)}catch(e){}
+  if(st.nachErgebnis)st.nachErgebnis(prog.daten);
+  $("#zur").onclick=()=>location.hash=home();
+  if($("#besser"))$("#besser").onclick=()=>{
+    if(!prog.erst)prog.erst={p:summe(prog),pz:bw.pz};   // erstes Ergebnis merken – die Lehrkraft sieht „vorher → jetzt“
+    prog.daten=prog.daten||{};offen.forEach(k=>{prog.daten[k]={}});
+    prog.verb={offen,punkte:{},fehler:{},schritt:offen[0]};prog.versuch=(prog.versuch||1)+1;
+    laufend={st,prog};speichern(true);welt(false);seiteStation(st);scrollTo(0,0)};
+  if($("#spielen"))$("#spielen").onclick=()=>{location.hash=home();setTimeout(()=>document.querySelector(".sn-spiele,.spielplatz")?.scrollIntoView({behavior:"smooth"}),100)};
+  if($("#vnochmal"))$("#vnochmal").onclick=()=>{delete vStaende[st.id];laufend=null;welt(false);seiteStation(st)};
+}
+
+/* =====================================================================
+   Lehreransicht
+   ===================================================================== */
+let lTab=lsGet(APP.pre+"-ltab")||"heute";
+const L_TABS=[["heute","Heute"],["noten","Noten"],["stationen","Stationen"],["klasse","Klasse & Namen"],["spiele","Spiele & Belohnungen"]];
+
+async function seiteLehrer(){
+  laufend=null;clearInterval(lTimer);
+  if(!(await db.lSitzung()))return lehrerLogin();
+  welt(true,"lehrer");document.body.dataset.seite="lehrer";
+  $("#app").innerHTML=`<div class="w-lkopf">${wKopf("","Lehrkraft")}</div><section class="w-karte"><p class="muted">Lade …</p></section><div id="lb"></div>`;
+  if(db.online&&!lPlanGesendet){try{await db.lPlanUebertragen();lPlanGesendet=true}catch(e){toast("Stundenplan konnte nicht übertragen werden")}}
+  await namenHolen();
+  await lehrerLaden();
+  lTimer=setInterval(()=>{if(location.hash==="#lehrer"&&!document.hidden&&!document.activeElement?.matches("input,textarea,select")&&!document.querySelector("dialog[open]"))lehrerLaden()},20000);
+}
+
+function lehrerLogin(){
+  welt();document.body.dataset.seite="login";
+  $("#app").innerHTML=`<main class="w-login"><section class="w-karte">
+    <div class="w-brand" style="margin-bottom:6px">${LOGO}<span>${APP.name}</span><em>Lehrkraft</em></div>
+    <h1 style="font-size:1.9rem;margin-top:8px">Willkommen zurück</h1><p class="muted">Melde dich mit deinem Lehrer-Konto an.</p>
+    <form id="f"><label for="e">E-Mail</label><input type="text" id="e" autocomplete="username" inputmode="email">
+      <label for="p">Passwort</label><input type="password" id="p" autocomplete="current-password">
+      <button class="w-btn gross">Anmelden</button><div id="m" class="w-meldung no" style="margin-top:12px"></div></form></section>
+    <p class="w-hinweis" style="text-align:center;margin-top:14px"><a class="w-link" href="${APP.schueler()}">Zur Schüler-Seite</a> · Version ${VERSION}</p></main>`;
+  $("#f").onsubmit=async e=>{e.preventDefault();try{await db.lAnmelden($("#e").value.trim(),$("#p").value);seiteLehrer()}catch(err){$("#m").textContent="Anmeldung fehlgeschlagen. Prüf E-Mail und Passwort."}};
+}
+
+/* Note festlegen */
+function noteDialog(kid,st,p,name){
+  const auto=bewertung(st,{...p,lnote:null}),dlg=wDialog();
+  dlg.innerHTML=`<button class="w-x" aria-label="Schließen">✕</button><h2>Note festlegen</h2>
+    <p class="muted">${esc(name)} · ${esc(st.titel)}</p>
+    <div class="w-meldung" style="margin:12px 0">Note der App: <b>${auto.note}</b> (${auto.pz} %)${p.fertig?"":" · Station noch nicht fertig"}</div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${NOTEN.map(([,n])=>`<button class="w-note ${noteKl(n)}${p.lnote===n?" lehrer":""}" style="height:44px;font-size:1.05rem" data-n="${n}">${n}</button>`).join("")}</div>
+    <p class="w-hinweis" style="margin-top:12px">Deine Note ersetzt die Note der App. Das Kind kann sie nicht mehr verändern.${p.fertig?"":" Die Station gilt damit als abgeschlossen."}</p>
+    <div class="w-knoepfe">${p.lnote?`<button class="w-btn zwei" data-n="">Wieder Note der App</button>`:""}<button class="w-btn leise" id="nzu">Abbrechen</button></div>`;
+  dlg.querySelector(".w-x").onclick=dlg.querySelector("#nzu").onclick=()=>dlg.close();
+  dlg.querySelectorAll("[data-n]").forEach(b=>b.onclick=async()=>{const n=b.dataset.n;
+    try{await db.lProg(kid,st.id,pr=>{
+        if(!n){delete pr.lnote;return}
+        pr.lnote=n;delete pr.verb;pr.punkte=pr.punkte||{};
+        const pu=Object.values(pr.punkte).reduce((a,x)=>a+x,0),z=zeichenVonIndex(NOTEN.findIndex(([,x])=>x===n));
+        if(!pr.fertig){pr.fertig=Date.now();pr.erg={p:pu,max:maxPunkte(st),z,f:Object.values(pr.fehler||{}).reduce((a,x)=>a+x,0)}}
+        else pr.erg={...pr.erg,z}});
+      dlg.close();toast(n?`Note ${n} festgelegt`:"Es gilt wieder die Note der App");await lehrerLaden()}
+    catch(e){toast("Das hat nicht geklappt")}});
+  dlg.showModal()}
+
+/* Kind-Fenster: alles zu einem Kind an einer Stelle (ersetzt die alte Zahlen-Abfrage „1 = … 2 = …“) */
+function kindDialog(id){
+  const d=lDaten,k=d?.kinder.find(x=>x.id===id);if(!k)return;
+  const t=tierInfo(k.tier),s=d.staende[k.id]||{},name=namen[k.id]||"",gv=gruppeVon(k),P=PFAD(),gr=gruppenDerKlasse(k.klasse);
+  const mitStand=P.filter(st=>s[st.id]),dlg=wDialog("breit");
+  dlg.innerHTML=`<button class="w-x" aria-label="Schließen">✕</button>
+    <div class="w-kopf-kind">${wBild(k.tier,54)}<div><h2>${esc(name||t.name)}</h2><p class="muted">${esc(t.name)} · ${APP.klasse} ${esc(k.klasse)}${gv.g?` · Gruppe ${gv.g}${gv.erkannt?" (erkannt)":""}`:""}</p></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px">${P.map((st,i)=>{const p=s[st.id];if(!p)return`<span class="w-note" style="opacity:.35;cursor:default" title="${esc(st.titel)}">${APP.nr(st,i)}</span>`;
+      const b=bewertung(st,p);return`<button class="w-note ${noteKl(b.note)}${b.lehrer?" lehrer":""}${unfertig(p)&&!p.lnote?" vorl":""}" data-ln="${k.id}|${APP.id(st,p)}" title="${APP.nr(st,i)}. ${esc(st.titel)}: ${b.pz} %${unfertig(p)?" (nicht fertig)":""}">${APP.nr(st,i)}: ${b.note}${b.stern?"⭐":""}</button>`}).join("")}</div>
+    <div class="w-zeilen">
+      <div class="w-zeile"><div><b>🌱 Leichter Modus</b><small>Weniger Runden, mehr Zeit, mehr Hilfe. Das Kind merkt davon nichts. Gilt ab der nächsten Anmeldung.</small></div>
+        <button class="w-schalter" role="switch" aria-checked="${!!s.profil?.leicht}" id="kleicht"><i></i>${s.profil?.leicht?"an":"aus"}</button></div>
+      ${gr.length?`<div class="w-zeile"><div><b>Halbgruppe</b><small>${gv.erkannt?"Automatisch erkannt. Auswählen, um sie festzulegen.":"In welcher Stunde arbeitet das Kind?"}</small></div>
+        <select id="kgr"><option value="">keine</option>${gr.map(g=>`<option value="${g}" ${gv.g===g&&!gv.erkannt?"selected":""}>${esc(gruppenText(k.klasse,g))}</option>`).join("")}</select></div>`:""}
+      <div class="w-zeile"><div><b>Anmeldung</b><small>${k.besetzt?"Gerade an einem Platz angemeldet. Abmelden, wenn es sich an einem anderen PC anmelden muss.":"Gerade nicht angemeldet."}</small></div>${k.besetzt?`<button class="w-btn zwei klein" id="kfrei">Abmelden</button>`:`<span class="w-tag grau">nicht da</span>`}</div>
+      <div class="w-zeile"><div><b>Lernbericht</b><small>Alle Stationen, Punkte und Bemerkungsfeld – zum Drucken oder als PDF.</small></div><button class="w-btn zwei klein" id="kbericht">Öffnen</button></div>
+      <div class="w-zeile"><div><b>Stand einer Station löschen</b><small>Das Kind fängt die Station von vorn an.</small></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${mitStand.length?`<select id="kst">${mitStand.map(st=>`<option value="${st.id}">${APP.nr(st,P.indexOf(st))}. ${esc(st.titel)}</option>`).join("")}</select><button class="w-btn zwei klein" id="kstweg">Löschen</button>`:`<span class="w-tag grau">noch kein Stand</span>`}</div></div>
+      <div class="w-zeile gefahr"><div><b>${APP.tier} löschen</b><small>Mit allen Punkten und Noten. Lässt sich nicht rückgängig machen.</small></div><button class="w-btn rot klein" id="kweg">Löschen</button></div>
+    </div>`;
+  const zu=()=>dlg.close();dlg.querySelector(".w-x").onclick=zu;
+  dlg.querySelectorAll("[data-ln]").forEach(b=>b.onclick=()=>{const [,stid]=b.dataset.ln.split("|"),st=STATIONEN.find(x=>x.id===stid);if(st)noteDialog(k.id,st,s[stid]||{},name||`${t.emoji} ${t.name}`)});
+  dlg.querySelector("#kleicht").onclick=()=>{const an=!s.profil?.leicht;zu();lAktion(async()=>{await db.lProg(k.id,"profil",p=>{p.leicht=an});toast(an?"🌱 Leichter Modus an – gilt ab der nächsten Anmeldung des Kindes.":"Leichter Modus aus.")})};
+  if(dlg.querySelector("#kgr"))dlg.querySelector("#kgr").onchange=e=>{zu();lAktion(()=>db.lKindGruppe(k.id,parseInt(e.target.value)||null))};
+  if(dlg.querySelector("#kfrei"))dlg.querySelector("#kfrei").onclick=()=>{zu();lAktion(()=>db.lAbmeldenKind(k.id))};
+  dlg.querySelector("#kbericht").onclick=()=>lernbericht([k]);
+  if(dlg.querySelector("#kstweg"))dlg.querySelector("#kstweg").onclick=()=>{const st=STATIONEN.find(x=>x.id===$("#kst").value);
+    if(st&&confirm(`Stand „${st.titel}“ von ${name||t.name} löschen?`)){zu();lAktion(()=>db.lStandLoeschen(k.id,st.id))}};
+  dlg.querySelector("#kweg").onclick=()=>{if(confirm(`${name||t.name} (${t.name}) mit allen Punkten löschen?`)){zu();delete namen[k.id];namenMerken();lAktion(()=>db.lKindLoeschen(k.id))}};
+  dlg.showModal()}
+
+/* Was heute in der Klasse passiert (für Reiter „Heute“ und die Zahlen oben) */
+function heuteZeilen(kl,kinder){const d=lDaten,heute=new Date().toDateString(),z=[];
+  kinder.forEach(k=>{const t=tierInfo(k.tier),s=d.staende[k.id]||{};
+    PFAD().forEach(st=>{const p=s[st.id];if(!p)return;
+      const tag=new Date(p.fertig||p.start||0).toDateString();if(tag!==heute)return;
+      const bw=bewertung(st,p),pz=bw.pz,f=p.fehler||{},fGes=Object.values(f).reduce((a,b)=>a+b,0),fHier=f[p.schritt||0]||0,min=Math.round((p.aktiv||0)/60000);
+      const sk=Object.keys(p.skip||{}).length,n=st.schritte.length,fertig=!unfertig(p);
+      const hinweis=[!p.fertig&&fHier>=3?"hängt an diesem Teil":fertig&&min<15?"sehr schnell fertig":fGes>=12?"viele Fehlversuche":"",sk?`${sk} übersprungen`:""].filter(Boolean).join(" · ");
+      z.push({k,name:namen[k.id]||t.name,z:bw.z,note:bw.note,stern:bw.stern,lehrer:bw.lehrer,kid:k.id,sid:APP.id(st,p),erst:p.erst&&p.erst.pz!==pz?p.erst.pz:null,st:st.titel,pz,fertig,
+        vorl:!!bw.vorl,teil:Math.min(p.schritt||0,n),n,min,fGes,hinweis,da:k.besetzt})})});
+  return z.sort((a,b)=>(b.hinweis?1:0)-(a.hinweis?1:0)||a.name.localeCompare(b.name,"de"))}
+
+/* Stationen öffnen/schließen (Reiter „Stationen“) */
+function wStationen(kl){const z=stationenStand(kl),r=regelDerKlasse(kl),P=PFAD();
+  return`<section class="w-karte"><div class="w-k-kopf"><h2>Stationen · ${esc(kl)}</h2><span>${z.some(x=>x.hand)?"von dir angepasst":r.modus==="woche"?"öffnen automatisch, eine pro Woche":"alle offen"}</span></div>
+    <p class="w-hinweis" style="margin:0 0 12px">Jede Woche öffnet automatisch die nächste Station. Ist eine Gruppe schneller, öffne ihr die nächste Station früher: Wer die Station der Woche fertig hat, darf dann weitermachen. Nächste Woche geht es für alle im normalen Takt weiter.</p>
+    <ol class="w-stliste">${z.map(x=>`<li class="w-st${x.hand?" hand":""}${x.auto?" jetzt":""}" style="--kf:${kFarbe(x.st,x.i)}"><span class="w-nr">${APP.nr(x.st,x.i)}</span>${pix(x.st.id,26)}
+      <span><b>${esc(x.st.titel)}</b><small>${esc(x.info)}${x.eigen?` · <button class="w-link" style="font-size:.84rem" data-auto="${x.st.id}">wieder wie geplant</button>`:""}</small></span>
+      <span class="w-st-sch">${x.teile.map(t=>`<button class="w-schalter" role="switch" aria-checked="${t.offen}" data-st="${x.st.id}" data-g="${t.g}" aria-label="${esc(x.st.titel)}${t.g?" Gruppe "+t.g:""} ${t.offen?"schließen":"öffnen"}"><i></i>${t.g?"Gruppe "+t.g:t.offen?"offen":"zu"}</button>`).join("")}</span></li>`).join("")}</ol></section>`}
+function wStationenAktiv(kl){
+  const speichern=async(neu,text)=>{document.querySelectorAll(".w-stliste button").forEach(b=>b.disabled=true);
+    try{await db.lStationen(kl,neu);toast(text)}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}await lehrerLaden()};
+  document.querySelectorAll(".w-stliste [data-st]").forEach(b=>b.onclick=()=>{const x=stationenStand(kl).find(y=>y.st.id===b.dataset.st),g=+b.dataset.g,t=x.teile.find(y=>y.g===g),neu={...regelDerKlasse(kl).stationen};
+    const key=g?x.st.id+"@"+g:x.st.id,ziel=!t.offen,klasseV=g?neu[x.st.id]:undefined;
+    const planV=klasseV===undefined?x.auto:(klasseV===false?false:klasseV==="frueh"?(x.spaeter||x.auto):true);
+    if(ziel===planV)delete neu[key];else neu[key]=ziel?(x.spaeter?"frueh":true):false;
+    speichern(neu,`Station ${APP.nr(x.st,x.i)}${g?" · Gruppe "+g:""}: ${ziel?"offen":"zu"}`)});
+  document.querySelectorAll(".w-stliste [data-auto]").forEach(b=>b.onclick=()=>{const neu={...regelDerKlasse(kl).stationen},id=b.dataset.auto;
+    Object.keys(neu).forEach(key=>{if(key===id||key.startsWith(id+"@"))delete neu[key]});speichern(neu,"Wieder wie geplant")})}
+
+/* Statistik je Teil: Welche Aufgabe ist zu schwer oder unklar? */
+function statistikBlock(kl){const P=PFAD();if(!lDaten?.kinder?.length)return"";
+  if(!statStation||!P.some(s=>s.id===statStation)){const z=stationenStand(kl),akt=z.find(x=>x.auto)||z.filter(x=>!x.spaeter).pop();statStation=akt?.st?.id||P[0].id}
+  const r=statistikDaten(kl,statStation);if(!r)return"";
+  const zeilen=r.teile.map(t=>{const pz=t.geloest?Math.round(t.pSum/t.geloest*100):null,fd=t.da?t.fSum/t.da:0;
+    const schwer=t.da>=3&&(fd>=2||(pz!=null&&pz<60)||t.skip>=Math.max(2,t.da/4));
+    return`<tr class="${schwer?"auff":""}"><td class="c">${t.i+1}</td><td>${esc(t.titel)}</td><td class="c">${t.da}</td><td class="c">${t.geloest}</td>
+      <td class="c">${pz==null?"–":pz+" %"}</td><td class="c">${t.da?fd.toFixed(1).replace(".",","):"–"}</td><td class="c">${t.skip||""}</td><td>${schwer?`<span class="w-tag">schwer oder unklar?</span>`:""}</td></tr>`}).join("");
+  return`<section class="w-karte" id="statbox"><div class="w-k-kopf"><h2>Welche Teile sind schwer?</h2>
+      <div class="w-rechts"><select id="statst">${P.map((s,i)=>`<option value="${s.id}" ${s.id===statStation?"selected":""}>${APP.nr(s,i)}. ${esc(s.titel)}</option>`).join("")}</select>
+      <label class="w-schalter" style="cursor:pointer"><input type="checkbox" id="statalle" ${statAlle?"checked":""}> alle Klassen</label><span class="w-zusatz">${r.mit} Kinder mit Stand</span></div></div>
+    ${r.mit?`<div class="w-tab-wrap"><table class="w-tab"><thead><tr><th class="c">Teil</th><th>Aufgabe</th><th class="c" title="Kinder, die bis hierhin gekommen sind">erreicht</th><th class="c">gelöst</th><th class="c" title="Durchschnitt der Punkte bei denen, die gelöst haben">Ø Punkte</th><th class="c">Ø Fehler</th><th class="c">übersprungen</th><th></th></tr></thead><tbody>${zeilen}</tbody></table></div>
+      <p class="w-hinweis" style="margin-top:8px">Markiert, wenn mindestens 3 Kinder dort waren und im Schnitt 2 oder mehr Fehlversuche hatten, unter 60 % der Punkte bekamen oder viele übersprungen haben.</p>`
+      :`<p class="muted">In dieser Station hat noch niemand gearbeitet.</p>`}</section>`}
+function statistikAktiv(kl){if(!$("#statbox"))return;
+  $("#statst").onchange=e=>{statStation=e.target.value;lehrerZeigen()};$("#statalle").onchange=e=>{statAlle=e.target.checked;lehrerZeigen()}}
+
+function lehrerZeigen(){
+  welt(true,"lehrer");
+  const kopfRechts=`<a class="w-pill" href="#v">Stationen ansehen</a>${db.online?`<button class="w-pill" id="lraus">Abmelden</button>`:""}`;
+  const d=lDaten,kl=lKlasse;
+  const klassenwahl=`<nav class="w-klassenwahl" aria-label="Klassen">${KLASSEN.map(k=>{const fgk=d.freigaben[k]||{};const auf=offenAus(k,fgk);
+    return`<button class="w-kl${k===kl?" an":""}" data-kl="${esc(k)}">${auf?`<i class="w-punkt" title="gerade offen"></i>`:""}${esc(k)} <small>${d.kinder.filter(x=>x.klasse===k).length}</small></button>`}).join("")}
+    <button class="w-kl neu" id="kneu">+ ${APP.klasse}</button></nav>`;
+  const kopfHtml=`<div class="w-lkopf"><header class="w-top noprint"><div class="w-brand">${LOGO}<span>${APP.name}</span><em>Lehrkraft</em></div>${KLASSEN.length?klassenwahl:""}<div class="w-rechts">${kopfRechts}</div></header></div>`;
+  const binde=()=>{if($("#lraus"))$("#lraus").onclick=async()=>{await db.lAbmelden();seiteLehrer()};
+    document.querySelectorAll("[data-kl]").forEach(b=>b.onclick=()=>{lKlasse=b.dataset.kl;lsSet(APP.pre+"-lklasse",lKlasse);lehrerZeigen()});
+    if($("#kneu"))$("#kneu").onclick=()=>klasseDialog(null)};
+  if(!kl){$("#app").innerHTML=kopfHtml+`<section class="w-karte w-leer"><span class="w-gross">👋</span><div><h2>Willkommen!</h2><p class="muted">Du hast noch keine ${APP.klasse}. Leg deine erste an: Name, wann Unterricht ist, fertig.</p>
+    <div style="margin-top:12px"><button class="w-btn" id="kneu2">${APP.klasse} anlegen</button></div></div></section>`;binde();$("#kneu2").onclick=()=>klasseDialog(null);return}
+  const kinder=d.kinder.filter(k=>k.klasse===kl);
+  const fg=d.freigaben[kl]||{},nun=Date.now();
+  const offen=offenAus(kl,fg),hand=(fg.zu_bis||0)>nun?"zu":(fg.offen_bis||0)>nun?"offen":null;
+  const naechste=naechsteStunde(kl),uhrzeit=ms=>new Date(ms).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  const info=hand==="offen"?`Von Hand geöffnet bis ${uhrzeit(fg.offen_bis)} Uhr.`:hand==="zu"?`Von Hand geschlossen bis ${uhrzeit(fg.zu_bis)} Uhr.`
+    :offen?"Nach Stundenplan offen.":`Nach Stundenplan zu.${naechste?" Nächste Stunde: "+naechste+".":""}`;
+  const hz=heuteZeilen(kl,kinder),da=kinder.filter(k=>k.besetzt).length,hilfe=hz.filter(x=>x.hinweis).length,fertigH=hz.filter(x=>x.fertig);
+  const kreisNoten=hz.filter(x=>x.fertig||!offen).map(x=>x.note);
+  window._noten=hz.map(x=>`${x.name}\t${x.st}\t${x.z} (${x.note}${x.stern?" ⭐":""})${x.fertig?"":" vorläufig"}`).join("\n");
+  if(!L_TABS.some(([t])=>t===lTab))lTab="heute";
+  const status=`<section class="w-status${offen?" offen":""}">
+    <div><h1><i class="w-lampe"></i>${esc(kl)} ist ${offen?"offen":"zu"}</h1><p>${esc(info)}</p>
+      <p style="margin-top:2px">Unterricht: ${esc(unterrichtText(kl))} <button class="w-link" id="kaendern">ändern</button></p></div>
+    <div class="w-status-knoepfe">${hand?`<button class="w-btn zwei" id="plan">Wieder nach Stundenplan</button>`:""}<button class="w-btn${offen?" zwei":" mint"}" id="frei">${offen?"Jetzt schließen":`Jetzt öffnen (${FREIGABE_MIN} Min.)`}</button></div>
+    <div class="w-kpis">
+      <button class="w-kpi" data-tab="noten"><b>${da}<small style="font:600 .9rem var(--sans)"> / ${kinder.length}</small></b><span>gerade <br>angemeldet</span></button>
+      <button class="w-kpi" data-tab="heute"><b>${fertigH.length}</b><span>heute <br>fertig</span></button>
+      <button class="w-kpi${hilfe?" warn":""}" data-tab="heute"><b>${hilfe}</b><span>${hilfe===1?"Kind braucht":"Kinder brauchen"} <br>vielleicht Hilfe</span></button>
+      <div class="w-kpi">${kreisNoten.length?notenKreis(kreisNoten):`<b>–</b><span>Noten <br>von heute</span>`}</div>
+    </div></section>`;
+  const reiter=`<nav class="w-reiter noprint" role="tablist">${L_TABS.map(([t,n])=>`<button role="tab" class="${t===lTab?"an":""}" aria-selected="${t===lTab}" data-tab="${t}">${n}${t==="heute"&&hilfe?`<em>${hilfe}</em>`:""}</button>`).join("")}</nav>`;
+  const nk=(x)=>`<button class="w-note ${noteKl(x.note)}${x.lehrer?" lehrer":""}${x.vorl&&!x.lehrer?" vorl":""}" data-ln="${x.kid}|${x.sid}" title="${x.lehrer?"Von dir festgelegt. ":x.vorl?"Nicht fertig: Note nach demselben Maßstab wie alle. Das Kind sieht sie nicht. ":""}Klicken: Note selbst festlegen">${x.note}${x.lehrer?" ✎":""}</button>`;
+  let inhalt="";
+  if(lTab==="heute"){
+    inhalt=!hz.length?`<section class="w-karte w-leer"><span class="w-gross">🌤️</span><div><h2>Noch ist es ruhig</h2><p class="muted">Heute hat in ${esc(kl)} noch niemand gearbeitet. Sobald Kinder anfangen, siehst du hier, wer wo ist und wer Hilfe braucht. Die Seite aktualisiert sich alle 20 Sekunden.</p></div></section>`
+    :`<section class="w-karte"><div class="w-k-kopf"><h2>Heute in ${esc(kl)}</h2><div class="w-rechts"><span class="w-zusatz">aktualisiert sich alle 20 Sekunden · Kinder mit Hinweis oben</span><button class="w-btn zwei klein" id="kopie">Noten kopieren</button></div></div>
+      <div class="w-tab-wrap"><table class="w-tab w-heute"><thead><tr><th>Kind</th><th>Station</th><th>Stand</th><th class="c">Min.</th><th class="c">Fehler</th><th>Hinweis</th><th class="c" title="Mühe-Stern: hebt die Note um eine Stufe">Mühe</th><th class="c" title="Erreichte Punkte in Prozent. „81 → 93“ heißt: nach dem Verbessern">%</th><th class="c">Note</th></tr></thead><tbody>
+      ${hz.map(x=>`<tr class="${x.hinweis?"auff":""}"><td data-k="wer"><button class="w-wer" data-kind="${x.kid}">${wBild(x.k.tier,28)}<span>${esc(x.name)}</span>${x.da?`<i class="w-punkt" style="width:8px;height:8px;border-radius:50%;background:var(--mint)" title="angemeldet"></i>`:""}</button></td>
+        <td data-k="st">${esc(x.st)}</td>
+        <td data-k="stand"><span class="w-balken${x.fertig?" fertig":""}"><i><u style="width:${x.fertig?100:Math.round(x.teil/x.n*100)}%"></u></i><small>${x.fertig?"fertig ✓":`Teil ${x.teil+1} von ${x.n}`}</small></span></td>
+        <td class="c" data-k="min">${x.min}</td><td class="c" data-k="f">${x.fGes}</td>
+        <td data-k="hin">${x.hinweis?`<span class="w-tag">${esc(x.hinweis)}</span>`:""}</td>
+        <td class="c" data-k="stern"><button class="w-stern${x.stern?" an":""}" data-stern="${x.kid}|${x.sid}" title="${x.stern?"Mühe-Stern wieder wegnehmen":"Mühe-Stern geben: Note eine Stufe besser"}">⭐</button></td>
+        <td class="c w-pz" data-k="pz">${x.erst!=null?`${x.erst} → `:""}${x.pz} %</td><td class="c" data-k="note">${nk(x)}</td></tr>`).join("")}</tbody></table></div>
+      <details class="w-mehr" style="margin-top:12px"><summary>So entstehen die Noten</summary><p class="w-hinweis" style="margin:8px 0 0 30px">Alle Noten nach einem Maßstab: Punkte im Verhältnis zur ganzen Station. Nicht fertig: höchstens 2−. Wer mindestens 30 Minuten gearbeitet hat, bekommt nicht schlechter als 4 – fertig oder nicht. Nicht fertige Noten siehst nur du (gestrichelt, „vorläufig“). 5 Minuten vor Schluss pausiert die App alle angefangenen Stationen – ohne Note. ⭐ Mühe-Stern: Note eine Stufe besser. Klick auf eine Note: selbst festlegen (✎).</p></details></section>`;
+  }
+  else if(lTab==="noten"){
+    const P=PFAD(),z=stationenStand(kl),jetzt=new Set(z.filter(x=>x.auto).map(x=>x.st.id));
+    const zeile=k=>{const s=d.staende[k.id]||{},gv=gruppeVon(k),t=tierInfo(k.tier);
+      const zellen=P.map(st=>{const p=s[st.id];if(!p)return`<td class="leer">·</td>`;const pz=prozent(st,p),b=bewertung(st,p),id=APP.id(st,p);
+        if(!unfertig(p)||p.lnote)return`<td class="zelle"><button class="w-note ${noteKl(b.note)}${b.lehrer?" lehrer":""}" data-ln="${k.id}|${id}" title="${esc(st.titel)}: ${pz} %${b.lehrer?" · von dir festgelegt":""} · Klicken: Note selbst festlegen">${b.note}${b.stern?"⭐":""}</button><small>${pz} %${p.gestoppt?" · Zeit um":""}</small></td>`;
+        if(offen)return`<td class="zelle"><button class="nchip offen" data-ln="${k.id}|${id}" title="Noch nicht fertig (Teil ${(p.schritt||0)+1}). Klicken: Note selbst festlegen">${pz} %</button><small>läuft</small></td>`;
+        return`<td class="zelle"><button class="w-note vorl ${noteKl(b.note)}" data-ln="${k.id}|${id}" title="Nicht fertig: Note nach demselben Maßstab wie alle (höchstens 2−; mit mind. 30 Min. Arbeit nicht schlechter als 4). Das Kind sieht sie nicht.">${b.note}${b.stern?"⭐":""}</button><small>${inWoche(regelDerKlasse(k.klasse),P.indexOf(st))?"vorläufig":"nicht fertig"}</small></td>`}).join("");
+      const lk=(s.lernzeit||{}).karten||{},ab=Object.keys(lk).filter(n=>lk[n].am).sort();
+      return`<tr><td class="sticky"><div class="w-wer"><button class="w-wer" data-kind="${k.id}" title="${esc(t.name)}: Einstellungen">${wBild(k.tier,28)}</button>
+          <input type="text" class="vn" data-id="${k.id}" value="${esc(namen[k.id]||"")}" placeholder="${esc(t.name)} – wer?" list="dl-${esc(kl)}" aria-label="Vorname zu ${esc(t.name)}"></div></td>
+        <td>${k.besetzt?`<span class="w-tag gruen" title="angemeldet">da</span>`:""}</td>${zellen}
+        ${Object.keys(LERNZEIT).length?`<td>${ab.length?ab.map(n=>`<span class="w-lz" title="abgegeben am ${new Date(lk[n].am).toLocaleDateString("de-DE")}">${n}</span>`).join(""):`<span class="muted">–</span>`}</td>`:""}
+        <td style="white-space:nowrap"><button class="w-mini-btn${s.profil?.leicht?" an":""}" data-leicht="${k.id}" title="${s.profil?.leicht?"Leichter Modus ist AN. Klicken zum Ausschalten.":"Leichter Modus einschalten – das Kind merkt davon nichts"}">🌱</button> <button class="w-mini-btn" data-kind="${k.id}" aria-label="Mehr zu ${esc(t.name)}">⋯</button></td></tr>`};
+    const spalten=P.length+3+(Object.keys(LERNZEIT).length?1:0);
+    const gruppen=[1,2,0].map(g=>{const ks=kinder.filter(k=>gruppeVon(k).g===g).sort((a,b)=>(namen[a.id]||"~"+a.tier).localeCompare(namen[b.id]||"~"+b.tier,"de"));if(!ks.length)return"";
+      return`<tbody>${gruppenDerKlasse(kl).length?`<tr class="w-gr"><th colspan="${spalten}">${g?esc(gruppenText(kl,g)):"Ohne Gruppe"} <span class="muted">· ${ks.length} Kinder</span></th></tr>`:""}${ks.map(zeile).join("")}</tbody>`}).join("");
+    inhalt=`<section class="w-karte"><div class="w-k-kopf"><h2>Noten & Stand · ${esc(kl)}</h2><span>Klick auf eine Note: selbst festlegen · ⋯ oder ${APP.tier}: alles zum Kind</span></div>
+      ${kinder.length?`<div class="w-tab-wrap"><table class="w-tab w-matrix"><thead><tr><th class="sticky">Kind <span style="text-transform:none;letter-spacing:0;font-weight:600">(Vorname nur bei dir)</span></th><th></th>
+        ${P.map((st,i)=>`<th class="stn${jetzt.has(st.id)?" jetzt":""}" title="${esc(st.titel)}"><span>${APP.nr(st,i)}</span></th>`).join("")}${Object.keys(LERNZEIT).length?`<th title="Abgegebene Lernzeit-Karten">Lernzeit</th>`:""}<th></th></tr></thead>${gruppen}</table></div>
+        <datalist id="dl-${esc(kl)}">${(listen[kl]||[]).filter(n=>!kinder.some(k=>namen[k.id]===n)).map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+        ${(listen[kl]||[]).length?`<p class="w-hinweis" style="margin-top:10px">${kinder.filter(k=>namen[k.id]).length} von ${listen[kl].length} Kindern zugeordnet.${(()=>{const fehlt=listen[kl].filter(n=>!kinder.some(k=>namen[k.id]===n));return fehlt.length&&fehlt.length<=8?" Noch ohne "+APP.tier+": "+fehlt.map(esc).join(", "):""})()}</p>`:""}`
+      :`<div class="w-leer" style="padding:8px 0"><span class="w-gross">📝</span><div><h2>Noch keine Kinder in ${esc(kl)}</h2><p class="muted">Trag im Reiter „Klasse & Namen“ die Klassenliste ein, dann bekommt jedes Kind ${APP.einTier}.</p><div style="margin-top:10px"><button class="w-btn" data-tab="klasse">Zur Klassenliste</button></div></div></div>`}</section>`;
+  }
+  else if(lTab==="stationen"){
+    inhalt=`${wStationen(kl)}${statistikBlock(kl)}
+      <section class="w-karte plan"><details class="w-mehr"><summary>Lernpfad & Lehrplan – alle ${PFAD().length} Stationen mit Bezug zum Kernlehrplan NRW</summary>
+        <ol>${PFAD().map(st=>`<li><b>${esc(st.titel)}</b> <span class="w-tag grau">${KAPITEL_NAME[st.kapitel]||""}</span><br><span class="w-hinweis">${esc(st.kurz)}</span>${st.klp?`<br><span class="w-hinweis">KLP: ${esc(st.klp)}</span>`:""}</li>`).join("")}</ol>
+        <p class="w-hinweis">Jede Station ist eine Stunde (60 Min.). Was in der Woche nicht fertig wird, bleibt zu und wird nach dem Geschafften benotet (gleicher Maßstab für alle); fällt die Stunde aus, gibt es für diese Station keine Note. Der Spielplatz (ohne Note) öffnet nur mit einem + in der Station von heute.</p></details></section>`;
+  }
+  else if(lTab==="klasse"){
+    const sich=!db.online?"<b>Vorschau-Modus:</b> Alles liegt nur in diesem Browser."
+      :db.hatSchluessel()?"Jede fertige Station wird zusätzlich in ein Protokoll geschrieben, das sich nicht löschen lässt. Die Datenbank sichert sich stündlich selbst (60 Tage zurück). Eine Kopie aller Noten liegt in diesem Browser. Die Namen sehen nur du und dieses Konto: Sie werden mit deinem Passwort verschlüsselt gesichert und sind nach der Anmeldung auf jedem Gerät da. Kinder sehen nur "+APP.tiere+"."+(namenStand==="fehler"?" <b>Die Sicherung hat gerade nicht geklappt.</b>":"")
+      :"<b>Melde dich einmal ab und wieder an</b>, dann werden die Namen verschlüsselt bei deinem Konto gesichert. Bis dahin liegen sie nur in diesem Browser.";
+    inhalt=`<div class="w-zwei"><section class="w-karte"><div class="w-k-kopf"><h2>Klassenliste & ${APP.tiere}</h2><span>${kinder.length} Kinder haben ${APP.einTier}</span></div>
+        <p class="w-hinweis" style="margin:0 0 8px">Ein Name pro Zeile (Vorname oder Vor- und Nachname). Jedes neue Kind bekommt ${APP.einTier}. Wer schon ${APP.einTier} hat, behält es. Die Namen sieht nur dein Lehrer-Konto.</p>
+        <textarea class="w-feld" id="kliste" spellcheck="false">${esc([...new Set([...(listen[kl]||[]),...kinder.map(k=>namen[k.id]).filter(Boolean)])].join("\n"))}</textarea>
+        <div class="w-leiste"><span class="w-hinweis">Danach: Kärtchen drucken und verteilen.</span><button class="w-btn" id="zuteilen">Speichern und ${APP.tiere} zuteilen</button></div></section>
+      <div class="w-spalte">
+        <section class="w-karte"><div class="w-k-kopf"><h2>Unterricht</h2><button class="w-btn zwei klein" id="kaendern2">ändern</button></div><p>${esc(unterrichtText(kl))}</p>
+          <p class="w-hinweis" style="margin-top:6px">Anmelden geht ${PUFFER} Minuten vor Beginn, ${STOPP_MIN} Minuten vor Ende stoppt die Station automatisch. Ferien rechnet die App selbst heraus.</p></section>
+        <section class="w-karte"><h2 style="margin-bottom:10px">Drucken</h2><div class="w-aktionen">
+          <button class="w-aktion" id="druck" ${kinder.length?"":"disabled"}><span>🪪</span><span>Kärtchen als PDF<small>${APP.tiere} für ${esc(kl)} zum Ausschneiden</small></span></button>
+          <button class="w-aktion" id="berichte" ${kinder.length?"":"disabled"}><span>📄</span><span>Lernberichte<small>eine Seite pro Kind</small></span></button></div></section>
+        <section class="w-karte"><h2 style="margin-bottom:10px">Sichern</h2><div class="w-aktionen">
+          <button class="w-aktion haupt" id="notfall"><span>⬇</span><span>Notfall-Datei<small>alle Noten als Tabelle (Excel)</small></span></button>
+          <button class="w-aktion" id="sichern"><span>💾</span><span>Namensliste sichern<small>als Datei</small></span></button>
+          <label class="w-aktion" style="cursor:pointer"><span>📂</span><span>Namensliste laden<small>aus einer Datei</small></span><input type="file" id="laden" accept=".json" hidden></label></div>
+          <p class="w-hinweis" style="margin-top:10px">${sich}</p></section>
+      </div></div>`;
+  }
+  else if(lTab==="spiele"){
+    lsSet(APP.pre+"-kfl-offen",true);
+    const mitSt=[],leicht=[],lehrerN=[];
+    kinder.forEach(k=>{const s=d.staende[k.id]||{};if(s.profil?.leicht)leicht.push(k);
+      PFAD().forEach(st=>{const p=s[st.id];if(!p)return;if(p.stern)mitSt.push([k,st]);if(p.lnote)lehrerN.push([k,st])})});
+    const wer=k=>`<button class="w-tag blau" style="border:0;cursor:pointer" data-kind="${k.id}">${esc(namen[k.id]||tierInfo(k.tier).name)}</button>`;
+    const mit=kinder.filter(k=>d.staende[k.id]?.spielplatz?.spiele),SP=SPIELE();
+    inhalt=`<div class="w-zwei">${typeof kampfLehrerBox==="function"?`<section class="w-karte"><div class="w-k-kopf"><h2>⚡ Zufallskämpfe</h2><span>ohne Note, nur Abzeichen</span></div>${kampfLehrerBox(kl)}</section>`:""}
+      <div class="w-spalte"><section class="w-karte"><h2 style="margin-bottom:6px">Belohnungen & Hilfen in ${esc(kl)}</h2>
+        <div class="w-zeilen">
+          <div class="w-zeile"><div><b>⭐ Mühe-Sterne: ${mitSt.length}</b><small>Hebt die Note einer Station um eine Stufe. Vergeben im Reiter „Heute“.</small>${mitSt.length?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${[...new Set(mitSt.map(([k])=>k))].map(wer).join("")}</div>`:""}</div></div>
+          <div class="w-zeile"><div><b>🌱 Leichter Modus: ${leicht.length} ${leicht.length===1?"Kind":"Kinder"}</b><small>Weniger Runden, mehr Zeit, mehr Hilfe – das Kind merkt nichts. Schalten bei 🌱 im Reiter „Noten“ oder im Kind-Fenster.</small>${leicht.length?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${leicht.map(wer).join("")}</div>`:""}</div></div>
+          <div class="w-zeile"><div><b>✎ Eigene Noten: ${lehrerN.length}</b><small>Von dir festgelegte Noten ersetzen die Note der App. Klick auf eine Note, um sie zu ändern.</small></div></div>
+          <div class="w-zeile"><div><b>🎮 Spielplatz</b><small>Öffnet für ein Kind erst, wenn es die Station von heute mit + geschafft hat. Ohne Note.</small></div></div>
+        </div></section>
+        ${mit.length&&SP.length?`<section class="w-karte"><div class="w-k-kopf"><h2>Spielplatz-Statistik</h2><span>nur zur Info</span></div><div class="w-tab-wrap"><table class="w-tab"><thead><tr><th>Kind</th>${SP.map(x=>`<th class="c" title="${esc(x.titel)}">${pix(x.id,16)}</th>`).join("")}<th class="c">Min.</th></tr></thead><tbody>
+          ${mit.map(k=>{const sp=d.staende[k.id].spielplatz.spiele;let ms=0;
+            return`<tr><td>${esc(namen[k.id]||tierInfo(k.tier).name)}</td>${SP.map(x=>{const g=sp[x.id];if(!g)return`<td class="c muted">·</td>`;ms+=g.ms||0;return`<td class="c" title="${esc(x.titel)}${g.best!=null?" · Rekord "+g.best:""}">${g.n}×</td>`}).join("")}<td class="c">${Math.round(ms/60000)}</td></tr>`}).join("")}
+          </tbody></table></div></section>`:""}
+      </div></div>`;
+  }
+  const y=scrollY;
+  $("#app").innerHTML=kopfHtml+status+reiter+`<div class="w-seite" id="lb">${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
+  scrollTo(0,y);
+  binde();
+  /* Reiter */
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{lTab=b.dataset.tab;lsSet(APP.pre+"-ltab",lTab);lehrerZeigen();const r=$(".w-reiter");if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView({block:"start"})});
+  $("#frei").onclick=()=>lAktion(()=>db.lFreigabe(kl,offen?{zu_bis:Date.now()+FREIGABE_MIN*60000}:{offen_bis:Date.now()+FREIGABE_MIN*60000}));
+  if($("#plan"))$("#plan").onclick=()=>lAktion(()=>db.lFreigabe(kl,{}));
+  $("#kaendern").onclick=()=>klasseDialog(kl);if($("#kaendern2"))$("#kaendern2").onclick=()=>klasseDialog(kl);
+  document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>kindDialog(b.dataset.kind));
+  document.querySelectorAll("[data-ln]").forEach(b=>b.onclick=()=>{const [id,stid]=b.dataset.ln.split("|"),st=STATIONEN.find(x=>x.id===stid),k=kinder.find(x=>x.id===id);
+    if(!st||!k)return;const t=tierInfo(k.tier);noteDialog(id,st,(d.staende[id]||{})[stid]||{},namen[id]||`${t.emoji} ${t.name}`)});
+  document.querySelectorAll("[data-stern]").forEach(b=>b.onclick=async()=>{const [id,stid]=b.dataset.stern.split("|"),an=!b.classList.contains("an");
+    b.disabled=true;try{await db.lStern(id,stid,an);toast(an?"⭐ Mühe-Stern vergeben":"Mühe-Stern entfernt");await lehrerLaden()}catch(e){b.disabled=false;toast("Das hat nicht geklappt")}});
+  document.querySelectorAll("[data-leicht]").forEach(b=>b.onclick=()=>{const id=b.dataset.leicht,an=!(d.staende[id]?.profil?.leicht);
+    lAktion(async()=>{await db.lProg(id,"profil",p=>{p.leicht=an});toast(an?"🌱 Leichter Modus an – gilt ab der nächsten Anmeldung des Kindes.":"Leichter Modus aus.")})});
+  document.querySelectorAll(".vn").forEach(i=>{i.oninput=()=>{const v=i.value.trim();if(v)namen[i.dataset.id]=v;else delete namen[i.dataset.id];namenMerken()};i.onchange=()=>lehrerZeigen()});
+  if($("#kopie"))$("#kopie").onclick=async()=>{try{await navigator.clipboard.writeText(window._noten);toast("Noten kopiert. Du kannst sie in eine Tabelle einfügen.")}catch(e){toast("Kopieren hat nicht geklappt")}};
+  if(lTab==="stationen"){wStationenAktiv(kl);statistikAktiv(kl)}
+  if(lTab==="spiele"&&typeof kampfLehrerAktiv==="function"){$("#kfl")?.setAttribute("open","");kampfLehrerAktiv(kl)}
+  if(lTab==="klasse"){
+    if($("#druck"))$("#druck").onclick=()=>kaertchenPdf(kl,kinder);
+    if($("#berichte"))$("#berichte").onclick=()=>lernbericht(kinder);
+    $("#notfall").onclick=()=>notfallLaden(false);
+    $("#zuteilen").onclick=async()=>{const liste=[...new Set($("#kliste").value.split("\n").map(x=>x.trim()).filter(Boolean))];
+      listen[kl]=liste;namenMerken();
+      const neu=liste.filter(n=>!kinder.some(k=>namen[k.id]===n)),frei=TIERE.map(t=>t[1]).filter(t=>!kinder.some(k=>k.tier===t));
+      /* erst Kinder ohne Namen (z. B. alte Tiere) übernehmen, dann neue anlegen */
+      const ohne=kinder.filter(k=>!namen[k.id]);
+      if(neu.length-ohne.length>frei.length)return toast(`Zu viele Kinder: Es sind nur noch ${frei.length} ${APP.tiere} frei.`);
+      $("#zuteilen").disabled=true;
+      try{for(const n of neu){let id;const k=ohne.shift();
+          if(k)id=k.id;else{const t=frei.splice(Math.floor(Math.random()*frei.length),1)[0];id=await db.lKindAnlegen(kl,t)}
+          namen[id]=n}
+        namenMerken();toast(neu.length?`${neu.length} Kinder haben ${APP.einTier} bekommen.`:"Liste gespeichert.");await lehrerLaden()}
+      catch(e){namenMerken();toast("Hat nicht geklappt: "+(e.message||e));await lehrerLaden()}};
+    $("#sichern").onclick=()=>{const b=new Blob([JSON.stringify({art:APP.pre+"-namen",gesichert:new Date().toISOString(),namen,listen},null,1)],{type:"application/json"});
+      const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`${APP.name.replace(" ","")}-Namensliste-${new Date().toLocaleDateString("sv")}.json`;a.click();URL.revokeObjectURL(a.href)};
+    $("#laden").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.art!==APP.pre+"-namen")throw 0;
+      namen={...namen,...(j.namen||{})};namenMerken();if(j.listen){listen={...listen,...j.listen};namenMerken()}toast("Namensliste geladen");lehrerZeigen()}catch(err){toast("Das ist keine Namensliste")}};
+  }
+}

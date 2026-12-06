@@ -1,10 +1,10 @@
 # Baut index.html und version.txt aus src/. Nach jeder Änderung: python3 build.py, dann beides committen.
 # Stationen: jede Datei in src/stationen/*.js wird in Dateinamen-Reihenfolge eingebaut.
 import hashlib, glob
-base=open('src/base.css').read(); stc=open('src/stationen.css').read()+open('src/agent.css').read()+open('src/labor.css').read()+open('src/wp7.css').read()+open('src/kampf.css').read()
+base=open('src/base.css').read(); stc=open('src/stationen.css').read()+open('src/agent.css').read()+open('src/labor.css').read()+open('src/wp7.css').read()+open('src/kampf.css').read()+open('src/start.css').read()+open('src/welt.css').read()
 js=open('src/app.js').read().replace('/*@@DATEN@@*/',open('src/daten.js').read())
 teile=js.split('/* ---------- Start ---------- */')
-stat=''.join(open(f).read()+'\n' for f in sorted(glob.glob('src/stationen/*.js')))+open('src/agent.js').read()+'\n'+open('src/kampf.js').read()+'\n'
+stat=''.join(open(f).read()+'\n' for f in sorted(glob.glob('src/stationen/*.js')))+open('src/agent.js').read()+'\n'+open('src/kampf.js').read()+'\n'+open('src/welt.js').read()+'\n'
 VER=hashlib.sha1((base+stc+js+stat).encode()).hexdigest()[:10]
 alles=(teile[0]+stat+'/* ---------- Start ---------- */'+teile[1]).replace('__VERSION__',VER)
 FACE='''@font-face{font-family:"Hyperlegible";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/ahl-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
