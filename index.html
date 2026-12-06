@@ -5112,15 +5112,20 @@ body.welt input.w-feld:focus{outline:0;border-color:var(--himmel);background:var
 .w-kwerk{display:flex;gap:8px;align-items:center;margin:0 0 12px}
 .w-kwerk .w-suche{flex:1}
 .w-wartet{align-items:center;margin:0 0 12px}.w-wartet>span{flex:1}
-.w-kinder{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
-.w-kind{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px 7px 7px;border-radius:16px;border:1.5px solid var(--w-rand);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;min-width:0;transition:transform .12s,border-color .12s,box-shadow .12s}
+.w-kinder{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));grid-auto-rows:1fr;gap:8px}
+.w-kind{position:relative;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 8px 8px 7px;border-radius:16px;border:1.5px solid var(--w-rand);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;min-width:0;min-height:64px;transition:transform .12s,border-color .12s,box-shadow .12s}
 .w-kind:hover{transform:translateY(-2px);border-color:var(--himmel);box-shadow:0 6px 16px -8px rgba(47,111,214,.45)}
+.w-kbild{position:relative;flex:none;display:grid}
 .w-kind .w-bild{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--fill);font-size:1.6rem;line-height:1}
-.w-kind>span:last-child{min-width:0}
-.w-kind b{display:block;font:600 .98rem/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.w-kind small{display:block;font:500 .8rem/1.25 var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-ktext{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.w-kind b{display:block;font:600 .95rem/1.18 var(--sans);overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:balance}
+.w-kind .w-ktext small{display:block;font:500 .8rem/1.2 var(--sans);color:var(--muted);white-space:nowrap}
 .w-kind.ohne{border-style:dashed}.w-kind.ohne b{color:var(--muted);font-style:italic}
-.w-kind .w-da{font-style:normal;color:var(--good);font-weight:600}
+.w-kind .w-da{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--good);border:2.5px solid var(--surface)}
+.w-grp{flex:none;align-self:stretch;width:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:11px;font:700 1.15rem/1 var(--sans);font-style:normal;color:#fff;background:#2f6fd6}
+.w-grp small{font:600 .56rem/1.2 var(--sans);letter-spacing:.03em;opacity:.9;margin-bottom:2px}
+.w-grp.g2{background:#d6457f}
+.w-grp.g0{background:none;color:var(--muted);border:1.5px dashed var(--w-grau)}
 .w-kind[hidden]{display:none}
 .w-label{display:block;font:600 .92rem var(--sans);color:var(--ink)}
 .w-label .w-feld{display:block;width:100%;margin-top:6px}
@@ -5130,7 +5135,7 @@ body.welt input.w-feld:focus{outline:0;border-color:var(--himmel);background:var
 .w-tw small{font:500 .74rem/1.1 var(--sans);color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .w-tw:hover{background:var(--fill2)}
 .w-tw.an{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--surface))}.w-tw.an small{color:var(--ink);font-weight:600}
-@media (max-width:600px){.w-kwerk{flex-wrap:wrap}.w-kwerk .w-suche{flex-basis:100%}.w-kinder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.w-kwerk{flex-wrap:wrap}.w-kwerk .w-suche{flex-basis:100%}.w-kinder{grid-template-columns:1fr}}
 .w-leer{display:flex;align-items:center;gap:18px;padding:22px}
 .w-leer .w-gross{font-size:3rem}
 .w-leer h2{font-size:1.4rem;margin-bottom:4px}
@@ -5291,7 +5296,7 @@ body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-spac
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="6fc182622b";
+const VERSION="f429fbcd57";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -13509,8 +13514,8 @@ function lehrerZeigen(){
     inhalt=`<div class="w-zwei"><section class="w-karte"><div class="w-k-kopf"><h2>${APP.klasse} ${esc(kl)}</h2><span>${kinder.length} ${kinder.length===1?"Kind":"Kinder"}</span></div>
         ${kinder.length?`<div class="w-kwerk"><input class="w-feld w-suche" id="ksuche" type="search" placeholder="🔍 Kind suchen" autocomplete="off"><button class="w-btn klein" id="kplus">＋ Kind</button><button class="w-btn zwei klein" id="klisteauf">📋 Liste einfügen</button></div>`:""}
         ${wartet.length?`<div class="w-meldung gelb w-wartet"><span><b>${wartet.length} ${wartet.length===1?"Name wartet":"Namen warten"} noch auf ${APP.einTier}:</b> ${wartet.slice(0,6).map(esc).join(", ")}${wartet.length>6?" …":""}</span><button class="w-btn klein" id="zuteilen">Jetzt zuteilen</button></div>`:""}
-        ${kinder.length?`<div class="w-kinder" id="kgrid">${kidsS.map(k=>{const t=tierInfo(k.tier),n=namen[k.id],gv=gruppeVon(k);
-            return`<button class="w-kind${n?"":" ohne"}" data-kind="${k.id}" data-such="${esc(((n||"")+" "+t.name).toLowerCase())}">${wBild(k.tier,40)}<span><b>${n?esc(n):"ohne Namen"}</b><small>${esc(t.name)}${gv.g?` · Gruppe ${gv.g}`:""}${k.besetzt?` · <i class="w-da">da</i>`:""}</small></span></button>`}).join("")}</div>
+        ${kinder.length?`<div class="w-kinder" id="kgrid">${(hatGr=>kidsS.map(k=>{const t=tierInfo(k.tier),n=namen[k.id],gv=gruppeVon(k);
+            return`<button class="w-kind${n?"":" ohne"}" data-kind="${k.id}" data-such="${esc(((n||"")+" "+t.name).toLowerCase())}"><span class="w-kbild">${wBild(k.tier,40)}${k.besetzt?`<i class="w-da" title="gerade angemeldet"></i>`:""}</span><span class="w-ktext"><b>${n?esc(n):"ohne Namen"}</b><small>${esc(t.name)}</small></span>${gv.g?`<em class="w-grp g${gv.g}" title="Gruppe ${gv.g}"><small>Gruppe</small>${gv.g}</em>`:hatGr?`<em class="w-grp g0" title="noch keine Gruppe"><small>Gruppe</small>–</em>`:""}</button>`}).join(""))(kidsS.some(k=>gruppeVon(k).g))}</div>
           <p class="w-hinweis" style="margin-top:10px">Tippe auf ein Kind: Namen ändern, Gruppe, leichter Modus oder löschen. Die Namen sieht nur dein Lehrer-Konto, die Kinder sehen nur ${APP.tiere}.</p>`
         :`<div class="w-leer" style="padding:18px 0"><span class="w-gross">👋</span><div><h2>Noch keine Kinder in ${esc(kl)}</h2><p class="muted">Füge die Namensliste ein (z. B. aus Excel kopiert). Jedes Kind bekommt automatisch ${APP.einTier}.</p>
             <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="w-btn" id="klisteauf">📋 Liste einfügen</button><button class="w-btn zwei" id="kplus">＋ Einzeln hinzufügen</button></div></div></div>`}
