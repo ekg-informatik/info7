@@ -980,7 +980,9 @@ async function versionPruefen(){if(!/github\.io$/.test(location.hostname))return
     let schon=null;try{schon=sessionStorage.getItem("if7-neu")}catch(e){}
     if(schon===v)return;try{sessionStorage.setItem("if7-neu",v)}catch(e){}
     await hochladen();location.replace(location.pathname+"?v="+v+location.hash)}catch(e){}}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung){clearTimeout(pushTimer);hochladen()}});
+/* Tab wird unsichtbar (auch kurz vor dem Schließen): Tier schon jetzt freigeben. Das klappt zuverlässiger als beim Schließen selbst (Firefox).
+   Bleibt der Tab nur im Hintergrund offen, holt das nächste Lebenszeichen (≤ 20 s) das Tier mit demselben Schlüssel zurück. */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
 /* Tab oder Fenster zu (seit 27.11.2026): Tier sofort wieder frei. Beim nächsten Öffnen tippt das Kind einfach wieder auf sein Tier.
    Solange die Seite offen ist, meldet sie sich regelmäßig („lebt“), siehe unten. */
 /* Seit 07.12.2026: Lebenszeichen alle 20 Sekunden, auch wenn der Tab im Hintergrund ist (das Kind sitzt ja noch am PC).
