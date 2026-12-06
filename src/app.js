@@ -980,11 +980,19 @@ async function versionPruefen(){if(!/github\.io$/.test(location.hostname))return
     let schon=null;try{schon=sessionStorage.getItem("if7-neu")}catch(e){}
     if(schon===v)return;try{sessionStorage.setItem("if7-neu",v)}catch(e){}
     await hochladen();location.replace(location.pathname+"?v="+v+location.hash)}catch(e){}}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();if(sitzung)db.lebt(sitzung.token).catch(()=>{})}else if(sitzung){clearTimeout(pushTimer);hochladen()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung){clearTimeout(pushTimer);hochladen()}});
 /* Tab oder Fenster zu (seit 27.11.2026): Tier sofort wieder frei. Beim nächsten Öffnen tippt das Kind einfach wieder auf sein Tier.
-   Solange die Seite offen ist, meldet sie sich jede Minute („lebt“) – sonst gilt das Tier nach 4 Minuten als frei. */
+   Solange die Seite offen ist, meldet sie sich regelmäßig („lebt“), siehe unten. */
+/* Seit 07.12.2026: Lebenszeichen alle 20 Sekunden, auch wenn der Tab im Hintergrund ist (das Kind sitzt ja noch am PC).
+   Kommt 90 Sekunden keins (PC aus, Browser abgestürzt, Schließen nicht angekommen), ist das Tier automatisch frei.
+   Neu laden: pagehide gibt kurz frei, die neue Seite holt das Tier mit demselben Schlüssel sofort zurück.
+   Antwortet der Server „gibt es nicht mehr“ (Lehrkraft hat abgemeldet oder jemand anderes ist jetzt drin), wird das Kind hier abgemeldet. */
+function lebenszeichen(){if(!sitzung||VS)return;const t=sitzung.token;
+  db.lebt(t).then(ok=>{if(ok===false&&sitzung&&sitzung.token===t)rauswurf("Du wurdest abgemeldet. Bitte melde dich neu an.")},()=>{})}
 addEventListener("pagehide",()=>{if(!sitzung)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
-setInterval(()=>{if(sitzung&&!document.hidden)db.lebt(sitzung.token).catch(()=>{})},60000);
-if(sitzung)db.lebt(sitzung.token).catch(()=>{});
+/* Zurück aus dem Seiten-Zwischenspeicher (Zurück-Knopf): Tier wieder belegen */
+addEventListener("pageshow",e=>{if(e.persisted)lebenszeichen()});
+setInterval(lebenszeichen,20000);
+lebenszeichen();
 versionPruefen();
 if("serviceWorker"in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
