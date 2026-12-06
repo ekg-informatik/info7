@@ -46,12 +46,25 @@ async function seiteKlasse(direkt=true){
   $("#app").innerHTML=wKopf(`<span class="w-pill">${grussText()} · ${esc(datumHeute())}</span>`)+`<main class="w-eingang">
     <section class="w-buehne${nacht?" nacht":""}">${nacht?`<span class="w-sterne"></span>`:""}
       <div class="w-figur"><span class="w-blase">${zu?(nacht?"Zzz … bis bald!":"Bis gleich!"):"Hallo!"}</span>${wMaskott(78)}</div>
-      <div><p class="w-eyebrow">${zu?"Gerade ist zu":"Anmelden"}</p><h1>${zu?"Gerade ist keine Informatik-Stunde":`In welche ${APP.klasse} gehst du?`}</h1>
+      <div><p class="w-eyebrow">${zu?(KLASSEN.length===1?`Kurs ${esc(KLASSEN[0])} · gerade zu`:"Gerade ist zu"):"Anmelden"}</p><h1>${zu?"Gerade ist keine Informatik-Stunde":`In welche ${APP.klasse} gehst du?`}</h1>
         <p class="w-unter">${zu?`Anmelden kannst du dich ${PUFFER} Minuten vor deiner Stunde. Hier siehst du, wann es weitergeht.`:`Tippe auf deine ${APP.klasse}.`}</p></div></section>
-    <div class="w-klassen">${karten}</div>
+    ${zu&&KLASSEN.length===1?kursBand(KLASSEN[0]):`<div class="w-klassen">${karten}</div>`}
     ${wegVorschau()}${vorschauFuss()}</main>`;
   document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>seiteTier(b.dataset.k));
 }
+
+/* Ein fester Kurs (Info7: WP-Kurs bleibt bis Klasse 10): statt einer einsamen Klassen-Kachel ein Kurs-Band */
+function kursBand(kl){const n=naechsteKurz(kl),P=PFAD(),r=regelVon(kl),heute=isoTag(new Date());
+  let i=P.findIndex((st,j)=>r.modus==="woche"&&inWoche(r,j));
+  if(i<0)i=P.findIndex((st,j)=>{const v=wocheVon(r,j).von;return v&&v>=heute});
+  const st=i>=0?P[i]:null;
+  const zeiten=STUNDENPLAN.filter(x=>x.klasse===kl).sort((a,b)=>a.tag-b.tag||hm(a.von)-hm(b.von)).map(x=>`${TAGKURZ[x.tag]} ${x.von}`).join(" · ");
+  const jg=parseInt((kl.match(/\d+/)||[])[0])||0,reise=jg>=5&&jg<10?Array.from({length:11-jg},(_,k)=>jg+k):[];
+  return`<div class="w-kurs">
+    <section class="w-klasse w-kurs-n"><small>Nächste Stunde</small><b>${n?esc(n.wann):"–"}</b><strong>${n?esc(n.von)+" Uhr":"noch nicht eingetragen"}</strong>${zeiten?`<small class="w-kurs-z">Jede Woche: ${esc(zeiten)}</small>`:""}</section>
+    ${st?`<section class="w-karte w-kurs-st" style="--kf:${kFarbe(st,i)}"><small>Dann ist dran</small><div class="w-kurs-st-z"><i>${pix(st.id,30)}</i><span><b>${APP.nr(st,i)}. ${esc(st.titel)}</b><em>${esc(st.kurz||"")}</em></span></div></section>`:""}
+    ${reise.length?`<section class="w-karte w-kurs-r"><small>Dein Kurs bis Klasse ${reise[reise.length-1]}</small><ol class="w-reise">${reise.map((k,j)=>`<li class="${j===0?"jetzt":""}"><span>${k}</span></li>`).join("")}</ol><em>Jetzt: Klasse ${jg} · HTML und CSS</em></section>`:""}
+  </div>`}
 
 async function seiteTier(klasse){
   dialogeZu();welt();document.body.dataset.seite="kind";

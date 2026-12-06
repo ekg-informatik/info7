@@ -69,7 +69,7 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-kreis{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);transition:transform .12s}
 .sn-k:hover .sn-kreis{transform:scale(1.08)}
 .sn-kreis em{position:absolute;left:-12px;top:-10px;min-width:22px;height:22px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .7rem/18px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
-.sn-k small{display:block;max-width:100%;font:600 .74rem/1.15 var(--sans);text-align:center;color:var(--muted);overflow-wrap:normal;word-break:normal;hyphens:manual;min-height:2.3em}
+.sn-k small{display:block;max-width:100%;font:600 .8rem/1.15 var(--sans);text-align:center;color:var(--ink);opacity:.82;overflow-wrap:normal;word-break:normal;hyphens:manual;min-height:2.3em}
 .sn-k.fertig .sn-kreis{background:var(--kf);color:#fff}
 .sn-k.fertig small,.sn-k.offen small{color:var(--ink)}
 .sn-k.morgen .sn-kreis,.sn-k.zu .sn-kreis{border-color:color-mix(in srgb,var(--kf) 40%,var(--sn-grau));background:var(--surface)}
@@ -163,3 +163,8 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 @keyframes sn-hops{40%{transform:rotate(4deg) scale(1.15)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-dlg{border-color:#0b0d1c;box-shadow:0 8px 0 #0b0d1c,0 30px 70px rgba(0,0,0,.5)}:root:not([data-theme="light"]) .sn-dlg .btn.ghost,:root:not([data-theme="light"]) .sn-loesung input{border-color:#5a5f88;box-shadow:none}}
 :root[data-theme="dark"] .sn-dlg .btn.ghost,:root[data-theme="dark"] .sn-loesung input{border-color:#5a5f88;box-shadow:none}
+
+/* Aufwärmen: gezeichnete Blitz-Uhr statt Flamme (Talib 06.12.) */
+.sn-warm{background:linear-gradient(120deg,color-mix(in srgb,#2f9bd6 10%,var(--sn-karte)),var(--sn-karte) 60%)}
+.sn-uhr{background:linear-gradient(160deg,#d6ecff,#a9d0ff)!important;border:2px solid #1f2340;box-shadow:0 3px 0 #1f2340}
+.sn-warm h3{font-size:1.15rem}

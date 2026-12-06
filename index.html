@@ -4619,7 +4619,7 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-kreis{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);transition:transform .12s}
 .sn-k:hover .sn-kreis{transform:scale(1.08)}
 .sn-kreis em{position:absolute;left:-12px;top:-10px;min-width:22px;height:22px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .7rem/18px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
-.sn-k small{display:block;max-width:100%;font:600 .74rem/1.15 var(--sans);text-align:center;color:var(--muted);overflow-wrap:normal;word-break:normal;hyphens:manual;min-height:2.3em}
+.sn-k small{display:block;max-width:100%;font:600 .8rem/1.15 var(--sans);text-align:center;color:var(--ink);opacity:.82;overflow-wrap:normal;word-break:normal;hyphens:manual;min-height:2.3em}
 .sn-k.fertig .sn-kreis{background:var(--kf);color:#fff}
 .sn-k.fertig small,.sn-k.offen small{color:var(--ink)}
 .sn-k.morgen .sn-kreis,.sn-k.zu .sn-kreis{border-color:color-mix(in srgb,var(--kf) 40%,var(--sn-grau));background:var(--surface)}
@@ -4713,6 +4713,11 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 @keyframes sn-hops{40%{transform:rotate(4deg) scale(1.15)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-dlg{border-color:#0b0d1c;box-shadow:0 8px 0 #0b0d1c,0 30px 70px rgba(0,0,0,.5)}:root:not([data-theme="light"]) .sn-dlg .btn.ghost,:root:not([data-theme="light"]) .sn-loesung input{border-color:#5a5f88;box-shadow:none}}
 :root[data-theme="dark"] .sn-dlg .btn.ghost,:root[data-theme="dark"] .sn-loesung input{border-color:#5a5f88;box-shadow:none}
+
+/* Aufwärmen: gezeichnete Blitz-Uhr statt Flamme (Talib 06.12.) */
+.sn-warm{background:linear-gradient(120deg,color-mix(in srgb,#2f9bd6 10%,var(--sn-karte)),var(--sn-karte) 60%)}
+.sn-uhr{background:linear-gradient(160deg,#d6ecff,#a9d0ff)!important;border:2px solid #1f2340;box-shadow:0 3px 0 #1f2340}
+.sn-warm h3{font-size:1.15rem}
 /* =====================================================================
    „Spielwelt“ – ein Designsystem für alle Seiten außerhalb der Stationen (06.12.2026)
    Gilt gleich in Informatik 5 und Informatik 7 (Datei ist in beiden Repos identisch).
@@ -4865,7 +4870,7 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 .w-schalter:disabled{opacity:.5}
 
 /* ---------- Kinder: Eingang (Klasse, „keine Stunde“, Tier/Figur wählen) ---------- */
-.w-eingang{display:flex;flex-direction:column;gap:14px}
+.w-eingang{display:flex;flex-direction:column;gap:12px}
 .w-klassen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .w-klasse{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px 18px 14px;border-radius:22px;border:2.5px solid #1f2340;box-shadow:0 5px 0 #1f2340;
   background:var(--kc,#e9f2ff);color:#1f2340;cursor:pointer;text-align:left;transition:transform .12s,box-shadow .12s;overflow:hidden}
@@ -4889,7 +4894,7 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 .w-weg li.erst::before{display:none}
 .w-weg i{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);font-style:normal}
 .w-weg i em{position:absolute;left:-12px;top:-9px;min-width:21px;height:21px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .66rem/17px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
-.w-weg small{font:600 .72rem/1.15 var(--sans);text-align:center;color:var(--muted);min-height:2.3em;overflow-wrap:normal;hyphens:manual}
+.w-weg small{font:600 .8rem/1.12 var(--sans);text-align:center;color:var(--ink);opacity:.85;min-height:2.3em;overflow-wrap:normal;hyphens:manual}
 /* Tier-/Figurenwahl */
 .w-tierkopf{grid-template-columns:auto 1fr auto;padding:14px 20px}
 .w-tierkopf h1{font-size:2rem}
@@ -5162,7 +5167,7 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
 .sn-weg-gross .sn-knoten li::before{top:31px}
 .sn-weg-gross .sn-k.hier .sn-kreis{width:72px;height:72px}
 .sn-weg-gross .sn-k small{font-size:.85rem}
-.sn-k small.sn-k-st{min-height:0;font:600 .72rem var(--sans);color:var(--muted)}
+.sn-k small.sn-k-st{min-height:0;font:600 .76rem var(--sans);color:var(--muted);opacity:1}
 .sn-k.fertig small.sn-k-st{color:var(--good)}
 .sn-rangk .sn-flamme{background:linear-gradient(160deg,#fff1b8,#ffd3a8)}
 .sn-rbalken{display:block;width:100%;height:9px;border-radius:9px;background:var(--fill2);overflow:hidden;margin-top:8px}
@@ -5233,6 +5238,25 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
 body.welt .kfl-test{text-transform:none;letter-spacing:0;font:600 .88rem/1.2 var(--sans);padding:6px 12px;min-height:34px;border-radius:12px;border:1.5px solid var(--w-rand);background:var(--surface);color:var(--ink);box-shadow:none}
 body.welt .kfl-test:hover{border-color:var(--himmel)}
 body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-space:normal;line-height:1.1}
+
+/* Kurs-Band (ein fester Kurs, „keine Stunde“) */
+.w-kurs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.w-kurs>section{margin:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.w-kurs small{font:700 .78rem var(--sans);text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.w-kurs-n{--kc:#dceeff;cursor:default}.w-kurs-n b{font-size:2rem}
+.w-kurs-n .w-kurs-z{text-transform:none;letter-spacing:0;font:600 .86rem var(--sans);opacity:.75;margin-top:4px}
+.w-kurs-st-z{display:flex;gap:12px;align-items:center;margin-top:4px}
+.w-kurs-st-z i{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:3px solid var(--kf);color:var(--kf);background:var(--surface)}
+.w-kurs-st-z b{display:block;font:400 1.3rem/1.15 var(--serif)}
+.w-kurs-st-z em{display:block;font:500 .92rem/1.3 var(--sans);font-style:normal;color:var(--muted);margin-top:2px}
+.w-reise{list-style:none;margin:6px 0 2px;padding:0;display:flex;justify-content:space-between;position:relative}
+.w-reise::before{content:"";position:absolute;left:18px;right:18px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--fill2)}
+.w-reise li{position:relative;z-index:1}
+.w-reise span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface);border:2.5px solid var(--w-grau);font:400 1.2rem var(--serif);color:var(--muted)}
+.w-reise li.jetzt span{background:var(--coral);border-color:#1f2340;color:#fff;box-shadow:0 3px 0 #1f2340;transform:scale(1.1)}
+.w-kurs-r em{font:600 .86rem var(--sans);font-style:normal;color:var(--muted)}
+@media (max-width:860px){.w-kurs{grid-template-columns:1fr 1fr}.w-kurs-st{grid-column:1/-1;order:-1}}
+@media (max-width:560px){.w-kurs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -5247,7 +5271,7 @@ body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-spac
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="945ca889ee";
+const VERSION="f61b82ff80";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5884,7 +5908,7 @@ const pix=(id,px=28,kl="")=>{const m=PIX[id]||PIX.pixel;
   return`<svg class="pix ${kl}" width="${px}" height="${px}" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges">${m.map((r,y)=>[...r].map((c,x)=>c==="1"?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="currentColor"/>`:"").join("")).join("")}</svg>`};
 const LOGO=pix("logo",26,"blau");
 /* Was Informatik 7 und 5 in der gemeinsamen Datei src/welt.js unterscheidet */
-const APP={name:"Informatik 7",pre:"if7",klasse:"Klasse",tier:"Figur",tiere:"Figuren",einTier:"eine Figur",welches:"Welche Figur bist du?",deins:"deine Figur",deinsG:"Deine Figur",maskottchen:"🦊",
+const APP={name:"Informatik 7",pre:"if7",klasse:"Klasse",tier:"Figur",tiere:"Figuren",einTier:"eine Figur",welches:"Welche Figur bist du?",deins:"deine Figur",deinsG:"Deine Figur",maskottchen:"🦊",maskottTier:"Roboter",
   bild:(n,px=48)=>(typeof figurBild==="function"&&figurBild(n,px))||`<span class="w-emo" style="font-size:${Math.round(px*.84)}px">${tierInfo(n).emoji}</span>`,
   schueler:()=>location.pathname.replace(/lehrer\/(index\.html)?$/,""),id:(st,p)=>st.id,nr:(st,i)=>st.nr||i+1};
 const ich=()=>{if(VS)return"Lehrkraft";const t=tierInfo(sitzung.tier);return`<span class="fig-mini">${t.bild}</span> ${esc(t.name)}`};
@@ -13033,12 +13057,25 @@ async function seiteKlasse(direkt=true){
   $("#app").innerHTML=wKopf(`<span class="w-pill">${grussText()} · ${esc(datumHeute())}</span>`)+`<main class="w-eingang">
     <section class="w-buehne${nacht?" nacht":""}">${nacht?`<span class="w-sterne"></span>`:""}
       <div class="w-figur"><span class="w-blase">${zu?(nacht?"Zzz … bis bald!":"Bis gleich!"):"Hallo!"}</span>${wMaskott(78)}</div>
-      <div><p class="w-eyebrow">${zu?"Gerade ist zu":"Anmelden"}</p><h1>${zu?"Gerade ist keine Informatik-Stunde":`In welche ${APP.klasse} gehst du?`}</h1>
+      <div><p class="w-eyebrow">${zu?(KLASSEN.length===1?`Kurs ${esc(KLASSEN[0])} · gerade zu`:"Gerade ist zu"):"Anmelden"}</p><h1>${zu?"Gerade ist keine Informatik-Stunde":`In welche ${APP.klasse} gehst du?`}</h1>
         <p class="w-unter">${zu?`Anmelden kannst du dich ${PUFFER} Minuten vor deiner Stunde. Hier siehst du, wann es weitergeht.`:`Tippe auf deine ${APP.klasse}.`}</p></div></section>
-    <div class="w-klassen">${karten}</div>
+    ${zu&&KLASSEN.length===1?kursBand(KLASSEN[0]):`<div class="w-klassen">${karten}</div>`}
     ${wegVorschau()}${vorschauFuss()}</main>`;
   document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>seiteTier(b.dataset.k));
 }
+
+/* Ein fester Kurs (Info7: WP-Kurs bleibt bis Klasse 10): statt einer einsamen Klassen-Kachel ein Kurs-Band */
+function kursBand(kl){const n=naechsteKurz(kl),P=PFAD(),r=regelVon(kl),heute=isoTag(new Date());
+  let i=P.findIndex((st,j)=>r.modus==="woche"&&inWoche(r,j));
+  if(i<0)i=P.findIndex((st,j)=>{const v=wocheVon(r,j).von;return v&&v>=heute});
+  const st=i>=0?P[i]:null;
+  const zeiten=STUNDENPLAN.filter(x=>x.klasse===kl).sort((a,b)=>a.tag-b.tag||hm(a.von)-hm(b.von)).map(x=>`${TAGKURZ[x.tag]} ${x.von}`).join(" · ");
+  const jg=parseInt((kl.match(/\d+/)||[])[0])||0,reise=jg>=5&&jg<10?Array.from({length:11-jg},(_,k)=>jg+k):[];
+  return`<div class="w-kurs">
+    <section class="w-klasse w-kurs-n"><small>Nächste Stunde</small><b>${n?esc(n.wann):"–"}</b><strong>${n?esc(n.von)+" Uhr":"noch nicht eingetragen"}</strong>${zeiten?`<small class="w-kurs-z">Jede Woche: ${esc(zeiten)}</small>`:""}</section>
+    ${st?`<section class="w-karte w-kurs-st" style="--kf:${kFarbe(st,i)}"><small>Dann ist dran</small><div class="w-kurs-st-z"><i>${pix(st.id,30)}</i><span><b>${APP.nr(st,i)}. ${esc(st.titel)}</b><em>${esc(st.kurz||"")}</em></span></div></section>`:""}
+    ${reise.length?`<section class="w-karte w-kurs-r"><small>Dein Kurs bis Klasse ${reise[reise.length-1]}</small><ol class="w-reise">${reise.map((k,j)=>`<li class="${j===0?"jetzt":""}"><span>${k}</span></li>`).join("")}</ol><em>Jetzt: Klasse ${jg} · HTML und CSS</em></section>`:""}
+  </div>`}
 
 async function seiteTier(klasse){
   dialogeZu();welt();document.body.dataset.seite="kind";
