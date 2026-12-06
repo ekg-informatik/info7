@@ -72,7 +72,7 @@ function kampfCom(art,ich){
   const wer=[{tier:ich,slot:0,bonus:0}];
   if(art==="boss")for(let k=0;k<3;k++)wer.push({tier:andere[k],slot:k+1,com:true});
   else wer.push({tier:andere[0],slot:1,com:true,bonus:0});
-  kampfStart({id:"com-"+Date.now(),art,seed:Math.floor(Math.random()*2e9),ich:0,wer,in:7200,stoff:[],online:false});
+  kampfStart({id:"com-"+Date.now(),art,seed:Math.floor(Math.random()*2e9),ich:0,wer,in:9000,stoff:[],online:false});
 }
 
 /* ---- Der Kampf ---- */
@@ -109,40 +109,73 @@ function kampfStart(info){
   const vonCom=s=>!K.online&&com[s];
   K.istCom=vonCom;
 
-  /* 1. Ansage */
+  /* 1. Ansage – vier Szenen nacheinander, nie übereinander:
+     ① Herausforderung (Gegner/Boss groß, Titel Wort für Wort)  ② VS  ③ Spielkarte  ④ 3-2-1-LOS allein auf der Bühne */
   const bossNr=Math.floor(kampfZufall(info.seed)()*BOSSE.length);
-  const gross=team?`<div class="kf-titel">${BOSSE[bossNr].name} GREIFT AN!</div>`
-    :`<div class="kf-titel"><span class="kf-wer">${esc(kampfName(gegner[0].tier))}${gegner[0].com&&!K.online?` <small>COM</small>`:""}</span> FORDERT DICH HERAUS!</div>`;
+  const worte=t=>t.split(" ").map((w,k)=>`<span class="kf-wort" style="--w:${.55+k*.2}s">${w}</span>`).join(" ");
   const bonusChip=w=>w.bonus?`<span class="kf-chip gut">+${w.bonus} Sek. Vorsprung</span>`:w.hinten&&team?`<span class="kf-chip gut">Treffer ×2</span>`:"";
-  el.innerHTML=`<div class="kf-blitz"></div><div class="kf-strahlen"></div>
+  const funken=n=>Array.from({length:n},(_,k)=>`<i style="--x:${(Math.sin(k*2.39)*50).toFixed(1)}vw;--y:${(Math.cos(k*1.7)*40).toFixed(1)}vh;--d:${(k%7)*.09}s;--s:${.5+(k%4)*.25}"></i>`).join("");
+  el.innerHTML=`<div class="kf-blitz"></div><div class="kf-strahlen"></div><div class="kf-spot"></div>
    <div class="kf-ansage ${team?"team":"duell"}" style="--kf-farbe:${A.farbe}">
-    <div class="kf-band">⚡ ZUFALLSKAMPF ⚡</div>${gross}
-    ${team?`<div class="kf-teamreihe">${[ich,...gegner].slice(0,8).map((w,k)=>`<div class="kf-tm${w.slot===info.ich?" ich":""}" style="--d:${.5+k*.1}s"><div class="kf-port">${kampfFigur(w.tier)}</div><b>${w.slot===info.ich?"DU":esc(tierInfo(w.tier).name)}</b></div>`).join("")}${info.wer.length>8?`<div class="kf-tm mehr" style="--d:1.3s"><div class="kf-port">+${info.wer.length-8}</div><b>&nbsp;</b></div>`:""}</div>
-       <div class="kf-vs">VS</div><canvas class="kf-bossbild"></canvas>`
-     :`<div class="kf-seite links"><div class="kf-port gross">${kampfFigur(ich.tier)}</div><div class="kf-name">DU</div>${bonusChip(ich)}</div>
-       <div class="kf-vs">VS</div>
-       <div class="kf-seite rechts"><div class="kf-port gross">${kampfFigur(gegner[0].tier)}</div><div class="kf-name">${esc(tierInfo(gegner[0].tier).name)}</div>${bonusChip(gegner[0])}</div>`}
-    <div class="kf-karte"><div class="kf-ic">${A.ic}</div><div><b>${A.titel}</b><span>${A.regel}</span></div><div class="kf-demo kf-demo-${info.art}"></div></div>
-    <div class="kf-zahl" aria-live="polite"></div>
+    <div class="kf-sz kf-sz1">
+      <div class="kf-band">⚡ ZUFALLSKAMPF ⚡</div>
+      ${team?`<canvas class="kf-bossbild"></canvas><div class="kf-titel"><span class="kf-wer kf-wort" style="--w:.35s">${BOSSE[bossNr].name}</span> ${worte("GREIFT AN!")}</div>`
+        :`<div class="kf-held"><div class="kf-welle"></div><div class="kf-welle w2"></div><div class="kf-port riesig lebt">${kampfFigur(gegner[0].tier)}</div></div>
+          <div class="kf-titel"><span class="kf-wer kf-wort" style="--w:.35s">${esc(kampfName(gegner[0].tier))}${gegner[0].com&&!K.online?` <small>COM</small>`:""}</span> ${worte("FORDERT DICH HERAUS!")}</div>`}
+      <div class="kf-funken">${funken(18)}</div>
+    </div>
+    <div class="kf-sz kf-sz2" hidden>
+      ${team?`<div class="kf-crew">EURE CREW</div><div class="kf-teamreihe">${[ich,...gegner].slice(0,8).map((w,k)=>`<div class="kf-tm${w.slot===info.ich?" ich":""}" style="--d:${.1+k*.08}s"><div class="kf-port lebt" style="--lv:${k*.37}s">${kampfFigur(w.tier)}</div><b>${w.slot===info.ich?"DU":esc(tierInfo(w.tier).name)}</b>${w.slot===info.ich?bonusChip(w):""}</div>`).join("")}${info.wer.length>8?`<div class="kf-tm mehr" style="--d:.8s"><div class="kf-port">+${info.wer.length-8}</div><b>&nbsp;</b></div>`:""}</div>
+         <div class="kf-vs">VS</div><canvas class="kf-bossbild klein"></canvas>`
+       :`<div class="kf-split l"></div><div class="kf-split r"></div><div class="kf-riss"></div>
+         <div class="kf-seite links"><div class="kf-port gross lebt">${kampfFigur(ich.tier)}</div><div class="kf-name">DU</div>${bonusChip(ich)}</div>
+         <div class="kf-vs">VS</div>
+         <div class="kf-seite rechts"><div class="kf-port gross lebt" style="--lv:.6s">${kampfFigur(gegner[0].tier)}</div><div class="kf-name">${esc(tierInfo(gegner[0].tier).name)}</div>${bonusChip(gegner[0])}</div>`}
+    </div>
+    <div class="kf-sz kf-sz3" hidden>
+      <div class="kf-karte"><div class="kf-ic">${A.ic}</div><div><b>${A.titel}</b><span>${A.regel}</span></div><div class="kf-demo kf-demo-${info.art}"></div></div>
+      <div class="kf-mini"><div class="kf-port lebt">${kampfFigur(ich.tier)}</div><span>bereit?</span>${team?"":`<div class="kf-port lebt" style="--lv:.5s">${kampfFigur(gegner[0].tier)}</div>`}</div>
+    </div>
+    <div class="kf-sz kf-sz4" hidden>
+      <div class="kf-zahlkopf">${A.ic} ${A.titel}</div>
+      <div class="kf-zahlbuehne"><div class="kf-zring"></div><div class="kf-zahl" aria-live="polite"></div></div>
+    </div>
     ${K.online&&!lsGet("if7-nein-"+heuteTag())?`<button class="kf-nein" type="button">Nicht jetzt</button>`:""}
    </div>
    <div class="kf-spiel" hidden></div><div class="kf-ende" hidden></div>`;
-  if(team){const c=el.querySelector(".kf-bossbild"),gg=c.getContext("2d"),d=Math.min(2,devicePixelRatio||1),t0=performance.now();
-    const malen=()=>{if(!c.isConnected||K.laeuft)return;const w=c.clientWidth,h=c.clientHeight;if(c.width!==w*d){c.width=w*d;c.height=h*d}
-      gg.setTransform(d,0,0,d,0,0);gg.clearRect(0,0,w,h);const z=performance.now()-t0;bossMalen(gg,BOSSE[bossNr],w/2,h*.5+Math.sin(z/500)*6,Math.min(w,h)*.38,z,z%1400<180?.25:0,true);requestAnimationFrame(malen)};
-    requestAnimationFrame(malen)}
-  const vorlauf=Math.max(4800,Math.min(14000,info.in||7000)),t0=Date.now();
+  const ans=el.querySelector(".kf-ansage");
+  if(team){const t0=performance.now(),d=Math.min(2,devicePixelRatio||1);
+    el.querySelectorAll(".kf-bossbild").forEach(c=>{const gg=c.getContext("2d");
+      const malen=()=>{if(!c.isConnected||K.laeuft)return;if(c.offsetParent){const w=c.clientWidth,h=c.clientHeight;if(c.width!==w*d){c.width=w*d;c.height=h*d}
+        gg.setTransform(d,0,0,d,0,0);gg.clearRect(0,0,w,h);const z=performance.now()-t0;bossMalen(gg,BOSSE[bossNr],w/2,h*.5+Math.sin(z/500)*6,Math.min(w,h)*.4,z,z%1400<180?.25:0,true)}
+        requestAnimationFrame(malen)};requestAnimationFrame(malen)})}
+  /* Online starten alle zur selben Zeit (info.in = ms bis zum Start); wer später dazukommt, sieht weniger Szenen */
+  const vorlauf=K.online?Math.max(3300,Math.min(14000,info.in??9000)):Math.max(6500,info.in||9000);
+  const vorZahl=vorlauf-3000;
+  /* Szenenwechsel: alte Szene zoomt weg, kurzer Blitz, dann erst die neue */
+  const szene=n=>{if(K.beendet)return;const alt=ans.querySelector(".kf-sz:not([hidden])"),neu=ans.querySelector(".kf-sz"+n);
+    if(alt===neu)return;alt?.classList.add("raus");ans.dataset.s=n;
+    K.timer.push(setTimeout(()=>{if(alt){alt.hidden=true;alt.classList.remove("raus")}neu.hidden=false;
+      if(n<4){const b=el.querySelector(".kf-blitz");b.classList.remove("an");void b.offsetWidth;b.classList.add("an")}
+      if(n===2){el.classList.remove("bebt");void el.offsetWidth;el.classList.add("bebt")}},230))};
+  ans.dataset.s=1;el.classList.add("bebt");
+  if(vorZahl>=3000){K.timer.push(setTimeout(()=>szene(2),vorZahl*.34));K.timer.push(setTimeout(()=>szene(3),vorZahl*.68))}
+  else if(vorZahl>=1400)K.timer.push(setTimeout(()=>szene(3),vorZahl*.45));
+  K.timer.push(setTimeout(()=>{szene(4);nein?.remove()},vorZahl-230));
   const nein=el.querySelector(".kf-nein");
   if(nein)nein.onclick=async()=>{lsSet("if7-nein-"+heuteTag(),1);senden({n:1});
     try{await sb.rpc("kampf_ende",{p_token:sitzung.token,p_kampf:info.id,p_nein:true,p_sieg:false,p_wert:0})}catch(e){}
     K.beendet=true;K.aufraeumen();schliessen()};
-  /* Countdown: die letzten 3 Sekunden 3-2-1, dann LOS */
-  const zahl=el.querySelector(".kf-zahl");
-  const zeigeZahl=(t,cls="")=>{zahl.textContent=t;zahl.className="kf-zahl an "+cls;void zahl.offsetWidth;zahl.classList.add("pop")};
-  [3,2,1].forEach(n=>K.timer.push(setTimeout(()=>{if(!K.beendet){el.querySelector(".kf-ansage").classList.add("zaehlt");zeigeZahl(n)}},vorlauf-n*1000)));
+  /* Countdown: 3-2-1 allein auf der Bühne, jede Zahl mit Druckwelle, dann LOS */
+  const zahl=el.querySelector(".kf-zahl"),zring=el.querySelector(".kf-zring");
+  const ZF={3:"#ff5a4f",2:"#ffb020",1:"#ffd23f"};
+  const zeigeZahl=(t,cls="")=>{zahl.textContent=t;zahl.className="kf-zahl "+cls;ans.style.setProperty("--zf",ZF[t]||"#7ee2b8");
+    void zahl.offsetWidth;zahl.classList.add("pop");zring.classList.remove("pop");void zring.offsetWidth;zring.classList.add("pop");
+    el.classList.remove("bebt");void el.offsetWidth;el.classList.add("bebt")};
+  [3,2,1].forEach(n=>K.timer.push(setTimeout(()=>{if(!K.beendet)zeigeZahl(n)},vorlauf-n*1000)));
   el.addEventListener("scroll",()=>{el.scrollTop=0;el.scrollLeft=0});   // Fokus im Tipp-Feld darf nichts verschieben
-  K.timer.push(setTimeout(()=>{if(K.beendet)return;zeigeZahl("LOS!","los");nein?.remove();
-    K.timer.push(setTimeout(()=>spielStart(),450))},vorlauf));
+  K.timer.push(setTimeout(()=>{if(K.beendet)return;zeigeZahl("LOS!","los");
+    K.timer.push(setTimeout(()=>spielStart(),550))},vorlauf));
 
   /* 2. Spiel */
   function spielStart(){if(K.beendet)return;
@@ -152,9 +185,9 @@ function kampfStart(info){
     const dauer=A.dauer*1000;
     sp.innerHTML=`<div class="kf-hud">${team
       ?`<div class="kf-bosshp"><i></i><span></span></div>`
-      :`<div class="kf-spieler ich"><div class="kf-port">${kampfFigur(ich.tier)}</div><div class="kf-wert">0</div></div>
+      :`<div class="kf-spieler ich"><div class="kf-port lebt">${kampfFigur(ich.tier)}</div><div class="kf-wert">0</div></div>
         <div class="kf-uhr"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="r" cx="22" cy="22" r="19"/></svg><b></b></div>
-        <div class="kf-spieler geg"><div class="kf-wert">0</div><div class="kf-port">${kampfFigur(gegner[0].tier)}</div></div>`}
+        <div class="kf-spieler geg"><div class="kf-wert">0</div><div class="kf-port lebt" style="--lv:.8s">${kampfFigur(gegner[0].tier)}</div></div>`}
       ${team?`<div class="kf-uhr"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="r" cx="22" cy="22" r="19"/></svg><b></b></div>`:""}</div>
       <div class="kf-feld"></div>`;
     const feld=sp.querySelector(".kf-feld"),uhrB=sp.querySelector(".kf-uhr b"),uhrR=sp.querySelector(".kf-uhr .r");
@@ -168,12 +201,19 @@ function kampfStart(info){
     /* Takt: Uhr, HUD, COM */
     let letzt=performance.now(),raf=0;
     const hudIch=sp.querySelector(".kf-spieler.ich .kf-wert"),hudGeg=sp.querySelector(".kf-spieler.geg .kf-wert");
+    /* Figuren im HUD leben: Jubel-Hüpfer bei Punkten, Wackeln bei Schaden, „+12“ fliegt hoch */
+    let hudAlt=null,hudZeit=0;
+    const hudReagiere=(sel,d)=>{if(!d)return;const box=sp.querySelector(sel),port=box?.querySelector(".kf-port");if(!port)return;
+      port.classList.remove("jubel","autsch");void port.offsetWidth;port.classList.add(d>0?"jubel":"autsch");clearTimeout(port._t);port._t=setTimeout(()=>port.classList.remove("jubel","autsch"),600);
+      if(Math.abs(d)>=2||info.art!=="sprint"){const t=document.createElement("div");t.className="kf-plus"+(d<0?" minus":"");t.textContent=(d>0?"+":"−")+Math.abs(d);
+        t.style.left=(port.offsetLeft+port.offsetWidth/2)+"px";t.style.top=(port.offsetTop+port.offsetHeight+2)+"px";box.append(t);setTimeout(()=>t.remove(),1000)}};
     const tick=now=>{if(K.beendet||!K.laeuft)return;const dt=Math.min(.1,(now-letzt)/1000);letzt=now;
       const rest=Math.max(0,dauer-(Date.now()-K.startZeit));
       uhrB.textContent=Math.ceil(rest/1000);uhrR.style.strokeDashoffset=String(119.4*(1-rest/dauer));
       sp.querySelector(".kf-uhr").classList.toggle("knapp",rest<10000);
       info.wer.forEach(w=>{if(w.slot!==info.ich&&vonCom(w.slot))W[w.slot]=spiel.com(w,dt,W[w.slot])});
-      if(hudIch){hudIch.textContent=Math.round(W[info.ich]);hudGeg.textContent=Math.round(W[gegner[0].slot])}
+      if(hudIch){const a=Math.round(W[info.ich]),b=Math.round(W[gegner[0].slot]);hudIch.textContent=a;hudGeg.textContent=b;if(!hudAlt)hudAlt=[a,b];
+        if(now-hudZeit>(info.art==="sprint"||info.art==="klinge"?650:140)){hudZeit=now;hudReagiere(".kf-spieler.ich",a-hudAlt[0]);hudReagiere(".kf-spieler.geg",b-hudAlt[1]);hudAlt=[a,b]}}
       spiel.tick?.(dt,rest);
       if(rest<=0||spiel.vorbei?.())return ende();
       raf=requestAnimationFrame(tick)};
