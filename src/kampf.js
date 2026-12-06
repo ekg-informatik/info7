@@ -9,6 +9,9 @@ const KAMPF={an:false,takt:"normal",bereitBis:0,aktiv:null,letzte:null,fehlerBis
 const KAMPF_ARTEN={
   sprint:{titel:"TAG-SPRINT",ic:"⌨️",regel:"Tippe schneller als dein Gegner!",farbe:"#7a5af5",dauer:50},
   klinge:{titel:"KLINGEN-WIRBEL",ic:"⚔️",regel:"Wisch durch die Kristalle. Keine Viren!",farbe:"#19b48f",dauer:40},
+  kreatur:{titel:"KREATUREN-DUELL",ic:"🐉",regel:"Wähl deinen Angriff. Feuer schlägt Pflanze!",farbe:"#ff7a5a",dauer:80},
+  quiz:{titel:"QUIZ-PARTY",ic:"❓",regel:"Gleiche Frage, wer ist schneller richtig?",farbe:"#2f9bff",dauer:60},
+  raetsel:{titel:"RÄTSEL-RENNEN",ic:"🧩",regel:"Was kommt als Nächstes? Wer zuerst 6 schafft!",farbe:"#7a5af5",dauer:60},
   boss:{titel:"BOSS-ALARM",ic:"👾",regel:"Tippt alle auf die leuchtenden Kerne!",farbe:"#f2643b",dauer:45},
 };
 const kampfAktiv=()=>!!KAMPF.aktiv;
@@ -46,7 +49,10 @@ async function kampfPuls(){
   if(!sitzung||!db.online||!sb||kampfPulsLaeuft||Date.now()<KAMPF.fehlerBis)return;
   kampfPulsLaeuft=true;
   try{const d=kampfStandDaten();
-    const {data,error}=await sb.rpc("kampf_puls",{p_token:sitzung.token,p_bereit:!KAMPF.aktiv&&Date.now()<KAMPF.bereitBis&&kampfZeitOk()&&!document.hidden,p_stand:d.stand,p_stoff:d.stoff,p_hinten:false});
+    const arg={p_token:sitzung.token,p_bereit:!KAMPF.aktiv&&Date.now()<KAMPF.bereitBis&&kampfZeitOk()&&!document.hidden,p_stand:d.stand,p_stoff:d.stoff,p_hinten:false};
+    /* Das Gerät sagt, welche Spiele es kennt; ältere Datenbank (ohne p_arten) → alte Form */
+    let {data,error}=KAMPF.alteDb?{error:1}:await sb.rpc("kampf_puls",{...arg,p_arten:Object.keys(KAMPF_ARTEN)});
+    if(error){if(!KAMPF.alteDb){KAMPF.alteDb=true}({data,error}=await sb.rpc("kampf_puls",arg))}
     if(error)throw error;
     KAMPF.an=!!data?.an;KAMPF.takt=data?.takt||"normal";
     if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Die Lehrkraft hat die Kämpfe gestoppt.");
@@ -92,7 +98,8 @@ function kampfStart(info){
     kanal=sb.channel("if7k-"+info.id,{config:{broadcast:{self:false}}});
     kanal.on("broadcast",{event:"z"},({payload:p})=>{if(!p||typeof p.s!=="number"||p.s===info.ich||!(p.s in W))return;
       if(p.n){weg[p.s]=true;if(!team&&!K.laeuft)K.abbruch(kampfName(gegner[0].tier)+" hat gerade keine Zeit. Weiter geht's!");return}   // „Nicht jetzt“: kein COM, Duell fällt aus
-      if(!com[p.s]){W[p.s]=Math.max(W[p.s],Math.min(+p.v||0,99999));zuletzt[p.s]=Date.now()}
+      if(p.r!=null){K.empfang?.(p);zuletzt[p.s]=Date.now();return}   // Runden-Spiele: Zug eines Mitspielers
+      if(!com[p.s]&&!K.spiel?.eigeneWerte){W[p.s]=Math.max(W[p.s],Math.min(+p.v||0,99999));zuletzt[p.s]=Date.now()}
       if(p.f)K.gegnerFertig?.(p.s)});
     kanal.subscribe();
     sendeTimer=setInterval(()=>{const v=Math.round(W[info.ich]);if(v!==letzterSend){letzterSend=v;senden()}},250);
@@ -151,11 +158,11 @@ function kampfStart(info){
       ${team?`<div class="kf-uhr"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="r" cx="22" cy="22" r="19"/></svg><b></b></div>`:""}</div>
       <div class="kf-feld"></div>`;
     const feld=sp.querySelector(".kf-feld"),uhrB=sp.querySelector(".kf-uhr b"),uhrR=sp.querySelector(".kf-uhr .r");
-    const api={feld,seed:info.seed,info,K,dauer,
+    const api={feld,seed:info.seed,info,K,dauer,sende:x=>senden(x),
       ich:info.ich,wert:v=>{W[info.ich]=v},W,istCom:vonCom,
       fertig:()=>{senden({f:1});ende()}};
     const spiel=KAMPF_SPIELE[info.art](api);K.spiel=spiel;
-    K.spielStopp=spiel.stopp;
+    K.spielStopp=spiel.stopp;if(spiel.empfang)K.empfang=spiel.empfang;
     K.gegnerFertig=s=>{if(!team)spiel.gegnerFertig?.(s)};
     K.gegnerWeg=s=>{};
     /* Takt: Uhr, HUD, COM */
@@ -414,6 +421,194 @@ KAMPF_SPIELE.boss=api=>{
     com(w,dt,v){return v+dt*(7+comStufe()*1.5)*(.6+Math.random()*.8)},
   }};
 
+/* --- 4) KREATUREN-DUELL: Runden-Kampf. Beide wählen gleichzeitig: 🔥 schlägt 🌿, 🌿 schlägt 💧, 💧 schlägt 🔥.
+   🛡️ Schild blockt Elemente (nicht zweimal hintereinander), ⚡ Spezial kostet 2 Energie und trifft immer. --- */
+const KR_ZUEGE=[{k:"feuer",ic:"🔥",f:"#ff7a3c",n:"Feuer"},{k:"wasser",ic:"💧",f:"#2f9bff",n:"Wasser"},{k:"pflanze",ic:"🌿",f:"#19b48f",n:"Pflanze"},{k:"schild",ic:"🛡️",f:"#9aa3b5",n:"Schild"},{k:"spezial",ic:"⚡",f:"#ffd23f",n:"Spezial"}];
+const KR_SCHLAEGT={feuer:"pflanze",pflanze:"wasser",wasser:"feuer"};
+function krRunde(a,b){   // Schaden [an a, an b]
+  const el=x=>x in KR_SCHLAEGT;
+  if(a==="spezial"&&b==="spezial")return[30,30];
+  if(a==="spezial")return[el(b)?10:0,b==="schild"?15:35];
+  if(b==="spezial"){const r=krRunde(b,a);return[r[1],r[0]]}
+  if(a==="schild"||b==="schild")return[0,0];
+  if(a===b)return[12,12];
+  return KR_SCHLAEGT[a]===b?[0,25]:[25,0];
+}
+KAMPF_SPIELE.kreatur=api=>{
+  const ich=api.ich,geg=api.info.wer.find(w=>w.slot!==ich),meins=api.info.wer.find(w=>w.slot===ich);
+  const HP={[ich]:100,[geg.slot]:100},EN={[ich]:1,[geg.slot]:1},LETZT={},ZUG={};let runde=0,phase="wahl",phaseBis=0,meinZug=null,fertig=false;
+  const MAXR=8,WAHL=6000,ZEIG=2600;
+  api.W[ich]=100;api.W[geg.slot]=100;
+  api.feld.classList.add("kr");
+  api.feld.innerHTML=`<div class="kr-arena">
+      <div class="kr-seite geg"><div class="kr-info"><b>${esc(tierInfo(geg.tier).name)}</b><div class="kr-hp"><i></i></div><div class="kr-en"></div></div>
+        <div class="kr-wesen"><div class="kf-port">${kampfFigur(geg.tier)}</div><div class="kr-boden"></div></div></div>
+      <div class="kr-mitte"><div class="kr-runde"></div><div class="kr-rad" title="Feuer schlägt Pflanze, Pflanze schlägt Wasser, Wasser schlägt Feuer"><span>🔥</span><i>›</i><span>🌿</span><i>›</i><span>💧</span><i>›</i><span>🔥</span></div></div>
+      <div class="kr-seite ich"><div class="kr-wesen"><div class="kf-port">${kampfFigur(meins.tier)}</div><div class="kr-boden"></div></div>
+        <div class="kr-info"><b>DU</b><div class="kr-hp"><i></i></div><div class="kr-en"></div></div></div>
+      <div class="kr-wurf ich"></div><div class="kr-wurf geg"></div><div class="kr-knall"></div>
+    </div>
+    <div class="kr-wahl"><div class="kr-zeit"><i></i></div><div class="kr-knoepfe">${KR_ZUEGE.map((z,k)=>`<button class="kr-zug" data-z="${z.k}" style="--zf:${z.f}"><span>${z.ic}</span><b>${z.n}</b>${z.k==="spezial"?"<small>2 ⚡</small>":z.k==="schild"?"<small>blockt</small>":""}</button>`).join("")}</div></div>`;
+  const $f=q=>api.feld.querySelector(q);
+  const seite=s=>s===ich?".kr-seite.ich":".kr-seite.geg";
+  const malen=()=>{[ich,geg.slot].forEach(s=>{const e=$f(seite(s));e.querySelector(".kr-hp i").style.transform=`scaleX(${Math.max(0,HP[s])/100})`;
+      e.querySelector(".kr-hp").classList.toggle("knapp",HP[s]<=30);
+      e.querySelector(".kr-en").innerHTML=[0,1,2,3].map(k=>`<i class="${k<EN[s]?"an":""}">⚡</i>`).join("");});
+    api.feld.querySelectorAll(".kr-zug").forEach(b=>{const z=b.dataset.z;
+      b.disabled=phase!=="wahl"||meinZug!==null||(z==="spezial"&&EN[ich]<2)||(z==="schild"&&LETZT[ich]==="schild");
+      b.classList.toggle("gewaehlt",meinZug===z)});
+    $f(".kr-runde").textContent=`RUNDE ${Math.min(runde+1,MAXR)}`};
+  const waehle=z=>{if(phase!=="wahl"||meinZug!==null)return;meinZug=z;(ZUG[runde]=ZUG[runde]||{})[ich]=z;api.sende({r:runde,m:KR_ZUEGE.findIndex(x=>x.k===z)});malen();
+    $f(".kr-wahl").classList.add("warte")};
+  api.feld.querySelectorAll(".kr-zug").forEach(b=>b.onclick=()=>waehle(b.dataset.z));
+  /* Tasten 1–5 für Schnelle */
+  const taste=e=>{const n=+e.key;if(n>=1&&n<=5){const b=api.feld.querySelectorAll(".kr-zug")[n-1];if(b&&!b.disabled)waehle(b.dataset.z)}};
+  addEventListener("keydown",taste);
+  const zufallElement=()=>["feuer","wasser","pflanze"][Math.floor(Math.random()*3)];
+  /* COM: wählt nach Stufe klüger (kontert, was du oft nimmst) */
+  const comWahl=()=>{const st=comStufe(),meine=Object.entries(ZUG).filter(([r])=>+r<runde).map(([,x])=>x[ich]).filter(x=>x in KR_SCHLAEGT);   // nur frühere Runden, nie die aktuelle
+    if(EN[geg.slot]>=2&&Math.random()<.35+st*.06)return"spezial";
+    if(LETZT[geg.slot]!=="schild"&&Math.random()<.12)return"schild";
+    if(meine.length&&Math.random()<.08+st*.1){const oft=meine.sort((a,b)=>meine.filter(x=>x===b).length-meine.filter(x=>x===a).length)[0];return Object.keys(KR_SCHLAEGT).find(k=>KR_SCHLAEGT[k]===oft)||zufallElement()}
+    return zufallElement()};
+  const empfang=p=>{if(p.s!==geg.slot||typeof p.m!=="number"||!KR_ZUEGE[p.m])return;(ZUG[p.r]=ZUG[p.r]||{})[geg.slot]=KR_ZUEGE[p.m].k};
+  const zeige=()=>{const z=ZUG[runde],a=z[ich],b=z[geg.slot];phase="zeig";phaseBis=performance.now()+ZEIG;$f(".kr-wahl").classList.remove("warte");malen();
+    const [sa,sb]=krRunde(a,b);
+    const wa=$f(".kr-wurf.ich"),wb=$f(".kr-wurf.geg"),kn=$f(".kr-knall");
+    wa.textContent=KR_ZUEGE.find(x=>x.k===a).ic;wb.textContent=KR_ZUEGE.find(x=>x.k===b).ic;
+    [wa,wb,kn].forEach(e=>{e.classList.remove("los");void e.offsetWidth;e.classList.add("los")});
+    setTimeout(()=>{if(api.K.beendet)return;
+      [[ich,sa],[geg.slot,sb]].forEach(([s,d])=>{const e=$f(seite(s)+" .kr-wesen");
+        if(d>0){HP[s]-=d;e.classList.remove("treffer");void e.offsetWidth;e.classList.add("treffer");
+          e.insertAdjacentHTML("beforeend",`<div class="kr-zahl">−${d}</div>`);setTimeout(()=>e.querySelector(".kr-zahl")?.remove(),1200)}
+        else if((s===ich?b:a)!=="schild"&&(s===ich?a:b)==="schild"){e.insertAdjacentHTML("beforeend",`<div class="kr-zahl blockt">GEBLOCKT!</div>`);setTimeout(()=>e.querySelector(".kr-zahl")?.remove(),1200)}});
+      [ich,geg.slot].forEach(s=>{const m=s===ich?a:b;if(m==="spezial")EN[s]-=2;LETZT[s]=m;EN[s]=Math.min(3,EN[s]+1);
+        if(HP[s]<=0)$f(seite(s)+" .kr-wesen").classList.add("ko")});
+      api.W[ich]=Math.max(0,HP[ich]);api.W[geg.slot]=Math.max(0,HP[geg.slot]);malen()},900)};
+  const neueRunde=()=>{runde++;meinZug=null;phase="wahl";phaseBis=performance.now()+WAHL;malen();
+    api.feld.classList.remove("neu");void api.feld.offsetWidth;api.feld.classList.add("neu")};
+  phaseBis=performance.now()+WAHL;malen();
+  let warteSeit=0;
+  return{eigeneWerte:true,empfang,
+    stopp(){removeEventListener("keydown",taste)},
+    com(w,dt,v){const z=ZUG[runde]=ZUG[runde]||{};if(phase==="wahl"&&!z[w.slot]&&performance.now()>phaseBis-WAHL+900+Math.random()*2500)z[w.slot]=comWahl();return api.W[w.slot]},
+    tick(){const now=performance.now(),z=ZUG[runde]=ZUG[runde]||{};
+      const bar=$f(".kr-zeit i");
+      if(phase==="wahl"){bar.style.transform=`scaleX(${Math.max(0,(phaseBis-now)/WAHL)})`;
+        if(now>=phaseBis&&meinZug===null)waehle(EN[ich]>=2&&Math.random()<.3?"spezial":zufallElement());   // nicht gewählt: Zufall
+        if(z[ich]&&z[geg.slot]){warteSeit=0;zeige()}
+        else if(z[ich]&&now>phaseBis+4000){z[geg.slot]=z[geg.slot]||"schild";}   // Gegner meldet sich nicht
+      }else if(phase==="zeig"&&now>=phaseBis){if(HP[ich]<=0||HP[geg.slot]<=0||runde+1>=MAXR){fertig=true}else neueRunde()}},
+    vorbei:()=>fertig,
+  }};
+
+/* --- 5) QUIZ-PARTY: beide bekommen dieselbe Frage zur selben Zeit. Richtig = Punkte, schneller = mehr Punkte. --- */
+/*@@QUIZ@@*/const QUIZ_FRAGEN=[
+  ["Welcher Tag macht die größte Überschrift?",["<h1>","<h6>","<p>","<big>"]],
+  ["Womit beginnt ein Link?",["<a","<link","<img","<go"]],
+  ["Wo steht der sichtbare Inhalt einer Seite?",["<body>","<head>","<title>","<meta>"]],
+  ["Welcher Tag baut ein Bild ein?",["<img>","<pic>","<bild>","<src>"]],
+  ["Was macht </p>?",["schließt den Absatz","öffnet den Absatz","macht fett","macht ein Bild"]],
+  ["Welche Datei ist meist die Startseite?",["index.html","start.png","home.txt","seite.doc"]],
+  ["Was ist ein „Bug“?",["ein Fehler im Programm","ein Virus-Tier","ein Kabel","ein Spiel"]],
+  ["Was heißt alt bei einem Bild?",["Text, falls das Bild fehlt","das Alter des Bildes","die Größe","die Farbe"]],
+  ["Welche Taste macht Großbuchstaben?",["Shift","Strg","Alt","Tab"]],
+  ["Wie viele Bits hat ein Byte?",["8","2","10","100"]],
+  ["Was ist 1 + 1 im Binärsystem?",["10","2","11","1"]],
+  ["Was macht Strg + Z?",["Rückgängig","Speichern","Kopieren","Drucken"]],
+  ["Was macht Strg + C?",["Kopieren","Ausschneiden","Schließen","Suchen"]],
+  ["Welches Passwort ist am sichersten?",["Tr4m-Pol!n-77","123456","passwort","meinname"]],
+  ["Was ist KEIN Eingabegerät?",["Monitor","Maus","Tastatur","Mikrofon"]],
+  ["Welcher Planet ist der Sonne am nächsten?",["Merkur","Mars","Erde","Jupiter"]],
+  ["Wie viele Beine hat eine Spinne?",["8","6","10","4"]],
+  ["Welches Tier ist am schnellsten?",["Gepard","Löwe","Pferd","Hai"]],
+  ["Was ist 7 × 8?",["56","54","48","64"]],
+  ["Welche Farbe entsteht aus Blau + Gelb?",["Grün","Lila","Orange","Braun"]],
+  ["Wie viele Sekunden hat eine Minute?",["60","100","30","90"]],
+  ["Welcher Ozean ist der größte?",["Pazifik","Atlantik","Indischer","Arktischer"]],
+  ["Welches Zeichen steht vor jedem Hashtag?",["#","@","&","%"]],
+  ["Wofür steht „www“?",["World Wide Web","Wir wissen was","Welt Weit Wissen","Web Wide World"]],
+];/*@@QUIZENDE@@*/
+KAMPF_SPIELE.quiz=api=>{
+  const r=kampfZufall(api.seed),ich=api.ich,geg=api.info.wer.find(w=>w.slot!==ich),meins=api.info.wer.find(w=>w.slot===ich);
+  const N=6,FRAGE=7000,ZEIG=2200,FARBEN=["#ff5a4f","#2f9bff","#19b48f","#ffb020"],FORMEN=["▲","●","■","◆"];
+  const pool=[...QUIZ_FRAGEN];const fragen=[];
+  while(fragen.length<N&&pool.length){const q=pool.splice(Math.floor(r()*pool.length),1)[0];const o=q[1].map((t,k)=>({t,ok:k===0}));
+    for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}fragen.push({f:q[0],o})}
+  const ANT={};let nr=-1,phase="",phaseBis=0,fertig=false,t0=0;
+  api.W[ich]=0;api.W[geg.slot]=0;
+  api.feld.classList.add("qz");
+  api.feld.innerHTML=`<div class="qz-kopf"><span class="qz-nr"></span><div class="qz-zeit"><i></i></div></div>
+    <div class="qz-frage"></div><div class="qz-antw"></div>
+    <div class="qz-wer"><div class="qz-p ich"><div class="kf-port">${kampfFigur(meins.tier)}</div><span>?</span></div><div class="qz-p geg"><div class="kf-port">${kampfFigur(geg.tier)}</div><span>?</span></div></div>`;
+  const $f=q=>api.feld.querySelector(q);
+  const punkte=ms=>Math.round(100+100*Math.max(0,1-ms/FRAGE));
+  const zeigFrage=()=>{nr++;phase="frage";t0=performance.now();phaseBis=t0+FRAGE;const q=fragen[nr];
+    $f(".qz-nr").textContent=`FRAGE ${nr+1} / ${fragen.length}`;
+    const fr=$f(".qz-frage");fr.textContent=q.f;fr.classList.remove("rein");void fr.offsetWidth;fr.classList.add("rein");
+    $f(".qz-antw").innerHTML=q.o.map((o,k)=>`<button class="qz-a" style="--qf:${FARBEN[k]};--d:${k*.07}s" data-k="${k}"><i>${FORMEN[k]}</i><span>${esc(o.t)}</span></button>`).join("");
+    api.feld.querySelectorAll(".qz-p>span").forEach(x=>{x.textContent="?";x.className=""});
+    api.feld.querySelectorAll(".qz-a").forEach(b=>b.onclick=()=>antworte(+b.dataset.k))};
+  const antworte=k=>{if(phase!=="frage")return;const a=ANT[nr]=ANT[nr]||{};if(a[ich]!=null)return;
+    const ms=performance.now()-t0;a[ich]={k,ms};api.sende({r:nr,m:k,t:Math.round(ms)});
+    api.feld.querySelectorAll(".qz-a").forEach(b=>{b.disabled=true;b.classList.toggle("mein",+b.dataset.k===k)});
+    $f(".qz-p.ich>span").textContent="✓";$f(".qz-p.ich>span").className="drin"};
+  const empfang=p=>{if(p.s!==geg.slot||typeof p.m!=="number")return;const a=ANT[p.r]=ANT[p.r]||{};if(a[geg.slot]==null){a[geg.slot]={k:p.m,ms:Math.max(0,+p.t||FRAGE)};
+    if(p.r===nr){$f(".qz-p.geg>span").textContent="✓";$f(".qz-p.geg>span").className="drin"}}};
+  const aufloesen=()=>{phase="zeig";phaseBis=performance.now()+ZEIG;const q=fragen[nr],a=ANT[nr]=ANT[nr]||{};
+    api.feld.querySelectorAll(".qz-a").forEach(b=>{b.disabled=true;const ok=q.o[+b.dataset.k].ok;b.classList.add(ok?"richtig":"falsch")});
+    [[ich,".qz-p.ich"],[geg.slot,".qz-p.geg"]].forEach(([s,sel])=>{const x=a[s],sp=$f(sel+">span");
+      if(x&&q.o[x.k].ok){const p=punkte(x.ms);api.W[s]+=p;sp.textContent="+"+p;sp.className="gut"}else{sp.textContent=x?"✗":"–";sp.className="schlecht"}
+      if(x){const b=api.feld.querySelector(`.qz-a[data-k="${x.k}"]`);b?.insertAdjacentHTML("beforeend",`<b class="qz-mini">${kampfFigur(s===ich?meins.tier:geg.tier)}</b>`)}})};
+  zeigFrage();
+  return{eigeneWerte:true,empfang,
+    stopp(){},
+    com(w,dt,v){const a=ANT[nr]=ANT[nr]||{};if(phase==="frage"&&a[w.slot]==null){a._comT=a._comT||1500+Math.random()*(5200-comStufe()*500);
+        if(performance.now()-t0>a._comT){const q=fragen[nr],ok=Math.random()<.5+comStufe()*.07,k=ok?q.o.findIndex(o=>o.ok):[0,1,2,3].filter(i=>!q.o[i].ok)[Math.floor(Math.random()*3)];
+          a[w.slot]={k,ms:performance.now()-t0};$f(".qz-p.geg>span").textContent="✓";$f(".qz-p.geg>span").className="drin"}}
+      return api.W[w.slot]},
+    tick(){const now=performance.now();
+      if(phase==="frage"){$f(".qz-zeit i").style.transform=`scaleX(${Math.max(0,(phaseBis-now)/FRAGE)})`;
+        const a=ANT[nr]||{};if(now>=phaseBis||(a[ich]&&a[geg.slot]))aufloesen()}
+      else if(phase==="zeig"&&now>=phaseBis){if(nr+1>=fragen.length)fertig=true;else zeigFrage()}},
+    vorbei:()=>fertig,
+  }};
+
+/* --- 6) RÄTSEL-RENNEN: Muster und Zahlenreihen. Wer zuerst 6 Rätsel löst, gewinnt. Falsch = 2 Sekunden Pause. --- */
+function raetselBauen(r){const pick=a=>a[Math.floor(r()*a.length)],SYM=["🔴","🔵","🟡","🟢","🟣","🟠"],FORM=["⭐","🌙","☀️","⚡","💎","🍀"];
+  const typ=Math.floor(r()*4);let reihe,loes,falsch;
+  if(typ===0){const a=pick(SYM),b=pick(SYM.filter(x=>x!==a)),c=pick(SYM.filter(x=>x!==a&&x!==b)),m=r()<.5?[a,b]:[a,b,c];reihe=Array.from({length:6},(_,i)=>m[i%m.length]);loes=m[6%m.length];falsch=SYM.filter(x=>x!==loes)}
+  else if(typ===1){const s=2+Math.floor(r()*8),d=pick([2,3,4,5,10]);reihe=[0,1,2,3].map(i=>s+i*d);loes=s+4*d;falsch=[loes+1,loes-d+1,loes+d,loes-1,loes+2].filter(x=>x!==loes)}
+  else if(typ===2){const s=1+Math.floor(r()*3),f=pick([2,3]);reihe=[0,1,2,3].map(i=>s*f**i);loes=s*f**4;falsch=[loes+s,loes-f,reihe[3]*2+1,loes+f].filter(x=>x!==loes)}
+  else{const a=pick(FORM),b=pick(FORM.filter(x=>x!==a));reihe=[a,b,b,a,b,b];loes=a;falsch=FORM.filter(x=>x!==a)}
+  const opt=[loes,...[...new Set(falsch)].sort(()=>r()-.5).slice(0,3)];for(let i=opt.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[opt[i],opt[j]]=[opt[j],opt[i]]}
+  return{reihe,loes,opt}}
+KAMPF_SPIELE.raetsel=api=>{
+  const r=kampfZufall(api.seed),ich=api.ich,geg=api.info.wer.find(w=>w.slot!==ich),meins=api.info.wer.find(w=>w.slot===ich);
+  const ZIEL=6,R=Array.from({length:ZIEL+2},()=>raetselBauen(r));let n=0,sperreBis=0;
+  api.W[ich]=0;api.W[geg.slot]=0;
+  api.feld.classList.add("sp","rr");
+  api.feld.innerHTML=`<div class="sp-bahn">
+      <div class="sp-spur ich"><div class="sp-figur"><div class="kf-port">${kampfFigur(meins.tier)}</div></div></div>
+      <div class="sp-spur geg"><div class="sp-figur"><div class="kf-port">${kampfFigur(geg.tier)}</div></div></div><div class="sp-ziel"></div></div>
+    <div class="rr-karte"><div class="rr-reihe"></div><div class="rr-opt"></div></div>`;
+  const $f=q=>api.feld.querySelector(q);
+  const malen=()=>{const q=R[n];if(!q)return;
+    $f(".rr-reihe").innerHTML=q.reihe.map((x,i)=>`<span style="--d:${i*.05}s">${x}</span>`).join("")+`<span class="rr-frage">?</span>`;
+    $f(".rr-opt").innerHTML=q.opt.map(x=>`<button class="rr-o">${x}</button>`).join("");
+    api.feld.querySelectorAll(".rr-o").forEach(b=>b.onclick=()=>{if(performance.now()<sperreBis)return;
+      if(String(q.opt[[...b.parentNode.children].indexOf(b)])===String(q.loes)){b.classList.add("richtig");n++;api.wert(n*10);
+        const k=$f(".rr-karte");k.classList.remove("weiter");void k.offsetWidth;k.classList.add("weiter");setTimeout(malen,250)}
+      else{b.classList.add("falsch");sperreBis=performance.now()+2000;const k=$f(".rr-karte");k.classList.add("gesperrt");setTimeout(()=>k.classList.remove("gesperrt"),2000)}})};
+  malen();
+  const figIch=$f(".sp-spur.ich .sp-figur"),figGeg=$f(".sp-spur.geg .sp-figur");
+  return{
+    stopp(){},
+    com(w,dt,v){w._t=(w._t||0)+dt;const proR=9-comStufe()*.8;if(w._t>proR*(.7+Math.random()*.6)){w._t=0;return Math.min(ZIEL*10,v+10)}return v},
+    tick(){figIch.style.transform=`translateX(calc(${Math.min(1,api.W[ich]/(ZIEL*10))} * (var(--bahn) - 100%)))`;figGeg.style.transform=`translateX(calc(${Math.min(1,api.W[geg.slot]/(ZIEL*10))} * (var(--bahn) - 100%)))`},
+    vorbei:()=>api.W[ich]>=ZIEL*10||api.W[geg.slot]>=ZIEL*10,
+  }};
+
 /* ---------- Lehrer-Ansicht: Karte „Zufallskämpfe“ ---------- */
 let kampfLRegel=null,kampfLFehlt=false;
 const KAMPF_TAKT={selten:"Selten (≈1 pro Stunde)",normal:"Normal (≈2–3 pro Stunde)",viel:"Viel (≈5 pro Stunde)"};
@@ -425,7 +620,7 @@ function kampfLehrerBox(kl){
     <p class="muted small" style="margin:8px 0 12px">Nach einem geschafften Teil kann ein kurzer Kampf aufpoppen (40–50 Sekunden): Duell oder alle gegen einen Boss. Zählt nicht für die Note. Kein Chat, nur Figuren. Nie in den ersten 10 und letzten 5 Minuten.</p>
     <div class="kfl-reihe"><button class="btn ${r.an?"":"ghost"}" id="kfl-an">${r.an?"✓ Kämpfe an":"Kämpfe aus"}</button>
       <select id="kfl-takt" aria-label="Wie oft">${Object.entries(KAMPF_TAKT).map(([k,t])=>`<option value="${k}" ${r.takt===k?"selected":""}>${t}</option>`).join("")}</select></div>
-    <div class="kfl-reihe">${art("sprint","Tag-Sprint")}${art("klinge","Klingen-Wirbel")}${art("boss","Boss-Alarm")}</div>
+    <div class="kfl-reihe">${Object.keys(KAMPF_ARTEN).map(a=>art(a,KAMPF_ARTEN[a].titel.charAt(0)+KAMPF_ARTEN[a].titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))).join("")}</div>
     <div class="kfl-reihe"><button class="btn ghost" id="kfl-boss" ${db.online?"":"disabled"}>👾 Boss für alle (jetzt)</button><button class="btn ghost" id="kfl-stopp" ${db.online?"":"disabled"}>✋ Alle Kämpfe stoppen</button></div>
     <div class="kfl-reihe"><span class="muted small">Selbst ausprobieren (gegen den COM):</span>${Object.entries(KAMPF_ARTEN).map(([a,x])=>`<button class="btn ghost kfl-test" data-test="${a}">${x.ic} ${x.titel}</button>`).join("")}</div>
     <div id="kfl-live" class="muted small"></div></details>`}
@@ -452,7 +647,7 @@ function kampfLehrerAktiv(kl,nurKnoepfe){const b=$("#kfl");if(!b)return;
   $("#kfl-an").onclick=()=>kampfRegelSpeichern(kl,{an:!r().an});
   $("#kfl-takt").onchange=e=>kampfRegelSpeichern(kl,{takt:e.target.value});
   b.querySelectorAll("[data-art]").forEach(c=>c.onchange=()=>{const a={...(r().arten||{})};a[c.dataset.art]=c.checked;
-    if(!Object.values({sprint:true,klinge:true,boss:true,...a}).some(Boolean)){c.checked=true;return toast("Mindestens eine Kampfart muss an bleiben.")}
+    if(!Object.keys(KAMPF_ARTEN).some(k=>a[k]!==false)){c.checked=true;return toast("Mindestens eine Kampfart muss an bleiben.")}
     kampfRegelSpeichern(kl,{arten:a})});
   $("#kfl-boss").onclick=async()=>{try{const {error}=await sb.rpc("kampf_boss_alle",{p_klasse:kl});if(error)throw error;toast("👾 Boss kommt! Alle angemeldeten Kinder steigen in 15 Sekunden ein.")}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}};
   $("#kfl-stopp").onclick=async()=>{try{const {error}=await sb.rpc("kampf_stopp",{p_klasse:kl});if(error)throw error;toast("Alle Kämpfe gestoppt.")}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}};

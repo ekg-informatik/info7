@@ -181,3 +181,83 @@ body.kf-offen{overflow:hidden}
 .kf-ansage.zaehlt .kf-bossbild{opacity:.18;transition:opacity .3s}
 .kf-feld.kl{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/90px 90px,radial-gradient(circle at 60% 70%,rgba(255,255,255,.06) 0 1.5px,transparent 2.5px) 0 0/130px 130px,radial-gradient(ellipse at 50% 110%,rgba(122,240,255,.25),transparent 60%)}
 @media (pointer:coarse){.kf-feld.sp{justify-content:flex-start;padding-top:1vh}.kf-feld.sp .sp-karte{order:-1;margin:0 auto 1.4vh}}
+/* Kreaturen-Duell */
+.kf-feld.kr{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 120%,rgba(255,122,90,.35),transparent 60%)}
+.kr-arena{flex:1;position:relative;min-height:0}
+.kr-seite{position:absolute;display:flex;align-items:center;gap:min(3vw,30px)}
+.kr-seite.geg{right:6vw;top:2vh}.kr-seite.ich{left:6vw;bottom:1vh}
+.kr-info{background:#fff;color:var(--kf-tinte);border:4px solid var(--kf-tinte);border-radius:18px;box-shadow:0 6px 0 var(--kf-tinte);padding:8px 14px;min-width:min(30vw,260px)}
+.kr-info b{font:clamp(18px,3vh,24px) "Lilita One",sans-serif}
+.kr-hp{height:16px;border-radius:9px;background:#e4e6f0;border:2px solid var(--kf-tinte);margin-top:6px;overflow:hidden}
+.kr-hp i{display:block;height:100%;background:#19b48f;transform-origin:left;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.kr-hp.knapp i{background:#ff5a4f}
+.kr-en{margin-top:4px;display:flex;gap:4px;font-size:15px}.kr-en i{font-style:normal;filter:grayscale(1);opacity:.3}.kr-en i.an{filter:none;opacity:1}
+.kr-wesen{position:relative;width:min(24vh,190px);animation:krSchweb 2.4s ease-in-out infinite}
+.kr-seite.geg .kr-wesen{animation-delay:-1.2s}
+@keyframes krSchweb{50%{transform:translateY(-8px)}}
+.kr-wesen .kf-port{width:100%;--g:min(24vh,190px);position:relative;z-index:1}
+.kr-boden{position:absolute;left:-18%;right:-18%;bottom:-10%;height:26%;border-radius:50%;background:rgba(31,35,64,.35);z-index:0}
+.kr-wesen.treffer .kf-port{animation:krTreffer .5s}
+@keyframes krTreffer{0%,100%{transform:none;filter:none}20%{transform:translateX(-14px) rotate(-6deg);filter:brightness(2) saturate(0)}50%{transform:translateX(12px) rotate(5deg)}75%{transform:translateX(-6px)}}
+.kr-wesen.ko{animation:krKo 1s forwards}
+@keyframes krKo{to{transform:translateY(30px) rotate(-90deg) scale(.7);opacity:.35}}
+.kr-zahl{position:absolute;left:50%;top:10%;z-index:3;font:clamp(34px,7vh,56px) "Lilita One",sans-serif;color:#ff5a4f;-webkit-text-stroke:6px var(--kf-tinte);paint-order:stroke;transform:translateX(-50%);animation:krZahl 1.2s forwards;white-space:nowrap}
+.kr-zahl.blockt{color:#9aa3b5;font-size:clamp(22px,4vh,32px)}
+@keyframes krZahl{0%{transform:translate(-50%,10px) scale(.5);opacity:0}20%{transform:translate(-50%,-10px) scale(1.15);opacity:1}100%{transform:translate(-50%,-60px);opacity:0}}
+.kr-mitte{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.kr-runde{font:clamp(22px,4vh,32px) "Lilita One",sans-serif;text-shadow:0 3px 0 var(--kf-tinte)}
+.kr-rad{margin-top:6px;display:inline-flex;align-items:center;gap:4px;background:rgba(31,35,64,.55);border-radius:20px;padding:4px 12px;font-size:20px}
+.kr-rad i{font-style:normal;opacity:.6}
+.kf-feld.kr.neu .kr-runde{animation:kfKnall .5s cubic-bezier(.2,1.6,.4,1)}
+.kr-wurf{position:absolute;font-size:min(10vh,80px);opacity:0;z-index:4;pointer-events:none}
+.kr-wurf.ich{left:22vw;bottom:22vh}.kr-wurf.geg{right:22vw;top:18vh}
+.kr-wurf.ich.los{animation:krWurfI 1s cubic-bezier(.4,0,.6,1) forwards}.kr-wurf.geg.los{animation:krWurfG 1s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes krWurfI{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.3)}85%{opacity:1;transform:translate(26vw,-12vh) scale(1)}100%{opacity:0;transform:translate(28vw,-13vh) scale(1.6)}}
+@keyframes krWurfG{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.3)}85%{opacity:1;transform:translate(-26vw,12vh) scale(1)}100%{opacity:0;transform:translate(-28vw,13vh) scale(1.6)}}
+.kr-knall{position:absolute;left:50%;top:50%;width:min(30vh,220px);height:min(30vh,220px);margin:calc(min(30vh,220px)/-2);border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(#fff 0 18%,#ffd23f 30%,rgba(242,100,59,.7) 50%,transparent 70%)}
+.kr-knall.los{animation:krKnall .6s .8s forwards}
+@keyframes krKnall{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.8)}}
+.kr-wahl{flex:none;padding:0 4vw 2vh;transition:opacity .3s}
+.kr-zeit{height:8px;border-radius:5px;background:rgba(255,255,255,.2);margin:0 auto 10px;max-width:760px;overflow:hidden}
+.kr-zeit i{display:block;height:100%;background:#ffd23f;transform-origin:left}
+.kr-knoepfe{display:flex;gap:min(1.6vw,14px);justify-content:center}
+.kr-zug{flex:0 1 140px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;color:var(--kf-tinte);border:4px solid var(--kf-tinte);border-radius:18px;
+  box-shadow:0 7px 0 var(--kf-tinte),inset 0 -6px 0 var(--zf);padding:min(1.2vh,10px) 6px min(1.6vh,14px);font:inherit;transition:transform .12s}
+.kr-zug span{font-size:min(5.6vh,42px);line-height:1}.kr-zug b{font:clamp(15px,2.4vh,19px) "Lilita One",sans-serif}.kr-zug small{font:700 12px Fredoka;color:#6b6880}
+.kr-zug:not(:disabled):hover{transform:translateY(-4px)}
+.kr-zug:not(:disabled):active{transform:translateY(4px);box-shadow:0 3px 0 var(--kf-tinte),inset 0 -6px 0 var(--zf)}
+.kr-zug:disabled{opacity:.35}.kr-zug.gewaehlt{opacity:1;background:var(--zf);transform:translateY(-6px) scale(1.05)}
+.kr-wahl.warte::before{content:"Warte auf den Gegner …";display:block;text-align:center;font:600 15px Fredoka;margin-bottom:6px}
+/* Quiz-Party */
+.kf-feld.qz{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4vw 8vh;gap:min(2vh,14px)}
+.qz-kopf{display:flex;align-items:center;gap:16px;width:min(900px,92vw)}
+.qz-nr{font:clamp(16px,2.6vh,20px) "Lilita One",sans-serif;white-space:nowrap}
+.qz-zeit{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}.qz-zeit i{display:block;height:100%;background:#ffd23f;transform-origin:left}
+.qz-frage{width:min(900px,92vw);background:#fff;color:var(--kf-tinte);border:5px solid var(--kf-tinte);border-radius:22px;box-shadow:0 8px 0 var(--kf-tinte);
+  padding:min(2.6vh,20px) 24px;text-align:center;font:clamp(22px,4.4vh,36px)/1.2 "Lilita One",sans-serif}
+.qz-frage.rein{animation:kfKnall .45s cubic-bezier(.2,1.6,.4,1)}
+.qz-antw{width:min(900px,92vw);display:grid;grid-template-columns:1fr 1fr;gap:min(1.6vh,12px)}
+.qz-a{position:relative;display:flex;align-items:center;gap:14px;background:var(--qf);color:#fff;border:4px solid var(--kf-tinte);border-radius:18px;box-shadow:0 7px 0 var(--kf-tinte);
+  padding:min(2vh,16px) 18px;font:clamp(18px,3.2vh,26px) "Lilita One",sans-serif;text-align:left;text-shadow:0 2px 0 rgba(0,0,0,.25);animation:kfHoch .4s var(--d) both;min-height:min(12vh,96px)}
+.qz-a i{font-style:normal;font-size:.9em;opacity:.85}
+.qz-a:not(:disabled):hover{transform:translateY(-3px)}.qz-a:disabled{cursor:default}
+.qz-a.mein{outline:5px solid #fff;outline-offset:-10px}
+.qz-a.falsch{filter:grayscale(.9) brightness(.7)}.qz-a.richtig{animation:qzRichtig .6s;box-shadow:0 7px 0 var(--kf-tinte),0 0 0 6px #fff}
+@keyframes qzRichtig{40%{transform:scale(1.06)}}
+.qz-mini{position:absolute;right:-10px;top:-14px;width:44px;height:44px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--kf-tinte);background:#fff;animation:kfHuepf .4s cubic-bezier(.2,1.6,.4,1)}
+.qz-mini+.qz-mini{right:38px}.qz-mini svg{width:100%;height:100%}.qz-mini .kf-emo{font-size:26px;display:grid;place-items:center;height:100%}
+.qz-wer{display:flex;gap:min(10vw,120px)}
+.qz-p{display:flex;align-items:center;gap:10px}.qz-p .kf-port{width:min(7vh,52px);--g:min(7vh,52px);box-shadow:0 0 0 3px var(--kf-tinte)}.qz-p.ich .kf-port{box-shadow:0 0 0 3px #ffd23f}
+.qz-p>span{font:clamp(20px,3.6vh,30px) "Lilita One",sans-serif;min-width:3ch;text-shadow:0 3px 0 var(--kf-tinte)}
+.qz-p>span.drin{color:#ffd23f}.qz-p>span.gut{color:#7ee2b8;animation:kfKnall .4s}.qz-p>span.schlecht{color:#ff8a80}
+/* Rätsel-Rennen */
+.rr-karte{width:min(980px,92vw);margin:min(2.4vh,18px) auto 0;background:#fff;color:var(--kf-tinte);border:5px solid var(--kf-tinte);border-radius:24px;box-shadow:0 9px 0 var(--kf-tinte);padding:min(2.4vh,18px) 24px;transition:filter .2s}
+.rr-karte.weiter{animation:kfZeile .3s}.rr-karte.gesperrt{filter:grayscale(1) brightness(.85);animation:kfWack .3s}
+.rr-reihe{display:flex;justify-content:center;gap:min(1.4vw,14px);font:clamp(30px,6.4vh,52px)/1 "Lilita One",sans-serif;flex-wrap:nowrap}
+.rr-reihe span{min-width:1.3em;text-align:center;font-family:"Lilita One","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;animation:kfHuepf .35s var(--d) both}
+.rr-frage{color:#7a5af5;border:4px dashed #7a5af5;border-radius:14px;padding:0 .2em}
+.rr-opt{margin-top:min(2.4vh,18px);display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rr-o{background:#f4f1ff;border:4px solid var(--kf-tinte);border-radius:18px;box-shadow:0 6px 0 var(--kf-tinte);padding:min(1.6vh,12px) 0;
+  font:clamp(28px,5.4vh,44px)/1 "Lilita One","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;color:var(--kf-tinte)}
+.rr-o:hover{transform:translateY(-3px)}.rr-o.richtig{background:#19b48f;color:#fff}.rr-o.falsch{background:#ff5a4f;color:#fff}

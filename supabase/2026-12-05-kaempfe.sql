@@ -62,7 +62,7 @@ revoke all on function kampf_info(uuid,uuid) from public, anon, authenticated;
 create or replace function kampf_puls(p_token uuid, p_bereit boolean, p_stand int, p_stoff text[], p_hinten boolean) returns json
 language plpgsql security definer set search_path=public as $$
 declare
-  k kinder; r kampf_regel; kk kampf_kind; heute date := (now() at time zone 'Europe/Berlin')::date;
+  k kinder; r kampf_regel; kk kampf_kind; v_heute date := (now() at time zone 'Europe/Berlin')::date;
   abstand interval; grenze int; im_kampf int; gesamt int; neu uuid; partner record; art text; gruppe uuid[]; n int; diff int; bon int;
 begin
   if p_token is null or coalesce(array_length(p_stoff,1),0)>40 then return json_build_object('an',false); end if;
@@ -71,9 +71,9 @@ begin
   select * into r from kampf_regel where klasse=k.klasse;
   insert into kampf_kind(kind_id,klasse) values(k.id,k.klasse) on conflict (kind_id) do nothing;
   select * into kk from kampf_kind where kind_id=k.id for update;
-  if kk.tag is distinct from heute then update kampf_kind set tag=heute, heute=0 where kind_id=k.id; kk.heute:=0; end if;
+  if kk.tag is distinct from v_heute then update kampf_kind set tag=v_heute, heute=0 where kind_id=k.id; kk.heute:=0; end if;
   update kampf_kind set gesehen=now(), stand=greatest(0,least(coalesce(p_stand,0),9999)), stoff=coalesce(p_stoff,'{}'),
-    hinten=coalesce(p_hinten,false) or coalesce(p_stand,0) < 0.7*(select avg(stand) from kampf_kind where klasse=k.klasse and gesehen>now()-interval '2 minutes') - 3
+    hinten=coalesce(coalesce(p_hinten,false) or coalesce(p_stand,0) < 0.7*(select avg(stand) from kampf_kind where klasse=k.klasse and gesehen>now()-interval '2 minutes') - 3, false)
     where kind_id=k.id returning hinten into p_hinten;
 
   -- Stopp-Knopf: laufende Kämpfe brechen ab, 30 Sekunden lang kein neuer
@@ -169,15 +169,15 @@ end $$;
 -- „Nicht jetzt“ (einmal pro Tag) oder Kampf zu Ende: Ergebnis eintragen, Stärke anpassen.
 create or replace function kampf_ende(p_token uuid, p_kampf uuid, p_nein boolean, p_sieg boolean, p_wert int) returns boolean
 language plpgsql security definer set search_path=public as $$
-declare k kinder; heute date := (now() at time zone 'Europe/Berlin')::date; x kaempfe;
+declare k kinder; v_heute date := (now() at time zone 'Europe/Berlin')::date; x kaempfe;
 begin
   select * into k from kinder where token=p_token; if not found then return false; end if;
   select * into x from kaempfe where id=p_kampf; if not found then return false; end if;
   if not exists(select 1 from jsonb_array_elements(x.teilnehmer) t where t->>'kid'=k.id::text) then return false; end if;
   if x.ergebnis ? k.id::text then return true; end if;
   if coalesce(p_nein,false) then
-    if exists(select 1 from kampf_kind where kind_id=k.id and nein_tag=heute) then return false; end if;
-    update kampf_kind set nein_tag=heute, kampf=null, heute=greatest(0,heute-1), kaempfe=greatest(0,kaempfe-1) where kind_id=k.id;
+    if exists(select 1 from kampf_kind where kind_id=k.id and nein_tag=v_heute) then return false; end if;
+    update kampf_kind set nein_tag=v_heute, kampf=null, heute=greatest(0,heute-1), kaempfe=greatest(0,kaempfe-1) where kind_id=k.id;
   else
     update kampf_kind set kampf=null,
       siege=siege+case when p_sieg then 1 else 0 end,
