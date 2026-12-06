@@ -247,6 +247,30 @@ function kindDialog(id){
   dlg.querySelector("#kweg").onclick=()=>{if(confirm(`${name||t.name} (${t.name}) mit allen Punkten löschen?`)){zu();if(name)listen[k.klasse]=(listen[k.klasse]||[]).filter(x=>x!==name);delete namen[k.id];namenMerken();lAktion(()=>db.lKindLoeschen(k.id))}};
   dlg.showModal()}
 
+/* Vorschau für Lehrkräfte (#v): klare Übersicht aller Stationen statt Kinder-Startseite (Talib 06.12.: „man hatte direkt den Überblick“) */
+function vorschauStart(reset){
+  welt();document.body.dataset.seite="";
+  const P=PFAD(),G=STATIONEN.filter(s=>s.spiel),jetzt=P.findIndex((st,i)=>regelVon(null).modus==="woche"&&inWoche(regelVon(null),i));
+  let kap="",teile=0;
+  const gruppen=[];P.forEach((st,i)=>{if(st.kapitel!==kap){kap=st.kapitel;gruppen.push({kap,liste:[]})}gruppen[gruppen.length-1].liste.push([st,i]);teile+=st.schritte.length});
+  const karte=(st,i)=>`<button class="w-stk${i===jetzt?" jetzt":""}" data-id="${st.id}" style="--kf:${kFarbe(st,i)}">
+      <span class="w-stk-kopf"><span class="w-nr">${APP.nr(st,i)}</span>${pix(st.id,30)}${i===jetzt?`<span class="w-tag">diese Woche</span>`:""}</span>
+      <b>${esc(st.titel)}</b><small>${esc(st.kurz||"")}</small><span class="w-stk-fuss">${st.schritte.length} Teile</span></button>`;
+  $("#app").innerHTML=wKopf(`<button class="w-pill knopf" id="vreset">Vorschau zurücksetzen</button><a class="w-btn klein" href="#lehrer">Zur Lehrer-Ansicht</a>`,"Vorschau")+`
+    <main class="w-vorschau">
+      <section class="w-karte w-v-intro"><div><h1>Alle Stationen</h1><p class="muted">${P.length} Stationen, zusammen ${teile} Teile. Tippe eine Station an, um sie so zu sehen wie die Kinder. In der Vorschau ist alles offen, nichts wird gespeichert.</p></div>
+        <div class="w-v-zahlen"><span><b>${P.length}</b>Stationen</span>${G.length?`<span><b>${G.length}</b>Spiele</span>`:""}${jetzt>=0?`<span class="jetzt"><b>${APP.nr(P[jetzt],jetzt)}</b>diese Woche</span>`:""}</div></section>
+      <section class="w-v-kap"><h2>Lernpfad<span>${gruppen.map(g=>`<i class="w-v-leg" style="--kf:${kFarbe(g.liste[0][0],g.liste[0][1])}">${esc(KAPITEL_NAME[g.kap]||g.kap||"")}</i>`).join("")}</span></h2>
+        <div class="w-stk-raster">${P.map((st,i)=>karte(st,i)).join("")}</div></section>
+      <section class="w-v-kap"><h2>Spielplatz<span>ohne Note</span></h2>
+        <div class="w-v-spiele">${typeof kampfPlatzKarte==="function"?kampfPlatzKarte(true):""}${G.map(x=>`<button class="w-v-spiel" data-id="${x.id}">${pix(x.id,24)}<b>${esc(x.titel)}</b></button>`).join("")}</div></section>
+      <p class="w-hinweis" style="text-align:center;margin-top:18px">Version ${VERSION}</p>
+    </main>`;
+  document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>location.hash=basis()+"s/"+b.dataset.id);
+  if(typeof kampfPlatzAktiv==="function")kampfPlatzAktiv(true);
+  $("#vreset").onclick=()=>{reset();toast("Vorschau zurückgesetzt")};
+}
+
 /* Klassenliste: Namen zuteilen, Kind hinzufügen, Liste einfügen */
 async function namenZuteilen(kl,kinder,dazu){
   const liste=[...new Set([...(listen[kl]||[]),...kinder.map(k=>namen[k.id]).filter(Boolean),...dazu])];

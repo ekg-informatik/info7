@@ -338,6 +338,34 @@ button.w-wer:hover span{text-decoration:underline}
 .w-aktion.haupt>span:first-child{background:var(--coral);color:#fff}
 body.welt textarea.w-feld{width:100%;min-height:190px;border-radius:14px;border:1.5px solid var(--w-rand);background:var(--w-feld);color:var(--ink);font:500 1rem/1.5 var(--sans);padding:10px 12px;resize:vertical}
 body.welt textarea.w-feld:focus{outline:0;border-color:var(--himmel);background:var(--surface)}
+/* Vorschau für Lehrkräfte: alle Stationen auf einen Blick */
+.w-vorschau{max-width:1240px;margin:0 auto;padding:4px 20px 28px;display:flex;flex-direction:column;gap:16px}
+.w-v-intro{padding:14px 20px!important;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.w-v-intro>div:first-child{flex:1 1 480px}.w-v-intro h1{font:400 2rem/1.1 var(--serif);margin:0 0 4px}.w-v-intro p{margin:0;max-width:52em}
+.w-v-zahlen{display:flex;gap:10px}
+.w-v-zahlen span{display:grid;justify-items:center;min-width:86px;padding:8px 12px;border-radius:16px;background:var(--fill);font:600 .8rem var(--sans);color:var(--muted)}
+.w-v-zahlen b{font:400 1.7rem/1.1 var(--serif);color:var(--ink)}
+.w-v-zahlen .jetzt{background:color-mix(in srgb,var(--coral) 14%,var(--surface))}.w-v-zahlen .jetzt b{color:var(--coral)}
+.w-v-kap h2{display:flex;align-items:baseline;gap:10px;font:400 1.35rem var(--serif);margin:0 0 10px}
+.w-v-kap h2{flex-wrap:wrap}.w-v-kap h2 span{display:flex;flex-wrap:wrap;gap:4px 12px;font:600 .85rem var(--sans);color:var(--muted)}
+.w-v-leg{font-style:normal;display:inline-flex;align-items:center;gap:5px}.w-v-leg::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--kf)}
+.w-stk-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px}
+.w-stk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px 10px 16px;border-radius:18px;border:1.5px solid var(--w-rand);background:var(--w-karte);color:var(--ink);font:inherit;cursor:pointer;position:relative;overflow:hidden;box-shadow:var(--w-schatten);transition:transform .12s,border-color .12s}
+.w-stk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--kf)}
+.w-stk:hover{transform:translateY(-3px);border-color:var(--kf)}
+.w-stk-kopf{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:2px}
+.w-stk-kopf .w-tag{margin-left:auto}
+.w-stk .w-nr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--kf);color:#fff;font:400 1rem var(--serif)}
+.w-stk b{font:600 1.08rem/1.2 var(--sans)}
+.w-stk small{font:500 .86rem/1.3 var(--sans);color:var(--muted)}
+.w-stk-fuss{margin-top:auto;padding-top:6px;font:600 .78rem var(--sans);color:var(--muted)}
+.w-stk.jetzt{border:2px solid var(--coral);box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 18%,transparent),var(--w-schatten)}
+.w-v-spiele{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;align-items:stretch}
+.w-v-spiele .kpz{grid-column:span 2;margin:0}
+.w-v-spiel{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1.5px solid var(--w-rand);background:var(--w-karte);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.w-v-spiel b{font:600 .98rem/1.15 var(--sans)}.w-v-spiel small{margin-left:auto;font:600 .72rem var(--sans);color:var(--muted)}
+.w-v-spiel:hover{border-color:var(--himmel)}
+@media (max-width:600px){.w-vorschau{padding:4px 12px 20px}.w-v-spiele .kpz{grid-column:1/-1}.w-v-zahlen span{min-width:70px}}
 /* Klassenliste als Karten (06.12. spät) */
 body.welt input.w-feld{border-radius:12px;border:1.5px solid var(--w-rand);background:var(--w-feld);color:var(--ink);font:500 1rem/1.3 var(--sans);padding:8px 12px;min-width:0}
 body.welt input.w-feld:focus{outline:0;border-color:var(--himmel);background:var(--surface)}

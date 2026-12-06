@@ -162,3 +162,21 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 @keyframes sn-hops{40%{transform:rotate(4deg) scale(1.15)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-dlg{border-color:#0b0d1c;box-shadow:0 8px 0 #0b0d1c,0 30px 70px rgba(0,0,0,.5)}:root:not([data-theme="light"]) .sn-dlg .btn.ghost,:root:not([data-theme="light"]) .sn-loesung input{border-color:#5a5f88;box-shadow:none}}
 :root[data-theme="dark"] .sn-dlg .btn.ghost,:root[data-theme="dark"] .sn-loesung input{border-color:#5a5f88;box-shadow:none}
+/* Info7: Lernpfad als klare Liste mit Datum und Stand (Talib 06.12.: Überblick) */
+.sn-liste ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.sn-liste .sn-weg-kopf{margin-bottom:6px}
+.sn-z{width:100%;display:grid;grid-template-columns:52px 30px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:2px 10px 2px 6px;min-height:42px;border-radius:13px;border:1.5px solid var(--sn-rand,#e6def3);background:var(--sn-karte,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s}
+.sn-z:hover{transform:translateX(3px);border-color:var(--kf)}
+.sn-z-tag{display:grid;justify-items:center;line-height:1.05;font:600 .78rem var(--sans,"Fredoka");color:#66637d}.sn-z-tag b{font-size:.95rem;color:inherit}
+.sn-z-nr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--kf);color:#fff;font:400 .95rem "Lilita One",sans-serif}
+.sn-z-t{min-width:0}.sn-z-t b{display:block;font:600 1.02rem/1.2 "Fredoka",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-z-t small{display:block;font:500 .8rem/1.2 "Fredoka",sans-serif;color:#66637d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-z-st{font:600 .85rem "Fredoka",sans-serif;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.sn-z-st.gut{background:#e3f6ef;color:#0f7a5f}.sn-z-st.jetzt{background:#f2643b;color:#fff}.sn-z-st.grau{background:rgba(31,35,64,.07);color:#66637d}
+body .sn-z.hier{border:2px solid #f2643b!important;box-shadow:0 0 0 4px rgba(242,100,59,.15)}
+.sn-z.morgen,.sn-z.zu,.sn-z.vorbei{opacity:.78}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-z{background:#23263f;border-color:#33375a}
+  :root:not([data-theme="light"]) .sn-z-tag,:root:not([data-theme="light"]) .sn-z-t small{color:#a8abc4}
+  :root:not([data-theme="light"]) .sn-z-st.gut{background:#173a33;color:#5fd9b5}:root:not([data-theme="light"]) .sn-z-st.grau{background:rgba(238,240,250,.08);color:#a8abc4}}
+:root[data-theme="dark"] .sn-z{background:#23263f;border-color:#33375a}
+@media (max-width:600px){.sn-z{grid-template-columns:44px 26px minmax(0,1fr) auto}.sn-z>svg,.sn-z>.pix{display:none}.sn-z-t small{display:none}}

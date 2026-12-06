@@ -4713,6 +4713,24 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 @keyframes sn-hops{40%{transform:rotate(4deg) scale(1.15)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-dlg{border-color:#0b0d1c;box-shadow:0 8px 0 #0b0d1c,0 30px 70px rgba(0,0,0,.5)}:root:not([data-theme="light"]) .sn-dlg .btn.ghost,:root:not([data-theme="light"]) .sn-loesung input{border-color:#5a5f88;box-shadow:none}}
 :root[data-theme="dark"] .sn-dlg .btn.ghost,:root[data-theme="dark"] .sn-loesung input{border-color:#5a5f88;box-shadow:none}
+/* Info7: Lernpfad als klare Liste mit Datum und Stand (Talib 06.12.: Überblick) */
+.sn-liste ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.sn-liste .sn-weg-kopf{margin-bottom:6px}
+.sn-z{width:100%;display:grid;grid-template-columns:52px 30px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:2px 10px 2px 6px;min-height:42px;border-radius:13px;border:1.5px solid var(--sn-rand,#e6def3);background:var(--sn-karte,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s}
+.sn-z:hover{transform:translateX(3px);border-color:var(--kf)}
+.sn-z-tag{display:grid;justify-items:center;line-height:1.05;font:600 .78rem var(--sans,"Fredoka");color:#66637d}.sn-z-tag b{font-size:.95rem;color:inherit}
+.sn-z-nr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--kf);color:#fff;font:400 .95rem "Lilita One",sans-serif}
+.sn-z-t{min-width:0}.sn-z-t b{display:block;font:600 1.02rem/1.2 "Fredoka",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-z-t small{display:block;font:500 .8rem/1.2 "Fredoka",sans-serif;color:#66637d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-z-st{font:600 .85rem "Fredoka",sans-serif;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.sn-z-st.gut{background:#e3f6ef;color:#0f7a5f}.sn-z-st.jetzt{background:#f2643b;color:#fff}.sn-z-st.grau{background:rgba(31,35,64,.07);color:#66637d}
+body .sn-z.hier{border:2px solid #f2643b!important;box-shadow:0 0 0 4px rgba(242,100,59,.15)}
+.sn-z.morgen,.sn-z.zu,.sn-z.vorbei{opacity:.78}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-z{background:#23263f;border-color:#33375a}
+  :root:not([data-theme="light"]) .sn-z-tag,:root:not([data-theme="light"]) .sn-z-t small{color:#a8abc4}
+  :root:not([data-theme="light"]) .sn-z-st.gut{background:#173a33;color:#5fd9b5}:root:not([data-theme="light"]) .sn-z-st.grau{background:rgba(238,240,250,.08);color:#a8abc4}}
+:root[data-theme="dark"] .sn-z{background:#23263f;border-color:#33375a}
+@media (max-width:600px){.sn-z{grid-template-columns:44px 26px minmax(0,1fr) auto}.sn-z>svg,.sn-z>.pix{display:none}.sn-z-t small{display:none}}
 /* =====================================================================
    „Spielwelt“ – ein Designsystem für alle Seiten außerhalb der Stationen (06.12.2026)
    Gilt gleich in Informatik 5 und Informatik 7 (Datei ist in beiden Repos identisch).
@@ -5053,6 +5071,34 @@ button.w-wer:hover span{text-decoration:underline}
 .w-aktion.haupt>span:first-child{background:var(--coral);color:#fff}
 body.welt textarea.w-feld{width:100%;min-height:190px;border-radius:14px;border:1.5px solid var(--w-rand);background:var(--w-feld);color:var(--ink);font:500 1rem/1.5 var(--sans);padding:10px 12px;resize:vertical}
 body.welt textarea.w-feld:focus{outline:0;border-color:var(--himmel);background:var(--surface)}
+/* Vorschau für Lehrkräfte: alle Stationen auf einen Blick */
+.w-vorschau{max-width:1240px;margin:0 auto;padding:4px 20px 28px;display:flex;flex-direction:column;gap:16px}
+.w-v-intro{padding:14px 20px!important;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.w-v-intro>div:first-child{flex:1 1 480px}.w-v-intro h1{font:400 2rem/1.1 var(--serif);margin:0 0 4px}.w-v-intro p{margin:0;max-width:52em}
+.w-v-zahlen{display:flex;gap:10px}
+.w-v-zahlen span{display:grid;justify-items:center;min-width:86px;padding:8px 12px;border-radius:16px;background:var(--fill);font:600 .8rem var(--sans);color:var(--muted)}
+.w-v-zahlen b{font:400 1.7rem/1.1 var(--serif);color:var(--ink)}
+.w-v-zahlen .jetzt{background:color-mix(in srgb,var(--coral) 14%,var(--surface))}.w-v-zahlen .jetzt b{color:var(--coral)}
+.w-v-kap h2{display:flex;align-items:baseline;gap:10px;font:400 1.35rem var(--serif);margin:0 0 10px}
+.w-v-kap h2{flex-wrap:wrap}.w-v-kap h2 span{display:flex;flex-wrap:wrap;gap:4px 12px;font:600 .85rem var(--sans);color:var(--muted)}
+.w-v-leg{font-style:normal;display:inline-flex;align-items:center;gap:5px}.w-v-leg::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--kf)}
+.w-stk-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px}
+.w-stk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px 10px 16px;border-radius:18px;border:1.5px solid var(--w-rand);background:var(--w-karte);color:var(--ink);font:inherit;cursor:pointer;position:relative;overflow:hidden;box-shadow:var(--w-schatten);transition:transform .12s,border-color .12s}
+.w-stk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--kf)}
+.w-stk:hover{transform:translateY(-3px);border-color:var(--kf)}
+.w-stk-kopf{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:2px}
+.w-stk-kopf .w-tag{margin-left:auto}
+.w-stk .w-nr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--kf);color:#fff;font:400 1rem var(--serif)}
+.w-stk b{font:600 1.08rem/1.2 var(--sans)}
+.w-stk small{font:500 .86rem/1.3 var(--sans);color:var(--muted)}
+.w-stk-fuss{margin-top:auto;padding-top:6px;font:600 .78rem var(--sans);color:var(--muted)}
+.w-stk.jetzt{border:2px solid var(--coral);box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 18%,transparent),var(--w-schatten)}
+.w-v-spiele{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;align-items:stretch}
+.w-v-spiele .kpz{grid-column:span 2;margin:0}
+.w-v-spiel{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1.5px solid var(--w-rand);background:var(--w-karte);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.w-v-spiel b{font:600 .98rem/1.15 var(--sans)}.w-v-spiel small{margin-left:auto;font:600 .72rem var(--sans);color:var(--muted)}
+.w-v-spiel:hover{border-color:var(--himmel)}
+@media (max-width:600px){.w-vorschau{padding:4px 12px 20px}.w-v-spiele .kpz{grid-column:1/-1}.w-v-zahlen span{min-width:70px}}
 /* Klassenliste als Karten (06.12. spät) */
 body.welt input.w-feld{border-radius:12px;border:1.5px solid var(--w-rand);background:var(--w-feld);color:var(--ink);font:500 1rem/1.3 var(--sans);padding:8px 12px;min-width:0}
 body.welt input.w-feld:focus{outline:0;border-color:var(--himmel);background:var(--surface)}
@@ -5212,7 +5258,7 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="798cc21235";
+const VERSION="ba4f7ae316";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5881,6 +5927,7 @@ const aufwaermKarte=()=>{const r=spielRekord("aufwaermen");return STATIONEN.some
    Alles auf einen Bildschirm (1366×657): links die Mission von heute + der Weg durch alle Stationen,
    rechts der eigene Rang und der Spielplatz (Herausfordern). WP7 hat keine Lernzeit-Karten und kein Aufwärmen. */
 function seiteStart(){
+  if(VS)return vorschauStart(()=>{vStaende={};laufend=null;vLern={karten:{}};seiteStart()});
   const s=meineStaende(),pfad=PFAD(),fertig=pfad.filter(x=>!unfertig(s[x.id])).length;
   const n=sterne(),[rAb,rEmo,rName]=rang(n),nr=naechsterRang(n);
   const offenUnfertig=VS?[]:pfad.filter(x=>unfertig(s[x.id])&&status(x)==="offen");
@@ -5908,13 +5955,15 @@ function seiteStart(){
       ${nachholen.length?`<div class="sn-nach"><b>Wieder offen:</b> ${nachholen.map(x=>`<button class="sn-chip" data-id="${x.id}">${pix(x.id,16)}${x.nr||pfad.indexOf(x)+1}. ${esc(x.titel)}</button>`).join("")}</div>`:""}
     </div></section>`;
   const KF={web:"#2f9bd6",projekt:"#f2643b",wdh:"#8a5bd6"};
-  const weg=`<section class="sn-weg sn-weg-gross"><div class="sn-weg-kopf"><h2>${VS?"Lernpfad":"Dein Weg"}</h2><span>${fertig} von ${pfad.length} geschafft</span></div>
-    <ol class="sn-knoten" style="grid-template-columns:repeat(${Math.min(pfad.length,9)},minmax(0,1fr))">${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null;
-      const hier=x===akt&&!heroText;
-      const tip=stt==="fertig"?`Note ${bw.z}${bw.stern?" ⭐":""}`:stt==="offen"?(p?"angefangen":"offen"):stt==="vorbei"?(p?"vorbei":"vorbei"):stt==="schluss"?"nächste Stunde":"kommt noch";
-      return`<li style="--kf:${KF[x.kapitel]||"#2f9bd6"}"><button class="sn-k ${stt}${hier?" hier":""}" data-id="${x.id}" title="${x.nr||i+1}. ${esc(x.titel)}: ${tip}">
-        <span class="sn-kreis">${pix(x.id,26)}${bw?`<b class="sn-note ${zeichenKlasse(bw.z)}">${bw.z}</b>`:""}<em>${x.nr||i+1}</em></span>
-        <small>${esc(x.titel)}</small><small class="sn-k-st">${tip}</small></button></li>`}).join("")}</ol></section>`;
+  const rg=regelVon(sitzung?.klasse),tagK=iso=>{if(!iso)return["",""];const d=new Date(iso+"T12:00:00");return[d.toLocaleDateString("de-DE",{weekday:"short"}).replace(".",""),d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})]};
+  const weg=`<section class="sn-weg sn-liste"><div class="sn-weg-kopf"><h2>${VS?"Lernpfad":"Dein Weg"}</h2><span>${fertig} von ${pfad.length} geschafft</span></div>
+    <ol>${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null,hier=x===akt;
+      const [wt,dt]=tagK(wocheVon(rg,i).von),n=x.schritte.length,g=p?Object.keys(p.punkte||{}).length:0;
+      const [txt,kl]=stt==="fertig"?[`✓ Note ${bw.z}${bw.stern?" ⭐":""}`,"gut"]:stt==="offen"?[p?`angefangen · ${g}/${n}`:"heute dran","jetzt"]
+        :stt==="schluss"?["nächste Stunde","grau"]:stt==="vorbei"?["vorbei","grau"]:["kommt noch","grau"];
+      return`<li><button class="sn-z ${stt}${hier?" hier":""}" data-id="${x.id}" style="--kf:${KF[x.kapitel]||"#2f9bd6"}">
+        <span class="sn-z-tag"><b>${wt}</b>${dt}</span><span class="sn-z-nr">${x.nr||i+1}</span>${pix(x.id,26)}
+        <span class="sn-z-t"><b>${esc(x.titel)}</b><small>${esc(x.kurz||"")}</small></span><span class="sn-z-st ${kl}">${txt}</span></button></li>`}).join("")}</ol></section>`;
   const rangKarte=VS?`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">🏅</span><span class="sn-k-text"><h3>Punkte & Rang</h3><p>Kinder sammeln in jeder Station Punkte und steigen im Rang auf.</p></span></section>`
     :`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">${rEmo}</span><span class="sn-k-text"><h3>${esc(rName)}</h3>
       <p><b>⭐ ${n}</b> Punkte${nr?` · noch <b>${nr[0]-n}</b> bis ${esc(nr[2])}`:" · höchster Rang"}</p><span class="sn-rbalken"><i style="width:${rangBar}%"></i></span></span></section>`;
@@ -13198,6 +13247,30 @@ function kindDialog(id){
     if(st&&confirm(`Stand „${st.titel}“ von ${name||t.name} löschen?`)){zu();lAktion(()=>db.lStandLoeschen(k.id,st.id))}};
   dlg.querySelector("#kweg").onclick=()=>{if(confirm(`${name||t.name} (${t.name}) mit allen Punkten löschen?`)){zu();if(name)listen[k.klasse]=(listen[k.klasse]||[]).filter(x=>x!==name);delete namen[k.id];namenMerken();lAktion(()=>db.lKindLoeschen(k.id))}};
   dlg.showModal()}
+
+/* Vorschau für Lehrkräfte (#v): klare Übersicht aller Stationen statt Kinder-Startseite (Talib 06.12.: „man hatte direkt den Überblick“) */
+function vorschauStart(reset){
+  welt();document.body.dataset.seite="";
+  const P=PFAD(),G=STATIONEN.filter(s=>s.spiel),jetzt=P.findIndex((st,i)=>regelVon(null).modus==="woche"&&inWoche(regelVon(null),i));
+  let kap="",teile=0;
+  const gruppen=[];P.forEach((st,i)=>{if(st.kapitel!==kap){kap=st.kapitel;gruppen.push({kap,liste:[]})}gruppen[gruppen.length-1].liste.push([st,i]);teile+=st.schritte.length});
+  const karte=(st,i)=>`<button class="w-stk${i===jetzt?" jetzt":""}" data-id="${st.id}" style="--kf:${kFarbe(st,i)}">
+      <span class="w-stk-kopf"><span class="w-nr">${APP.nr(st,i)}</span>${pix(st.id,30)}${i===jetzt?`<span class="w-tag">diese Woche</span>`:""}</span>
+      <b>${esc(st.titel)}</b><small>${esc(st.kurz||"")}</small><span class="w-stk-fuss">${st.schritte.length} Teile</span></button>`;
+  $("#app").innerHTML=wKopf(`<button class="w-pill knopf" id="vreset">Vorschau zurücksetzen</button><a class="w-btn klein" href="#lehrer">Zur Lehrer-Ansicht</a>`,"Vorschau")+`
+    <main class="w-vorschau">
+      <section class="w-karte w-v-intro"><div><h1>Alle Stationen</h1><p class="muted">${P.length} Stationen, zusammen ${teile} Teile. Tippe eine Station an, um sie so zu sehen wie die Kinder. In der Vorschau ist alles offen, nichts wird gespeichert.</p></div>
+        <div class="w-v-zahlen"><span><b>${P.length}</b>Stationen</span>${G.length?`<span><b>${G.length}</b>Spiele</span>`:""}${jetzt>=0?`<span class="jetzt"><b>${APP.nr(P[jetzt],jetzt)}</b>diese Woche</span>`:""}</div></section>
+      <section class="w-v-kap"><h2>Lernpfad<span>${gruppen.map(g=>`<i class="w-v-leg" style="--kf:${kFarbe(g.liste[0][0],g.liste[0][1])}">${esc(KAPITEL_NAME[g.kap]||g.kap||"")}</i>`).join("")}</span></h2>
+        <div class="w-stk-raster">${P.map((st,i)=>karte(st,i)).join("")}</div></section>
+      <section class="w-v-kap"><h2>Spielplatz<span>ohne Note</span></h2>
+        <div class="w-v-spiele">${typeof kampfPlatzKarte==="function"?kampfPlatzKarte(true):""}${G.map(x=>`<button class="w-v-spiel" data-id="${x.id}">${pix(x.id,24)}<b>${esc(x.titel)}</b></button>`).join("")}</div></section>
+      <p class="w-hinweis" style="text-align:center;margin-top:18px">Version ${VERSION}</p>
+    </main>`;
+  document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>location.hash=basis()+"s/"+b.dataset.id);
+  if(typeof kampfPlatzAktiv==="function")kampfPlatzAktiv(true);
+  $("#vreset").onclick=()=>{reset();toast("Vorschau zurückgesetzt")};
+}
 
 /* Klassenliste: Namen zuteilen, Kind hinzufügen, Liste einfügen */
 async function namenZuteilen(kl,kinder,dazu){
