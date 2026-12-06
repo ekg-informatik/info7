@@ -473,3 +473,4 @@ body.kf-offen{overflow:hidden}
 .kpz-zelle .kpz{border-radius:12px;border:2px solid #1f2340;box-shadow:0 3px 0 #1f2340;height:100%}
 .kpz-zelle .kpz-knopf{padding:4px 10px;gap:8px;height:100%}.kpz-zelle .kpz-ic{font-size:22px}.kpz-zelle .kpz-txt b{font-size:16px}.kpz-zelle .kpz-txt small{font-size:11px}
 .kpz-zelle .kpz-figs .kf-port{width:22px;--g:22px}
+.kpz-mini{display:inline-block;border-radius:14px;overflow:hidden}.kpz-mini .kpz-knopf{padding:3px 10px;font:14px "Lilita One",sans-serif;border-radius:14px}

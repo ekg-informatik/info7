@@ -995,7 +995,8 @@ KAMPF_SPIELE.lauf=api=>{
    Nur wer seinen Spielplatz offen hat (Station geschafft), erscheint in der Liste. Nur Figuren, keine Namen. */
 const PLATZ={an:null,liste:[],frageId:null,warteBis:0,fehlt:false,laeuft:false,timer:0,offen:false,dlg:null};
 const kampfDuelle=()=>Object.keys(KAMPF_ARTEN).filter(a=>a!=="boss");
-function kampfPlatzKarte(offen){
+function kampfPlatzKarte(offen,mini){
+  if(mini)return`<span class="kpz kpz-mini" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}>⚔️ Herausfordern<small id="kpz-info" hidden></small><span id="kpz-figs" hidden></span></button></span>`;
   return`<section class="sn-karte kpz" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}><span class="kpz-ic">⚔️</span>
     <span class="kpz-txt"><b>Herausfordern</b><small id="kpz-info">${VS?"Vorschau: gegen den COM":offen?"Wer ist gerade da?":"Erst nach deiner Station"}</small></span><span class="kpz-figs" id="kpz-figs"></span></button></section>`}
 function kampfPlatzAktiv(offen){

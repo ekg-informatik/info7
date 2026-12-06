@@ -4548,6 +4548,7 @@ body.kf-offen{overflow:hidden}
 .kpz-zelle .kpz{border-radius:12px;border:2px solid #1f2340;box-shadow:0 3px 0 #1f2340;height:100%}
 .kpz-zelle .kpz-knopf{padding:4px 10px;gap:8px;height:100%}.kpz-zelle .kpz-ic{font-size:22px}.kpz-zelle .kpz-txt b{font-size:16px}.kpz-zelle .kpz-txt small{font-size:11px}
 .kpz-zelle .kpz-figs .kf-port{width:22px;--g:22px}
+.kpz-mini{display:inline-block;border-radius:14px;overflow:hidden}.kpz-mini .kpz-knopf{padding:3px 10px;font:14px "Lilita One",sans-serif;border-radius:14px}
 </style>
 </head>
 <body>
@@ -4562,7 +4563,7 @@ body.kf-offen{overflow:hidden}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="e090dd2a50";
+const VERSION="5b03667e50";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -12480,7 +12481,8 @@ KAMPF_SPIELE.lauf=api=>{
    Nur wer seinen Spielplatz offen hat (Station geschafft), erscheint in der Liste. Nur Figuren, keine Namen. */
 const PLATZ={an:null,liste:[],frageId:null,warteBis:0,fehlt:false,laeuft:false,timer:0,offen:false,dlg:null};
 const kampfDuelle=()=>Object.keys(KAMPF_ARTEN).filter(a=>a!=="boss");
-function kampfPlatzKarte(offen){
+function kampfPlatzKarte(offen,mini){
+  if(mini)return`<span class="kpz kpz-mini" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}>⚔️ Herausfordern<small id="kpz-info" hidden></small><span id="kpz-figs" hidden></span></button></span>`;
   return`<section class="sn-karte kpz" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}><span class="kpz-ic">⚔️</span>
     <span class="kpz-txt"><b>Herausfordern</b><small id="kpz-info">${VS?"Vorschau: gegen den COM":offen?"Wer ist gerade da?":"Erst nach deiner Station"}</small></span><span class="kpz-figs" id="kpz-figs"></span></button></section>`}
 function kampfPlatzAktiv(offen){
