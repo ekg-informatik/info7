@@ -5053,6 +5053,31 @@ button.w-wer:hover span{text-decoration:underline}
 .w-aktion.haupt>span:first-child{background:var(--coral);color:#fff}
 body.welt textarea.w-feld{width:100%;min-height:190px;border-radius:14px;border:1.5px solid var(--w-rand);background:var(--w-feld);color:var(--ink);font:500 1rem/1.5 var(--sans);padding:10px 12px;resize:vertical}
 body.welt textarea.w-feld:focus{outline:0;border-color:var(--himmel);background:var(--surface)}
+/* Klassenliste als Karten (06.12. spät) */
+body.welt input.w-feld{border-radius:12px;border:1.5px solid var(--w-rand);background:var(--w-feld);color:var(--ink);font:500 1rem/1.3 var(--sans);padding:8px 12px;min-width:0}
+body.welt input.w-feld:focus{outline:0;border-color:var(--himmel);background:var(--surface)}
+.w-kwerk{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.w-kwerk .w-suche{flex:1}
+.w-wartet{align-items:center;margin:0 0 12px}.w-wartet>span{flex:1}
+.w-kinder{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.w-kind{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px 7px 7px;border-radius:16px;border:1.5px solid var(--w-rand);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;min-width:0;transition:transform .12s,border-color .12s,box-shadow .12s}
+.w-kind:hover{transform:translateY(-2px);border-color:var(--himmel);box-shadow:0 6px 16px -8px rgba(47,111,214,.45)}
+.w-kind .w-bild{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--fill);font-size:1.6rem;line-height:1}
+.w-kind>span:last-child{min-width:0}
+.w-kind b{display:block;font:600 .98rem/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-kind small{display:block;font:500 .8rem/1.25 var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-kind.ohne{border-style:dashed}.w-kind.ohne b{color:var(--muted);font-style:italic}
+.w-kind .w-da{font-style:normal;color:var(--good);font-weight:600}
+.w-kind[hidden]{display:none}
+.w-label{display:block;font:600 .92rem var(--sans);color:var(--ink)}
+.w-label .w-feld{display:block;width:100%;margin-top:6px}
+.w-tierwahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:min(40vh,300px);overflow:auto;padding:4px 2px;margin:6px 0 4px}
+.w-tw{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:14px;border:2px solid transparent;background:var(--fill);color:var(--ink);cursor:pointer;font:inherit}
+.w-tw .w-bild{font-size:1.7rem;line-height:1;display:grid;place-items:center;height:36px}
+.w-tw small{font:500 .74rem/1.1 var(--sans);color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-tw:hover{background:var(--fill2)}
+.w-tw.an{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--surface))}.w-tw.an small{color:var(--ink);font-weight:600}
+@media (max-width:600px){.w-kwerk{flex-wrap:wrap}.w-kwerk .w-suche{flex-basis:100%}.w-kinder{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .w-leer{display:flex;align-items:center;gap:18px;padding:22px}
 .w-leer .w-gross{font-size:3rem}
 .w-leer h2{font-size:1.4rem;margin-bottom:4px}
@@ -5187,7 +5212,7 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="ccc2d1660e";
+const VERSION="798cc21235";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -13146,6 +13171,8 @@ function kindDialog(id){
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px">${P.map((st,i)=>{const p=s[st.id];if(!p)return`<span class="w-note" style="opacity:.35;cursor:default" title="${esc(st.titel)}">${APP.nr(st,i)}</span>`;
       const b=bewertung(st,p);return`<button class="w-note ${noteKl(b.note)}${b.lehrer?" lehrer":""}${unfertig(p)&&!p.lnote?" vorl":""}" data-ln="${k.id}|${APP.id(st,p)}" title="${APP.nr(st,i)}. ${esc(st.titel)}: ${b.pz} %${unfertig(p)?" (nicht fertig)":""}">${APP.nr(st,i)}: ${b.note}${b.stern?"⭐":""}</button>`}).join("")}</div>
     <div class="w-zeilen">
+      <div class="w-zeile"><div><b>Name</b><small>Sieht nur dein Lehrer-Konto.</small></div>
+        <div style="display:flex;gap:8px"><input class="w-feld" id="kname" value="${esc(name)}" placeholder="Name eingeben" autocomplete="off" style="width:13em"><button class="w-btn zwei klein" id="knameok">Speichern</button></div></div>
       <div class="w-zeile"><div><b>🌱 Leichter Modus</b><small>Weniger Runden, mehr Zeit, mehr Hilfe. Das Kind merkt davon nichts. Gilt ab der nächsten Anmeldung.</small></div>
         <button class="w-schalter" role="switch" aria-checked="${!!s.profil?.leicht}" id="kleicht"><i></i>${s.profil?.leicht?"an":"aus"}</button></div>
       ${gr.length?`<div class="w-zeile"><div><b>Halbgruppe</b><small>${gv.erkannt?"Automatisch erkannt. Auswählen, um sie festzulegen.":"In welcher Stunde arbeitet das Kind?"}</small></div>
@@ -13162,10 +13189,60 @@ function kindDialog(id){
   if(dlg.querySelector("#kgr"))dlg.querySelector("#kgr").onchange=e=>{zu();lAktion(()=>db.lKindGruppe(k.id,parseInt(e.target.value)||null))};
   if(dlg.querySelector("#kfrei"))dlg.querySelector("#kfrei").onclick=()=>{zu();lAktion(()=>db.lAbmeldenKind(k.id))};
   dlg.querySelector("#kbericht").onclick=()=>lernbericht([k]);
+  const nameOk=()=>{const neu=dlg.querySelector("#kname").value.trim().replace(/\s+/g," ");if(neu===name)return zu();
+    if(neu&&d.kinder.some(x=>x.id!==k.id&&namen[x.id]===neu))return toast("Diesen Namen gibt es schon.");
+    const L=(listen[k.klasse]||[]).filter(x=>x!==name);if(neu){namen[k.id]=neu;L.push(neu)}else delete namen[k.id];listen[k.klasse]=L;
+    namenMerken();zu();toast(neu?`Gespeichert: ${neu}`:"Name entfernt.");lehrerZeigen()};
+  dlg.querySelector("#knameok").onclick=nameOk;dlg.querySelector("#kname").onkeydown=e=>{if(e.key==="Enter")nameOk()};
   if(dlg.querySelector("#kstweg"))dlg.querySelector("#kstweg").onclick=()=>{const st=STATIONEN.find(x=>x.id===$("#kst").value);
     if(st&&confirm(`Stand „${st.titel}“ von ${name||t.name} löschen?`)){zu();lAktion(()=>db.lStandLoeschen(k.id,st.id))}};
-  dlg.querySelector("#kweg").onclick=()=>{if(confirm(`${name||t.name} (${t.name}) mit allen Punkten löschen?`)){zu();delete namen[k.id];namenMerken();lAktion(()=>db.lKindLoeschen(k.id))}};
+  dlg.querySelector("#kweg").onclick=()=>{if(confirm(`${name||t.name} (${t.name}) mit allen Punkten löschen?`)){zu();if(name)listen[k.klasse]=(listen[k.klasse]||[]).filter(x=>x!==name);delete namen[k.id];namenMerken();lAktion(()=>db.lKindLoeschen(k.id))}};
   dlg.showModal()}
+
+/* Klassenliste: Namen zuteilen, Kind hinzufügen, Liste einfügen */
+async function namenZuteilen(kl,kinder,dazu){
+  const liste=[...new Set([...(listen[kl]||[]),...kinder.map(k=>namen[k.id]).filter(Boolean),...dazu])];
+  listen[kl]=liste;namenMerken();
+  const neu=liste.filter(n=>!kinder.some(k=>namen[k.id]===n)),frei=TIERE.map(t=>t[1]).filter(t=>!kinder.some(k=>k.tier===t));
+  const ohne=kinder.filter(k=>!namen[k.id]);  /* erst Kinder ohne Namen übernehmen, dann neue anlegen */
+  if(neu.length-ohne.length>frei.length){toast(`Zu viele Kinder: Es sind nur noch ${frei.length} ${APP.tiere} frei.`);return false}
+  try{for(const n of neu){let id;const k=ohne.shift();
+      if(k)id=k.id;else{const t=frei.splice(Math.floor(Math.random()*frei.length),1)[0];id=await db.lKindAnlegen(kl,t)}
+      namen[id]=n}
+    namenMerken();toast(neu.length?`${neu.length} ${neu.length===1?"Kind hat":"Kinder haben"} ${APP.einTier} bekommen.`:"Liste gespeichert.");await lehrerLaden();return true}
+  catch(e){namenMerken();toast("Hat nicht geklappt: "+(e.message||e));await lehrerLaden();return false}}
+function kindNeuDialog(kl,kinder){
+  const frei=TIERE.map(t=>t[1]).filter(t=>!kinder.some(k=>k.tier===t)),dlg=wDialog();
+  let wahl=frei[Math.floor(Math.random()*frei.length)];
+  dlg.innerHTML=`<button class="w-x" aria-label="Schließen">✕</button><h2>Kind hinzufügen</h2>
+    ${frei.length?`<label class="w-label">Name<input class="w-feld" id="nname" placeholder="Vorname oder Vor- und Nachname" autocomplete="off"></label>
+    <p class="w-label" style="margin-top:12px">${APP.deinsG.replace(/^Dein/,"Sein")} <small class="muted">(zufällig gewählt, zum Wechseln antippen)</small></p>
+    <div class="w-tierwahl">${frei.map(t=>`<button class="w-tw${t===wahl?" an":""}" data-t="${esc(t)}" title="${esc(t)}">${wBild(t,34)}<small>${esc(t)}</small></button>`).join("")}</div>
+    <div class="w-leiste"><span class="w-hinweis" id="nhin"></span><button class="w-btn" id="nok">Hinzufügen</button></div>`
+    :`<p>Alle ${APP.tiere} sind vergeben.</p>`}`;
+  dlg.querySelector(".w-x").onclick=()=>dlg.close();
+  dlg.querySelectorAll(".w-tw").forEach(b=>b.onclick=()=>{wahl=b.dataset.t;dlg.querySelectorAll(".w-tw").forEach(x=>x.classList.toggle("an",x===b))});
+  const ok=dlg.querySelector("#nok");
+  if(ok){const go=async()=>{const n=dlg.querySelector("#nname").value.trim().replace(/\s+/g," ");
+      if(!n){dlg.querySelector("#nhin").textContent="Bitte einen Namen eingeben.";return dlg.querySelector("#nname").focus()}
+      if(kinder.some(k=>namen[k.id]===n)){dlg.querySelector("#nhin").textContent="Diesen Namen gibt es schon.";return}
+      ok.disabled=true;try{const id=await db.lKindAnlegen(kl,wahl);namen[id]=n;listen[kl]=[...new Set([...(listen[kl]||[]),n])];namenMerken();
+        dlg.close();toast(`${n} ist jetzt ${tierInfo(wahl).emoji} ${wahl}.`);await lehrerLaden()}
+      catch(e){ok.disabled=false;dlg.querySelector("#nhin").textContent="Hat nicht geklappt: "+(e.message||e)}};
+    ok.onclick=go;dlg.querySelector("#nname").onkeydown=e=>{if(e.key==="Enter")go()}}
+  dlg.showModal();dlg.querySelector("#nname")?.focus()}
+function listeDialog(kl,kinder){const dlg=wDialog();
+  dlg.innerHTML=`<button class="w-x" aria-label="Schließen">✕</button><h2>Namensliste einfügen</h2>
+    <p class="muted" style="margin:4px 0 10px">Ein Name pro Zeile, z. B. die Spalte aus Excel kopieren und hier einfügen. Neue Namen bekommen automatisch ${APP.einTier}, wer schon da ist, bleibt wie er ist.</p>
+    <textarea class="w-feld" id="lfeld" spellcheck="false" rows="9" placeholder="Azra&#10;Oday&#10;Hamza Muharrem&#10;…"></textarea>
+    <div class="w-leiste"><span class="w-hinweis" id="lhin">0 neue Namen</span><button class="w-btn" id="lok" disabled>${APP.tiere} zuteilen</button></div>`;
+  const f=dlg.querySelector("#lfeld"),ok=dlg.querySelector("#lok"),hin=dlg.querySelector("#lhin");
+  const namenAus=()=>[...new Set(f.value.split(/[\n;\t]+/).map(x=>x.trim().replace(/\s+/g," ")).filter(Boolean))];
+  const neuN=()=>namenAus().filter(n=>!kinder.some(k=>namen[k.id]===n));
+  f.oninput=()=>{const a=namenAus().length,n=neuN().length;hin.textContent=a?`${n} ${n===1?"neuer Name":"neue Namen"}${a-n?`, ${a-n} schon da`:""}`:"0 neue Namen";ok.disabled=!n};
+  dlg.querySelector(".w-x").onclick=()=>dlg.close();
+  ok.onclick=async()=>{ok.disabled=true;if(await namenZuteilen(kl,kinder,neuN()))dlg.close();else ok.disabled=false};
+  dlg.showModal();f.focus()}
 
 /* Was heute in der Klasse passiert (für Reiter „Heute“ und die Zahlen oben) */
 function heuteZeilen(kl,kinder){const d=lDaten,heute=new Date().toDateString(),z=[];
@@ -13307,10 +13384,18 @@ function lehrerZeigen(){
     const sich=!db.online?"<b>Vorschau-Modus:</b> Alles liegt nur in diesem Browser."
       :db.hatSchluessel()?"Jede fertige Station wird zusätzlich in ein Protokoll geschrieben, das sich nicht löschen lässt. Die Datenbank sichert sich stündlich selbst (60 Tage zurück). Eine Kopie aller Noten liegt in diesem Browser. Die Namen sehen nur du und dieses Konto: Sie werden mit deinem Passwort verschlüsselt gesichert und sind nach der Anmeldung auf jedem Gerät da. Kinder sehen nur "+APP.tiere+"."+(namenStand==="fehler"?" <b>Die Sicherung hat gerade nicht geklappt.</b>":"")
       :"<b>Melde dich einmal ab und wieder an</b>, dann werden die Namen verschlüsselt bei deinem Konto gesichert. Bis dahin liegen sie nur in diesem Browser.";
-    inhalt=`<div class="w-zwei"><section class="w-karte"><div class="w-k-kopf"><h2>Klassenliste & ${APP.tiere}</h2><span>${kinder.length} Kinder haben ${APP.einTier}</span></div>
-        <p class="w-hinweis" style="margin:0 0 8px">Ein Name pro Zeile (Vorname oder Vor- und Nachname). Jedes neue Kind bekommt ${APP.einTier}. Wer schon ${APP.einTier} hat, behält es. Die Namen sieht nur dein Lehrer-Konto.</p>
-        <textarea class="w-feld" id="kliste" spellcheck="false">${esc([...new Set([...(listen[kl]||[]),...kinder.map(k=>namen[k.id]).filter(Boolean)])].join("\n"))}</textarea>
-        <div class="w-leiste"><span class="w-hinweis">Danach: Kärtchen drucken und verteilen.</span><button class="w-btn" id="zuteilen">Speichern und ${APP.tiere} zuteilen</button></div></section>
+    const wartet=(listen[kl]||[]).filter(n=>!kinder.some(k=>namen[k.id]===n));
+    const sortName=k=>namen[k.id]||"\uffff"+tierInfo(k.tier).name;
+    const kidsS=[...kinder].sort((a,b)=>sortName(a).localeCompare(sortName(b),"de"));
+    inhalt=`<div class="w-zwei"><section class="w-karte"><div class="w-k-kopf"><h2>${APP.klasse} ${esc(kl)}</h2><span>${kinder.length} ${kinder.length===1?"Kind":"Kinder"}</span></div>
+        ${kinder.length?`<div class="w-kwerk"><input class="w-feld w-suche" id="ksuche" type="search" placeholder="🔍 Kind suchen" autocomplete="off"><button class="w-btn klein" id="kplus">＋ Kind</button><button class="w-btn zwei klein" id="klisteauf">📋 Liste einfügen</button></div>`:""}
+        ${wartet.length?`<div class="w-meldung gelb w-wartet"><span><b>${wartet.length} ${wartet.length===1?"Name wartet":"Namen warten"} noch auf ${APP.einTier}:</b> ${wartet.slice(0,6).map(esc).join(", ")}${wartet.length>6?" …":""}</span><button class="w-btn klein" id="zuteilen">Jetzt zuteilen</button></div>`:""}
+        ${kinder.length?`<div class="w-kinder" id="kgrid">${kidsS.map(k=>{const t=tierInfo(k.tier),n=namen[k.id],gv=gruppeVon(k);
+            return`<button class="w-kind${n?"":" ohne"}" data-kind="${k.id}" data-such="${esc(((n||"")+" "+t.name).toLowerCase())}">${wBild(k.tier,40)}<span><b>${n?esc(n):"ohne Namen"}</b><small>${esc(t.name)}${gv.g?` · Gruppe ${gv.g}`:""}${k.besetzt?` · <i class="w-da">da</i>`:""}</small></span></button>`}).join("")}</div>
+          <p class="w-hinweis" style="margin-top:10px">Tippe auf ein Kind: Namen ändern, Gruppe, leichter Modus oder löschen. Die Namen sieht nur dein Lehrer-Konto, die Kinder sehen nur ${APP.tiere}.</p>`
+        :`<div class="w-leer" style="padding:18px 0"><span class="w-gross">👋</span><div><h2>Noch keine Kinder in ${esc(kl)}</h2><p class="muted">Füge die Namensliste ein (z. B. aus Excel kopiert). Jedes Kind bekommt automatisch ${APP.einTier}.</p>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="w-btn" id="klisteauf">📋 Liste einfügen</button><button class="w-btn zwei" id="kplus">＋ Einzeln hinzufügen</button></div></div></div>`}
+      </section>
       <div class="w-spalte">
         <section class="w-karte"><div class="w-k-kopf"><h2>Unterricht</h2><button class="w-btn zwei klein" id="kaendern2">ändern</button></div><p>${esc(unterrichtText(kl))}</p>
           <p class="w-hinweis" style="margin-top:6px">Anmelden geht ${PUFFER} Minuten vor Beginn, ${STOPP_MIN} Minuten vor Ende stoppt die Station automatisch. Ferien rechnet die App selbst heraus.</p></section>
@@ -13369,18 +13454,12 @@ function lehrerZeigen(){
     if($("#druck"))$("#druck").onclick=()=>kaertchenPdf(kl,kinder);
     if($("#berichte"))$("#berichte").onclick=()=>lernbericht(kinder);
     $("#notfall").onclick=()=>notfallLaden(false);
-    $("#zuteilen").onclick=async()=>{const liste=[...new Set($("#kliste").value.split("\n").map(x=>x.trim()).filter(Boolean))];
-      listen[kl]=liste;namenMerken();
-      const neu=liste.filter(n=>!kinder.some(k=>namen[k.id]===n)),frei=TIERE.map(t=>t[1]).filter(t=>!kinder.some(k=>k.tier===t));
-      /* erst Kinder ohne Namen (z. B. alte Tiere) übernehmen, dann neue anlegen */
-      const ohne=kinder.filter(k=>!namen[k.id]);
-      if(neu.length-ohne.length>frei.length)return toast(`Zu viele Kinder: Es sind nur noch ${frei.length} ${APP.tiere} frei.`);
-      $("#zuteilen").disabled=true;
-      try{for(const n of neu){let id;const k=ohne.shift();
-          if(k)id=k.id;else{const t=frei.splice(Math.floor(Math.random()*frei.length),1)[0];id=await db.lKindAnlegen(kl,t)}
-          namen[id]=n}
-        namenMerken();toast(neu.length?`${neu.length} Kinder haben ${APP.einTier} bekommen.`:"Liste gespeichert.");await lehrerLaden()}
-      catch(e){namenMerken();toast("Hat nicht geklappt: "+(e.message||e));await lehrerLaden()}};
+    if($("#zuteilen"))$("#zuteilen").onclick=()=>namenZuteilen(kl,kinder,[]);
+    document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>kindDialog(b.dataset.kind));
+    document.querySelectorAll("#kplus").forEach(b=>b.onclick=()=>kindNeuDialog(kl,kinder));
+    document.querySelectorAll("#klisteauf").forEach(b=>b.onclick=()=>listeDialog(kl,kinder));
+    if($("#ksuche"))$("#ksuche").oninput=e=>{const q=e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#kgrid .w-kind").forEach(b=>b.hidden=!!q&&!b.dataset.such.includes(q))};
     $("#sichern").onclick=()=>{const b=new Blob([JSON.stringify({art:APP.pre+"-namen",gesichert:new Date().toISOString(),namen,listen},null,1)],{type:"application/json"});
       const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`${APP.name.replace(" ","")}-Namensliste-${new Date().toLocaleDateString("sv")}.json`;a.click();URL.revokeObjectURL(a.href)};
     $("#laden").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.art!==APP.pre+"-namen")throw 0;
