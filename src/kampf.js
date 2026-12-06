@@ -995,9 +995,10 @@ KAMPF_SPIELE.lauf=api=>{
    Nur wer seinen Spielplatz offen hat (Station geschafft), erscheint in der Liste. Nur Figuren, keine Namen. */
 const PLATZ={an:null,liste:[],frageId:null,warteBis:0,fehlt:false,laeuft:false,timer:0,offen:false,dlg:null};
 const kampfDuelle=()=>Object.keys(KAMPF_ARTEN).filter(a=>a!=="boss");
+const KPZ_SCHWERTER=(px=40)=>`<svg viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true"><g stroke="#1f2340" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M41 7l-1.6 6.4L19.5 33.3l-4.8-4.8L34.6 8.6z" fill="#eef2fb"/><path d="M37.5 10.5L17 31" stroke="#b9c4dc" stroke-width="1.4"/><path d="M7 7l6.4 1.6 19.9 19.9-4.8 4.8L8.6 13.4z" fill="#eef2fb"/><path d="M10.5 10.5L31 31" stroke="#b9c4dc" stroke-width="1.4"/><path d="M11.5 26.5l10 10" stroke-width="5.5"/><path d="M11.5 26.5l10 10" stroke="#ffc531" stroke-width="2.6"/><path d="M36.5 26.5l-10 10" stroke-width="5.5"/><path d="M36.5 26.5l-10 10" stroke="#ffc531" stroke-width="2.6"/><path d="M15.5 34.5l-6 6M32.5 34.5l6 6" stroke-width="5"/><path d="M15.5 34.5l-6 6M32.5 34.5l6 6" stroke="#9a5b34" stroke-width="2.4"/><circle cx="8" cy="42" r="2.8" fill="#ffc531"/><circle cx="40" cy="42" r="2.8" fill="#ffc531"/></g></svg>`;
 function kampfPlatzKarte(offen,mini){
-  if(mini)return`<span class="kpz kpz-mini" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}>⚔️ Herausfordern<small id="kpz-info" hidden></small><span id="kpz-figs" hidden></span></button></span>`;
-  return`<section class="sn-karte kpz" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}><span class="kpz-ic">⚔️</span>
+  if(mini)return`<span class="kpz kpz-mini" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}><span class="kpz-ic">${KPZ_SCHWERTER(20)}</span>Herausfordern<small id="kpz-info" hidden></small><span id="kpz-figs" hidden></span></button></span>`;
+  return`<section class="sn-karte kpz" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}><span class="kpz-ic">${KPZ_SCHWERTER(34)}</span>
     <span class="kpz-txt"><b>Herausfordern</b><small id="kpz-info">${VS?"Vorschau: gegen den COM":offen?"Wer ist gerade da?":"Erst nach deiner Station"}</small></span><span class="kpz-figs" id="kpz-figs"></span></button></section>`}
 function kampfPlatzAktiv(offen){
   const k=$("#kpz");if(!k)return;PLATZ.offen=!!offen;
@@ -1030,7 +1031,7 @@ function kampfPlatzDialog(){
   kampfPlatzZu();
   const d=document.createElement("div");d.className="kpz-dlg";d.setAttribute("role","dialog");d.setAttribute("aria-label","Herausfordern");
   d.innerHTML=`<div class="kpz-box"><button class="kpz-x" type="button" aria-label="Schließen">✕</button>
-    <h2>⚔️ Wen forderst du heraus?</h2>
+    <h2 class="kpz-h2">${KPZ_SCHWERTER(34)}Wen forderst du heraus?</h2>
     <div class="kpz-spiele"><button class="kpz-chip an" data-art="" type="button">🎲 Zufall</button>${kampfDuelle().map(a=>`<button class="kpz-chip" data-art="${a}" type="button">${KAMPF_ARTEN[a].ic} ${KAMPF_ARTEN[a].titel.charAt(0)+KAMPF_ARTEN[a].titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase())}</button>`).join("")}</div>
     <div class="kpz-liste"></div><p class="kpz-hin">Nur wer seine Station geschafft hat, ist hier. Zählt nicht für die Note.</p></div>`;
   document.body.append(d);PLATZ.dlg=d;PLATZ.art="";
@@ -1066,7 +1067,7 @@ function kampfFrage(f){PLATZ.frageId=f.id;kampfFrageZu();kampfPlatzZu();
   e.innerHTML=`<div class="kpz-fbox"><div class="kpz-held"><div class="kf-welle"></div><span class="kf-port lebt">${kampfFigur(f.tier)}</span></div>
     <div class="kpz-ftitel"><span>${esc(kampfName(f.tier))}</span> FORDERT DICH HERAUS!</div>
     <div class="kpz-fspiel">${A.ic} ${esc(A.titel)}</div>
-    <div class="kpz-fknoepfe"><button class="kpz-ja" type="button">⚔️ Annehmen</button><button class="kpz-nein" type="button">Nein danke</button></div>
+    <div class="kpz-fknoepfe"><button class="kpz-ja" type="button">Annehmen</button><button class="kpz-nein" type="button">Nein danke</button></div>
     <div class="kpz-fzeit"><i></i></div></div>`;
   document.body.append(e);kampfFrageEl=e;
   const antw=async ja=>{kampfFrageZu();try{const {data}=await sb.rpc("kampf_antwort",{p_token:sitzung.token,p_id:f.id,p_ja:ja});
@@ -1087,7 +1088,7 @@ function kampfLehrerBox(kl){
     <div class="kfl-reihe"><button class="btn ${r.an?"":"ghost"}" id="kfl-an">${r.an?"✓ Kämpfe an":"Kämpfe aus"}</button>
       <select id="kfl-takt" aria-label="Wie oft">${Object.entries(KAMPF_TAKT).map(([k,t])=>`<option value="${k}" ${r.takt===k?"selected":""}>${t}</option>`).join("")}</select></div>
     <div class="kfl-reihe">${Object.keys(KAMPF_ARTEN).map(a=>art(a,KAMPF_ARTEN[a].titel.charAt(0)+KAMPF_ARTEN[a].titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))).join("")}</div>
-    <div class="kfl-reihe"><label class="kfl-art"><input type="checkbox" data-art="platz" ${r.arten?.platz!==false?"checked":""}> ⚔️ Herausfordern auf dem Spielplatz (nach geschaffter Station)</label></div>
+    <div class="kfl-reihe"><label class="kfl-art"><input type="checkbox" data-art="platz" ${r.arten?.platz!==false?"checked":""}> Herausfordern auf dem Spielplatz (nach geschaffter Station)</label></div>
     <div class="kfl-reihe"><button class="btn ghost" id="kfl-boss" ${db.online?"":"disabled"}>👾 Boss für alle (jetzt)</button><button class="btn ghost" id="kfl-stopp" ${db.online?"":"disabled"}>✋ Alle Kämpfe stoppen</button></div>
     <div class="kfl-reihe"><span class="muted small">Selbst ausprobieren (gegen den COM):</span>${Object.entries(KAMPF_ARTEN).map(([a,x])=>`<button class="btn ghost kfl-test" data-test="${a}">${x.ic} ${x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase())}</button>`).join("")}</div>
     <div id="kfl-live" class="muted small"></div></details>`}

@@ -4548,6 +4548,32 @@ body.kf-offen{overflow:hidden}
 .kpz-zelle .kpz-knopf{padding:4px 10px;gap:8px;height:100%}.kpz-zelle .kpz-ic{font-size:22px}.kpz-zelle .kpz-txt b{font-size:16px}.kpz-zelle .kpz-txt small{font-size:11px}
 .kpz-zelle .kpz-figs .kf-port{width:22px;--g:22px}
 .kpz-mini{display:inline-block;border-radius:14px;overflow:hidden}.kpz-mini .kpz-knopf{padding:3px 10px;font:14px "Lilita One",sans-serif;border-radius:14px}
+
+/* Herausfordern-Knopf (06.12.2026 neu): gezeichnete Schwerter statt Emoji, Arena-Look mit dunkler Kontur und hartem Schatten */
+section.kpz.sn-karte{padding:0!important;border:2.5px solid #1f2340;border-radius:18px;box-shadow:0 5px 0 #1f2340;overflow:hidden;background:#1f2340;transition:transform .12s,box-shadow .12s}
+section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):hover){transform:translateY(-2px);box-shadow:0 7px 0 #1f2340}
+section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):active){transform:translateY(3px);box-shadow:0 2px 0 #1f2340}
+.kpz-knopf{position:relative;isolation:isolate;min-height:60px;padding:8px 14px 8px 10px;gap:12px;border-radius:0;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,transparent 10px 20px),radial-gradient(120% 160% at 0% 0%,#ff8a3d 0,transparent 55%),linear-gradient(120deg,#e5482c,#c2306a 55%,#6b34c4)}
+.kpz-knopf::after{content:"›";flex:none;order:9;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#1f2340;border:2px solid #1f2340;font:400 22px/1 "Lilita One",sans-serif;padding-bottom:2px;box-sizing:border-box}
+.kpz-knopf:disabled{background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,transparent 10px 20px),linear-gradient(120deg,#8a90a6,#a6abbe)}
+.kpz-knopf:disabled::after{display:none}
+.kpz-knopf .kpz-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a3aa8,#1f1650 75%);border:2.5px solid #ffd23f;box-shadow:0 3px 0 #1f2340;font:inherit;filter:none}
+.kpz-knopf:disabled .kpz-ic{border-color:#d8dbe6;filter:grayscale(.85)}
+.kpz-knopf:not(:disabled):hover .kpz-ic{animation:none}
+.kpz-knopf:not(:disabled):hover .kpz-ic svg{animation:kfWackel2 .35s infinite}
+.kpz-txt b{font:21px/1.05 "Lilita One",sans-serif;letter-spacing:.01em;text-shadow:0 2px 0 rgba(31,35,64,.55)}
+.kpz-txt small{font:600 13px/1.2 Fredoka,sans-serif;color:#ffe9cf;opacity:1}
+.kpz-knopf:disabled .kpz-txt small{color:#fff}
+.kpz-zelle .kpz-knopf .kpz-ic{width:34px;height:34px}.kpz-zelle .kpz-knopf .kpz-ic svg{width:26px;height:26px}.kpz-zelle .kpz-knopf::after{width:24px;height:24px;font-size:18px}
+.kpz-mini .kpz-knopf{min-height:0;gap:6px;padding:3px 12px 3px 4px}.kpz-mini .kpz-knopf::after{display:none}.kpz-mini .kpz-ic{width:26px;height:26px;border-width:2px;box-shadow:none}
+.kpz-h2{display:flex;align-items:center;justify-content:center;gap:10px}.kpz-h2 svg{flex:none}
+/* gesperrt: dunkles Schiefergrau, damit weiße Schrift gut lesbar bleibt */
+.kpz-knopf:disabled{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px),linear-gradient(120deg,#454a66,#5a5f7d)}
+.kpz-knopf:disabled .kpz-txt b{color:#fff}
+.kpz-knopf:disabled .kpz-txt small{color:#e3e6f3}
+.kpz-knopf:disabled .kpz-ic{border-color:#9aa0bb;background:radial-gradient(circle at 50% 35%,#5b6080,#2b2f48 75%)}
+.kpz-knopf:disabled::before{content:"";order:9;flex:none;width:26px;height:26px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2.5' fill='%23cfd3e6' stroke='%231f2340' stroke-width='1.8'/%3E%3Cpath d='M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5' fill='none' stroke='%23cfd3e6' stroke-width='2.4'/%3E%3C/svg%3E")}
 /* ===== Startseite im Laptop-Look (06.12.2026) – nur wenn body.sn gesetzt ist (seiteStart in app.js) =====
    Talib: Aufwärmen passte nicht zum Rest, Lernzeit-Eingabefeld verwirrte. Ziel: gleiche Welt wie die Stationen (Pastell-Wand mit Punkten,
    Fredoka, Koralle für die Handlung), alles auf einem Bildschirm, auch 1366×657. Darunter (schmal) darf gescrollt werden. */
@@ -4691,11 +4717,11 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 /* Lernzeit-Fenster */
 .sn-dlg{width:min(480px,92vw);max-height:calc(100vh - 24px);overflow:auto;border-radius:24px;padding:24px 26px 20px;font-family:var(--sans);border:2.5px solid #1f2340;box-shadow:0 8px 0 #1f2340,0 30px 70px rgba(15,23,42,.35)}
 .sn-dlg h2{font:400 1.5rem/1.15 var(--serif);margin:6px 0 6px}
-.sn-dlg .sn-blatt.gross{width:78px;height:96px;margin:4px auto 14px}
-.sn-dlg .sn-blatt.gross::before{left:12px;right:12px;top:14px;height:40px;background:repeating-linear-gradient(to bottom,#b8cdf5 0 2px,transparent 2px 10px)}
-.sn-dlg .sn-blatt.gross span{font-size:1.3rem;bottom:10px}
-.sn-dlg .lz-dlg-knoepfe.gross .btn{min-height:64px;font:600 1.15rem var(--sans);flex-direction:column;gap:2px}
-.sn-dlg .lz-dlg-knoepfe.gross .btn span{font-size:1.4rem;line-height:1}
+.sn-dlg .sn-blatt.sn-blatt-g{width:78px;height:96px;margin:4px auto 14px}
+.sn-dlg .sn-blatt.sn-blatt-g::before{left:12px;right:12px;top:14px;height:40px;background:repeating-linear-gradient(to bottom,#b8cdf5 0 2px,transparent 2px 10px)}
+.sn-dlg .sn-blatt.sn-blatt-g span{font-size:1.3rem;bottom:10px}
+.sn-dlg .lz-dlg-knoepfe.lz-gross .btn{min-height:64px;font:600 1.15rem var(--sans);flex-direction:column;gap:2px}
+.sn-dlg .lz-dlg-knoepfe.lz-gross .btn span{font-size:1.4rem;line-height:1}
 .sn-dlg .btn{border-radius:14px}
 .sn-dlg .btn:not(.ghost){background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral-d)}
 .sn-dlg .btn.ghost{background:var(--surface);color:var(--ink);border:2px solid #1f2340;box-shadow:0 4px 0 #1f2340}
@@ -4738,6 +4764,108 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 .sn-platz-arten{display:flex;flex-wrap:wrap;gap:5px}
 .sn-platz-arten span{font:600 .78rem var(--sans);background:var(--surface);border:1.5px solid var(--sn-rand);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .sn-rang2,.sn-platz2{justify-content:center}
+
+/* ===== 06.12.2026 spät: Lernzeit-Karte und Fenster aus einem Guss, Spielplatz als lange Zeile unten, deutlichere Nummern ===== */
+/* Nummern-Plaketten am Weg: größer, kräftiger, mit dunkler Kontur wie die Mission */
+.sn-kreis em{left:-13px;top:-11px;min-width:26px;height:26px;border-radius:13px;border:2px solid #1f2340;box-shadow:0 2px 0 #1f2340;font:700 .82rem/22px var(--sans);padding:0 5px}
+.sn-k.hier .sn-kreis em{left:-12px;top:-10px}
+.sn-k.morgen .sn-kreis em,.sn-k.zu .sn-kreis em{border-color:color-mix(in srgb,#1f2340 45%,var(--sn-grau));box-shadow:none}
+
+/* Lernzeit-Karte: wie ein Papierblatt mit Kontur, gleiche Sprache wie das Fenster */
+.sn-lz2{flex-direction:column;align-items:stretch;gap:12px;padding:16px 18px 16px}
+.sn-lz2:not(.fertig){border:2.5px solid #1f2340;box-shadow:0 5px 0 #1f2340;background:linear-gradient(180deg,#fff6d6,#fffdf5 70%)}
+.sn-lz2-oben{display:flex;align-items:center;gap:16px}
+.sn-lz2 .sn-blatt{width:64px;height:80px;margin:4px 4px 4px 2px}
+.sn-lz2 .sn-blatt::before{top:12px;height:32px}
+.sn-lz2 .sn-blatt span{font-size:1.1rem;bottom:9px}
+.sn-blatt i svg{width:14px;height:14px}
+.sn-lz2-text{display:flex;flex-direction:column;min-width:0}
+.sn-lz2-text small{font:700 .78rem var(--sans);text-transform:uppercase;letter-spacing:.08em;color:#b45309}
+.sn-lz2-text h3{font-size:1.55rem;line-height:1.1;margin:1px 0 3px}
+.sn-lz2-text p{margin:0;font:500 .95rem/1.25 var(--sans);color:var(--ink);opacity:.8}
+body.sn .btn.sn-lz2-btn{width:100%;min-height:50px;border-radius:14px;background:var(--coral);color:#fff;border:2.5px solid #1f2340;box-shadow:0 4px 0 #1f2340;font:400 1.25rem/1 var(--serif);letter-spacing:.02em}
+body.sn .btn.sn-lz2-btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 #1f2340}
+body.sn .btn.sn-lz2-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1f2340}
+.sn-lz2-reihe{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1.5px dashed var(--sn-rand)}
+.sn-lz2-reihe span{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 9px;border-radius:9px;font:700 .85rem var(--mono);border:2px solid transparent}
+.sn-lz2-reihe span.ok{background:var(--good-soft);color:var(--good)}
+.sn-lz2-reihe span.offen{border:2px dashed #d97a12;color:#b45309;background:#fff}
+.sn-lz2.fertig .sn-blatt{animation:none}
+
+/* Spielplatz: eine lange Zeile unter allem */
+.sn-spielzeile{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr) 300px;align-items:center;gap:16px;padding:10px 12px 10px 18px}
+.sn-sz-kopf{display:flex;flex-direction:column;gap:2px}
+.sn-sz-kopf h3{font-size:1.3rem}
+.sn-sz-kopf span{font:600 .8rem var(--sans);color:var(--muted)}
+.sn-sz-liste{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.sn-sz-liste .sn-spiel{flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px 4px 7px;text-align:center;border-radius:14px;min-height:62px}
+.sn-sz-liste .sn-spiel small{font:600 .78rem/1.1 var(--sans);text-align:center}
+.sn-sz-liste .sn-spiel:hover{border-color:currentColor;box-shadow:0 3px 0 currentColor}
+.sn-sz-kampf{min-width:0}
+.sn-sz-kampf .kpz{margin:0}
+
+/* Lernzeit-Fenster: gleiche Knopf-Sprache, gleiche Höhen, lesbarer Untertitel */
+.sn-dlg .muted{color:var(--ink)!important;opacity:.78;font:500 1rem/1.35 var(--sans)}
+.sn-dlg .lz-dlg-knoepfe{align-items:stretch}
+body .sn-dlg .lz-dlg-knoepfe .btn.btn,.sn-dlg .lz-dlg-knoepfe.lz-gross .btn{box-sizing:border-box;min-height:56px;border:2.5px solid #1f2340;box-shadow:0 4px 0 #1f2340;font:400 1.2rem/1 var(--serif);letter-spacing:.02em}
+body .sn-dlg .lz-dlg-knoepfe.lz-gross .btn.btn{min-height:60px;height:60px;flex-direction:row;padding:0 16px}
+.sn-dlg .lz-dlg-knoepfe .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1f2340}
+.sn-dlg .lz-dlg-knoepfe .btn.ghost{background:var(--surface);color:var(--ink)}
+.sn-dlg .sn-blatt.sn-blatt-g i{right:-12px;top:-12px;width:30px;height:30px}
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-lz2:not(.fertig){border-color:#0b0d1c;box-shadow:0 5px 0 #0b0d1c;background:linear-gradient(180deg,#3a3320,var(--sn-karte) 70%)}
+  :root:not([data-theme="light"]) .sn-lz2-text small{color:#ffb84d}:root:not([data-theme="light"]) .sn-lz2-reihe span.offen{background:none;color:#ffb84d;border-color:#ffb84d}
+  :root:not([data-theme="light"]) .sn-kreis em{border-color:#0b0d1c;box-shadow:0 2px 0 #0b0d1c}
+  :root:not([data-theme="light"]) body.sn .btn.sn-lz2-btn,:root:not([data-theme="light"]) .sn-dlg .lz-dlg-knoepfe .btn{border-color:#0b0d1c;box-shadow:0 4px 0 #0b0d1c}
+  :root:not([data-theme="light"]) .sn-dlg .lz-dlg-knoepfe .btn.ghost{border-color:#5a5f88}}
+:root[data-theme="dark"] .sn-lz2:not(.fertig){border-color:#0b0d1c;box-shadow:0 5px 0 #0b0d1c;background:linear-gradient(180deg,#3a3320,var(--sn-karte) 70%)}
+:root[data-theme="dark"] .sn-lz2-text small{color:#ffb84d}:root[data-theme="dark"] .sn-lz2-reihe span.offen{background:none;color:#ffb84d;border-color:#ffb84d}
+:root[data-theme="dark"] .sn-kreis em{border-color:#0b0d1c;box-shadow:0 2px 0 #0b0d1c}
+
+/* Größen: Full HD etwas größer, schmal untereinander */
+@media (min-width:1500px) and (min-height:860px){.sn-spielzeile{grid-template-columns:auto minmax(0,1fr) 360px;padding:14px 16px 14px 22px}.sn-sz-liste .sn-spiel{min-height:72px}}
+@media (max-width:1180px) and (min-width:1021px){.sn-spielzeile{grid-template-columns:auto minmax(0,1fr) 210px;gap:10px;padding-left:14px}.sn-sz-liste{gap:5px}.sn-sz-liste .sn-spiel small{font-size:.72rem}.sn-sz-kampf .kpz-txt small{display:none}}
+@media (max-width:1020px){.sn-spielzeile{grid-template-columns:auto minmax(0,1fr)}.sn-sz-kampf{grid-column:1/-1}}
+@media (max-width:1020px){.sn-sz-liste{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:640px){.sn-spielzeile{grid-template-columns:1fr}.sn-sz-liste{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* rechte Spalte so hoch wie links: Lernzeit-Karte wächst mit */
+@media (min-width:1021px){.sn-raster:has(.sn-lz2){align-items:stretch}.sn-rechts:has(.sn-lz2) .sn-lz2{flex:1;justify-content:center;gap:14px}
+  .sn-lz2 .sn-blatt{width:72px;height:90px}.sn-lz2 .sn-blatt::before{top:14px;height:38px}}
+.sn-spielzeile{margin-top:12px;padding-top:8px;padding-bottom:8px}.sn-sz-liste .sn-spiel{min-height:54px;padding:6px 4px 5px}
+body.sn:has(.sn-spielzeile) .sn-version{margin-top:4px}
+body.sn:has(.sn-spielzeile) #app{padding-top:10px}body.sn:has(.sn-spielzeile) .sn-top{margin-bottom:8px}
+@media (max-width:1500px),(max-height:859px){body.sn:has(.sn-spielzeile) .sn-hero{padding-top:16px;padding-bottom:16px}}
+/* Lernzeit: Liste der Karten (neueste oben) statt kleiner Kästchen */
+.sn-lz2-liste{list-style:none;margin:0;padding:10px 0 0;border-top:1.5px dashed color-mix(in srgb,#d97a12 40%,var(--sn-rand));display:flex;flex-direction:column;gap:6px}
+.sn-lz2-liste li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;font:500 .9rem/1.2 var(--sans);color:var(--ink)}
+.sn-lz2-liste b{display:grid;place-items:center;height:26px;border-radius:8px;font:700 .82rem var(--mono);background:#fff;border:2px solid #2f6fd6;color:#2f6fd6}
+.sn-lz2-liste span{overflow-wrap:normal;hyphens:manual}
+.sn-lz2-liste i{display:inline-flex;align-items:center;gap:3px;font:700 .74rem var(--sans);font-style:normal;padding:3px 8px;border-radius:999px}
+.sn-lz2-liste li.offen i{background:#ffe9c7;color:#a0520a}
+.sn-lz2-liste li.ok i{background:var(--good-soft);color:var(--good)}
+.sn-lz2-liste li.ok b{border-color:var(--good);color:var(--good)}
+.sn-lz2-liste li.ok span{opacity:.7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-lz2-liste b{background:none}:root:not([data-theme="light"]) .sn-lz2-liste li.offen i{background:#4a3a1c;color:#ffcf85}}
+:root[data-theme="dark"] .sn-lz2-liste b{background:none}:root[data-theme="dark"] .sn-lz2-liste li.offen i{background:#4a3a1c;color:#ffcf85}
+.sn-dlg .nw{white-space:nowrap}
+.sn-r2-emb .w-medaille{width:38px;height:38px}.sn-pill .w-ic-stern,.sn-pill .w-medaille{flex:none}.sn-r2-pkt{display:inline-flex;align-items:center;gap:4px}
+.sn-platz-arten span{display:inline-flex;align-items:center;gap:6px}
+.sn-platz-arten span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--f,#f2643b);box-shadow:0 0 0 2px color-mix(in srgb,var(--f,#f2643b) 25%,transparent)}
+.sn-r2-leiter li{font:700 .85rem var(--sans)!important}
+.sn-pill .w-ic-stern{width:17px;height:17px}.sn-pill .w-medaille{width:19px;height:19px}
+.w-vl-tag,.w-vl-k{padding-top:5px;padding-bottom:5px}
+.kpz-txt small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+/* Missions-Kopf: Zeile „Hier machst du weiter“ mit Luft zum Titel */
+.sn-eyebrow{margin-bottom:9px}
+/* Lernzeit-Fenster: mehr Luft zwischen Reitern, Titel, Erklärsatz und Feldern */
+.sn-dlg{width:min(520px,92vw);padding:26px 30px 22px}
+.sn-dlg .sn-reiter{gap:8px;margin:0 0 18px}
+.sn-dlg .sn-reiter button{padding:6px 14px;letter-spacing:.02em}
+.sn-dlg h2{line-height:1.22;letter-spacing:.025em;word-spacing:.08em;margin:4px 0 10px}
+.sn-dlg .muted{line-height:1.5;margin:0 0 4px}
+.sn-dlg .sn-loesung{gap:16px;margin:18px 0 6px;padding:18px}
+.sn-dlg .sn-loesung label{gap:8px;letter-spacing:.01em}
+.sn-dlg .lz-dlg-knoepfe{margin-top:20px;gap:14px}
 /* =====================================================================
    „Spielwelt“ – ein Designsystem für alle Seiten außerhalb der Stationen (06.12.2026)
    Gilt gleich in Informatik 5 und Informatik 7 (Datei ist in beiden Repos identisch).
@@ -5282,6 +5410,28 @@ body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-spac
 .w-kurs-r em{font:600 .86rem var(--sans);font-style:normal;color:var(--muted)}
 @media (max-width:560px){.w-kurs{grid-template-columns:1fr}}
 .w-kurs>section:only-child{grid-column:1/-1}
+
+/* Vorschau-Leiste für Lehrkräfte: eine zusammenhängende Leiste, Hauptknopf dunkel gefüllt */
+.w-vleiste{display:inline-flex;align-items:stretch;border:2px solid #1f2340;border-radius:14px;background:var(--surface);box-shadow:0 3px 0 #1f2340;overflow:hidden;font-family:var(--sans);white-space:nowrap}
+.w-vl-tag,.w-vl-k{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;font:600 .92rem/1.1 var(--sans);color:var(--ink);text-decoration:none}
+.w-vl-tag{background:repeating-linear-gradient(135deg,#efe9ff 0 8px,#e6ddff 8px 16px);color:#5b3cc4;padding-right:16px}
+.w-vl-tag>span{display:flex;flex-direction:column;line-height:1.05;font-weight:700}
+.w-vl-tag small{font:600 .68rem/1.1 var(--sans);text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.w-vl-k{border:0;border-left:2px solid #1f2340;background:none;cursor:pointer;transition:background .12s}
+.w-vl-k:hover{background:#f3efff}
+.w-vl-k.haupt{background:#1f2340;color:#fff}
+.w-vl-k.haupt:hover{background:#2f3560}
+.w-vl-k:active svg{transform:translateY(1px)}
+.w-vl-k svg,.w-vl-tag svg{flex:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .w-vleiste{border-color:#5a5f88;box-shadow:0 3px 0 #0b0d1c}
+  :root:not([data-theme="light"]) .w-vl-tag{background:repeating-linear-gradient(135deg,#2f2a55 0 8px,#2a2550 8px 16px);color:#c9b8ff}
+  :root:not([data-theme="light"]) .w-vl-k{border-left-color:#5a5f88}:root:not([data-theme="light"]) .w-vl-k:hover{background:#2c3050}
+  :root:not([data-theme="light"]) .w-vl-k.haupt{background:#c9b8ff;color:#1f2340}:root:not([data-theme="light"]) .w-vl-k.haupt:hover{background:#dcd0ff}}
+:root[data-theme="dark"] .w-vleiste{border-color:#5a5f88;box-shadow:0 3px 0 #0b0d1c}
+:root[data-theme="dark"] .w-vl-tag{background:repeating-linear-gradient(135deg,#2f2a55 0 8px,#2a2550 8px 16px);color:#c9b8ff}
+:root[data-theme="dark"] .w-vl-k{border-left-color:#5a5f88}:root[data-theme="dark"] .w-vl-k.haupt{background:#c9b8ff;color:#1f2340}
+@media (max-width:640px){.w-vl-tag small{display:none}.w-vl-tag,.w-vl-k{padding:6px 10px}}
+.w-vl-tag>span{line-height:1}.w-vl-tag small{font-size:.62rem;line-height:1}.sn-top .w-vl-tag,.sn-top .w-vl-k{padding-top:3px;padding-bottom:3px;min-height:34px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -5296,7 +5446,7 @@ body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-spac
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="bf4464156a";
+const VERSION="ce6b037434";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5945,7 +6095,7 @@ const APP={name:"Informatik 7",pre:"if7",klasse:"Klasse",tier:"Figur",tiere:"Fig
   bild:(n,px=48)=>(typeof figurBild==="function"&&figurBild(n,px))||`<span class="w-emo" style="font-size:${Math.round(px*.84)}px">${tierInfo(n).emoji}</span>`,
   schueler:()=>location.pathname.replace(/lehrer\/(index\.html)?$/,""),id:(st,p)=>st.id,nr:(st,i)=>st.nr||i+1};
 const ich=()=>{if(VS)return"Lehrkraft";const t=tierInfo(sitzung.tier);return`<span class="fig-mini">${t.bild}</span> ${esc(t.name)}`};
-const kopf=()=>`<div class="top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>${VS?`<div class="row"><span class="who">Vorschau für Lehrkräfte</span><a class="link" href="#lehrer">Zur Lehrer-Ansicht</a></div>`:sitzung?`<div class="row"><span class="who">${ich()}, ${esc(sitzung.klasse)}</span><button class="link" id="raus">Abmelden</button></div>`:""}</div>`;
+const kopf=()=>`<div class="top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>${VS?`<div class="row">${vsLeiste()}</div>`:sitzung?`<div class="row"><span class="who">${ich()}, ${esc(sitzung.klasse)}</span><button class="link" id="raus">Abmelden</button></div>`:""}</div>`;
 function kopfAktiv(){const b=$("#raus");if(b)b.onclick=async()=>{
   if(!confirm("Abmelden? Dein Stand ist gespeichert."))return;
   clearTimeout(pushTimer);await hochladen();notkopie();try{await db.abmelden(sitzung.token)}catch(e){}
@@ -5988,7 +6138,7 @@ function seiteStart(){
     :stAkt==="morgen"?["Für heute fertig","Deine Station ist geschafft!",(plusHeute()?kartenHinweis().replace("im Lernpfad","im Weg"):"Du kannst deine Station unten im Weg verbessern.")+` Nächstes Mal: „${akt.titel}“.`]
     :null;
   const blase=VS?"So sieht die Startseite für deinen Kurs aus.":!akt?"Stark, alles geschafft!":heroText?"Gut gemacht!":pAkt?`Weiter geht's, ${esc(t.name)}!`:`Hallo ${esc(t.name)}! Bereit?`;
-  const figur=VS?`<span class="sn-tier">🧑‍🏫</span>`:`<span class="sn-tier sn-fig">${APP.bild(sitzung.tier,104)}</span>`;
+  const figur=VS?`<span class="sn-tier sn-fig">${APP.bild(APP.maskottTier,104)}</span>`:`<span class="sn-tier sn-fig">${APP.bild(sitzung.tier,104)}</span>`;
   const hero=`<section class="sn-hero${heroText?" ruhig":""}"${heroText?"":` data-id="${akt.id}"`}>
     <div class="sn-figur" aria-hidden="true"><span class="sn-blase">${blase}</span>${figur}</div>
     <div class="sn-mission">
@@ -6008,26 +6158,26 @@ function seiteStart(){
         <span class="sn-kreis">${pix(x.id,26)}${bw?`<b class="sn-note ${zeichenKlasse(bw.z)}">${bw.z}</b>`:""}<em>${x.nr||i+1}</em></span>
         <small>${esc(x.titel)}</small><small class="sn-k-st">${tip}</small></button></li>`}).join("")}</ol></section>`;
   const rIdx=RAENGE.findIndex(x=>x[2]===rName);
-  const rangKarte=`<section class="sn-karte sn-rang2"><div class="sn-r2-kopf"><span class="sn-r2-emb" aria-hidden="true">${rEmo}</span>
-      <div class="sn-r2-name"><small>${VS?"Punkte & Rang":"Dein Rang"}</small><h3>${esc(rName)}</h3></div><b class="sn-r2-pkt">⭐ ${n}</b></div>
+  const rangKarte=`<section class="sn-karte sn-rang2"><div class="sn-r2-kopf"><span class="sn-r2-emb" aria-hidden="true">${W_IC.medaille}</span>
+      <div class="sn-r2-name"><small>${VS?"Punkte & Rang":"Dein Rang"}</small><h3>${esc(rName)}</h3></div><b class="sn-r2-pkt">${W_IC.stern}${n}</b></div>
     <span class="sn-rbalken"><i style="width:${rangBar}%"></i></span>
-    <p class="sn-r2-noch">${VS?`Punkte aus jeder Station, ${RAENGE.length} Ränge zum Aufsteigen`:nr?`Noch <b>${nr[0]-n}</b> Punkte bis ${nr[1]} <b>${esc(nr[2])}</b>`:"Höchster Rang erreicht!"}</p>
-    <ol class="sn-r2-leiter">${RAENGE.map((x,j)=>`<li class="${j<rIdx?"ok":j===rIdx?"jetzt":""}" title="${esc(x[2])} ab ${x[0]} Punkten">${x[1]}</li>`).join("")}</ol></section>`;
+    <p class="sn-r2-noch">${VS?`Punkte aus jeder Station, ${RAENGE.length} Ränge zum Aufsteigen`:nr?`Noch <b>${nr[0]-n}</b> Punkte bis <b>${esc(nr[2])}</b>`:"Höchster Rang erreicht!"}</p>
+    <ol class="sn-r2-leiter">${RAENGE.map((x,j)=>`<li class="${j<rIdx?"ok":j===rIdx?"jetzt":""}" title="${esc(x[2])} ab ${x[0]} Punkten">${j+1}</li>`).join("")}</ol></section>`;
   const platzFrei=VS||!akt||stAkt==="morgen"||stAkt==="schluss";
   const spiele=typeof kampfPlatzKarte==="function"?`<section class="sn-karte sn-spiele sn-platz2"><div class="sn-k-kopf"><h3>Spielplatz</h3><span class="sn-ohne">ohne Note</span></div>
     <p class="sn-platz-t">${VS?"Kinder fordern hier andere heraus, sobald ihre Station von heute geschafft ist.":platzFrei?"Station geschafft? Fordere jemanden zum Duell heraus.":"Schaff zuerst deine Station von heute. Dann kannst du andere herausfordern."}</p>
-    <div class="sn-platz-arten">${Object.values(KAMPF_ARTEN).slice(0,8).map(x=>`<span>${x.ic} ${esc(x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))}</span>`).join("")}</div>
+    <div class="sn-platz-arten">${Object.values(KAMPF_ARTEN).slice(0,8).map(x=>`<span style="--f:${x.farbe||"#f2643b"}">${esc(x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))}</span>`).join("")}</div>
     ${kampfPlatzKarte(platzFrei)}</section>`:"";
   document.body.classList.add("agent","sn");aufraeumListe.push(()=>document.body.classList.remove("agent","sn"));
   $("#app").innerHTML=`<header class="sn-top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>
-    <div class="sn-stats">${VS?`<span class="sn-pill">Vorschau für Lehrkräfte</span><button class="sn-pill knopf" id="vreset">Vorschau zurücksetzen</button><a class="sn-pill knopf" href="#lehrer">Zur Lehrer-Ansicht</a>`
-      :`<span class="sn-pill" title="Deine Punkte"><b>⭐ ${n}</b> Punkte</span>
+    <div class="sn-stats">${VS?`${vsLeiste(true)}`
+      :`<span class="sn-pill" title="Deine Punkte">${W_IC.stern}<b>${n}</b> Punkte</span>
       <span class="sn-pill sn-ich"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(t.name)}</b> · ${esc(sitzung.klasse)}</span><button class="sn-pill knopf" id="raus">Abmelden</button>`}</div></header>
   <div class="sn-raster">
     <div class="sn-links">${hero}${weg}</div>
     <div class="sn-rechts zwei">${rangKarte}${spiele}</div>
   </div>
-  <p class="sn-version">Version ${VERSION}</p>`;
+  `;
   if(!VS&&!spOffen&&plusHeute()){const t=setInterval(()=>{if(spielplatzOffen()){clearInterval(t);toast("Der Spielplatz ist jetzt offen.");render()}},20000);aufraeumListe.push(()=>clearInterval(t))}
   kopfAktiv();if(typeof kampfPlatzAktiv==="function")kampfPlatzAktiv(platzFrei);
   document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const x=STATIONEN.find(y=>y.id===b.dataset.id),stt=status(x);
@@ -12919,9 +13069,10 @@ KAMPF_SPIELE.lauf=api=>{
    Nur wer seinen Spielplatz offen hat (Station geschafft), erscheint in der Liste. Nur Figuren, keine Namen. */
 const PLATZ={an:null,liste:[],frageId:null,warteBis:0,fehlt:false,laeuft:false,timer:0,offen:false,dlg:null};
 const kampfDuelle=()=>Object.keys(KAMPF_ARTEN).filter(a=>a!=="boss");
+const KPZ_SCHWERTER=(px=40)=>`<svg viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true"><g stroke="#1f2340" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M41 7l-1.6 6.4L19.5 33.3l-4.8-4.8L34.6 8.6z" fill="#eef2fb"/><path d="M37.5 10.5L17 31" stroke="#b9c4dc" stroke-width="1.4"/><path d="M7 7l6.4 1.6 19.9 19.9-4.8 4.8L8.6 13.4z" fill="#eef2fb"/><path d="M10.5 10.5L31 31" stroke="#b9c4dc" stroke-width="1.4"/><path d="M11.5 26.5l10 10" stroke-width="5.5"/><path d="M11.5 26.5l10 10" stroke="#ffc531" stroke-width="2.6"/><path d="M36.5 26.5l-10 10" stroke-width="5.5"/><path d="M36.5 26.5l-10 10" stroke="#ffc531" stroke-width="2.6"/><path d="M15.5 34.5l-6 6M32.5 34.5l6 6" stroke-width="5"/><path d="M15.5 34.5l-6 6M32.5 34.5l6 6" stroke="#9a5b34" stroke-width="2.4"/><circle cx="8" cy="42" r="2.8" fill="#ffc531"/><circle cx="40" cy="42" r="2.8" fill="#ffc531"/></g></svg>`;
 function kampfPlatzKarte(offen,mini){
-  if(mini)return`<span class="kpz kpz-mini" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}>⚔️ Herausfordern<small id="kpz-info" hidden></small><span id="kpz-figs" hidden></span></button></span>`;
-  return`<section class="sn-karte kpz" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}><span class="kpz-ic">⚔️</span>
+  if(mini)return`<span class="kpz kpz-mini" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}><span class="kpz-ic">${KPZ_SCHWERTER(20)}</span>Herausfordern<small id="kpz-info" hidden></small><span id="kpz-figs" hidden></span></button></span>`;
+  return`<section class="sn-karte kpz" id="kpz"><button class="kpz-knopf" id="kpz-auf" type="button" ${offen||VS?"":"disabled"}><span class="kpz-ic">${KPZ_SCHWERTER(34)}</span>
     <span class="kpz-txt"><b>Herausfordern</b><small id="kpz-info">${VS?"Vorschau: gegen den COM":offen?"Wer ist gerade da?":"Erst nach deiner Station"}</small></span><span class="kpz-figs" id="kpz-figs"></span></button></section>`}
 function kampfPlatzAktiv(offen){
   const k=$("#kpz");if(!k)return;PLATZ.offen=!!offen;
@@ -12954,7 +13105,7 @@ function kampfPlatzDialog(){
   kampfPlatzZu();
   const d=document.createElement("div");d.className="kpz-dlg";d.setAttribute("role","dialog");d.setAttribute("aria-label","Herausfordern");
   d.innerHTML=`<div class="kpz-box"><button class="kpz-x" type="button" aria-label="Schließen">✕</button>
-    <h2>⚔️ Wen forderst du heraus?</h2>
+    <h2 class="kpz-h2">${KPZ_SCHWERTER(34)}Wen forderst du heraus?</h2>
     <div class="kpz-spiele"><button class="kpz-chip an" data-art="" type="button">🎲 Zufall</button>${kampfDuelle().map(a=>`<button class="kpz-chip" data-art="${a}" type="button">${KAMPF_ARTEN[a].ic} ${KAMPF_ARTEN[a].titel.charAt(0)+KAMPF_ARTEN[a].titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase())}</button>`).join("")}</div>
     <div class="kpz-liste"></div><p class="kpz-hin">Nur wer seine Station geschafft hat, ist hier. Zählt nicht für die Note.</p></div>`;
   document.body.append(d);PLATZ.dlg=d;PLATZ.art="";
@@ -12990,7 +13141,7 @@ function kampfFrage(f){PLATZ.frageId=f.id;kampfFrageZu();kampfPlatzZu();
   e.innerHTML=`<div class="kpz-fbox"><div class="kpz-held"><div class="kf-welle"></div><span class="kf-port lebt">${kampfFigur(f.tier)}</span></div>
     <div class="kpz-ftitel"><span>${esc(kampfName(f.tier))}</span> FORDERT DICH HERAUS!</div>
     <div class="kpz-fspiel">${A.ic} ${esc(A.titel)}</div>
-    <div class="kpz-fknoepfe"><button class="kpz-ja" type="button">⚔️ Annehmen</button><button class="kpz-nein" type="button">Nein danke</button></div>
+    <div class="kpz-fknoepfe"><button class="kpz-ja" type="button">Annehmen</button><button class="kpz-nein" type="button">Nein danke</button></div>
     <div class="kpz-fzeit"><i></i></div></div>`;
   document.body.append(e);kampfFrageEl=e;
   const antw=async ja=>{kampfFrageZu();try{const {data}=await sb.rpc("kampf_antwort",{p_token:sitzung.token,p_id:f.id,p_ja:ja});
@@ -13011,7 +13162,7 @@ function kampfLehrerBox(kl){
     <div class="kfl-reihe"><button class="btn ${r.an?"":"ghost"}" id="kfl-an">${r.an?"✓ Kämpfe an":"Kämpfe aus"}</button>
       <select id="kfl-takt" aria-label="Wie oft">${Object.entries(KAMPF_TAKT).map(([k,t])=>`<option value="${k}" ${r.takt===k?"selected":""}>${t}</option>`).join("")}</select></div>
     <div class="kfl-reihe">${Object.keys(KAMPF_ARTEN).map(a=>art(a,KAMPF_ARTEN[a].titel.charAt(0)+KAMPF_ARTEN[a].titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))).join("")}</div>
-    <div class="kfl-reihe"><label class="kfl-art"><input type="checkbox" data-art="platz" ${r.arten?.platz!==false?"checked":""}> ⚔️ Herausfordern auf dem Spielplatz (nach geschaffter Station)</label></div>
+    <div class="kfl-reihe"><label class="kfl-art"><input type="checkbox" data-art="platz" ${r.arten?.platz!==false?"checked":""}> Herausfordern auf dem Spielplatz (nach geschaffter Station)</label></div>
     <div class="kfl-reihe"><button class="btn ghost" id="kfl-boss" ${db.online?"":"disabled"}>👾 Boss für alle (jetzt)</button><button class="btn ghost" id="kfl-stopp" ${db.online?"":"disabled"}>✋ Alle Kämpfe stoppen</button></div>
     <div class="kfl-reihe"><span class="muted small">Selbst ausprobieren (gegen den COM):</span>${Object.entries(KAMPF_ARTEN).map(([a,x])=>`<button class="btn ghost kfl-test" data-test="${a}">${x.ic} ${x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase())}</button>`).join("")}</div>
     <div id="kfl-live" class="muted small"></div></details>`}
@@ -13067,8 +13218,16 @@ function wDialog(kl=""){document.querySelectorAll("dialog.w-dlg").forEach(d=>{tr
   d.addEventListener("close",()=>d.remove());d.addEventListener("click",e=>{if(e.target===d)d.close()});return d}
 const dialogeZu=()=>document.querySelectorAll("dialog.w-dlg").forEach(d=>{try{d.close()}catch(e){}d.remove()});
 
+/* Vorschau-Leiste für Lehrkräfte (06.12.2026): eine Leiste mit gezeichneten Symbolen statt drei gleicher Pillen */
+const W_IC={
+  stern:'<svg class="w-ic-stern" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#ffc531" stroke="#1f2340" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  medaille:'<svg class="w-medaille" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M9 2h5l3 8h-5zM23 2h-5l-3 8h5z" fill="#2f6fd6" stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="20" r="9.5" fill="#ffc531" stroke="#1f2340" stroke-width="2"/><circle cx="16" cy="20" r="5.8" fill="none" stroke="#d9971a" stroke-width="1.6"/><path d="M16 16.2l1.2 2.4 2.6.3-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#fff"/></svg>',
+  auge:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>',
+  neu:'<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3.8v4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pult:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 12l3-3 2.5 2.5L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16v4M8 20.2h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
+function vsLeiste(reset){return`<nav class="w-vleiste" aria-label="Vorschau"><span class="w-vl-tag">${W_IC.auge}<span>Vorschau<small>für Lehrkräfte</small></span></span>${reset?`<button class="w-vl-k" id="vreset" type="button">${W_IC.neu}Zurücksetzen</button>`:""}<a class="w-vl-k haupt" href="#lehrer">${W_IC.pult}Lehrer-Ansicht</a></nav>`}
 /* Pillen oben rechts auf Kinderseiten (Ergebnis) */
-const kindPillen=()=>VS?`<span class="w-pill">Vorschau für Lehrkräfte</span><a class="w-pill" href="#lehrer">Zur Lehrer-Ansicht</a>`
+const kindPillen=()=>VS?vsLeiste()
   :sitzung?`<span class="w-pill"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(tierInfo(sitzung.tier).name)}</b> · ${esc(sitzung.klasse)}</span><button class="w-pill" id="raus">Abmelden</button>`:"";
 
 /* Datenbank nicht erreichbar */
@@ -13328,7 +13487,7 @@ function vorschauStart(reset){
   const karte=(st,i)=>`<button class="w-stk${i===jetzt?" jetzt":""}" data-id="${st.id}" style="--kf:${kFarbe(st,i)}">
       <span class="w-stk-kopf"><span class="w-nr">${APP.nr(st,i)}</span>${pix(st.id,30)}${i===jetzt?`<span class="w-tag">diese Woche</span>`:""}</span>
       <b>${esc(st.titel)}</b><small>${esc(st.kurz||"")}</small><span class="w-stk-fuss">${st.schritte.length} Teile</span></button>`;
-  $("#app").innerHTML=wKopf(`<button class="w-pill knopf" id="vreset">Vorschau zurücksetzen</button><a class="w-btn klein" href="#lehrer">Zur Lehrer-Ansicht</a>`,"Vorschau")+`
+  $("#app").innerHTML=wKopf(vsLeiste(true),"Vorschau")+`
     <main class="w-vorschau">
       <section class="w-karte w-v-intro"><div><h1>Alle Stationen</h1><p class="muted">${P.length} Stationen, zusammen ${teile} Teile. Tippe eine Station an, um sie so zu sehen wie die Kinder. In der Vorschau ist alles offen, nichts wird gespeichert.</p></div>
         <div class="w-v-zahlen"><span><b>${P.length}</b>Stationen</span>${G.length?`<span><b>${G.length}</b>Spiele</span>`:""}${jetzt>=0?`<span class="jetzt"><b>${APP.nr(P[jetzt],jetzt)}</b>diese Woche</span>`:""}</div></section>

@@ -474,3 +474,29 @@ body.kf-offen{overflow:hidden}
 .kpz-zelle .kpz-knopf{padding:4px 10px;gap:8px;height:100%}.kpz-zelle .kpz-ic{font-size:22px}.kpz-zelle .kpz-txt b{font-size:16px}.kpz-zelle .kpz-txt small{font-size:11px}
 .kpz-zelle .kpz-figs .kf-port{width:22px;--g:22px}
 .kpz-mini{display:inline-block;border-radius:14px;overflow:hidden}.kpz-mini .kpz-knopf{padding:3px 10px;font:14px "Lilita One",sans-serif;border-radius:14px}
+
+/* Herausfordern-Knopf (06.12.2026 neu): gezeichnete Schwerter statt Emoji, Arena-Look mit dunkler Kontur und hartem Schatten */
+section.kpz.sn-karte{padding:0!important;border:2.5px solid #1f2340;border-radius:18px;box-shadow:0 5px 0 #1f2340;overflow:hidden;background:#1f2340;transition:transform .12s,box-shadow .12s}
+section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):hover){transform:translateY(-2px);box-shadow:0 7px 0 #1f2340}
+section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):active){transform:translateY(3px);box-shadow:0 2px 0 #1f2340}
+.kpz-knopf{position:relative;isolation:isolate;min-height:60px;padding:8px 14px 8px 10px;gap:12px;border-radius:0;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,transparent 10px 20px),radial-gradient(120% 160% at 0% 0%,#ff8a3d 0,transparent 55%),linear-gradient(120deg,#e5482c,#c2306a 55%,#6b34c4)}
+.kpz-knopf::after{content:"›";flex:none;order:9;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#1f2340;border:2px solid #1f2340;font:400 22px/1 "Lilita One",sans-serif;padding-bottom:2px;box-sizing:border-box}
+.kpz-knopf:disabled{background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,transparent 10px 20px),linear-gradient(120deg,#8a90a6,#a6abbe)}
+.kpz-knopf:disabled::after{display:none}
+.kpz-knopf .kpz-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a3aa8,#1f1650 75%);border:2.5px solid #ffd23f;box-shadow:0 3px 0 #1f2340;font:inherit;filter:none}
+.kpz-knopf:disabled .kpz-ic{border-color:#d8dbe6;filter:grayscale(.85)}
+.kpz-knopf:not(:disabled):hover .kpz-ic{animation:none}
+.kpz-knopf:not(:disabled):hover .kpz-ic svg{animation:kfWackel2 .35s infinite}
+.kpz-txt b{font:21px/1.05 "Lilita One",sans-serif;letter-spacing:.01em;text-shadow:0 2px 0 rgba(31,35,64,.55)}
+.kpz-txt small{font:600 13px/1.2 Fredoka,sans-serif;color:#ffe9cf;opacity:1}
+.kpz-knopf:disabled .kpz-txt small{color:#fff}
+.kpz-zelle .kpz-knopf .kpz-ic{width:34px;height:34px}.kpz-zelle .kpz-knopf .kpz-ic svg{width:26px;height:26px}.kpz-zelle .kpz-knopf::after{width:24px;height:24px;font-size:18px}
+.kpz-mini .kpz-knopf{min-height:0;gap:6px;padding:3px 12px 3px 4px}.kpz-mini .kpz-knopf::after{display:none}.kpz-mini .kpz-ic{width:26px;height:26px;border-width:2px;box-shadow:none}
+.kpz-h2{display:flex;align-items:center;justify-content:center;gap:10px}.kpz-h2 svg{flex:none}
+/* gesperrt: dunkles Schiefergrau, damit weiße Schrift gut lesbar bleibt */
+.kpz-knopf:disabled{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px),linear-gradient(120deg,#454a66,#5a5f7d)}
+.kpz-knopf:disabled .kpz-txt b{color:#fff}
+.kpz-knopf:disabled .kpz-txt small{color:#e3e6f3}
+.kpz-knopf:disabled .kpz-ic{border-color:#9aa0bb;background:radial-gradient(circle at 50% 35%,#5b6080,#2b2f48 75%)}
+.kpz-knopf:disabled::before{content:"";order:9;flex:none;width:26px;height:26px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2.5' fill='%23cfd3e6' stroke='%231f2340' stroke-width='1.8'/%3E%3Cpath d='M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5' fill='none' stroke='%23cfd3e6' stroke-width='2.4'/%3E%3C/svg%3E")}
