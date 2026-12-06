@@ -5297,7 +5297,7 @@ body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-spac
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="f429fbcd57";
+const VERSION="ac30d7960f";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5387,7 +5387,7 @@ function offenAus(klasse,fg){const n=Date.now();fg=fg||{};
   if((fg.zu_bis||0)>n)return false;if((fg.offen_bis||0)>n)return true;return planOffen(klasse)}
 
 /* ---------- Vorschau-Datenbank im Browser (bildet die Supabase-Funktionen nach) ---------- */
-const MIN75=4*60000;   // „besetzt“: Lebenszeichen in den letzten 4 Minuten (seit 27.11.2026, vorher 75 Min.)
+const MIN75=90000;   // „besetzt“: Lebenszeichen in den letzten 90 Sekunden (seit 07.12.2026; davor 4 Min., bis 27.11. 75 Min.)
 const vdb={
   lesen(){const d=lsGet("if7-vdb")||{kinder:[],staende:{},freigaben:{}};
     /* Erste Füllung der Vorschau: Klassen und Stundenplan aus START_KLASSEN / START_PLAN */
@@ -5447,7 +5447,12 @@ const db={
   },
   /* Tab/Fenster wird geschlossen: Tier sofort frei (muss auch während des Schließens noch ankommen → keepalive) */
   pause(token){
-    if(CLOUD){try{fetch(ONLINE.url+"/rest/v1/rpc/kind_pause",{method:"POST",keepalive:true,headers:{apikey:ONLINE.key,Authorization:"Bearer "+ONLINE.key,"Content-Type":"application/json"},body:JSON.stringify({p_token:token})})}catch(e){}return}
+    /* Zwei Wege gleichzeitig, damit mindestens einer ankommt (seit 07.12.2026):
+       1. sendBeacon als „einfache“ Anfrage (text/plain, Schlüssel in der Adresse, keine Vorab-Anfrage) → kommt auch beim Schließen
+          des ganzen Browsers meist noch an. Braucht kind_tschuess(text) aus supabase/2026-12-07-tab-zu-hart.sql.
+       2. fetch mit keepalive an kind_pause (wie bisher). */
+    if(CLOUD){try{navigator.sendBeacon&&navigator.sendBeacon(ONLINE.url+"/rest/v1/rpc/kind_tschuess?apikey="+encodeURIComponent(ONLINE.key),new Blob([String(token)],{type:"text/plain"}))}catch(e){}
+      try{fetch(ONLINE.url+"/rest/v1/rpc/kind_pause",{method:"POST",keepalive:true,headers:{apikey:ONLINE.key,Authorization:"Bearer "+ONLINE.key,"Content-Type":"application/json"},body:JSON.stringify({p_token:token})}).catch(()=>{})}catch(e){}return}
     const d=vdb.lesen();const k=d.kinder.find(x=>x.token===token);if(k){k.geraet=null;k.aktiv=0;vdb.schreiben(d)}
   },
   async abmelden(token){
@@ -13607,12 +13612,20 @@ async function versionPruefen(){if(!/github\.io$/.test(location.hostname))return
     let schon=null;try{schon=sessionStorage.getItem("if7-neu")}catch(e){}
     if(schon===v)return;try{sessionStorage.setItem("if7-neu",v)}catch(e){}
     await hochladen();location.replace(location.pathname+"?v="+v+location.hash)}catch(e){}}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();if(sitzung)db.lebt(sitzung.token).catch(()=>{})}else if(sitzung){clearTimeout(pushTimer);hochladen()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung){clearTimeout(pushTimer);hochladen()}});
 /* Tab oder Fenster zu (seit 27.11.2026): Tier sofort wieder frei. Beim nächsten Öffnen tippt das Kind einfach wieder auf sein Tier.
-   Solange die Seite offen ist, meldet sie sich jede Minute („lebt“) – sonst gilt das Tier nach 4 Minuten als frei. */
+   Solange die Seite offen ist, meldet sie sich regelmäßig („lebt“), siehe unten. */
+/* Seit 07.12.2026: Lebenszeichen alle 20 Sekunden, auch wenn der Tab im Hintergrund ist (das Kind sitzt ja noch am PC).
+   Kommt 90 Sekunden keins (PC aus, Browser abgestürzt, Schließen nicht angekommen), ist das Tier automatisch frei.
+   Neu laden: pagehide gibt kurz frei, die neue Seite holt das Tier mit demselben Schlüssel sofort zurück.
+   Antwortet der Server „gibt es nicht mehr“ (Lehrkraft hat abgemeldet oder jemand anderes ist jetzt drin), wird das Kind hier abgemeldet. */
+function lebenszeichen(){if(!sitzung||VS)return;const t=sitzung.token;
+  db.lebt(t).then(ok=>{if(ok===false&&sitzung&&sitzung.token===t)rauswurf("Du wurdest abgemeldet. Bitte melde dich neu an.")},()=>{})}
 addEventListener("pagehide",()=>{if(!sitzung)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
-setInterval(()=>{if(sitzung&&!document.hidden)db.lebt(sitzung.token).catch(()=>{})},60000);
-if(sitzung)db.lebt(sitzung.token).catch(()=>{});
+/* Zurück aus dem Seiten-Zwischenspeicher (Zurück-Knopf): Tier wieder belegen */
+addEventListener("pageshow",e=>{if(e.persisted)lebenszeichen()});
+setInterval(lebenszeichen,20000);
+lebenszeichen();
 versionPruefen();
 if("serviceWorker"in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 

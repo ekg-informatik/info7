@@ -53,7 +53,7 @@ function offenAus(klasse,fg){const n=Date.now();fg=fg||{};
   if((fg.zu_bis||0)>n)return false;if((fg.offen_bis||0)>n)return true;return planOffen(klasse)}
 
 /* ---------- Vorschau-Datenbank im Browser (bildet die Supabase-Funktionen nach) ---------- */
-const MIN75=4*60000;   // „besetzt“: Lebenszeichen in den letzten 4 Minuten (seit 27.11.2026, vorher 75 Min.)
+const MIN75=90000;   // „besetzt“: Lebenszeichen in den letzten 90 Sekunden (seit 07.12.2026; davor 4 Min., bis 27.11. 75 Min.)
 const vdb={
   lesen(){const d=lsGet("if7-vdb")||{kinder:[],staende:{},freigaben:{}};
     /* Erste Füllung der Vorschau: Klassen und Stundenplan aus START_KLASSEN / START_PLAN */
@@ -113,7 +113,12 @@ const db={
   },
   /* Tab/Fenster wird geschlossen: Tier sofort frei (muss auch während des Schließens noch ankommen → keepalive) */
   pause(token){
-    if(CLOUD){try{fetch(ONLINE.url+"/rest/v1/rpc/kind_pause",{method:"POST",keepalive:true,headers:{apikey:ONLINE.key,Authorization:"Bearer "+ONLINE.key,"Content-Type":"application/json"},body:JSON.stringify({p_token:token})})}catch(e){}return}
+    /* Zwei Wege gleichzeitig, damit mindestens einer ankommt (seit 07.12.2026):
+       1. sendBeacon als „einfache“ Anfrage (text/plain, Schlüssel in der Adresse, keine Vorab-Anfrage) → kommt auch beim Schließen
+          des ganzen Browsers meist noch an. Braucht kind_tschuess(text) aus supabase/2026-12-07-tab-zu-hart.sql.
+       2. fetch mit keepalive an kind_pause (wie bisher). */
+    if(CLOUD){try{navigator.sendBeacon&&navigator.sendBeacon(ONLINE.url+"/rest/v1/rpc/kind_tschuess?apikey="+encodeURIComponent(ONLINE.key),new Blob([String(token)],{type:"text/plain"}))}catch(e){}
+      try{fetch(ONLINE.url+"/rest/v1/rpc/kind_pause",{method:"POST",keepalive:true,headers:{apikey:ONLINE.key,Authorization:"Bearer "+ONLINE.key,"Content-Type":"application/json"},body:JSON.stringify({p_token:token})}).catch(()=>{})}catch(e){}return}
     const d=vdb.lesen();const k=d.kinder.find(x=>x.token===token);if(k){k.geraet=null;k.aktiv=0;vdb.schreiben(d)}
   },
   async abmelden(token){
