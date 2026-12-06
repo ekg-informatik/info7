@@ -4606,10 +4606,10 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #1f2340;border-radius:999px;padding:3px 10px;font:600 .85rem var(--sans);color:#1f2340;cursor:pointer}
 
 /* Der Weg durch alle Stationen */
-.sn-weg{background:var(--sn-karte);border:1.5px solid var(--sn-rand);border-radius:22px;padding:12px 16px 10px;box-shadow:var(--sn-schatten)}
+.sn-weg{background:var(--sn-karte);border:1.5px solid var(--sn-rand);border-radius:22px;padding:12px 18px 12px;box-shadow:var(--sn-schatten)}
 .sn-weg-kopf{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 6px}
 .sn-weg-kopf h2{font-size:1.3rem}.sn-weg-kopf span{font:600 .9rem var(--sans);color:var(--muted)}
-.sn-knoten{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));row-gap:4px;position:relative}
+.sn-knoten{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));row-gap:16px;position:relative}
 .sn-knoten li{position:relative;min-width:0}
 /* Verbindungslinie zwischen den Kreisen */
 .sn-knoten li::before{content:"";position:absolute;top:24px;left:-50%;width:100%;height:4px;background:var(--sn-grau);border-radius:4px;z-index:0}
@@ -4619,14 +4619,14 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-kreis .pix{color:inherit!important}
 .sn-kreis{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);transition:transform .12s}
 .sn-k:hover .sn-kreis{transform:scale(1.08)}
-.sn-kreis em{position:absolute;left:-9px;top:-9px;min-width:22px;height:22px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .7rem/18px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
+.sn-kreis em{position:absolute;left:-12px;top:-10px;min-width:22px;height:22px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .7rem/18px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
 .sn-k small{display:block;max-width:100%;font:600 .74rem/1.15 var(--sans);text-align:center;color:var(--muted);overflow-wrap:normal;word-break:normal;hyphens:manual;min-height:2.3em}
 .sn-k.fertig .sn-kreis{background:var(--kf);color:#fff}
 .sn-k.fertig small,.sn-k.offen small{color:var(--ink)}
 .sn-k.morgen .sn-kreis,.sn-k.zu .sn-kreis{border-color:color-mix(in srgb,var(--kf) 40%,var(--sn-grau));background:var(--surface)}
 .sn-k.morgen .sn-kreis .pix,.sn-k.zu .sn-kreis .pix{color:var(--kf);opacity:.45}
 .sn-k.morgen .sn-kreis em,.sn-k.zu .sn-kreis em{background:color-mix(in srgb,var(--kf) 45%,var(--sn-grau));color:#fff}
-.sn-k.hier .sn-kreis em{background:var(--coral);left:-7px;top:-7px}
+.sn-k.hier .sn-kreis em{background:var(--coral);left:-10px;top:-8px}
 .sn-k.vorbei .sn-kreis{border-style:dashed;opacity:.75}
 .sn-k.hier .sn-kreis{width:58px;height:58px;margin:-4px 0;border-color:var(--coral);color:var(--coral);box-shadow:0 0 0 5px color-mix(in srgb,var(--coral) 25%,transparent);animation:sn-puls 1.8s ease-in-out infinite}
 .sn-k.hier small{color:var(--coral);font-weight:700}
@@ -4884,12 +4884,12 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 .w-zeit b{font:400 1.25rem var(--serif);min-width:5.5em}
 .w-zeit span{font:600 .98rem var(--sans)}
 /* Vorschau: der Weg (kleine Kreise wie auf der Startseite) */
-.w-weg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--sp,9),minmax(0,1fr));row-gap:6px}
+.w-weg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--sp,9),minmax(0,1fr));row-gap:8px}
 .w-weg li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .w-weg li::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:var(--w-grau);border-radius:4px;z-index:0}
 .w-weg li.erst::before{display:none}
 .w-weg i{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);font-style:normal}
-.w-weg i em{position:absolute;left:-9px;top:-9px;min-width:21px;height:21px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .66rem/17px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
+.w-weg i em{position:absolute;left:-12px;top:-9px;min-width:21px;height:21px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .66rem/17px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
 .w-weg small{font:600 .72rem/1.15 var(--sans);text-align:center;color:var(--muted);min-height:2.3em;overflow-wrap:normal;hyphens:manual}
 /* Tier-/Figurenwahl */
 .w-tierkopf{grid-template-columns:auto 1fr auto;padding:14px 20px}
@@ -5230,9 +5230,10 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
 
 /* Feinschliff 06.12. spät */
 .w-eingang.w-mitte{min-height:calc(100vh - 120px);justify-content:center;padding-bottom:40px}
-.w-weg{padding-top:5px}
+.w-weg{padding-top:4px}
 body.welt .kfl-test{text-transform:none;letter-spacing:0;font:600 .88rem/1.2 var(--sans);padding:6px 12px;min-height:34px;border-radius:12px;border:1.5px solid var(--w-rand);background:var(--surface);color:var(--ink);box-shadow:none}
 body.welt .kfl-test:hover{border-color:var(--himmel)}
+body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-space:normal;line-height:1.1}
 </style>
 </head>
 <body>
@@ -5247,7 +5248,7 @@ body.welt .kfl-test:hover{border-color:var(--himmel)}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="ebeffb6dd4";
+const VERSION="945ca889ee";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
