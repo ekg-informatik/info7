@@ -471,12 +471,16 @@ function seiteStart(){
       return`<li style="--kf:${KF[x.kapitel]||"#2f9bd6"}"><button class="sn-k ${stt}${hier?" hier":""}" data-id="${x.id}" title="${x.nr||i+1}. ${esc(x.titel)}: ${tip}">
         <span class="sn-kreis">${pix(x.id,26)}${bw?`<b class="sn-note ${zeichenKlasse(bw.z)}">${bw.z}</b>`:""}<em>${x.nr||i+1}</em></span>
         <small>${esc(x.titel)}</small><small class="sn-k-st">${tip}</small></button></li>`}).join("")}</ol></section>`;
-  const rangKarte=VS?`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">🏅</span><span class="sn-k-text"><h3>Punkte & Rang</h3><p>Kinder sammeln in jeder Station Punkte und steigen im Rang auf.</p></span></section>`
-    :`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">${rEmo}</span><span class="sn-k-text"><h3>${esc(rName)}</h3>
-      <p><b>⭐ ${n}</b> Punkte${nr?` · noch <b>${nr[0]-n}</b> bis ${esc(nr[2])}`:" · höchster Rang"}</p><span class="sn-rbalken"><i style="width:${rangBar}%"></i></span></span></section>`;
+  const rIdx=RAENGE.findIndex(x=>x[2]===rName);
+  const rangKarte=`<section class="sn-karte sn-rang2"><div class="sn-r2-kopf"><span class="sn-r2-emb" aria-hidden="true">${rEmo}</span>
+      <div class="sn-r2-name"><small>${VS?"Punkte & Rang":"Dein Rang"}</small><h3>${esc(rName)}</h3></div><b class="sn-r2-pkt">⭐ ${n}</b></div>
+    <span class="sn-rbalken"><i style="width:${rangBar}%"></i></span>
+    <p class="sn-r2-noch">${VS?`Punkte aus jeder Station, ${RAENGE.length} Ränge zum Aufsteigen`:nr?`Noch <b>${nr[0]-n}</b> Punkte bis ${nr[1]} <b>${esc(nr[2])}</b>`:"Höchster Rang erreicht!"}</p>
+    <ol class="sn-r2-leiter">${RAENGE.map((x,j)=>`<li class="${j<rIdx?"ok":j===rIdx?"jetzt":""}" title="${esc(x[2])} ab ${x[0]} Punkten">${x[1]}</li>`).join("")}</ol></section>`;
   const platzFrei=VS||!akt||stAkt==="morgen"||stAkt==="schluss";
-  const spiele=typeof kampfPlatzKarte==="function"?`<section class="sn-karte sn-spiele"><div class="sn-k-kopf"><h3>Spielplatz</h3><span>ohne Note</span></div>
-    <p style="margin:0">${VS?"Kinder fordern hier andere heraus, sobald ihre Station von heute geschafft ist.":platzFrei?"Station geschafft? Fordere jemanden zum Duell heraus.":"Schaff zuerst deine Station von heute. Dann kannst du andere herausfordern."}</p>
+  const spiele=typeof kampfPlatzKarte==="function"?`<section class="sn-karte sn-spiele sn-platz2"><div class="sn-k-kopf"><h3>Spielplatz</h3><span class="sn-ohne">ohne Note</span></div>
+    <p class="sn-platz-t">${VS?"Kinder fordern hier andere heraus, sobald ihre Station von heute geschafft ist.":platzFrei?"Station geschafft? Fordere jemanden zum Duell heraus.":"Schaff zuerst deine Station von heute. Dann kannst du andere herausfordern."}</p>
+    <div class="sn-platz-arten">${Object.values(KAMPF_ARTEN).slice(0,8).map(x=>`<span>${x.ic} ${esc(x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))}</span>`).join("")}</div>
     ${kampfPlatzKarte(platzFrei)}</section>`:"";
   document.body.classList.add("agent","sn");aufraeumListe.push(()=>document.body.classList.remove("agent","sn"));
   $("#app").innerHTML=`<header class="sn-top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>

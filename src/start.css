@@ -168,3 +168,23 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 .sn-warm{background:linear-gradient(120deg,color-mix(in srgb,#2f9bd6 10%,var(--sn-karte)),var(--sn-karte) 60%)}
 .sn-uhr{background:linear-gradient(160deg,#d6ecff,#a9d0ff)!important;border:2px solid #1f2340;box-shadow:0 3px 0 #1f2340}
 .sn-warm h3{font-size:1.15rem}
+/* Info7: Rang- und Spielplatz-Karte hochwertiger (Talib 06.12.) */
+.sn-rang2{flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(170deg,color-mix(in srgb,#ffc531 16%,var(--sn-karte)),var(--sn-karte) 55%)}
+.sn-r2-kopf{display:flex;align-items:center;gap:12px}
+.sn-r2-emb{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:linear-gradient(160deg,#fff1b8,#ffcf7a);border:2px solid #1f2340;box-shadow:0 3px 0 #1f2340}
+.sn-r2-name{flex:1;min-width:0}.sn-r2-name small{display:block;font:700 .74rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:#b45309}
+.sn-r2-name h3{margin:0;font-size:1.35rem;line-height:1.1}
+.sn-r2-pkt{flex:none;font:400 1.25rem var(--serif);background:var(--surface);border:1.5px solid var(--sn-rand);border-radius:999px;padding:3px 11px}
+.sn-rang2 .sn-rbalken{height:12px;margin-top:2px;border:1.5px solid color-mix(in srgb,#1f2340 25%,transparent)}
+.sn-r2-noch{margin:0;font:600 .9rem var(--sans);color:var(--ink);opacity:.85}
+.sn-r2-leiter{list-style:none;margin:2px 0 0;padding:0;display:flex;justify-content:space-between;gap:4px}
+.sn-r2-leiter li{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:var(--fill2);filter:grayscale(1);opacity:.55}
+.sn-r2-leiter li.ok{filter:none;opacity:1;background:color-mix(in srgb,#ffc531 35%,var(--surface))}
+.sn-r2-leiter li.jetzt{filter:none;opacity:1;background:#ffc531;border:2px solid #1f2340;box-shadow:0 2px 0 #1f2340;transform:scale(1.12)}
+.sn-platz2{background:linear-gradient(170deg,color-mix(in srgb,#f2643b 12%,var(--sn-karte)),var(--sn-karte) 55%)}
+.sn-platz2 .sn-k-kopf h3{font-size:1.35rem}
+.sn-ohne{font:700 .74rem var(--sans)!important;text-transform:uppercase;letter-spacing:.06em;background:var(--good-soft,#e3f6ef);color:var(--good,#0f7a5f)!important;border-radius:999px;padding:3px 9px}
+.sn-platz-t{margin:0;font:600 .92rem/1.35 var(--sans)!important;color:var(--ink)!important;opacity:.85}
+.sn-platz-arten{display:flex;flex-wrap:wrap;gap:5px}
+.sn-platz-arten span{font:600 .78rem var(--sans);background:var(--surface);border:1.5px solid var(--sn-rand);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sn-rang2,.sn-platz2{justify-content:center}
