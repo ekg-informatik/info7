@@ -657,7 +657,7 @@ function seiteStation(st){
     if(sch.auftrag){document.body.classList.add("ag-spiel");aufraeumListe.push(()=>document.body.classList.remove("ag-spiel"))}
     {const k=sch.labor?["lb-weit","lb-lab"]:["lb-weit"];document.body.classList.add(...k);aufraeumListe.push(()=>document.body.classList.remove(...k))}
     /* Eine Kopfzeile statt zwei: Teil-Punkte rücken in die Leiste – mehr Höhe fürs Aufgabenfeld */
-    {const lst=$(".leiste"),stp=$(".steps");if(lst&&stp&&innerWidth>=1100){stp.classList.add("in-leiste");lst.insertBefore(stp,lst.querySelector(".pts"))}}
+    {const lst=$(".leiste"),stp=$(".steps");if(lst&&stp&&innerWidth>=1000){stp.classList.add("in-leiste");lst.insertBefore(stp,lst.querySelector(".pts"))}}
     agentEinbauen(st,sch.auftrag&&!geloest?sch.auftrag:geloest?"Das hast du schon geschafft. Tippe auf „Weiter“!":i===0&&!Object.keys(prog.punkte).length?`Hallo! Lies den Auftrag und leg los.`:agZufall(["Neuer Auftrag.","Lies erst, dann los.","Weiter geht's."]))}
   /* Übersicht: jederzeit zurück zum Lernpfad (z. B. für die Lernzeit-Wörter). Der Stand ist gespeichert; Fortsetzen über die Station. */
   $("#haus").onclick=()=>{if(Object.keys(prog.punkte||{}).length||vb)speichern(true);location.hash=home()};

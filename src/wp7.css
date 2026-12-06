@@ -1065,3 +1065,19 @@ body.lb-weit .os-schirm .kb-feld.lc,.kb-feld.lc{position:absolute!important;inse
 @media (min-height:900px){.lc-code{font-size:1.45rem}}
 .wk-spick{display:inline-flex;flex-direction:column;gap:3px;margin-top:4px}.wk-spick b{font-size:.85rem}.wk-spick code{white-space:pre-wrap;overflow-wrap:normal}
 .lc-t{color:#ff8fb1}
+/* iPad (Talib 06.12.): Kopfzeile ist dort höher – Spielfeld etwas kleiner, damit nichts scrollt */
+@media (max-width:1199px) and (min-width:901px){:root{--feld:clamp(400px,calc(100vh - 280px),680px)}}
+/* iPad hochkant / schmale Bildschirme (Talib 06.12.) */
+@media (max-width:900px){
+  .wk-bahn{flex-wrap:wrap;justify-content:center;padding:4px;gap:2px 6px}.wk-sonne,.wk-bahn::before{display:none}
+  .wk-pl svg{width:calc(46px * var(--g));height:calc(46px * var(--g))}.wk-pl{font-size:.8rem}
+  .wk-leer{font-size:1rem;text-align:center;padding:0 10px}
+  .wk-akte{grid-template-columns:1fr;gap:6px;padding:8px 12px}.wk-akte-bild svg{width:90px;height:90px;margin:0 auto}.wk-akte-bild{display:flex}
+  .wk-akte ul{grid-template-columns:1fr}
+  .kb-feld.wk-design{grid-template-columns:200px minmax(0,1fr)}
+  .wk-cssb{display:inline-block}.wk-unter{grid-template-columns:1fr}.wk-unter .wk-css{display:none}
+  .wk-sw{width:22px;height:22px}.wk-fonts{grid-template-columns:1fr}
+  .kb-feld.wk-bau{grid-template-columns:170px minmax(0,1fr)}.wk-stein code{display:none}
+  .kb-feld.wk-satz{grid-template-columns:170px 1fr}.wk-mini li{font-size:.72rem}
+}
+@media (max-width:1199px){.bj2 .bj-code{font-size:16px;line-height:1.65}.bj2 .bj-links{gap:8px}}

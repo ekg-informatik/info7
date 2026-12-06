@@ -4055,6 +4055,22 @@ body.lb-weit .os-schirm .kb-feld.lc,.kb-feld.lc{position:absolute!important;inse
 @media (min-height:900px){.lc-code{font-size:1.45rem}}
 .wk-spick{display:inline-flex;flex-direction:column;gap:3px;margin-top:4px}.wk-spick b{font-size:.85rem}.wk-spick code{white-space:pre-wrap;overflow-wrap:normal}
 .lc-t{color:#ff8fb1}
+/* iPad (Talib 06.12.): Kopfzeile ist dort höher – Spielfeld etwas kleiner, damit nichts scrollt */
+@media (max-width:1199px) and (min-width:901px){:root{--feld:clamp(400px,calc(100vh - 280px),680px)}}
+/* iPad hochkant / schmale Bildschirme (Talib 06.12.) */
+@media (max-width:900px){
+  .wk-bahn{flex-wrap:wrap;justify-content:center;padding:4px;gap:2px 6px}.wk-sonne,.wk-bahn::before{display:none}
+  .wk-pl svg{width:calc(46px * var(--g));height:calc(46px * var(--g))}.wk-pl{font-size:.8rem}
+  .wk-leer{font-size:1rem;text-align:center;padding:0 10px}
+  .wk-akte{grid-template-columns:1fr;gap:6px;padding:8px 12px}.wk-akte-bild svg{width:90px;height:90px;margin:0 auto}.wk-akte-bild{display:flex}
+  .wk-akte ul{grid-template-columns:1fr}
+  .kb-feld.wk-design{grid-template-columns:200px minmax(0,1fr)}
+  .wk-cssb{display:inline-block}.wk-unter{grid-template-columns:1fr}.wk-unter .wk-css{display:none}
+  .wk-sw{width:22px;height:22px}.wk-fonts{grid-template-columns:1fr}
+  .kb-feld.wk-bau{grid-template-columns:170px minmax(0,1fr)}.wk-stein code{display:none}
+  .kb-feld.wk-satz{grid-template-columns:170px 1fr}.wk-mini li{font-size:.72rem}
+}
+@media (max-width:1199px){.bj2 .bj-code{font-size:16px;line-height:1.65}.bj2 .bj-links{gap:8px}}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -4332,7 +4348,7 @@ body.kf-offen{overflow:hidden}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="8598e952da";
+const VERSION="a041401d7a";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5221,7 +5237,7 @@ function seiteStation(st){
     if(sch.auftrag){document.body.classList.add("ag-spiel");aufraeumListe.push(()=>document.body.classList.remove("ag-spiel"))}
     {const k=sch.labor?["lb-weit","lb-lab"]:["lb-weit"];document.body.classList.add(...k);aufraeumListe.push(()=>document.body.classList.remove(...k))}
     /* Eine Kopfzeile statt zwei: Teil-Punkte rücken in die Leiste – mehr Höhe fürs Aufgabenfeld */
-    {const lst=$(".leiste"),stp=$(".steps");if(lst&&stp&&innerWidth>=1100){stp.classList.add("in-leiste");lst.insertBefore(stp,lst.querySelector(".pts"))}}
+    {const lst=$(".leiste"),stp=$(".steps");if(lst&&stp&&innerWidth>=1000){stp.classList.add("in-leiste");lst.insertBefore(stp,lst.querySelector(".pts"))}}
     agentEinbauen(st,sch.auftrag&&!geloest?sch.auftrag:geloest?"Das hast du schon geschafft. Tippe auf „Weiter“!":i===0&&!Object.keys(prog.punkte).length?`Hallo! Lies den Auftrag und leg los.`:agZufall(["Neuer Auftrag.","Lies erst, dann los.","Weiter geht's."]))}
   /* Übersicht: jederzeit zurück zum Lernpfad (z. B. für die Lernzeit-Wörter). Der Stand ist gespeichert; Fortsetzen über die Station. */
   $("#haus").onclick=()=>{if(Object.keys(prog.punkte||{}).length||vb)speichern(true);location.hash=home()};
@@ -11005,7 +11021,7 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
       pruef:F=>F[RK]!=null&&!!lbDoc(F[RK]).querySelector("h1")&&lbLink(F,RK,IX)&&lbLink(F,IX,RK),gut:"Zwei Seiten, hin und zurück verbunden!",
       loesung:F=>{F[RK]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n    <h1>Zahlen und Rekorde</h1>\n    <a href="index.html">Zurück</a>\n  </body>\n</html>`;F[IX]=F[IX].replace("</body>",'  <a href="rekorde.html">Zu den Rekorden</a>\n  </body>')}}),
     bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Jupiter-Seite hat fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","jupiter.png","rekorde.html"],
-      code:["<!DOCTYPE html>","<html>","  <head>","    <title>Jupiter[[</titel>|</title>|Es heißt title, nicht titel.]]","  </head>","  <body>","    <h1>Der Jupiter</h1>",'    <img src=[["jupiter.jpg"|"jupiter.png"|Die Datei heißt jupiter.png.]] alt="Der Jupiter">',"    <p>Der Jupiter ist riesig.[[</b>|</p>|Ein Absatz endet mit </p>.]]","    <ul>","      <li>Monde: über 90</li>","    [[</ol>|</ul>|Die Liste beginnt mit <ul>, also endet sie mit </ul>.]]",'    <a [[herf|href|Es heißt href.]]="rekorde.html">Rekorde</a>',"  </body>","</html>"]}),
+      code:["<head>","  <title>Jupiter[[</titel>|</title>|Es heißt title, nicht titel.]]","</head>","<h1>Der Jupiter</h1>",'<img src=[["jupiter.jpg"|"jupiter.png"|Die Datei heißt jupiter.png.]] alt="Der Jupiter">',"<p>Der Jupiter ist riesig.[[</b>|</p>|Ein Absatz endet mit </p>.]]","<ul>","  <li>Monde: über 90</li>","[[</ol>|</ul>|Die Liste beginnt mit <ul>, also endet sie mit </ul>.]]",'<a [[herf|href|Es heißt href.]]="rekorde.html">Rekorde</a>']}),
     blitz({titel:"Blitzrunde",punkte:10,auftrag:"Acht schnelle Fragen. Wie viele schaffst du ohne Fehler?",fragen:[
       ["Womit beginnt jede HTML-Datei?",["<code>&lt;html&gt;</code>","<code>&lt;!DOCTYPE html&gt;</code>","<code>&lt;head&gt;</code>"],1],
       ["Wo steht der title?",["im head","im body","ganz unten"],0],
