@@ -287,6 +287,15 @@ function statistikBlock(kl){const P=PFAD();if(!lDaten?.kinder?.length)return"";
 function statistikAktiv(kl){if(!$("#statbox"))return;
   $("#statst").onchange=e=>{statStation=e.target.value;lehrerZeigen()};$("#statalle").onchange=e=>{statAlle=e.target.checked;lehrerZeigen()}}
 
+/* „Früher öffnen“ (Wert "frueh") wirkt nur, bis die Woche der Station da ist. Danach ist es dasselbe wie der Plan:
+   solche Einträge räumt die App beim Laden selbst weg (einmal schreiben), damit nichts mehr als „von dir angepasst“ erscheint. */
+let lAufgeraeumt={};
+function fruehAufraeumen(kl){const r=regelDerKlasse(kl);if(r.modus!=="woche"||lAufgeraeumt[kl])return;
+  const ab=stAb(r.start),heute=isoTag(new Date()),P=PFAD(),neu={...r.stationen};let weg=0;
+  Object.entries(r.stationen).forEach(([key,v])=>{if(v!=="frueh")return;const i=P.findIndex(st=>st.id===key.split("@")[0]);
+    if(i<0||(ab[i]&&ab[i]<=heute)){delete neu[key];weg++}});
+  if(!weg)return;lAufgeraeumt[kl]=true;
+  db.lStationen(kl,neu).then(()=>{if(lDaten?.regeln?.[kl])lDaten.regeln[kl].stationen=neu;toast(`Stationen ${kl}: ${weg} früher geöffnete ${weg===1?"Station läuft":"Stationen laufen"} jetzt nach Plan weiter – nichts mehr nötig.`);lehrerZeigen()}).catch(()=>{lAufgeraeumt[kl]=false})}
 function lehrerZeigen(){
   welt(true,"lehrer");
   const kopfRechts=`<a class="w-pill" href="#v">Stationen ansehen</a>${db.online?`<button class="w-pill" id="lraus">Abmelden</button>`:""}`;
@@ -306,13 +315,15 @@ function lehrerZeigen(){
   const naechste=naechsteStunde(kl),uhrzeit=ms=>new Date(ms).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
   const info=hand==="offen"?`Von Hand geöffnet bis ${uhrzeit(fg.offen_bis)} Uhr.`:hand==="zu"?`Von Hand geschlossen bis ${uhrzeit(fg.zu_bis)} Uhr.`
     :offen?"Nach Stundenplan offen.":`Nach Stundenplan zu.${naechste?" Nächste Stunde: "+naechste+".":""}`;
+  fruehAufraeumen(kl);
+  const wocheJetzt=stationenStand(kl).filter(x=>x.auto&&regelDerKlasse(kl).modus==="woche").map(x=>`${APP.nr(x.st,x.i)}. ${x.st.titel}`).join(", ");
   const hz=heuteZeilen(kl,kinder),da=kinder.filter(k=>k.besetzt).length,hilfe=hz.filter(x=>x.hinweis).length,fertigH=hz.filter(x=>x.fertig);
   const kreisNoten=hz.filter(x=>x.fertig||!offen).map(x=>x.note);
   window._noten=hz.map(x=>`${x.name}\t${x.st}\t${x.z} (${x.note}${x.stern?" ⭐":""})${x.fertig?"":" vorläufig"}`).join("\n");
   if(!L_TABS.some(([t])=>t===lTab))lTab="heute";
   const status=`<section class="w-status${offen?" offen":""}">
     <div><h1><i class="w-lampe"></i>${esc(kl)} ist ${offen?"offen":"zu"}</h1><p>${esc(info)}</p>
-      <p style="margin-top:2px">Unterricht: ${esc(unterrichtText(kl))} <button class="w-link" id="kaendern">ändern</button></p></div>
+      <p style="margin-top:2px">${wocheJetzt?`Jetzt dran: <b>${esc(wocheJetzt)}</b> · `:""}Unterricht: ${esc(unterrichtText(kl))} <button class="w-link" id="kaendern">ändern</button></p></div>
     <div class="w-status-knoepfe">${hand?`<button class="w-btn zwei" id="plan">Wieder nach Stundenplan</button>`:""}<button class="w-btn${offen?" zwei":" mint"}" id="frei">${offen?"Jetzt schließen":`Jetzt öffnen (${FREIGABE_MIN} Min.)`}</button></div>
     <div class="w-kpis">
       <button class="w-kpi" data-tab="noten"><b>${da}<small style="font:600 .9rem var(--sans)"> / ${kinder.length}</small></b><span>gerade <br>angemeldet</span></button>
