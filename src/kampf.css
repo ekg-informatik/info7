@@ -118,7 +118,7 @@ body.kf-offen{overflow:hidden}
 @keyframes kfRaet{0%{content:"2 4 6 ?"}55%{content:"2 4 6 8"}}
 .kf-mini{display:flex;align-items:center;gap:18px;animation:kfHoch .5s .35s cubic-bezier(.2,1.4,.4,1) both}
 .kf-mini .kf-port{width:min(10vh,78px);--g:min(10vh,78px);box-shadow:0 0 0 5px var(--kf-tinte)}
-.kf-mini span{font:clamp(20px,3.4vh,28px) "Lilita One",sans-serif;text-shadow:0 3px 0 var(--kf-tinte)}
+.kf-mini>span{font:clamp(20px,3.4vh,28px) "Lilita One",sans-serif;text-shadow:0 3px 0 var(--kf-tinte)}
 @keyframes kfHoch{from{transform:translateY(50vh)}}
 /* ④ Countdown allein */
 .kf-zahlkopf{font:clamp(18px,3vh,26px) "Lilita One",sans-serif;letter-spacing:.1em;background:var(--kf-tinte);border:3px solid rgba(255,255,255,.5);border-radius:30px;padding:6px 22px;animation:kfFall .4s both}
@@ -336,3 +336,140 @@ body.kf-offen{overflow:hidden}
 .kf-erg-titel{animation:kfKnall .6s cubic-bezier(.2,1.6,.4,1) both,kfTitelGlanz 2s 1s ease-in-out infinite}
 @keyframes kfTitelGlanz{50%{filter:drop-shadow(0 0 24px rgba(255,210,63,.9))}}
 .kf-erg.nieder .kf-erg-titel{animation:kfKnall .6s cubic-bezier(.2,1.6,.4,1) both}
+/* Boss-Kämpfe: Combo, Banner, Betäubt, Wut-Rand */
+.kf-feld.bo{position:relative;overflow:hidden}
+.kf-feld.bo-kaefer{background:radial-gradient(ellipse at 50% 45%,rgba(122,90,245,.35),transparent 60%)}
+.kf-feld.bo-golem{background:radial-gradient(ellipse at 50% 45%,rgba(53,182,214,.3),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px)}
+.kf-feld.bo-brief{background:radial-gradient(ellipse at 50% 40%,rgba(255,90,79,.3),transparent 60%)}
+.kf-feld.bo-hydra{background:radial-gradient(ellipse at 50% 80%,rgba(25,180,143,.4),transparent 60%)}
+.bo-combo{position:absolute;left:20px;top:calc(10px + min(6vh,46px));font:clamp(22px,4vh,34px) "Lilita One",sans-serif;color:#fff;text-shadow:0 4px 0 var(--kf-tinte);pointer-events:none;transform:rotate(-4deg)}
+.bo-combo b{color:#ffd23f;font-size:1.3em}.bo-combo i{display:block;font-style:normal;font-size:.55em;color:#7ee2b8}
+.bo-combo.pop{animation:kfComboPop .25s cubic-bezier(.2,1.8,.4,1)}
+@keyframes kfComboPop{from{transform:rotate(-4deg) scale(1.5)}}
+.bo-banner{position:absolute;left:50%;top:30%;z-index:3;pointer-events:none;white-space:nowrap;font:clamp(40px,10vh,86px) "Lilita One",sans-serif;color:#ffd23f;-webkit-text-stroke:7px var(--kf-tinte);paint-order:stroke;
+  text-shadow:0 8px 0 var(--kf-tinte),0 0 40px rgba(255,210,63,.7);transform:translate(-50%,-50%) rotate(-5deg);opacity:0}
+.bo-banner.an{animation:kfBanner 1.5s cubic-bezier(.2,1.6,.4,1) both}
+.bo-banner.warn{color:#ff5a4f;text-shadow:0 8px 0 var(--kf-tinte),0 0 40px rgba(255,90,79,.8)}
+.bo-banner.gut{color:#7ee2b8}.bo-banner.krit{color:#ffd23f}.bo-banner.wut{color:#ff5a4f;font-size:clamp(50px,13vh,110px)}
+.bo-banner.ko{color:#fff;font-size:clamp(80px,22vh,200px);top:45%}
+@keyframes kfBanner{0%{transform:translate(-50%,-50%) rotate(-5deg) scale(3);opacity:0}15%{transform:translate(-50%,-50%) rotate(-5deg) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-60%) rotate(-5deg) scale(.95);opacity:0}}
+.bo-stun{position:absolute;inset:0;z-index:2;pointer-events:none;display:grid;place-items:end center;padding-bottom:16vh;
+  background:radial-gradient(transparent 40%,rgba(255,40,40,.35));animation:kfStun .35s both}
+.bo-stun b{font:clamp(28px,6vh,48px) "Lilita One",sans-serif;background:var(--kf-tinte);border:4px solid #ff5a4f;border-radius:22px;padding:6px 22px;animation:kfWackel2 .4s infinite}
+@keyframes kfStun{from{opacity:0}}
+@keyframes kfWackel2{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.bo-rand{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 20px rgba(255,40,40,.7);transition:opacity .5s}
+.kf-feld.wut .bo-rand{opacity:1;animation:kfWutPuls 1s ease-in-out infinite}
+@keyframes kfWutPuls{50%{opacity:.45}}
+.kf-bosshp.wut i{background:linear-gradient(#ff5a4f,#b0172f);animation:kfWutPuls .6s infinite}
+.bo-tm .kf-port.jubel{animation:kfJubel .5s cubic-bezier(.2,1.6,.4,1)}
+/* Klingen-Wirbel: Fieber und Frost */
+.kf-feld.kl{transition:background .4s}
+.kf-feld.kl.fieber{background:linear-gradient(120deg,rgba(255,122,200,.35),rgba(255,210,63,.3),rgba(126,226,184,.3),rgba(47,155,255,.35));background-size:300% 300%;animation:kfFieber 1.6s linear infinite}
+@keyframes kfFieber{0%{background-position:0 50%}100%{background-position:300% 50%}}
+.kf-feld.kl.frost{box-shadow:inset 0 0 120px 30px rgba(160,230,255,.55)}
+.kl-fieber{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+.kl-fieber b{font:clamp(22px,4vh,32px) "Lilita One",sans-serif;color:#ff7ac8;text-shadow:0 3px 0 var(--kf-tinte);animation:kfTick .5s infinite}
+.kl-fieber i{display:block;width:200px;height:8px;border-radius:4px;background:linear-gradient(90deg,#ff7ac8,#ffd23f,#7ee2b8);transform-origin:left}
+/* Kreaturen-Duell: Effekte, Sprechblasen, Ausfall */
+.kr-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.kr-arena{transition:transform .05s}
+.kr-arena .bo-banner{top:46%}
+.kr-blase{position:absolute;left:50%;top:-12%;z-index:4;transform:translate(-50%,-100%) scale(0);white-space:nowrap;background:#fff;color:var(--kf-tinte);border:4px solid var(--kf-tinte);border-radius:18px;
+  padding:4px 14px;font:clamp(18px,3.2vh,26px) "Lilita One",sans-serif;box-shadow:0 5px 0 var(--kf-tinte),inset 0 -5px 0 var(--zf,#ffd23f);pointer-events:none}
+.kr-blase::after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-9px;border:9px solid transparent;border-top-color:var(--kf-tinte);border-bottom:0}
+.kr-blase.an{animation:krBlase 2.4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes krBlase{0%{transform:translate(-50%,-100%) scale(0)}12%{transform:translate(-50%,-100%) scale(1.15)}20%,85%{transform:translate(-50%,-100%) scale(1)}100%{transform:translate(-50%,-100%) scale(0)}}
+.kr-seite.ich .kr-wesen.angriff{animation:krAngriffI .9s .25s cubic-bezier(.3,1.5,.5,1)}
+.kr-seite.geg .kr-wesen.angriff{animation:krAngriffG .9s .25s cubic-bezier(.3,1.5,.5,1)}
+@keyframes krAngriffI{0%{transform:none}30%{transform:translate(-14px,10px) scale(.92,1.08)}55%{transform:translate(40px,-30px) scale(1.1)}100%{transform:none}}
+@keyframes krAngriffG{0%{transform:none}30%{transform:translate(14px,-10px) scale(.92,1.08)}55%{transform:translate(-40px,30px) scale(1.1)}100%{transform:none}}
+.kr-wesen.schwach .kf-port{box-shadow:0 0 0 5px var(--kf-tinte),0 0 0 10px rgba(255,90,79,.7);animation:krSchwach .8s infinite}
+@keyframes krSchwach{50%{box-shadow:0 0 0 5px var(--kf-tinte),0 0 0 16px rgba(255,90,79,.25)}}
+.kr-zahl.krit{color:#ffd23f;font-size:clamp(44px,9vh,72px)}
+.kr-seite.geg.bereit .kr-info::after{content:"✓ hat gewählt";display:block;margin-top:4px;font:700 13px Fredoka;color:#19b48f}
+.kr-seite.geg:not(.bereit) .kr-info::after{content:"überlegt …";display:block;margin-top:4px;font:700 13px Fredoka;color:#8a8fa8}
+.kf-feld.kr .kr-wahl.zeigt{opacity:.35;pointer-events:none}
+.kr-wahl.eilig .kr-zeit i{background:#ff5a4f}.kr-wahl.eilig .kr-zug:not(:disabled){animation:kfWackel2 .35s infinite}
+/* Blitz-Duell */
+.kf-feld.rx{display:flex;flex-direction:column;justify-content:center;transition:background .1s}
+.kf-feld.rx.blitz{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--rf,#ffd23f) 40%,transparent),transparent 65%)}
+.rx-buehne{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;padding:0 4vw}
+.rx-fig{display:flex;flex-direction:column;align-items:center;gap:22px;transition:transform .2s,filter .2s}
+.rx-fig .kf-port{width:min(28vh,220px);--g:min(28vh,220px);box-shadow:0 0 0 7px var(--kf-tinte),0 12px 0 7px var(--kf-tinte)}
+.rx-fig.ich .kf-port{box-shadow:0 0 0 7px #ffd23f,0 12px 0 7px var(--kf-tinte)}
+.rx-fig b{font:clamp(22px,4vh,34px) "Lilita One",sans-serif;text-shadow:0 3px 0 var(--kf-tinte)}
+.rx-zeit{font:clamp(22px,4.4vh,36px) "Lilita One",sans-serif;color:#7ee2b8;min-height:1.2em;text-shadow:0 3px 0 var(--kf-tinte)}
+.rx-fig.foul{filter:grayscale(.7)}.rx-fig.foul .rx-zeit{color:#ff5a4f}
+.rx-fig.drueckt{transform:scale(1.06)}
+.rx-fig.sieg{animation:kfSiegHuepf .6s 2 ease-in-out}.rx-fig.sieg .kf-port{box-shadow:0 0 0 7px #ffd23f,0 0 60px 20px rgba(255,210,63,.6)}
+.rx-mitte{display:flex;flex-direction:column;align-items:center;gap:min(2vh,16px);min-width:min(40vw,460px)}
+.rx-runde{font:clamp(18px,3vh,24px) "Lilita One",sans-serif;letter-spacing:.1em;opacity:.85}
+.rx-sig{font:clamp(54px,14vh,120px)/1 "Lilita One",sans-serif;white-space:nowrap;-webkit-text-stroke:8px var(--kf-tinte);paint-order:stroke;text-shadow:0 10px 0 var(--kf-tinte);color:#fff}
+.rx-sig.warte{color:rgba(255,255,255,.55);font-size:clamp(36px,9vh,76px);animation:kfTick 1.2s infinite}
+.rx-sig.finte{color:#ff9a2e;font-size:clamp(44px,11vh,92px)}
+.rx-sig.jetzt{color:var(--rf,#ffd23f);text-shadow:0 10px 0 var(--kf-tinte),0 0 60px var(--rf,#ffd23f)}
+.rx-sig.gewinn{color:#7ee2b8}.rx-sig.verlust{color:#ff8a80;font-size:clamp(36px,9vh,76px)}.rx-sig.leer{color:#9aa3b5}
+.rx-sig.pop{animation:kfKnall .35s cubic-bezier(.2,1.8,.4,1)}
+.rx-punkte{display:flex;gap:10px}.rx-punkte i{width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.15)}
+.rx-punkte i.ich{background:#ffd23f}.rx-punkte i.geg{background:#ff5a4f}.rx-punkte i.leer{background:#9aa3b5}
+.rx-hilfe{text-align:center;margin-top:3vh;font:600 clamp(15px,2.4vh,19px) Fredoka;opacity:.85}
+.kf-feld.lf{background:linear-gradient(#2b1d6e,#5a3fd0)}
+.kf-demo-reaktion::before{content:"JETZT!";position:absolute;inset:0;display:grid;place-items:center;font:min(3.6vh,28px) "Lilita One",sans-serif;color:#ffd23f;animation:kfRx 1.6s steps(1) infinite}
+@keyframes kfRx{0%{content:"…";color:#fff}60%{content:"JETZT!";color:#ffd23f}}
+.kf-demo-lauf::before{content:"";position:absolute;left:24%;bottom:14px;width:18px;height:18px;border-radius:50%;background:#ffd23f;border:3px solid #fff;animation:kfHuepfDemo 1s infinite}
+.kf-demo-lauf::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:4px;background:#7a5af5}
+@keyframes kfHuepfDemo{0%,100%{transform:none}45%{transform:translateY(-36px)}}
+.lf-fig{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform}
+.lf-fig .kf-port{width:var(--g,60px);box-shadow:0 0 0 4px var(--kf-tinte)}
+.lf-fig.ich .kf-port{box-shadow:0 0 0 4px #ffd23f}
+.lf-fig.geist{opacity:.5}.lf-fig.geist .lf-lbl{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font:16px "Lilita One",sans-serif;white-space:nowrap;margin-bottom:4px}
+.lf-fig.blink{opacity:.35}
+/* Spielplatz: Herausfordern */
+.kpz{padding:0!important;overflow:hidden}
+.kpz-knopf{width:100%;display:flex;align-items:center;gap:12px;padding:8px 14px;border:0;background:linear-gradient(100deg,#f2643b,#ff9a2e 55%,#ffd23f);color:#fff;cursor:pointer;text-align:left;border-radius:inherit;font:inherit}
+.kpz-knopf:disabled{background:linear-gradient(100deg,#9aa3b5,#b8bfcd);cursor:default}
+.kpz-knopf:not(:disabled):hover .kpz-ic{animation:kfWackel2 .35s infinite}
+.kpz-ic{font:28px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 2px 0 rgba(31,35,64,.4))}
+.kpz-txt{display:flex;flex-direction:column;flex:1;min-width:0}
+.kpz-txt b{font:20px "Lilita One",sans-serif;text-shadow:0 2px 0 rgba(31,35,64,.45);line-height:1.1}
+.kpz-txt small{font:700 13px Fredoka,sans-serif;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpz-figs{display:flex}.kpz-figs .kf-port{width:30px;--g:30px;margin-left:-8px;box-shadow:0 0 0 3px #1f2340}
+.kpz-dlg,.kpz-frage{position:fixed;inset:0;z-index:8500;display:grid;place-items:center;background:rgba(20,14,60,.7);animation:kfRein .2s both;font-family:Fredoka,sans-serif;padding:16px}
+.kpz-box{position:relative;width:min(760px,96vw);max-height:92vh;overflow:auto;background:#fff;color:#1f2340;border:5px solid #1f2340;border-radius:26px;box-shadow:0 10px 0 #1f2340;padding:20px 24px;animation:kfKarte .45s cubic-bezier(.2,1.5,.4,1) both;text-align:center}
+.kpz-box h2{font:clamp(24px,4.4vh,34px) "Lilita One",sans-serif;margin:0 0 12px}
+.kpz-x{position:absolute;right:12px;top:10px;border:0;background:#eef0f7;border-radius:50%;width:40px;height:40px;font:700 18px Fredoka;cursor:pointer;color:#1f2340}
+.kpz-spiele{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.kpz-chip{border:3px solid #1f2340;background:#fff;border-radius:20px;padding:5px 12px;font:700 14px Fredoka;cursor:pointer;color:#1f2340}
+.kpz-chip.an{background:#ffd23f;box-shadow:0 3px 0 #1f2340}
+.kpz-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;min-height:120px}
+.kpz-wer{display:flex;flex-direction:column;align-items:center;gap:6px;border:4px solid #1f2340;border-radius:20px;background:#f6f5fb;padding:12px 6px;cursor:pointer;box-shadow:0 6px 0 #1f2340;
+  animation:kfHoch .45s var(--d) cubic-bezier(.2,1.4,.4,1) both;color:#1f2340;font:inherit}
+.kpz-wer .kf-port{width:72px;--g:72px;box-shadow:0 0 0 4px #1f2340}
+.kpz-wer b{font:18px "Lilita One",sans-serif}.kpz-wer i{font-style:normal;font:700 12px Fredoka;background:#f2643b;color:#fff;border-radius:12px;padding:2px 10px}
+.kpz-wer:not(:disabled):hover{transform:translateY(-4px)}.kpz-wer:disabled{opacity:.5}
+.kpz-leer{grid-column:1/-1;align-self:center;font:600 17px Fredoka;color:#6b6f88;padding:20px}
+.kpz-hin{margin:14px 0 0;font:600 13px Fredoka;color:#6b6f88}
+.kpz-msg{font:600 18px Fredoka;margin:10px 0 16px}
+.kpz-ok{border:4px solid #1f2340;background:#f2643b;color:#fff;border-radius:18px;box-shadow:0 6px 0 #1f2340;font:20px "Lilita One",sans-serif;padding:8px 26px;cursor:pointer}
+.kpz-ok.ghost{background:#fff;color:#1f2340}
+.kpz-warte{position:relative;width:130px;height:130px;margin:6px auto;display:grid;place-items:center}
+.kpz-warte .kf-port{width:96px;--g:96px;box-shadow:0 0 0 4px #1f2340}
+.kpz-warte svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.kpz-warte circle{fill:none;stroke:#f2643b;stroke-width:4;stroke-dasharray:125.7;stroke-linecap:round;animation:kpzUhr 16s linear forwards}
+@keyframes kpzUhr{to{stroke-dashoffset:125.7}}
+.kpz-frage{background:radial-gradient(circle at 50% 40%,#b5482f,#241a5e 62%);z-index:8800}
+.kpz-fbox{display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff;text-align:center;animation:kfKnall .5s cubic-bezier(.2,1.6,.4,1) both}
+.kpz-held{position:relative;display:grid;place-items:center}.kpz-held .kf-welle{width:180px}
+.kpz-held .kf-port{width:180px;--g:180px;box-shadow:0 0 0 7px #1f2340,0 12px 0 7px #1f2340,0 0 60px 20px rgba(255,210,63,.45)}
+.kpz-ftitel{font:clamp(30px,7vh,58px)/1.05 "Lilita One",sans-serif;text-shadow:0 5px 0 #1f2340;transform:rotate(-2deg)}.kpz-ftitel span{color:#ffd23f}
+.kpz-fspiel{font:clamp(18px,3vh,24px) "Lilita One",sans-serif;background:#1f2340;border:3px solid #ffd23f;border-radius:24px;padding:4px 18px;color:#ffd23f}
+.kpz-fknoepfe{display:flex;gap:14px}
+.kpz-ja,.kpz-nein{border:4px solid #1f2340;border-radius:20px;box-shadow:0 7px 0 #1f2340;font:clamp(20px,3.4vh,28px) "Lilita One",sans-serif;padding:10px 28px;cursor:pointer}
+.kpz-ja{background:#19b48f;color:#fff;animation:kfTick 1s infinite}.kpz-nein{background:#fff;color:#1f2340}
+.kpz-fzeit{width:min(360px,80vw);height:8px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden}.kpz-fzeit i{display:block;height:100%;background:#ffd23f;transform-origin:left;animation:kpzZeit 13s linear forwards}
+@keyframes kpzZeit{to{transform:scaleX(0)}}
+.spielplatz .kpz{border-radius:18px;border:3px solid #1f2340;margin:0 0 12px;box-shadow:0 5px 0 #1f2340}
+.kpz-zelle .kpz{border-radius:12px;border:2px solid #1f2340;box-shadow:0 3px 0 #1f2340;height:100%}
+.kpz-zelle .kpz-knopf{padding:4px 10px;gap:8px;height:100%}.kpz-zelle .kpz-ic{font-size:22px}.kpz-zelle .kpz-txt b{font-size:16px}.kpz-zelle .kpz-txt small{font-size:11px}
+.kpz-zelle .kpz-figs .kf-port{width:22px;--g:22px}

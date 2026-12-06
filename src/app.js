@@ -530,8 +530,9 @@ function seiteStart(){
     :stAkt==="morgen"?`<div class="heute-karte">${pix(akt.id,56)}<div><p class="eyebrow">Für heute fertig</p><h2>Deine Station ist geschafft.</h2><p class="muted">${false?"":plusHeute()?kartenHinweis():stoppZeit()?"Die Stunde ist gleich vorbei.":"Für den Spielplatz brauchst du ein +. Du kannst deine Station verbessern: Tippe sie unten im Lernpfad an."} Nächste Stunde geht es weiter mit „${esc(akt.titel)}“</p></div></div>`
     :`<button class="heute-karte" data-id="${akt.id}">${pix(akt.id,56,"blau")}<div><p class="eyebrow">${s[akt.id]?"Hier machst du weiter":"Deine Station heute"}</p><h2>${esc(akt.titel)}</h2><p class="muted">${esc(akt.kurz)}</p></div><span class="btn">${s[akt.id]?"Weitermachen":"Anfangen"}</span></button>`;
   const nachholBox=VS||!nachholen.length?"":`<div class="nachholen"><b>Wieder offen</b> <span class="muted small">Deine Lehrkraft hat diese Station noch einmal geöffnet.</span><div class="nh-liste">${nachholen.map(x=>`<button class="nh" data-id="${x.id}">${pix(x.id,20)}<span>${pfad.indexOf(x)+1}. ${esc(x.titel)}</span>${s[x.id]?`<small>angefangen</small>`:""}</button>`).join("")}</div></div>`;
-  const spielplatz=!SPIELE().length?"":VS?`<h2 style="margin:28px 0 6px">Spielplatz</h2><p class="muted">Bonus-Spiele ohne Note. Kinder sehen sie erst, wenn die Station von heute geschafft ist.</p><div class="spielplatz">${spielListe}</div>`
-    :spOffen?`<div class="spielplatz"><h2>Spielplatz</h2><p class="muted">Spielen, wenn deine Lehrkraft es erlaubt. Hier gibt es keine Note.</p>${spielListe}</div>`:"";
+  const platzFrei=VS||!akt||stAkt==="morgen"||stAkt==="schluss";
+  const spielplatz=!SPIELE().length?(typeof kampfPlatzKarte==="function"?`<div class="spielplatz"><h2 style="margin:18px 0 4px">Spielplatz</h2><p class="muted" style="margin:0 0 10px">${VS?"Kinder können hier andere herausfordern, sobald ihre Station von heute geschafft ist.":"Station geschafft? Fordere jemanden zum Duell heraus. Keine Note."}</p>${kampfPlatzKarte(platzFrei)}</div>`:""):VS?`<h2 style="margin:28px 0 6px">Spielplatz</h2><p class="muted">Bonus-Spiele ohne Note. Kinder sehen sie erst, wenn die Station von heute geschafft ist.</p><div class="spielplatz">${typeof kampfPlatzKarte==="function"?kampfPlatzKarte(true):""}${spielListe}</div>`
+    :spOffen?`<div class="spielplatz"><h2>Spielplatz</h2><p class="muted">Spielen, wenn deine Lehrkraft es erlaubt. Hier gibt es keine Note.</p>${typeof kampfPlatzKarte==="function"?kampfPlatzKarte(true):""}${spielListe}</div>`:"";
   let kap="";
   const liste=pfad.map((x,i)=>{const p=s[x.id],stt=status(x);
     const kopf=x.kapitel!==kap?(kap=x.kapitel,`<li class="kap">${KAPITEL_NAME[x.kapitel]||""}</li>`):"";
@@ -553,7 +554,7 @@ function seiteStart(){
   ${VS||!SPIELE().length?spielplatz:spOffen||!akt||plusHeute()||stoppZeit()?"":`<p class="spielplatz zu-hinweis">Der Spielplatz öffnet sich am Ende der Stunde, wenn du deine Station von heute mit einem + schaffst.</p>`}
   <p class="muted small" style="margin-top:22px">Version ${VERSION}</p>`;
   if(!VS&&!spOffen&&plusHeute()){const t=setInterval(()=>{if(spielplatzOffen()){clearInterval(t);toast("Der Spielplatz ist jetzt offen.");render()}},20000);aufraeumListe.push(()=>clearInterval(t))}
-  kopfAktiv();
+  kopfAktiv();if(typeof kampfPlatzAktiv==="function")kampfPlatzAktiv(SPIELE().length?VS||spOffen:platzFrei);
   document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const x=STATIONEN.find(y=>y.id===b.dataset.id),stt=status(x);
     if(stt==="zu")return toast("Schaff zuerst die Station davor.");
     if(stt==="vorbei")return toast("Diese Woche ist vorbei. Jetzt ist eine neue Station dran.");
