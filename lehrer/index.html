@@ -4713,24 +4713,6 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 @keyframes sn-hops{40%{transform:rotate(4deg) scale(1.15)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-dlg{border-color:#0b0d1c;box-shadow:0 8px 0 #0b0d1c,0 30px 70px rgba(0,0,0,.5)}:root:not([data-theme="light"]) .sn-dlg .btn.ghost,:root:not([data-theme="light"]) .sn-loesung input{border-color:#5a5f88;box-shadow:none}}
 :root[data-theme="dark"] .sn-dlg .btn.ghost,:root[data-theme="dark"] .sn-loesung input{border-color:#5a5f88;box-shadow:none}
-/* Info7: Lernpfad als klare Liste mit Datum und Stand (Talib 06.12.: Überblick) */
-.sn-liste ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.sn-liste .sn-weg-kopf{margin-bottom:6px}
-.sn-z{width:100%;display:grid;grid-template-columns:52px 30px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:2px 10px 2px 6px;min-height:42px;border-radius:13px;border:1.5px solid var(--sn-rand,#e6def3);background:var(--sn-karte,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s}
-.sn-z:hover{transform:translateX(3px);border-color:var(--kf)}
-.sn-z-tag{display:grid;justify-items:center;line-height:1.05;font:600 .78rem var(--sans,"Fredoka");color:#66637d}.sn-z-tag b{font-size:.95rem;color:inherit}
-.sn-z-nr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--kf);color:#fff;font:400 .95rem "Lilita One",sans-serif}
-.sn-z-t{min-width:0}.sn-z-t b{display:block;font:600 1.02rem/1.2 "Fredoka",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sn-z-t small{display:block;font:500 .8rem/1.2 "Fredoka",sans-serif;color:#66637d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sn-z-st{font:600 .85rem "Fredoka",sans-serif;padding:4px 11px;border-radius:999px;white-space:nowrap}
-.sn-z-st.gut{background:#e3f6ef;color:#0f7a5f}.sn-z-st.jetzt{background:#f2643b;color:#fff}.sn-z-st.grau{background:rgba(31,35,64,.07);color:#66637d}
-body .sn-z.hier{border:2px solid #f2643b!important;box-shadow:0 0 0 4px rgba(242,100,59,.15)}
-.sn-z.morgen,.sn-z.zu,.sn-z.vorbei{opacity:.78}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-z{background:#23263f;border-color:#33375a}
-  :root:not([data-theme="light"]) .sn-z-tag,:root:not([data-theme="light"]) .sn-z-t small{color:#a8abc4}
-  :root:not([data-theme="light"]) .sn-z-st.gut{background:#173a33;color:#5fd9b5}:root:not([data-theme="light"]) .sn-z-st.grau{background:rgba(238,240,250,.08);color:#a8abc4}}
-:root[data-theme="dark"] .sn-z{background:#23263f;border-color:#33375a}
-@media (max-width:600px){.sn-z{grid-template-columns:44px 26px minmax(0,1fr) auto}.sn-z>svg,.sn-z>.pix{display:none}.sn-z-t small{display:none}}
 /* =====================================================================
    „Spielwelt“ – ein Designsystem für alle Seiten außerhalb der Stationen (06.12.2026)
    Gilt gleich in Informatik 5 und Informatik 7 (Datei ist in beiden Repos identisch).
@@ -5258,7 +5240,7 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="ba4f7ae316";
+const VERSION="1e446d1975";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5927,7 +5909,6 @@ const aufwaermKarte=()=>{const r=spielRekord("aufwaermen");return STATIONEN.some
    Alles auf einen Bildschirm (1366×657): links die Mission von heute + der Weg durch alle Stationen,
    rechts der eigene Rang und der Spielplatz (Herausfordern). WP7 hat keine Lernzeit-Karten und kein Aufwärmen. */
 function seiteStart(){
-  if(VS)return vorschauStart(()=>{vStaende={};laufend=null;vLern={karten:{}};seiteStart()});
   const s=meineStaende(),pfad=PFAD(),fertig=pfad.filter(x=>!unfertig(s[x.id])).length;
   const n=sterne(),[rAb,rEmo,rName]=rang(n),nr=naechsterRang(n);
   const offenUnfertig=VS?[]:pfad.filter(x=>unfertig(s[x.id])&&status(x)==="offen");
@@ -5955,15 +5936,13 @@ function seiteStart(){
       ${nachholen.length?`<div class="sn-nach"><b>Wieder offen:</b> ${nachholen.map(x=>`<button class="sn-chip" data-id="${x.id}">${pix(x.id,16)}${x.nr||pfad.indexOf(x)+1}. ${esc(x.titel)}</button>`).join("")}</div>`:""}
     </div></section>`;
   const KF={web:"#2f9bd6",projekt:"#f2643b",wdh:"#8a5bd6"};
-  const rg=regelVon(sitzung?.klasse),tagK=iso=>{if(!iso)return["",""];const d=new Date(iso+"T12:00:00");return[d.toLocaleDateString("de-DE",{weekday:"short"}).replace(".",""),d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})]};
-  const weg=`<section class="sn-weg sn-liste"><div class="sn-weg-kopf"><h2>${VS?"Lernpfad":"Dein Weg"}</h2><span>${fertig} von ${pfad.length} geschafft</span></div>
-    <ol>${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null,hier=x===akt;
-      const [wt,dt]=tagK(wocheVon(rg,i).von),n=x.schritte.length,g=p?Object.keys(p.punkte||{}).length:0;
-      const [txt,kl]=stt==="fertig"?[`✓ Note ${bw.z}${bw.stern?" ⭐":""}`,"gut"]:stt==="offen"?[p?`angefangen · ${g}/${n}`:"heute dran","jetzt"]
-        :stt==="schluss"?["nächste Stunde","grau"]:stt==="vorbei"?["vorbei","grau"]:["kommt noch","grau"];
-      return`<li><button class="sn-z ${stt}${hier?" hier":""}" data-id="${x.id}" style="--kf:${KF[x.kapitel]||"#2f9bd6"}">
-        <span class="sn-z-tag"><b>${wt}</b>${dt}</span><span class="sn-z-nr">${x.nr||i+1}</span>${pix(x.id,26)}
-        <span class="sn-z-t"><b>${esc(x.titel)}</b><small>${esc(x.kurz||"")}</small></span><span class="sn-z-st ${kl}">${txt}</span></button></li>`}).join("")}</ol></section>`;
+  const weg=`<section class="sn-weg sn-weg-gross"><div class="sn-weg-kopf"><h2>${VS?"Lernpfad":"Dein Weg"}</h2><span>${fertig} von ${pfad.length} geschafft</span></div>
+    <ol class="sn-knoten" style="grid-template-columns:repeat(${Math.min(pfad.length,9)},minmax(0,1fr))">${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null;
+      const hier=x===akt&&!heroText;
+      const tip=stt==="fertig"?`Note ${bw.z}${bw.stern?" ⭐":""}`:stt==="offen"?(p?"angefangen":"offen"):stt==="vorbei"?(p?"vorbei":"vorbei"):stt==="schluss"?"nächste Stunde":"kommt noch";
+      return`<li style="--kf:${KF[x.kapitel]||"#2f9bd6"}"><button class="sn-k ${stt}${hier?" hier":""}" data-id="${x.id}" title="${x.nr||i+1}. ${esc(x.titel)}: ${tip}">
+        <span class="sn-kreis">${pix(x.id,26)}${bw?`<b class="sn-note ${zeichenKlasse(bw.z)}">${bw.z}</b>`:""}<em>${x.nr||i+1}</em></span>
+        <small>${esc(x.titel)}</small><small class="sn-k-st">${tip}</small></button></li>`}).join("")}</ol></section>`;
   const rangKarte=VS?`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">🏅</span><span class="sn-k-text"><h3>Punkte & Rang</h3><p>Kinder sammeln in jeder Station Punkte und steigen im Rang auf.</p></span></section>`
     :`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">${rEmo}</span><span class="sn-k-text"><h3>${esc(rName)}</h3>
       <p><b>⭐ ${n}</b> Punkte${nr?` · noch <b>${nr[0]-n}</b> bis ${esc(nr[2])}`:" · höchster Rang"}</p><span class="sn-rbalken"><i style="width:${rangBar}%"></i></span></span></section>`;

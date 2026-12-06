@@ -437,7 +437,6 @@ const aufwaermKarte=()=>{const r=spielRekord("aufwaermen");return STATIONEN.some
    Alles auf einen Bildschirm (1366×657): links die Mission von heute + der Weg durch alle Stationen,
    rechts der eigene Rang und der Spielplatz (Herausfordern). WP7 hat keine Lernzeit-Karten und kein Aufwärmen. */
 function seiteStart(){
-  if(VS)return vorschauStart(()=>{vStaende={};laufend=null;vLern={karten:{}};seiteStart()});
   const s=meineStaende(),pfad=PFAD(),fertig=pfad.filter(x=>!unfertig(s[x.id])).length;
   const n=sterne(),[rAb,rEmo,rName]=rang(n),nr=naechsterRang(n);
   const offenUnfertig=VS?[]:pfad.filter(x=>unfertig(s[x.id])&&status(x)==="offen");
@@ -465,15 +464,13 @@ function seiteStart(){
       ${nachholen.length?`<div class="sn-nach"><b>Wieder offen:</b> ${nachholen.map(x=>`<button class="sn-chip" data-id="${x.id}">${pix(x.id,16)}${x.nr||pfad.indexOf(x)+1}. ${esc(x.titel)}</button>`).join("")}</div>`:""}
     </div></section>`;
   const KF={web:"#2f9bd6",projekt:"#f2643b",wdh:"#8a5bd6"};
-  const rg=regelVon(sitzung?.klasse),tagK=iso=>{if(!iso)return["",""];const d=new Date(iso+"T12:00:00");return[d.toLocaleDateString("de-DE",{weekday:"short"}).replace(".",""),d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})]};
-  const weg=`<section class="sn-weg sn-liste"><div class="sn-weg-kopf"><h2>${VS?"Lernpfad":"Dein Weg"}</h2><span>${fertig} von ${pfad.length} geschafft</span></div>
-    <ol>${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null,hier=x===akt;
-      const [wt,dt]=tagK(wocheVon(rg,i).von),n=x.schritte.length,g=p?Object.keys(p.punkte||{}).length:0;
-      const [txt,kl]=stt==="fertig"?[`✓ Note ${bw.z}${bw.stern?" ⭐":""}`,"gut"]:stt==="offen"?[p?`angefangen · ${g}/${n}`:"heute dran","jetzt"]
-        :stt==="schluss"?["nächste Stunde","grau"]:stt==="vorbei"?["vorbei","grau"]:["kommt noch","grau"];
-      return`<li><button class="sn-z ${stt}${hier?" hier":""}" data-id="${x.id}" style="--kf:${KF[x.kapitel]||"#2f9bd6"}">
-        <span class="sn-z-tag"><b>${wt}</b>${dt}</span><span class="sn-z-nr">${x.nr||i+1}</span>${pix(x.id,26)}
-        <span class="sn-z-t"><b>${esc(x.titel)}</b><small>${esc(x.kurz||"")}</small></span><span class="sn-z-st ${kl}">${txt}</span></button></li>`}).join("")}</ol></section>`;
+  const weg=`<section class="sn-weg sn-weg-gross"><div class="sn-weg-kopf"><h2>${VS?"Lernpfad":"Dein Weg"}</h2><span>${fertig} von ${pfad.length} geschafft</span></div>
+    <ol class="sn-knoten" style="grid-template-columns:repeat(${Math.min(pfad.length,9)},minmax(0,1fr))">${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null;
+      const hier=x===akt&&!heroText;
+      const tip=stt==="fertig"?`Note ${bw.z}${bw.stern?" ⭐":""}`:stt==="offen"?(p?"angefangen":"offen"):stt==="vorbei"?(p?"vorbei":"vorbei"):stt==="schluss"?"nächste Stunde":"kommt noch";
+      return`<li style="--kf:${KF[x.kapitel]||"#2f9bd6"}"><button class="sn-k ${stt}${hier?" hier":""}" data-id="${x.id}" title="${x.nr||i+1}. ${esc(x.titel)}: ${tip}">
+        <span class="sn-kreis">${pix(x.id,26)}${bw?`<b class="sn-note ${zeichenKlasse(bw.z)}">${bw.z}</b>`:""}<em>${x.nr||i+1}</em></span>
+        <small>${esc(x.titel)}</small><small class="sn-k-st">${tip}</small></button></li>`}).join("")}</ol></section>`;
   const rangKarte=VS?`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">🏅</span><span class="sn-k-text"><h3>Punkte & Rang</h3><p>Kinder sammeln in jeder Station Punkte und steigen im Rang auf.</p></span></section>`
     :`<section class="sn-karte sn-rangk"><span class="sn-flamme" aria-hidden="true">${rEmo}</span><span class="sn-k-text"><h3>${esc(rName)}</h3>
       <p><b>⭐ ${n}</b> Punkte${nr?` · noch <b>${nr[0]-n}</b> bis ${esc(nr[2])}`:" · höchster Rang"}</p><span class="sn-rbalken"><i style="width:${rangBar}%"></i></span></span></section>`;
