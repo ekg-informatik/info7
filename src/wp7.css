@@ -1082,3 +1082,4 @@ body.lb-weit .os-schirm .kb-feld.lc,.kb-feld.lc{position:absolute!important;inse
 }
 @media (max-width:1199px){.bj2 .bj-code{font-size:16px;line-height:1.65}.bj2 .bj-links{gap:8px}}
 @media (max-width:900px){.dc-reihe:has(.ww-stapel){gap:12px!important}.dc-reihe:has(.ww-stapel) .dc-knopf{width:96px!important;height:96px!important}.dc-stapel.ww-stapel{max-width:calc(100vw - 340px)}}
+@media (max-width:1199px){.leiste>span,.leiste .lsg-klein{white-space:nowrap}.leiste .steps.in-leiste{min-width:0;flex-wrap:nowrap;overflow:hidden}.dc-reihe:has(.ww-stapel){gap:14px!important}.dc-reihe:has(.ww-stapel) .dc-knopf{width:100px!important;height:100px!important}}
