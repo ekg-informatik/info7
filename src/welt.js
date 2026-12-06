@@ -59,11 +59,9 @@ function kursBand(kl){const n=naechsteKurz(kl),P=PFAD(),r=regelVon(kl),heute=iso
   if(i<0)i=P.findIndex((st,j)=>{const v=wocheVon(r,j).von;return v&&v>=heute});
   const st=i>=0?P[i]:null;
   const zeiten=STUNDENPLAN.filter(x=>x.klasse===kl).sort((a,b)=>a.tag-b.tag||hm(a.von)-hm(b.von)).map(x=>`${TAGKURZ[x.tag]} ${x.von}`).join(" · ");
-  const jg=parseInt((kl.match(/\d+/)||[])[0])||0,reise=jg>=5&&jg<10?Array.from({length:11-jg},(_,k)=>jg+k):[];
   return`<div class="w-kurs">
     <section class="w-klasse w-kurs-n"><small>Nächste Stunde</small><b>${n?esc(n.wann):"–"}</b><strong>${n?esc(n.von)+" Uhr":"noch nicht eingetragen"}</strong>${zeiten?`<small class="w-kurs-z">Jede Woche: ${esc(zeiten)}</small>`:""}</section>
     ${st?`<section class="w-karte w-kurs-st" style="--kf:${kFarbe(st,i)}"><small>Dann ist dran</small><div class="w-kurs-st-z"><i>${pix(st.id,30)}</i><span><b>${APP.nr(st,i)}. ${esc(st.titel)}</b><em>${esc(st.kurz||"")}</em></span></div></section>`:""}
-    ${reise.length?`<section class="w-karte w-kurs-r"><small>Dein Kurs bis Klasse ${reise[reise.length-1]}</small><ol class="w-reise">${reise.map((k,j)=>`<li class="${j===0?"jetzt":""}"><span>${k}</span></li>`).join("")}</ol><em>Jetzt: Klasse ${jg} · HTML und CSS</em></section>`:""}
   </div>`}
 
 async function seiteTier(klasse){
