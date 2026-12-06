@@ -4251,7 +4251,7 @@ body.kf-offen{overflow:hidden}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="0bc12aa6e5";
+const VERSION="f89b0dc20e";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -11254,7 +11254,7 @@ function kampfStart(info){
   ["keydown","keyup","keypress"].forEach(t=>el.addEventListener(t,e=>e.stopPropagation()));   // Tasten nicht an die Aufgabe darunter
   const aktivVorher=document.activeElement;try{aktivVorher?.blur()}catch(e){}
   /* Werte aller Teilnehmer (Punkte bzw. Schaden), Zeitpunkt der letzten Meldung, COM-Ersatz für weggefallene */
-  const W={},zuletzt={},com={};info.wer.forEach(w=>{W[w.slot]=0;zuletzt[w.slot]=0;if(w.com)com[w.slot]=true});
+  const W={},zuletzt={},com={},weg={};info.wer.forEach(w=>{W[w.slot]=0;zuletzt[w.slot]=0;if(w.com)com[w.slot]=true});
   const K={info,A,el,ich,gegner,team,W,beendet:false,online:!!info.online,timer:[],
     abbruch(t){if(K.beendet)return;K.beendet=true;K.aufraeumen();toast(t);schliessen()}};
   KAMPF.aktiv=K;
@@ -11264,14 +11264,15 @@ function kampfStart(info){
   if(K.online&&sb){
     kanal=sb.channel("if7k-"+info.id,{config:{broadcast:{self:false}}});
     kanal.on("broadcast",{event:"z"},({payload:p})=>{if(!p||typeof p.s!=="number"||p.s===info.ich||!(p.s in W))return;
-      if(p.n){com[p.s]=true;K.gegnerWeg?.(p.s,"nein");return}   // hat „Nicht jetzt“ gedrückt: COM übernimmt
+      if(p.n){weg[p.s]=true;if(!team&&!K.laeuft)K.abbruch(kampfName(gegner[0].tier)+" hat gerade keine Zeit. Weiter geht's!");return}   // „Nicht jetzt“: kein COM, Duell fällt aus
       if(!com[p.s]){W[p.s]=Math.max(W[p.s],Math.min(+p.v||0,99999));zuletzt[p.s]=Date.now()}
       if(p.f)K.gegnerFertig?.(p.s)});
     kanal.subscribe();
     sendeTimer=setInterval(()=>{const v=Math.round(W[info.ich]);if(v!==letzterSend){letzterSend=v;senden()}},250);
   }
   /* COM-Werte: Spiele melden ihren COM über K.comTick(slot,dt) */
-  const vonCom=s=>com[s]||(K.online&&K.laeuft&&Date.now()-Math.max(zuletzt[s],K.startZeit||0)>7000);
+  /* COM nur in der Vorschau / beim Test der Lehrkraft. Online spielen nur Kinder: Fällt eines aus, bleibt sein Stand einfach stehen. */
+  const vonCom=s=>!K.online&&com[s];
   K.istCom=vonCom;
 
   /* 1. Ansage */
