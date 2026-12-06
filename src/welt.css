@@ -173,7 +173,7 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 .w-weg li::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:var(--w-grau);border-radius:4px;z-index:0}
 .w-weg li.erst::before{display:none}
 .w-weg i{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);font-style:normal}
-.w-weg i em{position:absolute;left:-7px;top:-7px;min-width:19px;height:19px;border-radius:10px;background:var(--surface);border:2px solid var(--kf);font:700 .64rem/15px var(--sans);font-style:normal;color:var(--ink);text-align:center;padding:0 3px}
+.w-weg i em{position:absolute;left:-9px;top:-9px;min-width:21px;height:21px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .66rem/17px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
 .w-weg small{font:600 .72rem/1.15 var(--sans);text-align:center;color:var(--muted);min-height:2.3em;overflow-wrap:normal;hyphens:manual}
 /* Tier-/Figurenwahl */
 .w-tierkopf{grid-template-columns:auto 1fr auto;padding:14px 20px}
@@ -185,7 +185,7 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 .w-tiere{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
 .w-tier{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:104px;padding:10px 4px 8px;border-radius:18px;
   border:2px solid var(--w-rand);background:var(--surface);color:var(--ink);cursor:pointer;font:600 .95rem var(--sans);transition:transform .12s,border-color .12s,box-shadow .12s,background .12s}
-.w-tier .w-bild{display:grid;place-items:center;height:56px;transition:transform .15s}
+.w-tier .w-bild{display:grid;place-items:center;height:62px;transition:transform .15s}
 .w-tier:hover:not(:disabled){transform:translateY(-3px);border-color:#1f2340;box-shadow:0 5px 0 #1f2340;background:var(--tc,#eef5ff)}
 .w-tier:hover:not(:disabled) .w-bild{transform:scale(1.1) rotate(-4deg)}
 .w-tier:nth-child(6n+1){--tc:#dceeff}.w-tier:nth-child(6n+2){--tc:#ffe1ee}.w-tier:nth-child(6n+3){--tc:#dff6ec}.w-tier:nth-child(6n+4){--tc:#fff0cf}.w-tier:nth-child(6n+5){--tc:#ece4ff}.w-tier:nth-child(6n+6){--tc:#ffe6d8}
@@ -427,7 +427,7 @@ body.welt .kdlg .btn.ghost{background:var(--surface);color:var(--ink);border:2px
 body.welt .kdlg input[type=text]{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--w-rand);padding:0 12px;font:600 1rem var(--sans);background:var(--surface);color:var(--ink)}
 body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px solid var(--w-rand);font-family:var(--sans)}
 /* Lehrer-Anmeldung */
-.w-login{max-width:440px;margin:min(10vh,80px) auto 0}
+.w-login{max-width:440px;margin:max(24px,calc(50vh - 250px)) auto 0}
 .w-login .w-karte{padding:26px 28px;border:2.5px solid #1f2340;box-shadow:0 6px 0 #1f2340}
 .w-login label{display:block;font:600 .92rem var(--sans);margin:14px 0 6px}
 .w-login input{width:100%;min-height:48px;border-radius:13px;border:1.5px solid var(--w-rand);background:var(--w-feld);color:var(--ink);font:500 1.05rem var(--sans);padding:0 14px}
@@ -511,3 +511,9 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
 @media (max-width:760px){@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .w-heute tr.auff{background:#2f2a1a}}}
 @media (prefers-reduced-motion:reduce){.w-figur .w-bild,.w-klasse .w-auf::before,.w-status.offen h1 .w-lampe,.w-stempel{animation:none!important}}
 @media print{body.welt{background:#fff}.w-lkopf,.w-reiter,.w-status-knoepfe{display:none}}
+
+/* Feinschliff 06.12. spät */
+.w-eingang.w-mitte{min-height:calc(100vh - 120px);justify-content:center;padding-bottom:40px}
+.w-weg{padding-top:5px}
+body.welt .kfl-test{text-transform:none;letter-spacing:0;font:600 .88rem/1.2 var(--sans);padding:6px 12px;min-height:34px;border-radius:12px;border:1.5px solid var(--w-rand);background:var(--surface);color:var(--ink);box-shadow:none}
+body.welt .kfl-test:hover{border-color:var(--himmel)}

@@ -58,7 +58,7 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-weg{background:var(--sn-karte);border:1.5px solid var(--sn-rand);border-radius:22px;padding:12px 16px 10px;box-shadow:var(--sn-schatten)}
 .sn-weg-kopf{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 6px}
 .sn-weg-kopf h2{font-size:1.3rem}.sn-weg-kopf span{font:600 .9rem var(--sans);color:var(--muted)}
-.sn-knoten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));row-gap:4px;position:relative}
+.sn-knoten{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));row-gap:4px;position:relative}
 .sn-knoten li{position:relative;min-width:0}
 /* Verbindungslinie zwischen den Kreisen */
 .sn-knoten li::before{content:"";position:absolute;top:24px;left:-50%;width:100%;height:4px;background:var(--sn-grau);border-radius:4px;z-index:0}
@@ -68,13 +68,14 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-kreis .pix{color:inherit!important}
 .sn-kreis{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);transition:transform .12s}
 .sn-k:hover .sn-kreis{transform:scale(1.08)}
-.sn-kreis em{position:absolute;left:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--surface);border:2px solid var(--kf);font:700 .68rem/16px var(--sans);font-style:normal;color:var(--ink);text-align:center;padding:0 3px}
+.sn-kreis em{position:absolute;left:-9px;top:-9px;min-width:22px;height:22px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .7rem/18px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
 .sn-k small{display:block;max-width:100%;font:600 .74rem/1.15 var(--sans);text-align:center;color:var(--muted);overflow-wrap:normal;word-break:normal;hyphens:manual;min-height:2.3em}
 .sn-k.fertig .sn-kreis{background:var(--kf);color:#fff}
 .sn-k.fertig small,.sn-k.offen small{color:var(--ink)}
 .sn-k.morgen .sn-kreis,.sn-k.zu .sn-kreis{border-color:color-mix(in srgb,var(--kf) 40%,var(--sn-grau));background:var(--surface)}
 .sn-k.morgen .sn-kreis .pix,.sn-k.zu .sn-kreis .pix{color:var(--kf);opacity:.45}
-.sn-k.morgen .sn-kreis em,.sn-k.zu .sn-kreis em{border-color:color-mix(in srgb,var(--kf) 40%,var(--sn-grau));color:var(--muted)}
+.sn-k.morgen .sn-kreis em,.sn-k.zu .sn-kreis em{background:color-mix(in srgb,var(--kf) 45%,var(--sn-grau));color:#fff}
+.sn-k.hier .sn-kreis em{background:var(--coral);left:-7px;top:-7px}
 .sn-k.vorbei .sn-kreis{border-style:dashed;opacity:.75}
 .sn-k.hier .sn-kreis{width:58px;height:58px;margin:-4px 0;border-color:var(--coral);color:var(--coral);box-shadow:0 0 0 5px color-mix(in srgb,var(--coral) 25%,transparent);animation:sn-puls 1.8s ease-in-out infinite}
 .sn-k.hier small{color:var(--coral);font-weight:700}

@@ -4608,7 +4608,7 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-weg{background:var(--sn-karte);border:1.5px solid var(--sn-rand);border-radius:22px;padding:12px 16px 10px;box-shadow:var(--sn-schatten)}
 .sn-weg-kopf{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 6px}
 .sn-weg-kopf h2{font-size:1.3rem}.sn-weg-kopf span{font:600 .9rem var(--sans);color:var(--muted)}
-.sn-knoten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));row-gap:4px;position:relative}
+.sn-knoten{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));row-gap:4px;position:relative}
 .sn-knoten li{position:relative;min-width:0}
 /* Verbindungslinie zwischen den Kreisen */
 .sn-knoten li::before{content:"";position:absolute;top:24px;left:-50%;width:100%;height:4px;background:var(--sn-grau);border-radius:4px;z-index:0}
@@ -4618,13 +4618,14 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-kreis .pix{color:inherit!important}
 .sn-kreis{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);transition:transform .12s}
 .sn-k:hover .sn-kreis{transform:scale(1.08)}
-.sn-kreis em{position:absolute;left:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--surface);border:2px solid var(--kf);font:700 .68rem/16px var(--sans);font-style:normal;color:var(--ink);text-align:center;padding:0 3px}
+.sn-kreis em{position:absolute;left:-9px;top:-9px;min-width:22px;height:22px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .7rem/18px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
 .sn-k small{display:block;max-width:100%;font:600 .74rem/1.15 var(--sans);text-align:center;color:var(--muted);overflow-wrap:normal;word-break:normal;hyphens:manual;min-height:2.3em}
 .sn-k.fertig .sn-kreis{background:var(--kf);color:#fff}
 .sn-k.fertig small,.sn-k.offen small{color:var(--ink)}
 .sn-k.morgen .sn-kreis,.sn-k.zu .sn-kreis{border-color:color-mix(in srgb,var(--kf) 40%,var(--sn-grau));background:var(--surface)}
 .sn-k.morgen .sn-kreis .pix,.sn-k.zu .sn-kreis .pix{color:var(--kf);opacity:.45}
-.sn-k.morgen .sn-kreis em,.sn-k.zu .sn-kreis em{border-color:color-mix(in srgb,var(--kf) 40%,var(--sn-grau));color:var(--muted)}
+.sn-k.morgen .sn-kreis em,.sn-k.zu .sn-kreis em{background:color-mix(in srgb,var(--kf) 45%,var(--sn-grau));color:#fff}
+.sn-k.hier .sn-kreis em{background:var(--coral);left:-7px;top:-7px}
 .sn-k.vorbei .sn-kreis{border-style:dashed;opacity:.75}
 .sn-k.hier .sn-kreis{width:58px;height:58px;margin:-4px 0;border-color:var(--coral);color:var(--coral);box-shadow:0 0 0 5px color-mix(in srgb,var(--coral) 25%,transparent);animation:sn-puls 1.8s ease-in-out infinite}
 .sn-k.hier small{color:var(--coral);font-weight:700}
@@ -4887,7 +4888,7 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 .w-weg li::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:var(--w-grau);border-radius:4px;z-index:0}
 .w-weg li.erst::before{display:none}
 .w-weg i{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--kf);color:var(--kf);font-style:normal}
-.w-weg i em{position:absolute;left:-7px;top:-7px;min-width:19px;height:19px;border-radius:10px;background:var(--surface);border:2px solid var(--kf);font:700 .64rem/15px var(--sans);font-style:normal;color:var(--ink);text-align:center;padding:0 3px}
+.w-weg i em{position:absolute;left:-9px;top:-9px;min-width:21px;height:21px;border-radius:11px;background:var(--kf);border:2px solid var(--surface);box-shadow:0 1px 3px rgba(31,35,64,.25);font:700 .66rem/17px var(--sans);font-style:normal;color:#fff;text-align:center;padding:0 4px}
 .w-weg small{font:600 .72rem/1.15 var(--sans);text-align:center;color:var(--muted);min-height:2.3em;overflow-wrap:normal;hyphens:manual}
 /* Tier-/Figurenwahl */
 .w-tierkopf{grid-template-columns:auto 1fr auto;padding:14px 20px}
@@ -4899,7 +4900,7 @@ dialog.w-dlg.breit{width:min(620px,94vw)}
 .w-tiere{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
 .w-tier{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:104px;padding:10px 4px 8px;border-radius:18px;
   border:2px solid var(--w-rand);background:var(--surface);color:var(--ink);cursor:pointer;font:600 .95rem var(--sans);transition:transform .12s,border-color .12s,box-shadow .12s,background .12s}
-.w-tier .w-bild{display:grid;place-items:center;height:56px;transition:transform .15s}
+.w-tier .w-bild{display:grid;place-items:center;height:62px;transition:transform .15s}
 .w-tier:hover:not(:disabled){transform:translateY(-3px);border-color:#1f2340;box-shadow:0 5px 0 #1f2340;background:var(--tc,#eef5ff)}
 .w-tier:hover:not(:disabled) .w-bild{transform:scale(1.1) rotate(-4deg)}
 .w-tier:nth-child(6n+1){--tc:#dceeff}.w-tier:nth-child(6n+2){--tc:#ffe1ee}.w-tier:nth-child(6n+3){--tc:#dff6ec}.w-tier:nth-child(6n+4){--tc:#fff0cf}.w-tier:nth-child(6n+5){--tc:#ece4ff}.w-tier:nth-child(6n+6){--tc:#ffe6d8}
@@ -5141,7 +5142,7 @@ body.welt .kdlg .btn.ghost{background:var(--surface);color:var(--ink);border:2px
 body.welt .kdlg input[type=text]{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--w-rand);padding:0 12px;font:600 1rem var(--sans);background:var(--surface);color:var(--ink)}
 body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px solid var(--w-rand);font-family:var(--sans)}
 /* Lehrer-Anmeldung */
-.w-login{max-width:440px;margin:min(10vh,80px) auto 0}
+.w-login{max-width:440px;margin:max(24px,calc(50vh - 250px)) auto 0}
 .w-login .w-karte{padding:26px 28px;border:2.5px solid #1f2340;box-shadow:0 6px 0 #1f2340}
 .w-login label{display:block;font:600 .92rem var(--sans);margin:14px 0 6px}
 .w-login input{width:100%;min-height:48px;border-radius:13px;border:1.5px solid var(--w-rand);background:var(--w-feld);color:var(--ink);font:500 1.05rem var(--sans);padding:0 14px}
@@ -5225,6 +5226,12 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
 @media (max-width:760px){@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .w-heute tr.auff{background:#2f2a1a}}}
 @media (prefers-reduced-motion:reduce){.w-figur .w-bild,.w-klasse .w-auf::before,.w-status.offen h1 .w-lampe,.w-stempel{animation:none!important}}
 @media print{body.welt{background:#fff}.w-lkopf,.w-reiter,.w-status-knoepfe{display:none}}
+
+/* Feinschliff 06.12. spät */
+.w-eingang.w-mitte{min-height:calc(100vh - 120px);justify-content:center;padding-bottom:40px}
+.w-weg{padding-top:5px}
+body.welt .kfl-test{text-transform:none;letter-spacing:0;font:600 .88rem/1.2 var(--sans);padding:6px 12px;min-height:34px;border-radius:12px;border:1.5px solid var(--w-rand);background:var(--surface);color:var(--ink);box-shadow:none}
+body.welt .kfl-test:hover{border-color:var(--himmel)}
 </style>
 </head>
 <body>
@@ -5239,7 +5246,7 @@ body.welt .kstd select,body.welt .kstd input{border-radius:11px;border:1.5px sol
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="1e446d1975";
+const VERSION="ebeffb6dd4";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -12944,7 +12951,7 @@ function kampfLehrerBox(kl){
     <div class="kfl-reihe">${Object.keys(KAMPF_ARTEN).map(a=>art(a,KAMPF_ARTEN[a].titel.charAt(0)+KAMPF_ARTEN[a].titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))).join("")}</div>
     <div class="kfl-reihe"><label class="kfl-art"><input type="checkbox" data-art="platz" ${r.arten?.platz!==false?"checked":""}> ⚔️ Herausfordern auf dem Spielplatz (nach geschaffter Station)</label></div>
     <div class="kfl-reihe"><button class="btn ghost" id="kfl-boss" ${db.online?"":"disabled"}>👾 Boss für alle (jetzt)</button><button class="btn ghost" id="kfl-stopp" ${db.online?"":"disabled"}>✋ Alle Kämpfe stoppen</button></div>
-    <div class="kfl-reihe"><span class="muted small">Selbst ausprobieren (gegen den COM):</span>${Object.entries(KAMPF_ARTEN).map(([a,x])=>`<button class="btn ghost kfl-test" data-test="${a}">${x.ic} ${x.titel}</button>`).join("")}</div>
+    <div class="kfl-reihe"><span class="muted small">Selbst ausprobieren (gegen den COM):</span>${Object.entries(KAMPF_ARTEN).map(([a,x])=>`<button class="btn ghost kfl-test" data-test="${a}">${x.ic} ${x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase())}</button>`).join("")}</div>
     <div id="kfl-live" class="muted small"></div></details>`}
 async function kampfLehrerLaden(kl){if(!db.online||!sb)return;
   try{const {data,error}=await sb.from("kampf_regel").select("*").eq("klasse",kl).maybeSingle();if(error)throw error;
@@ -12988,6 +12995,7 @@ const WELT_KF={fit:"#2f9bd6",netz:"#f2643b",daten:"#8a5bd6",algo:"#19b48f",ki:"#
 const kFarbe=(st,i)=>WELT_KF[st.kapitel]||["#2f9bd6","#f2643b","#8a5bd6","#19b48f","#e0a21b","#e0508a"][i%6];
 function welt(an=true,art=""){document.body.classList.toggle("welt",an);document.body.classList.toggle("w-lehrer",an&&art==="lehrer")}
 const wBild=(n,px=48)=>`<span class="w-bild">${APP.bild(n,px)}</span>`;
+const wMaskott=px=>{const b=typeof figurBild==="function"&&APP.maskottTier&&figurBild(APP.maskottTier,px);return b?`<span class="w-bild">${b}</span>`:wEmo(APP.maskottchen,px)};
 const wEmo=(e,px)=>`<span class="w-bild w-emo" style="font-size:${px}px">${e}</span>`;
 const wKopf=(rechts="",rolle="")=>`<header class="w-top noprint"><div class="w-brand">${LOGO}<span>${APP.name}</span>${rolle?`<em>${rolle}</em>`:""}</div><div class="w-rechts">${rechts}</div></header>`;
 const istNacht=()=>{const m=berlin().min;return m<7*60||m>=17*60};
@@ -13023,7 +13031,7 @@ async function seiteKlasse(direkt=true){
       ${auf?`<small>Hier anmelden</small><strong>Los geht's ›</strong>`:n?`<small>nächste Stunde</small><strong>${esc(n.wann)} · ${esc(n.von)} Uhr</strong>`:`<small>kein Unterricht eingetragen</small>`}</button>`}).join("");
   $("#app").innerHTML=wKopf(`<span class="w-pill">${grussText()} · ${esc(datumHeute())}</span>`)+`<main class="w-eingang">
     <section class="w-buehne${nacht?" nacht":""}">${nacht?`<span class="w-sterne"></span>`:""}
-      <div class="w-figur"><span class="w-blase">${zu?(nacht?"Zzz … bis bald!":"Bis gleich!"):"Hallo!"}</span>${wEmo(APP.maskottchen,78)}</div>
+      <div class="w-figur"><span class="w-blase">${zu?(nacht?"Zzz … bis bald!":"Bis gleich!"):"Hallo!"}</span>${wMaskott(78)}</div>
       <div><p class="w-eyebrow">${zu?"Gerade ist zu":"Anmelden"}</p><h1>${zu?"Gerade ist keine Informatik-Stunde":`In welche ${APP.klasse} gehst du?`}</h1>
         <p class="w-unter">${zu?`Anmelden kannst du dich ${PUFFER} Minuten vor deiner Stunde. Hier siehst du, wann es weitergeht.`:`Tippe auf deine ${APP.klasse}.`}</p></div></section>
     <div class="w-klassen">${karten}</div>
@@ -13045,7 +13053,7 @@ async function seiteTier(klasse){
     const zeilen=gr.map(g=>{const z=STUNDENPLAN.filter(x=>x.klasse===klasse&&(x.gruppe||0)===g).sort((a,b)=>a.tag-b.tag||hm(a.von)-hm(b.von));
       return`<div class="w-zeit"><b>${g?"Gruppe "+g:"Unterricht"}</b><span>${z.map(x=>`${TAGNAME[x.tag]} ${x.von}`).join(" und ")}</span></div>`}).join("");
     $("#liste").innerHTML=`<section class="w-buehne${nacht?" nacht":""}" style="grid-template-columns:auto minmax(0,1fr) minmax(0,auto)">${nacht?`<span class="w-sterne"></span>`:""}
-        <div class="w-figur"><span class="w-blase">${nacht?"Zzz …":"Gleich!"}</span>${wEmo(APP.maskottchen,78)}</div>
+        <div class="w-figur"><span class="w-blase">${nacht?"Zzz …":"Gleich!"}</span>${wMaskott(78)}</div>
         <div><p class="w-eyebrow">${APP.klasse} ${esc(klasse)} · gerade zu</p><h1>${n?`Weiter geht es ${esc(n.wann)} um ${esc(n.von)} Uhr`:"Gerade ist keine Stunde"}</h1>
           <p class="w-unter">Anmelden kannst du dich ${PUFFER} Minuten vor deiner Informatik-Stunde.</p>
           <div style="margin-top:14px"><button class="w-btn" id="neu">Noch mal schauen</button></div></div>
@@ -13055,11 +13063,11 @@ async function seiteTier(klasse){
   const zl=lsGet(APP.pre+"-zuletzt"),zt=zl&&zl.klasse===klasse&&r.liste.find(x=>x.tier===zl.tier&&!x.besetzt);
   const liste=[...r.liste].sort((a,b)=>a.tier.localeCompare(b.tier,"de"));
   $("#liste").innerHTML=`<section class="w-buehne w-tierkopf flach">
-      <div class="w-figur">${wEmo(APP.maskottchen,58)}</div>
+      <div class="w-figur">${wMaskott(58)}</div>
       <div><p class="w-eyebrow">${APP.klasse} ${esc(klasse)} · ${grussText()}</p><h1>${APP.welches}</h1><p class="w-unter">Tippe auf ${APP.deins}.</p></div>
       ${zt?`<div class="w-vorschlag">${wBild(zt.tier,52)}<div><p>Letztes Mal an diesem Platz</p><strong>Bist du ${artikel(zt.tier)} ${esc(tierInfo(zt.tier).name)}?</strong></div><button class="w-btn" id="dasbinich">Ja!</button></div>`:""}</section>
     <section class="w-karte">${liste.length?`<div class="w-tiere">${liste.map(x=>{const t=tierInfo(x.tier);
-      return`<button class="w-tier" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}>${x.besetzt?`<span class="w-besetzt">besetzt</span>`:""}${wBild(x.tier,52)}<span>${esc(t.name)}</span></button>`}).join("")}</div>`
+      return`<button class="w-tier" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}>${x.besetzt?`<span class="w-besetzt">besetzt</span>`:""}${wBild(x.tier,60)}<span>${esc(t.name)}</span></button>`}).join("")}</div>`
       :`<p class="muted">In dieser ${APP.klasse} gibt es noch keine ${APP.tiere}. Frag deine Lehrkraft.</p>`}</section>
     <div id="m" class="w-meldung no"></div>
     <div class="w-fuss"><span>${APP.deinsG} ist grau? Dann sag sofort deiner Lehrkraft Bescheid.</span><span>Du weißt ${APP.deins} nicht mehr? Frag deine Lehrkraft.</span></div>`;
@@ -13106,7 +13114,7 @@ function seiteErgebnis(st,prog){
     bw.lehrer?`<div class="w-meldung">Diese Note hat deine Lehrkraft festgelegt.</div>`:"",
     bw.stern?`<div class="w-meldung gelb">⭐ Deine Lehrkraft hat gesehen, wie viel Mühe du dir gegeben hast. Darum ist deine Note eine Stufe besser.</div>`:""].filter(Boolean).join("");
   const spiel=!VS&&z==="+"&&spielZeit();
-  $("#app").innerHTML=wKopf(kindPillen())+`<main class="w-eingang">
+  $("#app").innerHTML=wKopf(kindPillen())+`<main class="w-eingang w-mitte">
     <div class="w-erg">
       <section class="w-buehne"><div class="w-figur"><span class="w-blase">${z==="+"?"Juhu!":z==="o"?"Gut!":"Dranbleiben!"}</span>${VS?wEmo("🧑‍🏫",84):wBild(sitzung.tier,96)}</div>
         <div><p class="w-eyebrow">Ergebnis · ${esc(st.titel)}</p><h1>${esc(titel)}</h1><p class="w-unter">${ZEICHEN_TEXT[z]||""}</p></div>

@@ -9,6 +9,7 @@ const WELT_KF={fit:"#2f9bd6",netz:"#f2643b",daten:"#8a5bd6",algo:"#19b48f",ki:"#
 const kFarbe=(st,i)=>WELT_KF[st.kapitel]||["#2f9bd6","#f2643b","#8a5bd6","#19b48f","#e0a21b","#e0508a"][i%6];
 function welt(an=true,art=""){document.body.classList.toggle("welt",an);document.body.classList.toggle("w-lehrer",an&&art==="lehrer")}
 const wBild=(n,px=48)=>`<span class="w-bild">${APP.bild(n,px)}</span>`;
+const wMaskott=px=>{const b=typeof figurBild==="function"&&APP.maskottTier&&figurBild(APP.maskottTier,px);return b?`<span class="w-bild">${b}</span>`:wEmo(APP.maskottchen,px)};
 const wEmo=(e,px)=>`<span class="w-bild w-emo" style="font-size:${px}px">${e}</span>`;
 const wKopf=(rechts="",rolle="")=>`<header class="w-top noprint"><div class="w-brand">${LOGO}<span>${APP.name}</span>${rolle?`<em>${rolle}</em>`:""}</div><div class="w-rechts">${rechts}</div></header>`;
 const istNacht=()=>{const m=berlin().min;return m<7*60||m>=17*60};
@@ -44,7 +45,7 @@ async function seiteKlasse(direkt=true){
       ${auf?`<small>Hier anmelden</small><strong>Los geht's ›</strong>`:n?`<small>nächste Stunde</small><strong>${esc(n.wann)} · ${esc(n.von)} Uhr</strong>`:`<small>kein Unterricht eingetragen</small>`}</button>`}).join("");
   $("#app").innerHTML=wKopf(`<span class="w-pill">${grussText()} · ${esc(datumHeute())}</span>`)+`<main class="w-eingang">
     <section class="w-buehne${nacht?" nacht":""}">${nacht?`<span class="w-sterne"></span>`:""}
-      <div class="w-figur"><span class="w-blase">${zu?(nacht?"Zzz … bis bald!":"Bis gleich!"):"Hallo!"}</span>${wEmo(APP.maskottchen,78)}</div>
+      <div class="w-figur"><span class="w-blase">${zu?(nacht?"Zzz … bis bald!":"Bis gleich!"):"Hallo!"}</span>${wMaskott(78)}</div>
       <div><p class="w-eyebrow">${zu?"Gerade ist zu":"Anmelden"}</p><h1>${zu?"Gerade ist keine Informatik-Stunde":`In welche ${APP.klasse} gehst du?`}</h1>
         <p class="w-unter">${zu?`Anmelden kannst du dich ${PUFFER} Minuten vor deiner Stunde. Hier siehst du, wann es weitergeht.`:`Tippe auf deine ${APP.klasse}.`}</p></div></section>
     <div class="w-klassen">${karten}</div>
@@ -66,7 +67,7 @@ async function seiteTier(klasse){
     const zeilen=gr.map(g=>{const z=STUNDENPLAN.filter(x=>x.klasse===klasse&&(x.gruppe||0)===g).sort((a,b)=>a.tag-b.tag||hm(a.von)-hm(b.von));
       return`<div class="w-zeit"><b>${g?"Gruppe "+g:"Unterricht"}</b><span>${z.map(x=>`${TAGNAME[x.tag]} ${x.von}`).join(" und ")}</span></div>`}).join("");
     $("#liste").innerHTML=`<section class="w-buehne${nacht?" nacht":""}" style="grid-template-columns:auto minmax(0,1fr) minmax(0,auto)">${nacht?`<span class="w-sterne"></span>`:""}
-        <div class="w-figur"><span class="w-blase">${nacht?"Zzz …":"Gleich!"}</span>${wEmo(APP.maskottchen,78)}</div>
+        <div class="w-figur"><span class="w-blase">${nacht?"Zzz …":"Gleich!"}</span>${wMaskott(78)}</div>
         <div><p class="w-eyebrow">${APP.klasse} ${esc(klasse)} · gerade zu</p><h1>${n?`Weiter geht es ${esc(n.wann)} um ${esc(n.von)} Uhr`:"Gerade ist keine Stunde"}</h1>
           <p class="w-unter">Anmelden kannst du dich ${PUFFER} Minuten vor deiner Informatik-Stunde.</p>
           <div style="margin-top:14px"><button class="w-btn" id="neu">Noch mal schauen</button></div></div>
@@ -76,11 +77,11 @@ async function seiteTier(klasse){
   const zl=lsGet(APP.pre+"-zuletzt"),zt=zl&&zl.klasse===klasse&&r.liste.find(x=>x.tier===zl.tier&&!x.besetzt);
   const liste=[...r.liste].sort((a,b)=>a.tier.localeCompare(b.tier,"de"));
   $("#liste").innerHTML=`<section class="w-buehne w-tierkopf flach">
-      <div class="w-figur">${wEmo(APP.maskottchen,58)}</div>
+      <div class="w-figur">${wMaskott(58)}</div>
       <div><p class="w-eyebrow">${APP.klasse} ${esc(klasse)} · ${grussText()}</p><h1>${APP.welches}</h1><p class="w-unter">Tippe auf ${APP.deins}.</p></div>
       ${zt?`<div class="w-vorschlag">${wBild(zt.tier,52)}<div><p>Letztes Mal an diesem Platz</p><strong>Bist du ${artikel(zt.tier)} ${esc(tierInfo(zt.tier).name)}?</strong></div><button class="w-btn" id="dasbinich">Ja!</button></div>`:""}</section>
     <section class="w-karte">${liste.length?`<div class="w-tiere">${liste.map(x=>{const t=tierInfo(x.tier);
-      return`<button class="w-tier" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}>${x.besetzt?`<span class="w-besetzt">besetzt</span>`:""}${wBild(x.tier,52)}<span>${esc(t.name)}</span></button>`}).join("")}</div>`
+      return`<button class="w-tier" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}>${x.besetzt?`<span class="w-besetzt">besetzt</span>`:""}${wBild(x.tier,60)}<span>${esc(t.name)}</span></button>`}).join("")}</div>`
       :`<p class="muted">In dieser ${APP.klasse} gibt es noch keine ${APP.tiere}. Frag deine Lehrkraft.</p>`}</section>
     <div id="m" class="w-meldung no"></div>
     <div class="w-fuss"><span>${APP.deinsG} ist grau? Dann sag sofort deiner Lehrkraft Bescheid.</span><span>Du weißt ${APP.deins} nicht mehr? Frag deine Lehrkraft.</span></div>`;
@@ -127,7 +128,7 @@ function seiteErgebnis(st,prog){
     bw.lehrer?`<div class="w-meldung">Diese Note hat deine Lehrkraft festgelegt.</div>`:"",
     bw.stern?`<div class="w-meldung gelb">⭐ Deine Lehrkraft hat gesehen, wie viel Mühe du dir gegeben hast. Darum ist deine Note eine Stufe besser.</div>`:""].filter(Boolean).join("");
   const spiel=!VS&&z==="+"&&spielZeit();
-  $("#app").innerHTML=wKopf(kindPillen())+`<main class="w-eingang">
+  $("#app").innerHTML=wKopf(kindPillen())+`<main class="w-eingang w-mitte">
     <div class="w-erg">
       <section class="w-buehne"><div class="w-figur"><span class="w-blase">${z==="+"?"Juhu!":z==="o"?"Gut!":"Dranbleiben!"}</span>${VS?wEmo("🧑‍🏫",84):wBild(sitzung.tier,96)}</div>
         <div><p class="w-eyebrow">Ergebnis · ${esc(st.titel)}</p><h1>${esc(titel)}</h1><p class="w-unter">${ZEICHEN_TEXT[z]||""}</p></div>
