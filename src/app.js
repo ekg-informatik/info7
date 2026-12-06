@@ -271,7 +271,7 @@ let vLern={karten:{}};
 const lernStand=()=>VS||!sitzung?vLern:(staende.lernzeit=staende.lernzeit||{karten:{}});
 /* Rückmeldung bei falscher Abgabe: nie gesperrt; ab LZ_HILFE Versuchen Hinweis auf die Lehrkraft */
 const lzMeldung=(r,w)=>{const a=w.length===1?"Das stimmt noch nicht.":"Mindestens eine Lösung stimmt noch nicht.";
-  return r==="hilfe"?`${a} Du hast es schon oft probiert. Heb die Hand und ruf deine Lehrkraft, dann schaut ihr zusammen auf deine Karte.`
+  return r==="hilfe"?`${a} Du hast es schon oft probiert. Heb die Hand und ruf Herrn Gündoğdu, dann schaut ihr zusammen auf deine Karte.`
     :`${a} Schau noch mal auf deine Karte und probier es wieder.`};
 function lernAbgeben(nr,woerter){
   if(!lzOffen(nr))return"zu";

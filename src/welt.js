@@ -25,7 +25,7 @@ const kindPillen=()=>VS?`<span class="w-pill">Vorschau für Lehrkräfte</span><a
 
 /* Datenbank nicht erreichbar */
 function weltFehler(){welt();$("#app").innerHTML=wKopf()+`<main class="w-eingang"><section class="w-buehne"><div class="w-figur">${wEmo("🔌",72)}</div>
-  <div><p class="w-eyebrow">Keine Verbindung</p><h1>Die Seite hat gerade keine Verbindung.</h1><p class="w-unter">Lade die Seite neu. Wenn das nicht hilft, sag deiner Lehrkraft Bescheid.</p>
+  <div><p class="w-eyebrow">Keine Verbindung</p><h1>Die Seite hat gerade keine Verbindung.</h1><p class="w-unter">Lade die Seite neu. Wenn das nicht hilft, sag Herrn Gündoğdu Bescheid.</p>
   <div style="margin-top:14px"><button class="w-btn gross" id="wneu">Neu laden <span class="w-pf">›</span></button></div></div></section></main>`;
   $("#wneu").onclick=()=>location.reload()}
 
@@ -93,9 +93,9 @@ async function seiteTier(klasse){
       ${zt?`<div class="w-vorschlag">${wBild(zt.tier,52)}<div><p>Letztes Mal an diesem Platz</p><strong>Bist du ${artikel(zt.tier)} ${esc(tierInfo(zt.tier).name)}?</strong></div><button class="w-btn" id="dasbinich">Ja!</button></div>`:""}</section>
     <section class="w-karte">${liste.length?`<div class="w-tiere">${liste.map(x=>{const t=tierInfo(x.tier);
       return`<button class="w-tier" data-t="${esc(x.tier)}" ${x.besetzt?"disabled":""}>${x.besetzt?`<span class="w-besetzt">besetzt</span>`:""}${wBild(x.tier,60)}<span>${esc(t.name)}</span></button>`}).join("")}</div>`
-      :`<p class="muted">In dieser ${APP.klasse} gibt es noch keine ${APP.tiere}. Frag deine Lehrkraft.</p>`}</section>
+      :`<p class="muted">In dieser ${APP.klasse} gibt es noch keine ${APP.tiere}. Frag Herrn Gündoğdu.</p>`}</section>
     <div id="m" class="w-meldung no"></div>
-    <div class="w-fuss"><span>${APP.deinsG} ist grau? Dann sag sofort deiner Lehrkraft Bescheid.</span><span>Du weißt ${APP.deins} nicht mehr? Frag deine Lehrkraft.</span></div>`;
+    <div class="w-fuss"><span>${APP.deinsG} ist grau? Dann sag sofort Herrn Gündoğdu Bescheid.</span><span>Du weißt ${APP.deins} nicht mehr? Frag Herrn Gündoğdu.</span></div>`;
   const rein=async(tier,knoepfe)=>{knoepfe.forEach(x=>x.disabled=true);
     let r;try{r=await db.anmelden(klasse,tier)}catch(e){r={fehler:"netz"}}
     anmeldeErgebnis(klasse,tier,r,()=>{knoepfe.forEach(x=>x.disabled=false)})};
@@ -121,8 +121,8 @@ function anmeldeErgebnis(klasse,tier,r,nochmal){
     if(un){Object.entries(un.staende).forEach(([id,p])=>{if(weiterAls(p,staende[id])){staende[id]=p;pushWarte.add(id)}});
       lsSet(APP.pre+"-ungesendet",(lsGet(APP.pre+"-ungesendet")||[]).filter(x=>x!==un&&!(x.klasse===klasse&&x.tier===tier)));setTimeout(hochladen,500)}
     staendeLokal();toast(`Hallo ${t.name}!`);ssSet(APP.pre+"-lz-erinnern",1);location.hash="";render();planLaden();return}
-  const T={besetzt:`Diese${APP.tier==="Figur"?" Figur":"s Tier"} ist schon an einem anderen Platz angemeldet. Sag deiner Lehrkraft Bescheid.`,zu:`Die ${APP.klasse} ist gerade geschlossen.`,
-    unbekannt:`Diese${APP.tier==="Figur"?" Figur":"s Tier"} gibt es nicht mehr.`,vergeben:"Das hat sich gerade jemand anderes genommen.",voll:`Die ${APP.klasse} ist voll. Sag deiner Lehrkraft Bescheid.`,netz:"Keine Verbindung. Versuch es noch mal."};
+  const T={besetzt:`Diese${APP.tier==="Figur"?" Figur":"s Tier"} ist schon an einem anderen Platz angemeldet. Sag Herrn Gündoğdu Bescheid.`,zu:`Die ${APP.klasse} ist gerade geschlossen.`,
+    unbekannt:`Diese${APP.tier==="Figur"?" Figur":"s Tier"} gibt es nicht mehr.`,vergeben:"Das hat sich gerade jemand anderes genommen.",voll:`Die ${APP.klasse} ist voll. Sag Herrn Gündoğdu Bescheid.`,netz:"Keine Verbindung. Versuch es noch mal."};
   const m=document.querySelector("dialog[open] #dm")||$("#m");if(m){m.textContent=T[r.fehler]||"Das hat nicht geklappt.";m.scrollIntoView?.({block:"center",behavior:"smooth"})}
   if(r.fehler==="netz")nochmal();else if(r.fehler==="vergeben"||r.fehler==="besetzt"||r.fehler==="unbekannt")setTimeout(()=>seiteTier(klasse),2800);else nochmal();
 }
@@ -136,8 +136,8 @@ function seiteErgebnis(st,prog){
   const titel=z==="+"?`Mission erfüllt, ${name}!`:z==="o"?`Gut gemacht, ${name}!`:`Station beendet, ${name}.`;
   const fz=Object.values(prog.fehler||{}).reduce((a,b)=>a+b,0);
   const meld=[prog.gestoppt&&!bw.lehrer?`<div class="w-meldung">Die Zeit war um. Deine Note zählt, was du bis dahin geschafft hast.</div>`:"",
-    bw.lehrer?`<div class="w-meldung">Diese Note hat deine Lehrkraft festgelegt.</div>`:"",
-    bw.stern?`<div class="w-meldung gelb">⭐ Deine Lehrkraft hat gesehen, wie viel Mühe du dir gegeben hast. Darum ist deine Note eine Stufe besser.</div>`:""].filter(Boolean).join("");
+    bw.lehrer?`<div class="w-meldung">Diese Note hat Herr Gündoğdu festgelegt.</div>`:"",
+    bw.stern?`<div class="w-meldung gelb">⭐ Herr Gündoğdu hat gesehen, wie viel Mühe du dir gegeben hast. Darum ist deine Note eine Stufe besser.</div>`:""].filter(Boolean).join("");
   const spiel=!VS&&z==="+"&&spielZeit();
   $("#app").innerHTML=wKopf(kindPillen())+`<main class="w-eingang w-mitte">
     <div class="w-erg">
@@ -150,7 +150,7 @@ function seiteErgebnis(st,prog){
         <div class="w-zahl"><small>Gearbeitet</small><b>${zeit(prog.aktiv)}</b></div>
         <div class="w-zahl"><small>Fertig am</small><b style="font-size:1.15rem;line-height:1.5">${new Date(prog.fertig).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</b></div></div>
         ${meld?`<div style="display:grid;gap:8px;margin-top:10px">${meld}</div>`:""}
-        <div class="w-zeig"><span aria-hidden="true">🙋</span><div>Zeig dieses Ergebnis deiner Lehrkraft.${st.kreativ?" Die Note für Kreativität gibt die Lehrkraft.":""}</div></div></section>
+        <div class="w-zeig"><span aria-hidden="true">🙋</span><div>Zeig dieses Ergebnis Herrn Gündoğdu.${st.kreativ?" Die Note für Kreativität gibt Herr Gündoğdu.":""}</div></div></section>
     </div>
     ${st.ergebnis?`<section class="w-karte">${st.ergebnis(prog.daten)}</section>`:""}
     <div class="w-leiste noprint">${offen.length?`<p class="w-hinweis">Du kannst deine Note verbessern: Du machst nur ${teile} noch einmal, bei denen du Punkte verloren hast. Deine Punkte können dabei nur mehr werden.</p>`:""}

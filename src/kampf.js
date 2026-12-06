@@ -57,7 +57,7 @@ async function kampfPuls(){
     if(error){if(!KAMPF.alteDb){KAMPF.alteDb=true}({data,error}=await sb.rpc("kampf_puls",arg))}
     if(error)throw error;
     KAMPF.an=!!data?.an;KAMPF.takt=data?.takt||"normal";
-    if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Die Lehrkraft hat die Kämpfe gestoppt.");
+    if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Herr Gündoğdu hat die Kämpfe gestoppt.");
     const k=data?.kampf;
     if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;kampfStart({...k,online:true})}
   }catch(e){KAMPF.fehlerBis=Date.now()+5*60000}   // Datenbank-Teil fehlt noch o. Ä.: 5 Minuten Ruhe
