@@ -19,8 +19,16 @@ function wDialog(kl=""){document.querySelectorAll("dialog.w-dlg").forEach(d=>{tr
   d.addEventListener("close",()=>d.remove());d.addEventListener("click",e=>{if(e.target===d)d.close()});return d}
 const dialogeZu=()=>document.querySelectorAll("dialog.w-dlg").forEach(d=>{try{d.close()}catch(e){}d.remove()});
 
+/* Vorschau-Leiste für Lehrkräfte (06.12.2026): eine Leiste mit gezeichneten Symbolen statt drei gleicher Pillen */
+const W_IC={
+  stern:'<svg class="w-ic-stern" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#ffc531" stroke="#1f2340" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  medaille:'<svg class="w-medaille" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M9 2h5l3 8h-5zM23 2h-5l-3 8h5z" fill="#2f6fd6" stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="20" r="9.5" fill="#ffc531" stroke="#1f2340" stroke-width="2"/><circle cx="16" cy="20" r="5.8" fill="none" stroke="#d9971a" stroke-width="1.6"/><path d="M16 16.2l1.2 2.4 2.6.3-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#fff"/></svg>',
+  auge:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>',
+  neu:'<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3.8v4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pult:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 12l3-3 2.5 2.5L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16v4M8 20.2h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
+function vsLeiste(reset){return`<nav class="w-vleiste" aria-label="Vorschau"><span class="w-vl-tag">${W_IC.auge}<span>Vorschau<small>für Lehrkräfte</small></span></span>${reset?`<button class="w-vl-k" id="vreset" type="button">${W_IC.neu}Zurücksetzen</button>`:""}<a class="w-vl-k haupt" href="#lehrer">${W_IC.pult}Lehrer-Ansicht</a></nav>`}
 /* Pillen oben rechts auf Kinderseiten (Ergebnis) */
-const kindPillen=()=>VS?`<span class="w-pill">Vorschau für Lehrkräfte</span><a class="w-pill" href="#lehrer">Zur Lehrer-Ansicht</a>`
+const kindPillen=()=>VS?vsLeiste()
   :sitzung?`<span class="w-pill"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(tierInfo(sitzung.tier).name)}</b> · ${esc(sitzung.klasse)}</span><button class="w-pill" id="raus">Abmelden</button>`:"";
 
 /* Datenbank nicht erreichbar */
@@ -268,7 +276,7 @@ function vorschauStart(reset){
   const karte=(st,i)=>`<button class="w-stk${i===jetzt?" jetzt":""}" data-id="${st.id}" style="--kf:${kFarbe(st,i)}">
       <span class="w-stk-kopf"><span class="w-nr">${APP.nr(st,i)}</span>${pix(st.id,30)}${i===jetzt?`<span class="w-tag">diese Woche</span>`:""}</span>
       <b>${esc(st.titel)}</b><small>${esc(st.kurz||"")}</small><span class="w-stk-fuss">${st.schritte.length} Teile</span></button>`;
-  $("#app").innerHTML=wKopf(`<button class="w-pill knopf" id="vreset">Vorschau zurücksetzen</button><a class="w-btn klein" href="#lehrer">Zur Lehrer-Ansicht</a>`,"Vorschau")+`
+  $("#app").innerHTML=wKopf(vsLeiste(true),"Vorschau")+`
     <main class="w-vorschau">
       <section class="w-karte w-v-intro"><div><h1>Alle Stationen</h1><p class="muted">${P.length} Stationen, zusammen ${teile} Teile. Tippe eine Station an, um sie so zu sehen wie die Kinder. In der Vorschau ist alles offen, nichts wird gespeichert.</p></div>
         <div class="w-v-zahlen"><span><b>${P.length}</b>Stationen</span>${G.length?`<span><b>${G.length}</b>Spiele</span>`:""}${jetzt>=0?`<span class="jetzt"><b>${APP.nr(P[jetzt],jetzt)}</b>diese Woche</span>`:""}</div></section>

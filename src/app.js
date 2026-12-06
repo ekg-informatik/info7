@@ -409,7 +409,7 @@ const APP={name:"Informatik 7",pre:"if7",klasse:"Klasse",tier:"Figur",tiere:"Fig
   bild:(n,px=48)=>(typeof figurBild==="function"&&figurBild(n,px))||`<span class="w-emo" style="font-size:${Math.round(px*.84)}px">${tierInfo(n).emoji}</span>`,
   schueler:()=>location.pathname.replace(/lehrer\/(index\.html)?$/,""),id:(st,p)=>st.id,nr:(st,i)=>st.nr||i+1};
 const ich=()=>{if(VS)return"Lehrkraft";const t=tierInfo(sitzung.tier);return`<span class="fig-mini">${t.bild}</span> ${esc(t.name)}`};
-const kopf=()=>`<div class="top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>${VS?`<div class="row"><span class="who">Vorschau für Lehrkräfte</span><a class="link" href="#lehrer">Zur Lehrer-Ansicht</a></div>`:sitzung?`<div class="row"><span class="who">${ich()}, ${esc(sitzung.klasse)}</span><button class="link" id="raus">Abmelden</button></div>`:""}</div>`;
+const kopf=()=>`<div class="top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>${VS?`<div class="row">${vsLeiste()}</div>`:sitzung?`<div class="row"><span class="who">${ich()}, ${esc(sitzung.klasse)}</span><button class="link" id="raus">Abmelden</button></div>`:""}</div>`;
 function kopfAktiv(){const b=$("#raus");if(b)b.onclick=async()=>{
   if(!confirm("Abmelden? Dein Stand ist gespeichert."))return;
   clearTimeout(pushTimer);await hochladen();notkopie();try{await db.abmelden(sitzung.token)}catch(e){}
@@ -452,7 +452,7 @@ function seiteStart(){
     :stAkt==="morgen"?["Für heute fertig","Deine Station ist geschafft!",(plusHeute()?kartenHinweis().replace("im Lernpfad","im Weg"):"Du kannst deine Station unten im Weg verbessern.")+` Nächstes Mal: „${akt.titel}“.`]
     :null;
   const blase=VS?"So sieht die Startseite für deinen Kurs aus.":!akt?"Stark, alles geschafft!":heroText?"Gut gemacht!":pAkt?`Weiter geht's, ${esc(t.name)}!`:`Hallo ${esc(t.name)}! Bereit?`;
-  const figur=VS?`<span class="sn-tier">🧑‍🏫</span>`:`<span class="sn-tier sn-fig">${APP.bild(sitzung.tier,104)}</span>`;
+  const figur=VS?`<span class="sn-tier sn-fig">${APP.bild(APP.maskottTier,104)}</span>`:`<span class="sn-tier sn-fig">${APP.bild(sitzung.tier,104)}</span>`;
   const hero=`<section class="sn-hero${heroText?" ruhig":""}"${heroText?"":` data-id="${akt.id}"`}>
     <div class="sn-figur" aria-hidden="true"><span class="sn-blase">${blase}</span>${figur}</div>
     <div class="sn-mission">
@@ -472,26 +472,26 @@ function seiteStart(){
         <span class="sn-kreis">${pix(x.id,26)}${bw?`<b class="sn-note ${zeichenKlasse(bw.z)}">${bw.z}</b>`:""}<em>${x.nr||i+1}</em></span>
         <small>${esc(x.titel)}</small><small class="sn-k-st">${tip}</small></button></li>`}).join("")}</ol></section>`;
   const rIdx=RAENGE.findIndex(x=>x[2]===rName);
-  const rangKarte=`<section class="sn-karte sn-rang2"><div class="sn-r2-kopf"><span class="sn-r2-emb" aria-hidden="true">${rEmo}</span>
-      <div class="sn-r2-name"><small>${VS?"Punkte & Rang":"Dein Rang"}</small><h3>${esc(rName)}</h3></div><b class="sn-r2-pkt">⭐ ${n}</b></div>
+  const rangKarte=`<section class="sn-karte sn-rang2"><div class="sn-r2-kopf"><span class="sn-r2-emb" aria-hidden="true">${W_IC.medaille}</span>
+      <div class="sn-r2-name"><small>${VS?"Punkte & Rang":"Dein Rang"}</small><h3>${esc(rName)}</h3></div><b class="sn-r2-pkt">${W_IC.stern}${n}</b></div>
     <span class="sn-rbalken"><i style="width:${rangBar}%"></i></span>
-    <p class="sn-r2-noch">${VS?`Punkte aus jeder Station, ${RAENGE.length} Ränge zum Aufsteigen`:nr?`Noch <b>${nr[0]-n}</b> Punkte bis ${nr[1]} <b>${esc(nr[2])}</b>`:"Höchster Rang erreicht!"}</p>
-    <ol class="sn-r2-leiter">${RAENGE.map((x,j)=>`<li class="${j<rIdx?"ok":j===rIdx?"jetzt":""}" title="${esc(x[2])} ab ${x[0]} Punkten">${x[1]}</li>`).join("")}</ol></section>`;
+    <p class="sn-r2-noch">${VS?`Punkte aus jeder Station, ${RAENGE.length} Ränge zum Aufsteigen`:nr?`Noch <b>${nr[0]-n}</b> Punkte bis <b>${esc(nr[2])}</b>`:"Höchster Rang erreicht!"}</p>
+    <ol class="sn-r2-leiter">${RAENGE.map((x,j)=>`<li class="${j<rIdx?"ok":j===rIdx?"jetzt":""}" title="${esc(x[2])} ab ${x[0]} Punkten">${j+1}</li>`).join("")}</ol></section>`;
   const platzFrei=VS||!akt||stAkt==="morgen"||stAkt==="schluss";
   const spiele=typeof kampfPlatzKarte==="function"?`<section class="sn-karte sn-spiele sn-platz2"><div class="sn-k-kopf"><h3>Spielplatz</h3><span class="sn-ohne">ohne Note</span></div>
     <p class="sn-platz-t">${VS?"Kinder fordern hier andere heraus, sobald ihre Station von heute geschafft ist.":platzFrei?"Station geschafft? Fordere jemanden zum Duell heraus.":"Schaff zuerst deine Station von heute. Dann kannst du andere herausfordern."}</p>
-    <div class="sn-platz-arten">${Object.values(KAMPF_ARTEN).slice(0,8).map(x=>`<span>${x.ic} ${esc(x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))}</span>`).join("")}</div>
+    <div class="sn-platz-arten">${Object.values(KAMPF_ARTEN).slice(0,8).map(x=>`<span style="--f:${x.farbe||"#f2643b"}">${esc(x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))}</span>`).join("")}</div>
     ${kampfPlatzKarte(platzFrei)}</section>`:"";
   document.body.classList.add("agent","sn");aufraeumListe.push(()=>document.body.classList.remove("agent","sn"));
   $("#app").innerHTML=`<header class="sn-top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>
-    <div class="sn-stats">${VS?`<span class="sn-pill">Vorschau für Lehrkräfte</span><button class="sn-pill knopf" id="vreset">Vorschau zurücksetzen</button><a class="sn-pill knopf" href="#lehrer">Zur Lehrer-Ansicht</a>`
-      :`<span class="sn-pill" title="Deine Punkte"><b>⭐ ${n}</b> Punkte</span>
+    <div class="sn-stats">${VS?`${vsLeiste(true)}`
+      :`<span class="sn-pill" title="Deine Punkte">${W_IC.stern}<b>${n}</b> Punkte</span>
       <span class="sn-pill sn-ich"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(t.name)}</b> · ${esc(sitzung.klasse)}</span><button class="sn-pill knopf" id="raus">Abmelden</button>`}</div></header>
   <div class="sn-raster">
     <div class="sn-links">${hero}${weg}</div>
     <div class="sn-rechts zwei">${rangKarte}${spiele}</div>
   </div>
-  <p class="sn-version">Version ${VERSION}</p>`;
+  `;
   if(!VS&&!spOffen&&plusHeute()){const t=setInterval(()=>{if(spielplatzOffen()){clearInterval(t);toast("Der Spielplatz ist jetzt offen.");render()}},20000);aufraeumListe.push(()=>clearInterval(t))}
   kopfAktiv();if(typeof kampfPlatzAktiv==="function")kampfPlatzAktiv(platzFrei);
   document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const x=STATIONEN.find(y=>y.id===b.dataset.id),stt=status(x);
