@@ -26,7 +26,7 @@ const fbVorschau=(k,code)=>{code=code||"";
   if(k==="li")return`<div class="fbv-t"><span>• ${wsEsc(txt)}</span><small>Liste</small></div>`;
   return`<div class="fbv-h"><span></span><small>passt aufs Handy</small></div>`};
 const FB_ZAHN=`<svg viewBox="0 0 40 40"><path d="M20 3l3 5 5-2 1 5 5 1-2 5 5 3-5 3 2 5-5 1-1 5-5-2-3 5-3-5-5 2-1-5-5-1 2-5-5-3 5-3-2-5 5-1 1-5 5 2z" fill="currentColor" stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#fff" stroke="#1f2340" stroke-width="1.6"/></svg>`;
-function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50,welle:WN=4}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortieren",leiste="Sortier-Band",tempo:T0=50,welle:WN=4,schild="CODE-FABRIK",leerText="Sortier ein Code-Stück!"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
   const L=leicht(),karten=weniger(K_,.7,4),d=ctx.daten.lp||(ctx.daten.lp={});d.f=d.f||0;
   if(!d.reihe||d.reihe.length!==karten.length){d.reihe=lpMisch(karten.map((k,i)=>i));d.ok=[];ctx.speichern()}
   const FARBEN=["#2f6fd6","#19b48f","#f2643b","#7a5af5"];
@@ -34,9 +34,9 @@ function fliessband({titel,punkte=10,merke,auftrag,toepfe,karten:K_,art="Sortier
   const welle=()=>Math.floor(d.ok.length/WN)+1,tempo=()=>basis+(welle()-1)*(L?8:14);
   const fertig=()=>d.ok.length>=karten.length;
   el.innerHTML=laptop(`<div class="kb-feld fb2"><div class="fb2-wand">
-      <div class="fb2-schild"><span class="fb2-z z1">${FB_ZAHN}</span><b>CODE-FABRIK</b><span class="fb2-z z2">${FB_ZAHN}</span></div>
+      <div class="fb2-schild"><span class="fb2-z z1">${FB_ZAHN}</span><b>${schild}</b><span class="fb2-z z2">${FB_ZAHN}</span></div>
       <div class="fb2-hud"><div class="fb2-welle" id="fbw">Welle <b>1</b></div><div class="fb2-zahl" id="fbz">${i7Ico("haken","mini")} <b>${d.ok.length}</b> / ${karten.length}</div></div>
-      <div class="fb2-schirm"><small>Vorschau</small><div id="fbv"><em>Sortier ein Code-Stück!</em></div></div></div>
+      <div class="fb2-schirm"><small>Vorschau</small><div id="fbv"><em>${leerText}</em></div></div></div>
     <div class="fb2-band"><div class="fb2-start"></div><div class="fb2-bahn" id="fbb"></div><div class="fb2-rollen" id="fbr"></div><div class="fb2-ende"><span></span></div></div>
     <div class="fb2-kisten">${toepfe.map(([k,t,ico],i)=>`<button class="fb2-kiste" data-k="${k}" style="--kf:${FARBEN[i%4]}"><span class="fb2-deckel"></span><span class="fb2-front">${i7Medaille(ico,FARBEN[i%4],"fb2-med")}<b>${t}</b></span><i class="fb2-n">0</i></button>`).join("")}</div></div>`,{leiste});
   const B=el.querySelector("#fbb"),R=el.querySelector("#fbr"),fx=lpFx(el),z=el.querySelector("#fbz"),W=el.querySelector("#fbw"),V=el.querySelector("#fbv"),kisten=[...el.querySelectorAll(".fb2-kiste")];
