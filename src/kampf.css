@@ -500,3 +500,4 @@ section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):active){transform:translateY(
 .kpz-knopf:disabled .kpz-txt small{color:#e3e6f3}
 .kpz-knopf:disabled .kpz-ic{border-color:#9aa0bb;background:radial-gradient(circle at 50% 35%,#5b6080,#2b2f48 75%)}
 .kpz-knopf:disabled::before{content:"";order:9;flex:none;width:26px;height:26px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2.5' fill='%23cfd3e6' stroke='%231f2340' stroke-width='1.8'/%3E%3Cpath d='M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5' fill='none' stroke='%23cfd3e6' stroke-width='2.4'/%3E%3C/svg%3E")}
+.kpz-txt b{white-space:nowrap;font-size:clamp(17px,1.55vw,21px)}.kpz-txt small{overflow-wrap:normal;hyphens:manual}

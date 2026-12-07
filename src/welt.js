@@ -21,6 +21,13 @@ const dialogeZu=()=>document.querySelectorAll("dialog.w-dlg").forEach(d=>{try{d.
 
 /* Vorschau-Leiste für Lehrkräfte (06.12.2026): eine Leiste mit gezeichneten Symbolen statt drei gleicher Pillen */
 const W_IC={
+  stift:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M13.5 7l3 3" stroke="currentColor" stroke-width="2.1"/></svg>',
+  liste:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  ordner:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>',
+  karte:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="9" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h3.5M14.5 13.5h3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  runter:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  speichern:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M8 4v5h7V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>',
+  zurueck:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   pfad:'<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M6 27c0-6 9-4 9-10s-8-5-8-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 5.2"/><circle cx="6" cy="27" r="3" fill="#fff"/><path d="M19 4v13" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/><path d="M19 4.5h9l-2.6 3.3 2.6 3.3h-9z" fill="#ffc531" stroke="#1f2340" stroke-width="1.8" stroke-linejoin="round"/><circle cx="19" cy="18" r="2.4" fill="#fff" stroke="#1f2340" stroke-width="1.6"/></svg>',
   spiel:'<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M9 10h14a6 6 0 0 1 6 6v3.5a4 4 0 0 1-7 2.6L20 20h-8l-2 2.1a4 4 0 0 1-7-2.6V16a6 6 0 0 1 6-6z" fill="#fff" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/><path d="M10 13.5v5M7.5 16h5" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="14.6" r="1.7" fill="#f2643b"/><circle cx="24" cy="17.6" r="1.7" fill="#2f6fd6"/></svg>',
   x:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
@@ -33,6 +40,9 @@ const W_IC={
   neu:'<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3.8v4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   pult:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 12l3-3 2.5 2.5L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16v4M8 20.2h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
 function vsLeiste(reset){return`<nav class="w-vleiste" aria-label="Vorschau"><span class="w-vl-tag">${W_IC.auge}<span>Vorschau<small>für Lehrkräfte</small></span></span>${reset?`<button class="w-vl-k" id="vreset" type="button">${W_IC.neu}Zurücksetzen</button>`:""}<a class="w-vl-k haupt" href="#lehrer">${W_IC.pult}Lehrer-Ansicht</a></nav>`}
+/* Namensliste aus Datei laden (Klasse-Reiter und Hinweis „Namen fehlen“) */
+async function namenDateiLaden(e){const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.art!==APP.pre+"-namen")throw 0;
+  namen={...namen,...(j.namen||{})};namenMerken();if(j.listen){listen={...listen,...j.listen};namenMerken()}toast(`Namensliste geladen: ${Object.keys(j.namen||{}).length} Namen`);lehrerZeigen()}catch(err){toast("Das ist keine Namensliste für "+APP.name)}}
 /* Pillen oben rechts auf Kinderseiten (Ergebnis) */
 const kindPillen=()=>VS?vsLeiste()
   :sitzung?`<span class="w-pill"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(tierInfo(sitzung.tier).name)}</b> · ${esc(sitzung.klasse)}</span><button class="w-pill" id="raus">Abmelden</button>`:"";
@@ -455,6 +465,9 @@ function lehrerZeigen(){
       <button class="w-kpi${hilfe?" warn":""}" data-tab="heute"><b>${hilfe}</b><span>${hilfe===1?"Kind braucht":"Kinder brauchen"} <br>vielleicht Hilfe</span></button>
       <div class="w-kpi">${kreisNoten.length?notenKreis(kreisNoten):`<b>–</b><span>Noten <br>von heute</span>`}</div>
     </div></section>`;
+  const ohneNamen=kinder.length&&!kinder.some(k=>namen[k.id]);
+  const namenFehlen=ohneNamen?`<section class="w-namen-fehlen noprint"><span class="w-nf-ic">${W_IC.liste}</span><div><b>Die Namen fehlen noch</b><small>Lade einmal deine Namensliste${APP.pre==="if7"?" (Datei <code>WP7-Namensliste.json</code>)":""}. Danach stehen die Namen hier statt „${esc(tierInfo(kinder[0].tier).name)} – wer?“. Sie bleiben nur in deinem Lehrer-Konto.</small></div>
+    <label class="w-btn"><input type="file" id="laden2" accept=".json" hidden>${W_IC.ordner}Namensliste laden</label></section>`:"";
   const reiter=`<nav class="w-reiter noprint" role="tablist">${L_TABS.map(([t,n])=>`<button role="tab" class="${t===lTab?"an":""}" aria-selected="${t===lTab}" data-tab="${t}">${n}${t==="heute"&&hilfe?`<em>${hilfe}</em>`:""}</button>`).join("")}</nav>`;
   const nk=(x)=>`<button class="w-note ${noteKl(x.note)}${x.lehrer?" lehrer":""}${x.vorl&&!x.lehrer?" vorl":""}" data-ln="${x.kid}|${x.sid}" title="${x.lehrer?"Von dir festgelegt. ":x.vorl?"Nicht fertig: Note nach demselben Maßstab wie alle. Das Kind sieht sie nicht. ":""}Klicken: Note selbst festlegen">${x.note}${x.lehrer?" ✎":""}</button>`;
   let inhalt="";
@@ -483,7 +496,7 @@ function lehrerZeigen(){
           <input type="text" class="vn" data-id="${k.id}" value="${esc(namen[k.id]||"")}" placeholder="${esc(t.name)} – wer?" list="dl-${esc(kl)}" aria-label="Vorname zu ${esc(t.name)}"></div></td>
         <td>${k.besetzt?`<span class="w-tag gruen" title="angemeldet">da</span>`:""}</td>${zellen}
         ${Object.keys(LERNZEIT).length?`<td>${ab.length?ab.map(n=>`<span class="w-lz" title="abgegeben am ${new Date(lk[n].am).toLocaleDateString("de-DE")}">${n}</span>`).join(""):`<span class="muted">–</span>`}</td>`:""}
-        <td style="white-space:nowrap"><button class="w-mini-btn${s.profil?.leicht?" an":""}" data-leicht="${k.id}" title="${s.profil?.leicht?"Leichter Modus ist AN. Klicken zum Ausschalten.":"Leichter Modus einschalten – das Kind merkt davon nichts"}">🌱</button> <button class="w-mini-btn" data-kind="${k.id}" aria-label="Mehr zu ${esc(t.name)}">⋯</button></td></tr>`};
+        <td style="white-space:nowrap"><button class="w-mini-btn${s.profil?.leicht?" an":""}" data-leicht="${k.id}" title="${s.profil?.leicht?"Leichter Modus ist AN. Klicken zum Ausschalten.":"Leichter Modus einschalten – das Kind merkt davon nichts"}">${W_IC.blatt}</button> <button class="w-mini-btn" data-kind="${k.id}" aria-label="Mehr zu ${esc(t.name)}">⋯</button></td></tr>`};
     const spalten=P.length+3+(Object.keys(LERNZEIT).length?1:0);
     const gruppen=[1,2,0].map(g=>{const ks=kinder.filter(k=>gruppeVon(k).g===g).sort((a,b)=>(namen[a.id]||"~"+a.tier).localeCompare(namen[b.id]||"~"+b.tier,"de"));if(!ks.length)return"";
       return`<tbody>${gruppenDerKlasse(kl).length?`<tr class="w-gr"><th colspan="${spalten}">${g?esc(gruppenText(kl,g)):"Ohne Gruppe"} <span class="muted">· ${ks.length} Kinder</span></th></tr>`:""}${ks.map(zeile).join("")}</tbody>`}).join("");
@@ -520,12 +533,12 @@ function lehrerZeigen(){
         <section class="w-karte"><div class="w-k-kopf"><h2>Unterricht</h2><button class="w-btn zwei klein" id="kaendern2">ändern</button></div><p>${esc(unterrichtText(kl))}</p>
           <p class="w-hinweis" style="margin-top:6px">Anmelden geht ${PUFFER} Minuten vor Beginn, ${STOPP_MIN} Minuten vor Ende stoppt die Station automatisch. Ferien rechnet die App selbst heraus.</p></section>
         <section class="w-karte"><h2 style="margin-bottom:10px">Drucken</h2><div class="w-aktionen">
-          <button class="w-aktion" id="druck" ${kinder.length?"":"disabled"}><span>🪪</span><span>Kärtchen als PDF<small>${APP.tiere} für ${esc(kl)} zum Ausschneiden</small></span></button>
-          <button class="w-aktion" id="berichte" ${kinder.length?"":"disabled"}><span>📄</span><span>Lernberichte<small>eine Seite pro Kind</small></span></button></div></section>
+          <button class="w-aktion" id="druck" ${kinder.length?"":"disabled"}><span>${W_IC.karte}</span><span>Kärtchen als PDF<small>${APP.tiere} für ${esc(kl)} zum Ausschneiden</small></span></button>
+          <button class="w-aktion" id="berichte" ${kinder.length?"":"disabled"}><span>${W_IC.bericht}</span><span>Lernberichte<small>eine Seite pro Kind</small></span></button></div></section>
         <section class="w-karte"><h2 style="margin-bottom:10px">Sichern</h2><div class="w-aktionen">
-          <button class="w-aktion haupt" id="notfall"><span>⬇</span><span>Notfall-Datei<small>alle Noten als Tabelle (Excel)</small></span></button>
-          <button class="w-aktion" id="sichern"><span>💾</span><span>Namensliste sichern<small>als Datei</small></span></button>
-          <label class="w-aktion" style="cursor:pointer"><span>📂</span><span>Namensliste laden<small>aus einer Datei</small></span><input type="file" id="laden" accept=".json" hidden></label></div>
+          <button class="w-aktion haupt" id="notfall"><span>${W_IC.runter}</span><span>Notfall-Datei<small>alle Noten als Tabelle (Excel)</small></span></button>
+          <button class="w-aktion" id="sichern"><span>${W_IC.speichern}</span><span>Namensliste sichern<small>als Datei</small></span></button>
+          <label class="w-aktion" style="cursor:pointer"><span>${W_IC.ordner}</span><span>Namensliste laden<small>aus einer Datei</small></span><input type="file" id="laden" accept=".json" hidden></label></div>
           <p class="w-hinweis" style="margin-top:10px">${sich}</p></section>
       </div></div>`;
   }
@@ -536,22 +549,28 @@ function lehrerZeigen(){
       PFAD().forEach(st=>{const p=s[st.id];if(!p)return;if(p.stern)mitSt.push([k,st]);if(p.lnote)lehrerN.push([k,st])})});
     const wer=k=>`<button class="w-tag blau" style="border:0;cursor:pointer" data-kind="${k.id}">${esc(namen[k.id]||tierInfo(k.tier).name)}</button>`;
     const mit=kinder.filter(k=>d.staende[k.id]?.spielplatz?.spiele),SP=SPIELE();
-    inhalt=`<div class="w-zwei">${typeof kampfLehrerBox==="function"?`<section class="w-karte"><div class="w-k-kopf"><h2>⚡ Zufallskämpfe</h2><span>ohne Note, nur Abzeichen</span></div>${kampfLehrerBox(kl)}</section>`:""}
-      <div class="w-spalte"><section class="w-karte"><h2 style="margin-bottom:6px">Belohnungen & Hilfen in ${esc(kl)}</h2>
-        <div class="w-zeilen">
-          <div class="w-zeile"><div><b>⭐ Mühe-Sterne: ${mitSt.length}</b><small>Hebt die Note einer Station um eine Stufe. Vergeben im Reiter „Heute“.</small>${mitSt.length?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${[...new Set(mitSt.map(([k])=>k))].map(wer).join("")}</div>`:""}</div></div>
-          <div class="w-zeile"><div><b>🌱 Leichter Modus: ${leicht.length} ${leicht.length===1?"Kind":"Kinder"}</b><small>Weniger Runden, mehr Zeit, mehr Hilfe – das Kind merkt nichts. Schalten bei 🌱 im Reiter „Noten“ oder im Kind-Fenster.</small>${leicht.length?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${leicht.map(wer).join("")}</div>`:""}</div></div>
-          <div class="w-zeile"><div><b>✎ Eigene Noten: ${lehrerN.length}</b><small>Von dir festgelegte Noten ersetzen die Note der App. Klick auf eine Note, um sie zu ändern.</small></div></div>
-          <div class="w-zeile"><div><b>🎮 Spielplatz</b><small>Öffnet für ein Kind erst, wenn es die Station von heute mit + geschafft hat. Ohne Note.</small></div></div>
+    const zahl=(ic,kl_,n,t,txt,leute)=>`<div class="w-bel"><span class="w-bel-ic ${kl_}">${ic}</span><div><b><em>${n}</em> ${t}</b><small>${txt}</small>${leute&&leute.length?`<div class="w-bel-leute">${leute.map(wer).join("")}</div>`:""}</div></div>`;
+    /* Spielplatz-Statistik lesbar: pro Spiel ein Balken (wie oft gespielt, wie viele Kinder), darunter wer am meisten spielt */
+    const proSpiel=SP.map(x=>{let n=0,kids=0;mit.forEach(k=>{const g=d.staende[k.id].spielplatz.spiele[x.id];if(g){n+=g.n||0;kids++}});return{x,n,kids}}).sort((a,b)=>b.n-a.n);
+    const maxN=Math.max(1,...proSpiel.map(o=>o.n));
+    const proKind=mit.map(k=>{const sp=d.staende[k.id].spielplatz.spiele;let ms=0,n=0,lieb=null;Object.entries(sp).forEach(([id,g])=>{ms+=g.ms||0;n+=g.n||0;if(!lieb||(g.n||0)>(sp[lieb].n||0))lieb=id});return{k,min:Math.round(ms/60000),n,lieb:SP.find(x=>x.id===lieb)}}).sort((a,b)=>b.min-a.min||b.n-a.n);
+    inhalt=`<div class="w-zwei">${typeof kampfLehrerBox==="function"?`<section class="w-karte"><div class="w-k-kopf"><h2 class="w-kopf-ic"><span class="w-kic kampf">${KPZ_SCHWERTER?KPZ_SCHWERTER(24):""}</span>Zufallskämpfe</h2><span class="w-zusatz">ohne Note, nur Abzeichen</span></div>${kampfLehrerBox(kl)}</section>`:""}
+      <div class="w-spalte"><section class="w-karte"><div class="w-k-kopf"><h2>Belohnungen & Hilfen in ${esc(kl)}</h2></div>
+        <div class="w-bel-raster">
+          ${zahl(W_IC.stern,"stern",mitSt.length,mitSt.length===1?"Mühe-Stern":"Mühe-Sterne","Hebt die Note einer Station um eine Stufe. Vergeben im Reiter „Heute“.",[...new Set(mitSt.map(([k])=>k))])}
+          ${zahl(W_IC.blatt,"leicht",leicht.length,"im leichten Modus","Weniger Runden, mehr Zeit, mehr Hilfe. Schalten im Kind-Fenster.",leicht)}
+          ${zahl(W_IC.stift,"note",lehrerN.length,lehrerN.length===1?"eigene Note":"eigene Noten","Von dir festgelegt, ersetzt die Note der App. Note antippen zum Ändern.",null)}
+          ${zahl(W_IC.spiel,"spiel",mit.length,mit.length===1?"Kind war auf dem Spielplatz":"Kinder waren auf dem Spielplatz","Öffnet erst, wenn die Station von heute mit + geschafft ist. Ohne Note.",null)}
         </div></section>
-        ${mit.length&&SP.length?`<section class="w-karte"><div class="w-k-kopf"><h2>Spielplatz-Statistik</h2><span>nur zur Info</span></div><div class="w-tab-wrap"><table class="w-tab"><thead><tr><th>Kind</th>${SP.map(x=>`<th class="c" title="${esc(x.titel)}">${pix(x.id,16)}</th>`).join("")}<th class="c">Min.</th></tr></thead><tbody>
-          ${mit.map(k=>{const sp=d.staende[k.id].spielplatz.spiele;let ms=0;
-            return`<tr><td>${esc(namen[k.id]||tierInfo(k.tier).name)}</td>${SP.map(x=>{const g=sp[x.id];if(!g)return`<td class="c muted">·</td>`;ms+=g.ms||0;return`<td class="c" title="${esc(x.titel)}${g.best!=null?" · Rekord "+g.best:""}">${g.n}×</td>`}).join("")}<td class="c">${Math.round(ms/60000)}</td></tr>`}).join("")}
-          </tbody></table></div></section>`:""}
+        ${mit.length&&SP.length?`<section class="w-karte"><div class="w-k-kopf"><h2>Spielplatz-Statistik</h2><span class="w-zusatz">nur zur Info</span></div>
+          <div class="w-sp-balken">${proSpiel.filter(o=>o.n).map(o=>`<div class="w-spb"><span class="w-spb-name">${pix(o.x.id,18)}${esc(o.x.titel)}</span><span class="w-spb-bar"><i style="width:${Math.round(o.n/maxN*100)}%"></i></span><span class="w-spb-zahl"><b>${o.n}×</b> · ${o.kids} ${o.kids===1?"Kind":"Kinder"}</span></div>`).join("")}</div>
+          <h3 class="w-sp-h">Wer spielt am meisten?</h3>
+          <div class="w-sp-kinder">${proKind.slice(0,8).map(o=>`<button class="w-sp-kind" data-kind="${o.k.id}">${wBild(o.k.tier,28)}<span><b>${esc(namen[o.k.id]||tierInfo(o.k.tier).name)}</b><small>${o.n}× gespielt${o.lieb?` · am liebsten ${esc(o.lieb.titel)}`:""}</small></span><em>${o.min} Min.</em></button>`).join("")}</div></section>`:""}
       </div></div>`;
   }
   const y=scrollY;
-  $("#app").innerHTML=kopfHtml+status+reiter+`<div class="w-seite" id="lb">${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
+  $("#app").innerHTML=kopfHtml+status+namenFehlen+reiter+`<div class="w-seite" id="lb">${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
+  if($("#laden2"))$("#laden2").onchange=namenDateiLaden;
   scrollTo(0,y);
   binde();
   /* Reiter */
@@ -582,7 +601,6 @@ function lehrerZeigen(){
       document.querySelectorAll("#kgrid .w-kind").forEach(b=>b.hidden=!!q&&!b.dataset.such.includes(q))};
     $("#sichern").onclick=()=>{const b=new Blob([JSON.stringify({art:APP.pre+"-namen",gesichert:new Date().toISOString(),namen,listen},null,1)],{type:"application/json"});
       const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`${APP.name.replace(" ","")}-Namensliste-${new Date().toLocaleDateString("sv")}.json`;a.click();URL.revokeObjectURL(a.href)};
-    $("#laden").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.art!==APP.pre+"-namen")throw 0;
-      namen={...namen,...(j.namen||{})};namenMerken();if(j.listen){listen={...listen,...j.listen};namenMerken()}toast("Namensliste geladen");lehrerZeigen()}catch(err){toast("Das ist keine Namensliste")}};
+    $("#laden").onchange=namenDateiLaden;
   }
 }

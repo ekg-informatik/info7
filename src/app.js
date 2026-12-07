@@ -864,30 +864,34 @@ function statistikDaten(kl,stid){const d=lDaten,st=STATIONEN.find(x=>x.id===stid
   return{st,mit,teile}}
 /* ---------- Lernbericht je Kind (Druckansicht → als PDF speichern) ---------- */
 function lernbericht(liste){const d=lDaten,P=PFAD(),heute=new Date().toLocaleDateString("de-DE");
-  const seite=k=>{const t=tierInfo(k.tier),s=d.staende[k.id]||{},name=namen[k.id]||`${t.emoji} ${t.name}`;
+  const seite=k=>{const t=tierInfo(k.tier),s=d.staende[k.id]||{},name=namen[k.id]||t.name;
     const zeilen=P.map((st,i)=>{const p=s[st.id];if(!p)return`<tr class="leer"><td>${i+1}</td><td>${esc(st.titel)}</td><td colspan="5">noch nicht bearbeitet</td></tr>`;
       const b=bewertung(st,p),f=Object.values(p.fehler||{}).reduce((a,x)=>a+x,0),min=Math.round((p.aktiv||0)/60000);
-      return`<tr><td>${i+1}</td><td>${esc(st.titel)}</td><td>${unfertig(p)?`bis Teil ${(p.schritt||0)+1} von ${st.schritte.length}`:"fertig"}</td><td class="c">${b.pz} %</td><td class="c"><b>${b.z||"–"}</b> ${b.note}${b.stern?" ⭐":""}${b.lehrer?" (L)":""}</td><td class="c">${f}</td><td class="c">${min}</td></tr>`}).join("");
+      return`<tr><td>${i+1}</td><td>${esc(st.titel)}</td><td>${unfertig(p)?`bis Teil ${(p.schritt||0)+1} von ${st.schritte.length}`:"fertig"}</td><td class="c">${b.pz} %</td><td class="c"><b>${b.z||"–"}</b> ${b.note}${b.stern?" ★":""}${b.lehrer?" (L)":""}</td><td class="c">${f}</td><td class="c">${min}</td></tr>`}).join("");
     const fertig=P.filter(st=>s[st.id]&&!unfertig(s[st.id]));
     const gut=fertig.filter(st=>bewertung(st,s[st.id]).z==="+").map(st=>st.titel);
     const schwer=[];P.forEach(st=>{const p=s[st.id];if(!p)return;Object.entries(p.fehler||{}).forEach(([i,f])=>{if(f>=3&&st.schritte[i])schwer.push(`${st.titel}: „${st.schritte[i].titel}“`)})});
     const lk=(s.lernzeit||{}).karten||{},lz=Object.keys(lk).filter(n=>lk[n].am).sort();
-    return`<section class="lb-seite"><header><div><h1>Lernbericht Informatik</h1><p>${esc(name)} · Klasse ${esc(k.klasse)} · Tier: ${t.emoji} ${esc(t.name)}${s.profil?.leicht?" · 🌱 leichter Modus":""}</p></div><p class="lb-datum">Stand: ${heute}</p></header>
+    return`<section class="lb-seite"><header><div><h1>Lernbericht Informatik</h1><p class="lb-wer"><span class="lb-fig">${APP.bild(k.tier,34)}</span><span>${esc(name)} · Klasse ${esc(k.klasse)}${namen[k.id]?` · ${APP.tier}: ${esc(t.name)}`:""}${s.profil?.leicht?" · leichter Modus":""}</span></p></div><p class="lb-datum">Stand: ${heute}</p></header>
       <div class="lb-kacheln"><div><b>${fertig.length}</b> von ${P.length}<br>Stationen fertig</div><div><b>${P.reduce((a,st)=>a+summe(s[st.id]),0)}</b><br>Punkte gesamt</div><div><b>${Math.round(P.reduce((a,st)=>a+(s[st.id]?.aktiv||0),0)/60000)}</b><br>Minuten gearbeitet</div><div><b>${lz.length}</b><br>Lernzeit-Karten</div></div>
       <table><thead><tr><th>Nr.</th><th>Station</th><th>Stand</th><th class="c">Punkte</th><th class="c">Bewertung</th><th class="c">Fehlversuche</th><th class="c">Minuten</th></tr></thead><tbody>${zeilen}</tbody></table>
       <div class="lb-text">${gut.length?`<p><b>Besonders gut:</b> ${gut.map(esc).join(", ")}</p>`:""}${schwer.length?`<p><b>Hier gab es Schwierigkeiten:</b> ${schwer.slice(0,6).map(esc).join("; ")}</p>`:""}
         <p><b>Bemerkung der Lehrkraft:</b></p><div class="lb-linien"></div></div>
-      <footer>Bewertung: + / o / − nach Punkten im Verhältnis zur bearbeiteten Menge. ⭐ = Mühe-Stern, (L) = von der Lehrkraft festgelegt.</footer></section>`};
-  const w=window.open("","_blank");if(!w)return toast("Bitte Pop-ups für diese Seite erlauben.");
-  w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Lernberichte</title><style>
-    body{font:13px/1.45 system-ui,sans-serif;color:#1f2340;margin:0}.lb-seite{padding:18mm 16mm;page-break-after:always;box-sizing:border-box;max-width:210mm;margin:0 auto}
-    header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #f2643b;padding-bottom:8px;margin-bottom:12px}h1{font-size:22px;margin:0}header p{margin:2px 0 0}.lb-datum{color:#6b6880}
-    .lb-kacheln{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.lb-kacheln div{background:#f6f3ff;border-radius:10px;padding:8px;text-align:center;font-size:12px}.lb-kacheln b{font-size:20px}
-    table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e3e7ef;padding:4px 6px;text-align:left}th{background:#f1f3f8;font-size:12px}.c{text-align:center}tr.leer td{color:#9aa0b4}
-    .lb-text{margin-top:12px}.lb-linien{height:70px;background:repeating-linear-gradient(transparent 0 22px,#c9ceda 22px 23px)}footer{margin-top:12px;font-size:11px;color:#6b6880}
-    @media print{.knopf{display:none}}.knopf{position:fixed;right:16px;top:16px;padding:10px 16px;border:0;border-radius:10px;background:#f2643b;color:#fff;font:600 14px system-ui;cursor:pointer}
-    </style></head><body><button class="knopf" onclick="print()">Drucken / als PDF speichern</button>${liste.map(seite).join("")}</body></html>`);
-  w.document.close()}
+      <footer>Bewertung: + / o / − nach Punkten im Verhältnis zur bearbeiteten Menge. ★ = Mühe-Stern, (L) = von der Lehrkraft festgelegt.</footer></section>`};
+  /* 07.12.2026: im selben Fenster statt Pop-up – als Homescreen-App gab es sonst keinen Weg zurück (Talib) */
+  document.querySelectorAll(".lb-ueber").forEach(x=>x.remove());
+  const ov=document.createElement("div");ov.className="lb-ueber";
+  ov.innerHTML=`<style>.lb-ueber{font:13px/1.45 system-ui,sans-serif;color:#1f2340;margin:0}.lb-ueber .lb-seite{padding:18mm 16mm;page-break-after:always;box-sizing:border-box;max-width:210mm;margin:0 auto}.lb-ueber header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #f2643b;padding-bottom:8px;margin-bottom:12px}.lb-ueber h1{font-size:22px;margin:0}.lb-ueber header p{margin:2px 0 0}.lb-ueber .lb-datum{color:#6b6880}.lb-ueber .lb-kacheln{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.lb-ueber .lb-kacheln div{background:#f6f3ff;border-radius:10px;padding:8px;text-align:center;font-size:12px}.lb-ueber .lb-kacheln b{font-size:20px}.lb-ueber table{width:100%;border-collapse:collapse}.lb-ueber th,.lb-ueber td{border-bottom:1px solid #e3e7ef;padding:4px 6px;text-align:left}.lb-ueber th{background:#f1f3f8;font-size:12px}.lb-ueber .c{text-align:center}.lb-ueber tr.leer td{color:#9aa0b4}.lb-ueber .lb-text{margin-top:12px}.lb-ueber .lb-linien{height:70px;background:repeating-linear-gradient(transparent 0 22px,#c9ceda 22px 23px)}.lb-ueber footer{margin-top:12px;font-size:11px;color:#6b6880}.lb-ueber .knopf{position:fixed;right:16px;top:16px;padding:10px 16px;border:0;border-radius:10px;background:#f2643b;color:#fff;font:600 14px system-ui;cursor:pointer}
+    .lb-ueber{position:fixed;inset:0;z-index:9000;overflow:auto;background:#fff;-webkit-overflow-scrolling:touch}
+    .lb-ueber .lb-wer{display:flex;align-items:center;gap:8px}.lb-ueber .lb-fig{display:inline-grid;line-height:0}
+    .lb-leiste{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:#fffffff2;border-bottom:1.5px solid #e6def3}
+    .lb-ueber .lb-leiste button{font:700 15px system-ui,sans-serif!important;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;font:700 15px system-ui,sans-serif;cursor:pointer;border:2px solid #1f2340;box-shadow:0 3px 0 #1f2340;background:#fff;color:#1f2340}
+    .lb-leiste .lb-druck{background:#f2643b;color:#fff}
+    @media print{body>*:not(.lb-ueber){display:none!important}.lb-leiste{display:none!important}.lb-ueber{position:static;overflow:visible}}
+    </style><div class="lb-leiste"><button class="lb-zu" type="button">${W_IC.zurueck}Zurück</button><b style="font:700 15px system-ui">${liste.length===1?"Lernbericht":liste.length+" Lernberichte"}</b><button class="lb-druck" type="button">Drucken / als PDF</button></div>${liste.map(seite).join("")}`;
+  document.body.append(ov);const zu=()=>{ov.remove();document.removeEventListener("keydown",esc_)};const esc_=e=>{if(e.key==="Escape")zu()};
+  ov.querySelector(".lb-zu").onclick=zu;ov.querySelector(".lb-druck").onclick=()=>print();document.addEventListener("keydown",esc_);
+  document.querySelectorAll("dialog[open]").forEach(d=>{try{d.close()}catch(e){}})}
 
 async function lAktion(f){try{await f();await lehrerLaden()}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}}
 

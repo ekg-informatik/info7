@@ -1081,17 +1081,24 @@ let kampfLRegel=null,kampfLFehlt=false;
 const KAMPF_TAKT={selten:"Selten (≈1 pro Stunde)",normal:"Normal (≈2–3 pro Stunde)",viel:"Viel (≈5 pro Stunde)"};
 function kampfLehrerBox(kl){
   const r=kampfLRegel&&kampfLRegel.klasse===kl?kampfLRegel:db.online?{klasse:kl,an:false,takt:"normal",arten:{sprint:true,klinge:true,boss:true}}:{klasse:kl,...kampfRegelLokal()};
-  const art=(a,t)=>`<label class="kfl-art"><input type="checkbox" data-art="${a}" ${r.arten?.[a]!==false?"checked":""}> ${KAMPF_ARTEN[a].ic} ${t}</label>`;
-  return`<details class="block kfl" id="kfl" ${lsGet("if7-kfl-offen")?"open":""}><summary><h2 style="display:inline">⚡ Zufallskämpfe</h2> <span class="chip ${r.an?"good":""}">${r.an?"an":"aus"}</span></summary>
+  const nm=t=>t.charAt(0)+t.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase());
+  const art=(a,x)=>`<label class="kfl-art" style="--f:${x.farbe||"#f2643b"}"><input type="checkbox" data-art="${a}" ${r.arten?.[a]!==false?"checked":""}><i></i>${nm(x.titel)}</label>`;
+  /* 07.12.2026 neu gestaltet: Schalter oben, Spielarten als Farb-Chips, Aktionen mit Symbolen, Test gegen den COM klein unten */
+  return`<details class="block kfl kfl2" id="kfl" open><summary><h2 style="display:inline">Zufallskämpfe</h2> <span class="chip ${r.an?"good":""}">${r.an?"an":"aus"}</span></summary>
     ${kampfLFehlt?`<div class="msg no" style="margin-top:10px">Die Datenbank-Ergänzung fehlt noch. Öffne Supabase → SQL-Editor und führe die Datei <b>supabase/2026-12-05-kaempfe.sql</b> aus. Bis dahin gibt es Kämpfe nur in der Vorschau (gegen den COM).</div>`:""}
-    <p class="muted small" style="margin:8px 0 12px">Nach einem geschafften Teil kann ein kurzer Kampf aufpoppen (30–80 Sekunden): Duell oder alle gegen einen Boss. Wer fertig ist, kann auf dem Spielplatz andere herausfordern. Zählt nicht für die Note. Kein Chat, nur Figuren. Nie in den ersten 10 und letzten 5 Minuten.</p>
-    <div class="kfl-reihe"><button class="btn ${r.an?"":"ghost"}" id="kfl-an">${r.an?"✓ Kämpfe an":"Kämpfe aus"}</button>
-      <select id="kfl-takt" aria-label="Wie oft">${Object.entries(KAMPF_TAKT).map(([k,t])=>`<option value="${k}" ${r.takt===k?"selected":""}>${t}</option>`).join("")}</select></div>
-    <div class="kfl-reihe">${Object.keys(KAMPF_ARTEN).map(a=>art(a,KAMPF_ARTEN[a].titel.charAt(0)+KAMPF_ARTEN[a].titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))).join("")}</div>
-    <div class="kfl-reihe"><label class="kfl-art"><input type="checkbox" data-art="platz" ${r.arten?.platz!==false?"checked":""}> Herausfordern auf dem Spielplatz (nach geschaffter Station)</label></div>
-    <div class="kfl-reihe"><button class="btn ghost" id="kfl-boss" ${db.online?"":"disabled"}>👾 Boss für alle (jetzt)</button><button class="btn ghost" id="kfl-stopp" ${db.online?"":"disabled"}>✋ Alle Kämpfe stoppen</button></div>
-    <div class="kfl-reihe"><span class="muted small">Selbst ausprobieren (gegen den COM):</span>${Object.entries(KAMPF_ARTEN).map(([a,x])=>`<button class="btn ghost kfl-test" data-test="${a}">${x.ic} ${x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase())}</button>`).join("")}</div>
-    <div id="kfl-live" class="muted small"></div></details>`}
+    <p class="kfl-intro">Nach einem geschafften Teil kann ein kurzer Kampf aufpoppen (30–80 Sekunden): Duell oder alle gegen einen Boss. Ohne Note, kein Chat. Nie in den ersten 10 und letzten 5 Minuten.</p>
+    <div class="kfl-schalt${r.an?" an":""}"><button class="kfl-an" id="kfl-an" role="switch" aria-checked="${!!r.an}"><i></i><span><b>${r.an?"Kämpfe sind an":"Kämpfe sind aus"}</b><small>${r.an?"Tippen zum Ausschalten":"Tippen zum Einschalten"}</small></span></button>
+      <label class="kfl-takt"><small>Wie oft?</small><select id="kfl-takt" aria-label="Wie oft">${Object.entries(KAMPF_TAKT).map(([k,t])=>`<option value="${k}" ${r.takt===k?"selected":""}>${t}</option>`).join("")}</select></label></div>
+    <h3 class="kfl-h">Spielarten</h3>
+    <div class="kfl-arten">${Object.entries(KAMPF_ARTEN).map(([a,x])=>art(a,x)).join("")}</div>
+    <label class="kfl-art kfl-platz" style="--f:#6b34c4"><input type="checkbox" data-art="platz" ${r.arten?.platz!==false?"checked":""}><i></i>Herausfordern auf dem Spielplatz<small>nach geschaffter Station</small></label>
+    <h3 class="kfl-h">Jetzt sofort</h3>
+    <div class="kfl-jetzt"><button class="kfl-akt boss" id="kfl-boss" ${db.online?"":"disabled"}><span>${KFL_IC.boss}</span><b>Boss für alle</b><small>alle Angemeldeten kämpfen zusammen</small></button>
+      <button class="kfl-akt stopp" id="kfl-stopp" ${db.online?"":"disabled"}><span>${KFL_IC.stopp}</span><b>Alle Kämpfe stoppen</b><small>laufende Kämpfe enden sofort</small></button></div>
+    <div class="kfl-test-box"><span>Selbst ausprobieren gegen den COM:</span>${Object.entries(KAMPF_ARTEN).map(([a,x])=>`<button class="kfl-test" data-test="${a}" style="--f:${x.farbe||"#f2643b"}">${nm(x.titel)}</button>`).join("")}</div>
+    <div id="kfl-live" class="kfl-live"></div></details>`}
+const KFL_IC={boss:'<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M6 14a10 10 0 0 1 20 0v6l-3 3-3-2-4 3-4-3-3 2-3-3z" fill="#8a5bd6" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/><path d="M8 8L5 3l6 3M24 8l3-5-6 3" fill="#ffc531" stroke="#1f2340" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.6" fill="#fff"/><circle cx="20" cy="14" r="2.6" fill="#fff"/><circle cx="12.5" cy="14.5" r="1.2" fill="#1f2340"/><circle cx="19.5" cy="14.5" r="1.2" fill="#1f2340"/></svg>',
+  stopp:'<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M11 3h10l8 8v10l-8 8H11l-8-8V11z" fill="#e5482c" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="12" height="4" rx="1.5" fill="#fff"/></svg>'};
 async function kampfLehrerLaden(kl){if(!db.online||!sb)return;
   try{const {data,error}=await sb.from("kampf_regel").select("*").eq("klasse",kl).maybeSingle();if(error)throw error;
     const neu=data||{klasse:kl,an:false,takt:"normal",arten:{sprint:true,klinge:true,boss:true}};
@@ -1100,7 +1107,7 @@ async function kampfLehrerLaden(kl){if(!db.online||!sb)return;
     const heute=new Date();heute.setHours(0,0,0,0);
     const {data:kf}=await sb.from("kaempfe").select("art,erstellt,start,teilnehmer,ergebnis").eq("klasse",kl).gte("erstellt",heute.toISOString()).order("erstellt",{ascending:false}).limit(60);
     const live=$("#kfl-live");if(live&&kf){const jetzt=Date.now(),lauf=kf.filter(k=>jetzt-new Date(k.start)<70000);
-      live.innerHTML=`Heute ${kf.length} Kämpfe.${lauf.length?" Gerade: "+lauf.map(k=>`${KAMPF_ARTEN[k.art]?.ic||""} ${(k.teilnehmer||[]).map(t=>tierInfo(t.tier).emoji).join(k.art==="boss"?" ":" gegen ")}`).join(" · "):""}`}
+      live.innerHTML=`<b>Heute ${kf.length} ${kf.length===1?"Kampf":"Kämpfe"}</b>${lauf.length?" · Gerade: "+lauf.map(k=>`${esc((KAMPF_ARTEN[k.art]?.titel)||"")}: ${(k.teilnehmer||[]).map(t=>esc(tierInfo(t.tier).name)).join(k.art==="boss"?", ":" gegen ")}`).join(" · "):""}`}
   }catch(e){if(!kampfLFehlt){kampfLFehlt=true;const b=$("#kfl");if(b){b.outerHTML=kampfLehrerBox(kl);kampfLehrerAktiv(kl,true)}}}}
 async function kampfRegelSpeichern(kl,aend){
   if(!db.online){lsSet("if7-kampfregel",{...kampfRegelLokal(),...aend});const b=$("#kfl");if(b){b.outerHTML=kampfLehrerBox(kl);kampfLehrerAktiv(kl,true)}return}
@@ -1117,7 +1124,7 @@ function kampfLehrerAktiv(kl,nurKnoepfe){const b=$("#kfl");if(!b)return;
   b.querySelectorAll("[data-art]").forEach(c=>c.onchange=()=>{const a={...(r().arten||{})};a[c.dataset.art]=c.checked;
     if(!Object.keys(KAMPF_ARTEN).some(k=>a[k]!==false)){c.checked=true;return toast("Mindestens eine Kampfart muss an bleiben.")}
     kampfRegelSpeichern(kl,{arten:a})});
-  $("#kfl-boss").onclick=async()=>{try{const {error}=await sb.rpc("kampf_boss_alle",{p_klasse:kl});if(error)throw error;toast("👾 Boss kommt! Alle angemeldeten Kinder steigen in 15 Sekunden ein.")}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}};
+  $("#kfl-boss").onclick=async()=>{try{const {error}=await sb.rpc("kampf_boss_alle",{p_klasse:kl});if(error)throw error;toast("Boss kommt! Alle angemeldeten Kinder steigen in 15 Sekunden ein.")}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}};
   $("#kfl-stopp").onclick=async()=>{try{const {error}=await sb.rpc("kampf_stopp",{p_klasse:kl});if(error)throw error;toast("Alle Kämpfe gestoppt.")}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}};
   b.querySelectorAll("[data-test]").forEach(x=>x.onclick=()=>kampfCom(x.dataset.test,"Drache"));
   if(!nurKnoepfe){kampfLehrerLaden(kl);clearInterval(kampfLTimer);kampfLTimer=setInterval(()=>{if($("#kfl")&&!document.hidden)kampfLehrerLaden(kl);else if(!$("#kfl"))clearInterval(kampfLTimer)},10000)}

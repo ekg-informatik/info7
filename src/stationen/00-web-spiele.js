@@ -207,14 +207,17 @@ function codeInvasion({titel,punkte=15,merke,auftrag,wellen:W_,boss,art="Tippen"
 }}}
 
 /* ===== Beispiel-Zeile: nach einer richtigen Antwort erscheint kurz echter Code (Talib 04.12.) ===== */
-function lpBeispiel(el,code,anker){const s=el.querySelector("#oss");if(!s||!code)return;const r=s.getBoundingClientRect();
-  /* Talib 04.12.: nah am gelösten Teil, ruhig ein- und ausblenden, lange genug zum Lesen (3,8 s oder bis zur nächsten Antwort) */
-  document.querySelectorAll(".lp-bsp").forEach(x=>x.remove());const b=document.createElement("div");b.className="lp-bsp";
-  b.innerHTML=`<small>So sieht das im Code aus</small><code>${lbFarbe(code).replace(/\n$/,"")}</code>`;
-  let x=r.left+r.width/2,y=r.top+r.height*.62;
-  if(anker&&anker.isConnected){const a=anker.getBoundingClientRect();if(a.width){x=Math.min(r.right-160,Math.max(r.left+160,a.left+a.width/2));y=Math.min(r.bottom-90,a.bottom+12)}}
-  b.style.left=x+"px";b.style.top=y+"px";document.body.append(b);
-  requestAnimationFrame(()=>b.classList.add("an"));clearTimeout(lpBeispiel.t);lpBeispiel.t=setTimeout(()=>{b.classList.remove("an");setTimeout(()=>b.remove(),500)},3800)}
+function lpBeispiel(el,code,anker){const s=el.querySelector("#oss");if(!s||!code)return;
+  /* 07.12.2026 (Talib: „das Beispiel verdeckt immer das Spiel“): der Code erscheint jetzt in der Taskleiste unten im Laptop-Bildschirm,
+     wie eine Systemmeldung. Er verdeckt nichts vom Spielfeld und bleibt 5 s oder bis zur nächsten richtigen Antwort stehen. */
+  document.querySelectorAll(".lp-bsp,.os-bsp").forEach(x=>x.remove());
+  const L=s.querySelector(".os-leiste");if(!L)return;
+  const b=document.createElement("span");b.className="os-bsp";b.setAttribute("role","status");
+  b.innerHTML=`<small>So sieht das im Code aus</small><code>${lbFarbe(String(code).replace(/\s*\n\s*/g," ").trim())}</code>`;
+  L.append(b);L.classList.add("mit-bsp");
+  const c=b.querySelector("code");let f=1.02;while(c.scrollWidth>c.clientWidth+1&&f>.7){f-=.04;c.style.fontSize=f+"rem"}
+  requestAnimationFrame(()=>b.classList.add("an"));clearTimeout(lpBeispiel.t);
+  lpBeispiel.t=setTimeout(()=>{b.classList.remove("an");setTimeout(()=>{b.remove();if(!L.querySelector(".os-bsp"))L.classList.remove("mit-bsp")},450)},5200)}
 
 /* ===== 6. Vorlese-Check (05.12.): echtes Bild links, rechts ein Bildschirmleser. Das Kind wählt den alt-Text,
    der Leser „liest“ ihn vor (als Text in der Sprechblase). Richtig: das Bild wird dunkel – so erlebt es ein blinder Mensch,
