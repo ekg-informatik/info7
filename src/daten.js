@@ -142,15 +142,24 @@ const db={
     return crypto.subtle.importKey("raw",Uint8Array.from(atob(b),c=>c.charCodeAt(0)),"AES-GCM",false,["encrypt","decrypt"])},
   /* Verschlüsselte Namensliste der Lehrkraft holen / sichern (nur online) */
   async lGeheimLaden(){
-    if(!CLOUD)return null;const key=await this._key();if(!key)return null;
+    if(!CLOUD)return null;
     const {data,error}=await sb.from("lehrer_daten7").select("inhalt").maybeSingle();if(error)throw error;if(!data)return null;
+    if(data.inhalt.startsWith("UB:"))return{uebergabe:data.inhalt.slice(3)};
+    const key=await this._key();if(!key)return null;
     const roh=Uint8Array.from(atob(data.inhalt),c=>c.charCodeAt(0));
     const klar=await crypto.subtle.decrypt({name:"AES-GCM",iv:roh.slice(0,12)},key,roh.slice(12));
     return JSON.parse(new TextDecoder().decode(klar));
   },
-  /* Einmalige Übergabe: vorbereitete Namen-Zuordnung abholen; sie wird danach verschlüsselt gesichert und hier gelöscht */
-  async lUebergabeHolen(){return null;const {data,error}=await sb.from("lehrer_uebergabe").select("inhalt").maybeSingle();if(error)throw error;return data?data.inhalt:null},
-  async lUebergabeLoeschen(){if(false)await sb.from("lehrer_uebergabe").delete().eq("id",1)},
+  /* Einmalige Übergabe: Claude legt die Namensliste mit Code verschlüsselt als „UB:…“ in lehrer_daten7 ab.
+     Nach Eingabe des Codes wird sie normal (mit dem Passwort-Schlüssel) gesichert und überschreibt damit die Übergabe. */
+  /* Die Übergabe ist mit einem Code verschlüsselt (nicht mit dem Passwort): Code → PBKDF2 → AES-GCM */
+  async lUebergabeOeffnen(inhalt,code){
+    const enc=new TextEncoder(),c=String(code).toUpperCase().replace(/[^0-9A-Z]/g,"");
+    const roh=await crypto.subtle.importKey("raw",enc.encode(c),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("if7-uebergabe"),iterations:250000,hash:"SHA-256"},roh,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const b=Uint8Array.from(atob(inhalt),x=>x.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12))));
+  },
   async lGeheimSpeichern(obj){
     if(!CLOUD)return false;const key=await this._key();if(!key)return false;
     const {data:u}=await sb.auth.getUser();if(!u?.user)return false;
