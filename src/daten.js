@@ -73,7 +73,10 @@ const db={
     const d=vdb.lesen();return KLASSEN.filter(k=>offenAus(k,d.freigaben[k]));
   },
   async tiere(klasse){
-    if(CLOUD){const {data,error}=await sb.rpc("kind_tiere",{p_klasse:klasse});if(error)throw error;return data}
+    /* Seit 07.12.2026 mit Gerätekennung: Das eigene Tier ist auf diesem PC nie „besetzt“ (Tab zu und wieder auf geht immer).
+       Ohne die neue SQL (kind_tiere mit p_geraet) wie früher. */
+    if(CLOUD){let {data,error}=await sb.rpc("kind_tiere",{p_klasse:klasse,p_geraet:GERAET});
+      if(error)({data,error}=await sb.rpc("kind_tiere",{p_klasse:klasse}));if(error)throw error;return data}
     const d=vdb.lesen();
     return{offen:offenAus(klasse,d.freigaben[klasse]),
       liste:d.kinder.filter(k=>k.klasse===klasse).map(k=>({tier:k.tier,besetzt:vBesetzt(k)&&k.geraet!==GERAET}))};
