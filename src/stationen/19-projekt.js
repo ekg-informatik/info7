@@ -1,4 +1,4 @@
-/* WP7 Stunden 19–21 · Projekt: eigene Website (Blätter 19–21 als Code-Labor). Die Website wandert von Stunde zu Stunde mit (erbe). */
+/* WP7 Stunden 19–20 (21 in 21-prompt.js) · Projekt: eigene Website (Blätter 19–21 als Code-Labor). Die Website wandert von Stunde zu Stunde mit (erbe). */
 {
 const LEER={"index.html":""};
 /* Wer Stunde 19 verpasst hat, startet in 20/21 mit einem Grundgerüst */
@@ -229,35 +229,7 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
         F[RK]=F[RK].replace("</head>",`  <style> body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; } </style>\n  </head>`).replace("</body>",`  <ul>\n${L.map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>\n  </body>`)}}),
   ]});
 
-station({id:"projekt3",nr:21,ico:"🎨",titel:"Projekt III: Fertig und zeigen",kapitel:"projekt",
-  kurz:"Bild und Gestaltung dazu, die Pflichtliste abhaken und die Website zeigen",
-  klp:"Informatiksysteme: Inhalt (HTML) und Gestaltung (CSS) trennen; ein eigenes Produkt präsentieren",
-  schritte:[
-    labor({titel:"Ein Bild mit alt",punkte:10,files:NOTSTART,erbe:"projekt2",offen:"index.html",ansicht:"index.html",pflicht:true,assets:PROJ_ASSETS,
-      auftrag:"Im Ordner liegen Bilder (unten im Editor). Bau eins ein, das zu deinem Thema passt – mit alt-Text.",
-      tipp:"So: <code>&lt;img src=\"ball.png\" alt=\"Ein Basketball\"&gt;</code>",
-      pruef:F=>pf(F,"Bild mit alt"),
-      teil:F=>Object.values(F).some(h=>[...lbDoc(h).querySelectorAll("img")].some(i=>!LB_ASSETS[(i.getAttribute("src")||"").trim()]))?"Ein Bild wird nicht gefunden. Prüf den Dateinamen im src.":Object.values(F).some(h=>/<img/i.test(h))?"Es fehlt noch der alt-Text.":"",
-      gut:"Bild mit alt-Text: erledigt.",
-      loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <img src="ball.png" alt="Ein Basketball">\n  </body>')}}),
-    labor({titel:"Gestaltung",punkte:15,files:NOTSTART,erbe:"projekt2",offen:"index.html",ansicht:"index.html",pflicht:true,assets:PROJ_ASSETS,
-      auftrag:"Schreib in den head ALLER Seiten einen style-Bereich mit Hintergrundfarbe, Textfarbe und Schriftart. Achte darauf, dass man den Text gut lesen kann.",
-      tipp:"<code>&lt;style&gt; body { background-color: lightyellow; color: darkblue; font-family: Verdana; } h1 { color: darkred; } img { max-width: 100%; } &lt;/style&gt;</code>",
-      pruef:F=>Object.values(F).every(h=>{const c=[...lbDoc(h).querySelectorAll("style")].map(x=>x.textContent).join("");return/background(-color)?\s*:/.test(c)&&/(^|[^-])color\s*:/.test(c)&&/font-family\s*:/.test(c)}),
-      teil:F=>{const f=Object.keys(F).filter(k=>{const c=[...lbDoc(F[k]).querySelectorAll("style")].map(x=>x.textContent).join("");return!(/background(-color)?\s*:/.test(c)&&/(^|[^-])color\s*:/.test(c)&&/font-family\s*:/.test(c))});return f.length&&f.length<Object.keys(F).length?`Noch ohne komplette Gestaltung: <code>${f.join("</code>, <code>")}</code>`:""},
-      gut:"Jetzt sieht deine Website nach dir aus.",
-      loesung:F=>{Object.keys(F).forEach(k=>F[k]=F[k].replace("</head>","  <style>\n      body { background-color: lightyellow; color: darkblue; font-family: Verdana; }\n    </style>\n  </head>"))}}),
-    labor({titel:"Die Abnahme",punkte:20,files:NOTSTART,erbe:"projekt2",offen:"index.html",ansicht:"index.html",pflicht:true,assets:PROJ_ASSETS,neueDatei:true,
-      auftrag:"Jetzt muss alles auf der Pflichtliste grün sein. Was fehlt noch? Bau es ein.",
-      pruef:F=>lbPflicht(F).every(x=>x[1]),
-      teil:F=>{const f=lbPflicht(F).filter(x=>!x[1]).map(x=>x[0]);return f.length?"Noch offen: "+f.join(", "):""},
-      gut:"Alles grün. Deine Website ist fertig!",
-      loesung:F=>{const st='<style> body { background-color: lightyellow; color: darkblue; font-family: Verdana; } </style>';const n=["index.html","regeln.html","teams.html"];
-        const m="<p>"+n.map(z=>`<a href="${z}">${z}</a>`).join(" | ")+"</p>";Object.keys(F).forEach(k=>delete F[k]);
-        n.forEach((z,i)=>F[z]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>${z}</title>\n    ${st}\n  </head>\n  <body>\n    ${m}\n    <h1>Seite ${i+1}</h1>\n    <p>Ein ganzer Absatz Text auf Seite ${i+1}.</p>\n  </body>\n</html>`);
-        F["index.html"]=F["index.html"].replace("</body>",'  <ul><li>Eins</li><li>Zwei</li></ul>\n    <img src="ball.png" alt="Ball">\n    <p><a href="https://de.wikipedia.org">Wikipedia</a></p>\n  </body>')}}),
-    zeigen({titel:"Zeigen",punkte:5,auftrag:"Gleich zeigst du deine Website. Schreib dir drei Sätze auf: Worum geht es? Was war am schwierigsten? Worauf bist du stolz?"}),
-  ]});
+/* Stunde 21 (projekt3) seit 06.12.2026 neu als Prompt-Werkstatt: src/stationen/21-prompt.js */
 
 /* Teil: drei Sätze zum Zeigen */
 function zeigen(o){return{titel:o.titel,punkte:o.punkte,auftrag:o.auftrag,art:"Schreiben",labor:true,zeige(el,ctx){
