@@ -4218,6 +4218,48 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 @media (max-width:900px){.kb-feld.wk.pw{grid-template-columns:1fr 1fr}.pw-bs{font-size:.85rem;padding:2px 9px}.pw-pool{flex:none}}
 .pw-wartet .pm2-botav.gross{height:64px!important;max-height:64px;aspect-ratio:1}
 .ph-zeichen{display:flex;gap:8px}.ph-zeichen b{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--i7-code);color:var(--i7-sonne);font:700 1.3rem "Hyperlegible Mono",monospace}
+
+/* ===== Prompt-Duell 07.12.2026: keine leeren weißen Flächen, Ergebnis-Seite baut sich auf, Punkte statt Emojis ===== */
+.pm2-av.fig{background:none;overflow:hidden}.pm2-av.fig svg{width:32px;height:32px}
+.pm2-av.stift{background:#e3edff;color:#2f6fd6}.pm2-av.stift svg{width:18px;height:18px}
+/* Platzhalter vor der Wahl: angedeutetes Browser-Fenster mit sanftem Schimmer */
+.pm2-platz{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:4px 0 6px}
+.pm2-pf{position:relative;width:min(88%,320px);flex:1;max-height:170px;min-height:70px;border:2px dashed #c9c2ea;border-radius:12px;background:#fff;overflow:hidden}
+.pm2-pf::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(122,90,245,.12) 50%,transparent 70%);background-size:250% 100%;animation:pm-schimmer 2.4s linear infinite}
+.pm2-pf-leiste{display:flex;gap:4px;padding:6px 8px;border-bottom:2px dashed #e4dff6}.pm2-pf-leiste i{width:7px;height:7px;border-radius:50%;background:#ddd6f5}
+.pm2-pf-inhalt{display:flex;flex-direction:column;gap:7px;padding:10px 12px}
+.pm2-pf-inhalt b{height:14px;width:55%;border-radius:6px;background:#e4dff6}
+.pm2-pf-inhalt i{height:8px;border-radius:5px;background:#efebfa}.pm2-pf-inhalt i.kurz{width:60%}
+.pm2-pf-frage{font:700 .82rem var(--sans);color:#8b84b3;letter-spacing:.02em}
+@keyframes pm-schimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.pm2-buehne.zeigt .pm2-platz{display:none}
+/* Ergebnis füllt den Platz: Seite als volle Mini-Website, Teile erscheinen nacheinander */
+.pm2-erg{display:flex;flex-direction:column}
+.pm2-erg::after{display:none}
+.pm2-erg .pm-seite{flex:1;min-height:0;display:flex;flex-direction:column}
+.pm2-erg .pm-seite>*{animation:pm-bau .45s cubic-bezier(.2,1.2,.5,1) both}
+.pm2-erg .pm-seite>*:nth-child(2){animation-delay:.12s}.pm2-erg .pm-seite>*:nth-child(3){animation-delay:.24s}.pm2-erg .pm-seite>*:nth-child(4){animation-delay:.36s}
+.pm2-erg .pm-seite>*:nth-child(5){animation-delay:.48s}.pm2-erg .pm-seite>*:nth-child(6){animation-delay:.6s}.pm2-erg .pm-seite>*:nth-child(n+7){animation-delay:.72s}
+@keyframes pm-bau{from{opacity:0;transform:translateY(8px)}}
+.pm-seite .pm-logo{flex:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--f) 55%,#fff)}
+.pm-seite .pm-bild{background:linear-gradient(160deg,color-mix(in srgb,var(--f) 70%,#9fd3ff),var(--f))!important;min-height:52px!important;overflow:hidden;align-items:end!important}
+.pm-seite .pm-bild svg{width:100%;height:100%;max-height:70px;display:block}
+.pm-fuell{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(34px,1fr);gap:8px;padding:4px 10px 10px;overflow:hidden}
+.pm-fuell span{border-radius:9px;background:color-mix(in srgb,var(--f) 10%,#fff);border:1.5px solid color-mix(in srgb,var(--f) 22%,#fff);position:relative;overflow:hidden}
+.pm-fuell span::before{content:"";position:absolute;left:10px;top:10px;width:40%;height:7px;border-radius:4px;background:color-mix(in srgb,var(--f) 35%,#fff)}
+.pm-fuell span::after{content:"";position:absolute;left:10px;right:10px;top:23px;height:5px;border-radius:4px;background:color-mix(in srgb,var(--f) 16%,#fff)}
+.pm-fuell.leer{display:flex;flex-direction:column;gap:7px;padding:6px 0 0;grid-template-columns:none}
+.pm-fuell.leer i{height:7px;border-radius:2px;background:#e6e6e6}.pm-fuell.leer i:nth-child(2n){width:78%}.pm-fuell.leer i:last-child{width:45%}
+.pm-seite.schlicht{display:flex;flex-direction:column}
+.pm2-erg .pm-seite.schlicht{min-height:100%}
+/* Bausteine und Gründe: farbige Punkte statt Emojis */
+.pm2-chip[class*="m-"]{display:inline-flex;align-items:center;gap:6px}
+.pm2-chip[class*="m-"]::before,.pm-bs[class*="m-"]::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--m)}
+.pm-bs[class*="m-"]{display:inline-flex;align-items:center;gap:7px}
+.pm-bs.m-schlecht::before{background:#b8bccd}
+.pm2-fl small b{color:var(--i7-tinte)}
+.pm2-erg::after{display:block!important;height:16px;background:linear-gradient(rgba(255,255,255,0),#fff)!important;border-radius:0 0 14px 14px}.pm2-chat.verlierer .pm2-erg::after{display:none!important}
+.pm2-bot.da{align-items:stretch}.pm2-bot.da .pm2-botav{align-self:flex-start}.pm-fuell.leer{flex:1;background:repeating-linear-gradient(rgba(0,0,0,0) 0 11px,#e9e9e9 11px 18px);background-clip:content-box;padding-bottom:8px}.pm-fuell.leer i{display:none}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -5756,7 +5798,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="4fbad224e8";
+const VERSION="a2f514b4a9";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8117,14 +8159,17 @@ function lbPflicht(F){
      ea/eb = Ergebnis-Seiten als pmSeite({...}). lehre = ein Satz zum Mitnehmen (optional).
    verbessern:{start, bausteine:[[text,ico,merkmal,gut,fehlText]], ergebnis:(stufe,schlecht)=>html} ===== */
 const PM_MERKMALE={ziel:["🎯","Ziel"],thema:["📌","Thema"],aufbau:["🧱","Aufbau"],farbe:["🎨","Aussehen"],wer:["👥","Für wen"],detail:["🔍","Details"],ort:["📍","Wo genau"]};
-const PM_TEAMS=[["🦊","Team Fuchs"],["🐼","Team Panda"]];
+const PM_TEAMS=[["Drache","Team Drache"],["Ninja","Team Ninja"]];
+/* 07.12.2026: keine Emojis mehr (Talib) – Team-Bilder gezeichnet, Bild-Platzhalter als kleine Zeichnung */
+const pmTeamBild=n=>(typeof figurBild==="function"&&figurBild(n,30))||"";
+const PM_BILD='<svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="48" cy="11" r="6" fill="#ffd23f"/><path d="M0 40l18-20 12 12 8-8 26 16z" fill="#fff" opacity=".9"/><path d="M0 40l18-20 12 12" fill="none" stroke="#1f2340" stroke-width="2" stroke-linejoin="round" opacity=".25"/></svg>';
 const PM_BOT=`<svg viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="4" x2="24" y2="11" stroke="#5a3fd6" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5" r="3.5" fill="#ffd23f"/><rect x="7" y="11" width="34" height="28" rx="11" fill="#7a5af5"/><rect x="12" y="17" width="24" height="15" rx="7" fill="#1b1e33"/><circle cx="19" cy="24.5" r="3" fill="#8fe0a8" class="pm-auge"/><circle cx="29" cy="24.5" r="3" fill="#8fe0a8" class="pm-auge"/><rect x="3" y="21" width="5" height="9" rx="2.5" fill="#5a3fd6"/><rect x="40" y="21" width="5" height="9" rx="2.5" fill="#5a3fd6"/></svg>`;
 function pmSeite({farbe="#7a5af5",emoji="",titel="",text="",liste=[],link="",schlicht=false,bild="",menue=[]}){
-  if(schlicht)return`<div class="pm-seite schlicht"><b>${titel||"Seite"}</b><p>${text||"Text"}</p></div>`;
-  return`<div class="pm-seite" style="--f:${farbe}"><div class="pm-kopf">${emoji?`<span>${emoji}</span>`:""}<b>${titel}</b></div>${menue.length?`<div class="pm-menue">${menue.map(x=>`<i>${x}</i>`).join("")}</div>`:""}${bild?`<div class="pm-bild">${bild}</div>`:""}<p>${text}</p>
-    ${liste.length?`<ul>${liste.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${link?`<a>${link} ➜</a>`:""}</div>`}
+  if(schlicht)return`<div class="pm-seite schlicht"><b>${titel||"Seite"}</b><p>${text||"Text"}</p><div class="pm-fuell leer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>`;
+  return`<div class="pm-seite" style="--f:${farbe}"><div class="pm-kopf"><span class="pm-logo"></span><b>${titel}</b></div>${menue.length?`<div class="pm-menue">${menue.map(x=>`<i>${x}</i>`).join("")}</div>`:""}${bild?`<div class="pm-bild">${PM_BILD}</div>`:""}<p>${text}</p>
+    ${liste.length?`<ul>${liste.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${link?`<a>${link} ➜</a>`:""}<div class="pm-fuell" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>`}
 /* {merkmal:Text} → schlicht oder farbig markiert */
-const pmText=(t,farbig)=>t.replace(/\{(\w+):([^}]*)\}/g,(_,k,x)=>farbig&&PM_MERKMALE[k]?`<mark class="pm-m m-${k}">${x}<sup>${PM_MERKMALE[k][0]}</sup></mark>`:x);
+const pmText=(t,farbig)=>t.replace(/\{(\w+):([^}]*)\}/g,(_,k,x)=>farbig&&PM_MERKMALE[k]?`<mark class="pm-m m-${k}">${x}</mark>`:x);
 const pmMerkmale=t=>[...new Set([...t.matchAll(/\{(\w+):/g)].map(m=>m[1]).filter(k=>PM_MERKMALE[k]))];
 function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbessern,art="Prompt"}){return{titel,punkte,merke,art,
   auftrag:auftrag||"Zwei Teams fragen dieselbe KI. Wer bekommt das bessere Ergebnis? Tipp auf den besseren Prompt.",zeige(el,ctx){
@@ -8132,13 +8177,13 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
   const N=runden.length+(verbessern?1:0),fertig=()=>d.r>=N;
   const stufe=k=>{const s=runden.length<2?0:Math.round(2*k/(runden.length-1));return[["Leicht",1],["Mittel",2],["Knifflig",3]][s]};
   const zeichne=()=>{
-    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld pm2"></div>`,{leiste:"Prompt-Duell",fort:[N,N]});tfFertig(el,"Prompt-Profi! 🤖");return}
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld pm2"></div>`,{leiste:"Prompt-Duell",fort:[N,N]});tfFertig(el,"Prompt-Profi!");return}
     if(d.r>=runden.length)return zeichneVerb();
     const r=runden[d.r],[sn,sp]=stufe(d.r);
     const chat=(w,k)=>`<div class="pm2-chat" data-w="${w}" role="button" tabindex="0" aria-label="Prompt ${w.toUpperCase()} ist besser">
-      <div class="pm2-ckopf"><span class="pm2-av">${PM_TEAMS[k][0]}</span><b>${PM_TEAMS[k][1]}</b><small>fragt die KI</small></div>
-      <div class="pm2-verlauf"><div class="pm2-msg">${pmText(r[w],false)}</div><div class="pm2-antwort"></div></div>
-      <div class="pm2-wahl">👆 Dieser Prompt ist besser</div></div>`;
+      <div class="pm2-ckopf"><span class="pm2-av fig">${pmTeamBild(PM_TEAMS[k][0])}</span><b>${PM_TEAMS[k][1]}</b><small>fragt die KI</small></div>
+      <div class="pm2-verlauf"><div class="pm2-msg">${pmText(r[w],false)}</div><div class="pm2-antwort"><div class="pm2-platz" aria-hidden="true"><div class="pm2-pf"><span class="pm2-pf-leiste"><i></i><i></i><i></i></span><div class="pm2-pf-inhalt"><b></b><i></i><i></i><i class="kurz"></i></div></div><span class="pm2-pf-frage">Was baut die KI daraus?</span></div></div></div>
+      <div class="pm2-wahl">Dieser Prompt ist besser</div></div>`;
     el.innerHTML=laptop(`<div class="kb-feld pm2"><div class="pm2-kopf"><span class="pm2-runde">Duell ${d.r+1} von ${N}</span><span class="pm2-stufe s${sp}">${"●".repeat(sp)}${"○".repeat(3-sp)} ${sn}</span></div>
       <div class="pm2-buehne">${chat("a",0)}<div class="pm2-vs">VS</div>${chat("b",1)}</div><div class="pm2-fazit" id="pmf"></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
     const fx=lpFx(el);
@@ -8151,10 +8196,10 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
       tims.push(setTimeout(()=>{if(!el.isConnected)return;
         el.querySelectorAll(".pm2-chat").forEach(x=>{const gut=x.dataset.w===r.besser;
           x.querySelector(".pm2-antwort").innerHTML=`<div class="pm2-bot da"><span class="pm2-botav">${PM_BOT}</span><div class="pm2-erg">${gut?(r.besser==="a"?r.ea:r.eb):(r.besser==="a"?r.eb:r.ea)}</div></div>`;
-          if(gut){x.querySelector(".pm2-msg").innerHTML=pmText(r[x.dataset.w],true);x.insertAdjacentHTML("beforeend",`<span class="pm2-band">⭐ Besserer Prompt</span>`)}});
+          if(gut){x.querySelector(".pm2-msg").innerHTML=pmText(r[x.dataset.w],true);x.insertAdjacentHTML("beforeend",`<span class="pm2-band">Besserer Prompt</span>`)}});
         const gutT=r[r.besser],mm=pmMerkmale(gutT);
-        const chips=mm.length?mm.map(k=>`<span class="pm2-chip m-${k}">${PM_MERKMALE[k][0]} ${PM_MERKMALE[k][1]}</span>`).join(""):r.warum.map(([i,t])=>`<span class="pm2-chip">${i} ${t}</span>`).join("");
-        el.querySelector("#pmf").innerHTML=`<div class="pm2-fz"><div class="pm2-fl"><b>Darum gewinnt er:</b><span class="pm2-chips">${chips}</span>${r.lehre?`<small>💡 ${r.lehre}</small>`:""}</div><button class="btn pm-weiter" id="pmw">Weiter ➜</button></div>`;
+        const chips=mm.length?mm.map(k=>`<span class="pm2-chip m-${k}">${PM_MERKMALE[k][1]}</span>`).join(""):r.warum.map(([i,t])=>`<span class="pm2-chip">${t}</span>`).join("");
+        el.querySelector("#pmf").innerHTML=`<div class="pm2-fz"><div class="pm2-fl"><b>Darum gewinnt er:</b><span class="pm2-chips">${chips}</span>${r.lehre?`<small><b>Merke:</b> ${r.lehre}</small>`:""}</div><button class="btn pm-weiter" id="pmw">Weiter ➜</button></div>`;
         const b=el.querySelector(".pm2-chat.sieger");fx.jubel(b,"Besser!");agentSag("Genau! Je genauer der Prompt, desto besser das Ergebnis.","gut");
         el.querySelector("#pmw").onclick=()=>{d.r++;ctx.speichern();warte=false;zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))}},1300))};
     el.querySelectorAll(".pm2-chat").forEach(c=>{c.onclick=()=>wahl(c);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();wahl(c)}}})};
@@ -8163,19 +8208,19 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
   let gesendet=null;
   const zeichneVerb=()=>{const V=verbessern;d.wahl=d.wahl.filter(i=>V.bausteine[i]);
     const gute=d.wahl.filter(i=>V.bausteine[i][3]).length,st=Math.min(3,gute),schlecht=d.wahl.some(i=>!V.bausteine[i][3]);
-    const teil=i=>{const [t,ic,m,g]=V.bausteine[i];return`<button class="pm-m pm-raus m-${g&&PM_MERKMALE[m]?m:"schlecht"}" data-k="${i}" title="Wieder rausnehmen">${t}<sup>${ic}</sup></button>`};
+    const teil=i=>{const [t,ic,m,g]=V.bausteine[i];return`<button class="pm-m pm-raus m-${g&&PM_MERKMALE[m]?m:"schlecht"}" data-k="${i}" title="Wieder rausnehmen">${t}</button>`};
     const text=V.start+d.wahl.map(i=>" "+teil(i)).join("");
     const erg=gesendet?`<div class="pm2-bot da"><span class="pm2-botav">${PM_BOT}</span><div class="pm2-erg stufe${gesendet.st}">${V.ergebnis(gesendet.st,gesendet.schlecht)}</div></div>`
       :`<div class="pm2-leer"><span class="pm2-botav gross">${PM_BOT}</span><p>Bau deinen Prompt links und schick ihn ab.</p></div>`;
     const sterne=gesendet?gesendet.st:0,ok=gesendet&&gesendet.st>=3&&!gesendet.schlecht;
     el.innerHTML=laptop(`<div class="kb-feld pm2 verb"><div class="pm2-kopf"><span class="pm2-runde">Prompt-Werkstatt</span><span class="pm2-stufe s3">Jetzt du: Mach den Prompt so gut, dass die KI 3 Sterne holt!</span></div>
-      <div class="pm2-werk"><div class="pm2-chat ich"><div class="pm2-ckopf"><span class="pm2-av">✍️</span><b>Dein Prompt</b><small>${gute} gute Bausteine</small></div>
+      <div class="pm2-werk"><div class="pm2-chat ich"><div class="pm2-ckopf"><span class="pm2-av stift">${typeof W_IC!=="undefined"?W_IC.stift:""}</span><b>Dein Prompt</b><small>${gute} gute Bausteine</small></div>
         <div class="pm2-verlauf"><div class="pm2-msg mein">${text}<span class="pm2-cursor"></span></div></div>
-        <div class="pm-bausteine"><small class="pm2-hinw">Tipp Bausteine an – sie wandern in deinen Prompt:</small>${V.bausteine.map(([t,i,m],k)=>d.wahl.includes(k)?"":`<button class="pm-bs m-${PM_MERKMALE[m]?m:"schlecht"}" data-k="${k}">${i} ${t}</button>`).join("")||`<small class="pm2-alle">Alle Bausteine sind drin. Tipp einen im Prompt an, um ihn rauszunehmen.</small>`}</div>
+        <div class="pm-bausteine"><small class="pm2-hinw">Tipp Bausteine an – sie wandern in deinen Prompt:</small>${V.bausteine.map(([t,i,m],k)=>d.wahl.includes(k)?"":`<button class="pm-bs m-${PM_MERKMALE[m]?m:"schlecht"}" data-k="${k}">${t}</button>`).join("")||`<small class="pm2-alle">Alle Bausteine sind drin. Tipp einen im Prompt an, um ihn rauszunehmen.</small>`}</div>
         <button class="btn pm2-senden" id="pmsend">Senden ➤</button></div>
       <div class="pm2-chat ki"><div class="pm2-ckopf"><span class="pm2-av bot">${PM_BOT}</span><b>KI</b><small class="pm-sterne">${[0,1,2].map(k=>`<i class="${k<sterne?"an":""}">★</i>`).join("")}</small></div>
         <div class="pm2-verlauf" id="pmki">${erg}</div>
-        ${ok?`<button class="btn pm-weiter" id="pmfertig">Fertig ✓</button>`:gesendet?`<p class="pm2-tipp">${gesendet.schlecht?"🧹 Nimm die grauen Bausteine wieder raus – sie helfen der KI nicht.":`Noch ${3-gesendet.st} guter Baustein${3-gesendet.st>1?"e":""} fehlt. Was soll die KI noch wissen?`}</p>`:""}</div></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
+        ${ok?`<button class="btn pm-weiter" id="pmfertig">Fertig ✓</button>`:gesendet?`<p class="pm2-tipp">${gesendet.schlecht?"Nimm die grauen Bausteine wieder raus – sie helfen der KI nicht.":`Noch ${3-gesendet.st} guter Baustein${3-gesendet.st>1?"e":""} fehlt. Was soll die KI noch wissen?`}</p>`:""}</div></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
     const fx=lpFx(el);
     el.querySelectorAll(".pm-bs,.pm-raus").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,i=d.wahl.indexOf(k);if(i>=0)d.wahl.splice(i,1);else{d.wahl.push(k);if(!V.bausteine[k][3]){d.f++;agentSag(V.bausteine[k][4]||"Das hilft der KI nicht. Nimm es wieder raus.","oops")}}ctx.speichern();zeichneVerb()});
     el.querySelector("#pmsend").onclick=()=>{if(warte)return;warte=true;
