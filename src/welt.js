@@ -21,6 +21,12 @@ const dialogeZu=()=>document.querySelectorAll("dialog.w-dlg").forEach(d=>{try{d.
 
 /* Vorschau-Leiste für Lehrkräfte (06.12.2026): eine Leiste mit gezeichneten Symbolen statt drei gleicher Pillen */
 const W_IC={
+  pfad:'<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M6 27c0-6 9-4 9-10s-8-5-8-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 5.2"/><circle cx="6" cy="27" r="3" fill="#fff"/><path d="M19 4v13" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/><path d="M19 4.5h9l-2.6 3.3 2.6 3.3h-9z" fill="#ffc531" stroke="#1f2340" stroke-width="1.8" stroke-linejoin="round"/><circle cx="19" cy="18" r="2.4" fill="#fff" stroke="#1f2340" stroke-width="1.6"/></svg>',
+  spiel:'<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M9 10h14a6 6 0 0 1 6 6v3.5a4 4 0 0 1-7 2.6L20 20h-8l-2 2.1a4 4 0 0 1-7-2.6V16a6 6 0 0 1 6-6z" fill="#fff" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/><path d="M10 13.5v5M7.5 16h5" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="14.6" r="1.7" fill="#f2643b"/><circle cx="24" cy="17.6" r="1.7" fill="#2f6fd6"/></svg>',
+  x:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  blatt:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-13 15z" fill="currentColor" opacity=".25"/><path d="M5 19C5 10 10 5 20 4c0 10-5 15-13 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bericht:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M15 3v4h4M9 12h7M9 16h5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  tuer:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M13 4H6v16h7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M11 12h9M17 8.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   stern:'<svg class="w-ic-stern" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#ffc531" stroke="#1f2340" stroke-width="1.8" stroke-linejoin="round"/></svg>',
   medaille:'<svg class="w-medaille" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M9 2h5l3 8h-5zM23 2h-5l-3 8h5z" fill="#2f6fd6" stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="20" r="9.5" fill="#ffc531" stroke="#1f2340" stroke-width="2"/><circle cx="16" cy="20" r="5.8" fill="none" stroke="#d9971a" stroke-width="1.6"/><path d="M16 16.2l1.2 2.4 2.6.3-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#fff"/></svg>',
   auge:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>',
@@ -246,26 +252,36 @@ function kindDialog(id){
   const d=lDaten,k=d?.kinder.find(x=>x.id===id);if(!k)return;
   const t=tierInfo(k.tier),s=d.staende[k.id]||{},name=namen[k.id]||"",gv=gruppeVon(k),P=PFAD(),gr=gruppenDerKlasse(k.klasse);
   const mitStand=P.filter(st=>s[st.id]),dlg=wDialog("breit");
-  dlg.innerHTML=`<button class="w-x" aria-label="Schließen">✕</button>
-    <div class="w-kopf-kind">${wBild(k.tier,54)}<div><h2>${esc(name||t.name)}</h2><p class="muted">${esc(t.name)} · ${APP.klasse} ${esc(k.klasse)}${gv.g?` · Gruppe ${gv.g}${gv.erkannt?" (erkannt)":""}`:""}</p></div></div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px">${P.map((st,i)=>{const p=s[st.id];if(!p)return`<span class="w-note" style="opacity:.35;cursor:default" title="${esc(st.titel)}">${APP.nr(st,i)}</span>`;
-      const b=bewertung(st,p);return`<button class="w-note ${noteKl(b.note)}${b.lehrer?" lehrer":""}${unfertig(p)&&!p.lnote?" vorl":""}" data-ln="${k.id}|${APP.id(st,p)}" title="${APP.nr(st,i)}. ${esc(st.titel)}: ${b.pz} %${unfertig(p)?" (nicht fertig)":""}">${APP.nr(st,i)}: ${b.note}${b.stern?"⭐":""}</button>`}).join("")}</div>
-    <div class="w-zeilen">
-      <div class="w-zeile"><div><b>Name</b><small>Sieht nur dein Lehrer-Konto.</small></div>
-        <div style="display:flex;gap:8px"><input class="w-feld" id="kname" value="${esc(name)}" placeholder="Name eingeben" autocomplete="off" style="width:13em"><button class="w-btn zwei klein" id="knameok">Speichern</button></div></div>
-      <div class="w-zeile"><div><b>🌱 Leichter Modus</b><small>Weniger Runden, mehr Zeit, mehr Hilfe. Das Kind merkt davon nichts. Gilt ab der nächsten Anmeldung.</small></div>
-        <button class="w-schalter" role="switch" aria-checked="${!!s.profil?.leicht}" id="kleicht"><i></i>${s.profil?.leicht?"an":"aus"}</button></div>
-      ${gr.length?`<div class="w-zeile"><div><b>Halbgruppe</b><small>${gv.erkannt?"Automatisch erkannt. Auswählen, um sie festzulegen.":"In welcher Stunde arbeitet das Kind?"}</small></div>
+  dlg.classList.add("kd");
+  const bewertet=P.filter(st=>s[st.id]).length,spalten=Math.min(P.length,9);
+  dlg.innerHTML=`<button class="w-x" aria-label="Schließen">${W_IC.x}</button>
+    <header class="kd-kopf">${wBild(k.tier,64)}
+      <div class="kd-wer"><h2>${esc(name||t.name)}</h2><p>${esc(t.name)} · ${APP.klasse} ${esc(k.klasse)}</p>
+        <div class="kd-marken">${gv.g?`<span class="kd-gr g${gv.g}">Gruppe ${gv.g}${gv.erkannt?" · erkannt":""}</span>`:""}
+          <span class="kd-da${k.besetzt?" an":""}"><i></i>${k.besetzt?"gerade angemeldet":"nicht angemeldet"}</span>${s.profil?.leicht?`<span class="kd-leicht">${W_IC.blatt}Leichter Modus</span>`:""}</div></div></header>
+    <section class="kd-teil"><h3 class="kd-h">Stationen<span>${bewertet} von ${P.length} begonnen · Note antippen zum Ändern</span></h3>
+      <div class="kd-noten" style="--sp:${spalten}">${P.map((st,i)=>{const p=s[st.id];if(!p)return`<span class="kd-st leer" title="${esc(st.titel)}: noch nicht begonnen"><small>${APP.nr(st,i)}</small><b>–</b></span>`;
+        const b=bewertung(st,p);return`<button class="kd-st w-note ${noteKl(b.note)}${b.lehrer?" lehrer":""}${unfertig(p)&&!p.lnote?" vorl":""}" data-ln="${k.id}|${APP.id(st,p)}" title="${APP.nr(st,i)}. ${esc(st.titel)}: ${b.pz} %${unfertig(p)?" (nicht fertig)":""}"><small>${APP.nr(st,i)}</small><b>${b.note}</b>${b.stern?`<em>${W_IC.stern}</em>`:""}</button>`}).join("")}</div>
+      <p class="kd-legende"><span><i class="vorl"></i>gestrichelt: noch nicht fertig</span><span><i class="lehrer"></i>Rahmen: von dir festgelegt</span></p></section>
+    <section class="kd-raster">
+      <div class="kd-karte"><label for="kname"><b>Name</b><small>Sieht nur dein Lehrer-Konto.</small></label>
+        <div class="kd-reihe"><input class="w-feld" id="kname" value="${esc(name)}" placeholder="Name eingeben" autocomplete="off"><button class="w-btn zwei klein" id="knameok">Speichern</button></div></div>
+      ${gr.length?`<div class="kd-karte"><label for="kgr"><b>Halbgruppe</b><small>${gv.erkannt?"Automatisch erkannt. Auswählen, um sie festzulegen.":"In welcher Stunde arbeitet das Kind?"}</small></label>
         <select id="kgr"><option value="">keine</option>${gr.map(g=>`<option value="${g}" ${gv.g===g&&!gv.erkannt?"selected":""}>${esc(gruppenText(k.klasse,g))}</option>`).join("")}</select></div>`:""}
-      <div class="w-zeile"><div><b>Anmeldung</b><small>${k.besetzt?"Gerade an einem Platz angemeldet. Abmelden, wenn es sich an einem anderen PC anmelden muss.":"Gerade nicht angemeldet."}</small></div>${k.besetzt?`<button class="w-btn zwei klein" id="kfrei">Abmelden</button>`:`<span class="w-tag grau">nicht da</span>`}</div>
-      <div class="w-zeile"><div><b>Lernbericht</b><small>Alle Stationen, Punkte und Bemerkungsfeld – zum Drucken oder als PDF.</small></div><button class="w-btn zwei klein" id="kbericht">Öffnen</button></div>
-      <div class="w-zeile"><div><b>Stand einer Station löschen</b><small>Das Kind fängt die Station von vorn an.</small></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${mitStand.length?`<select id="kst">${mitStand.map(st=>`<option value="${st.id}">${APP.nr(st,P.indexOf(st))}. ${esc(st.titel)}</option>`).join("")}</select><button class="w-btn zwei klein" id="kstweg">Löschen</button>`:`<span class="w-tag grau">noch kein Stand</span>`}</div></div>
-      <div class="w-zeile gefahr"><div><b>${APP.tier} löschen</b><small>Mit allen Punkten und Noten. Lässt sich nicht rückgängig machen.</small></div><button class="w-btn rot klein" id="kweg">Löschen</button></div>
-    </div>`;
+      <div class="kd-karte kd-zeile"><span class="kd-ic gruen">${W_IC.blatt}</span><div><b>Leichter Modus</b><small>Weniger Runden, mehr Zeit und Hilfe. Das Kind merkt nichts.</small></div>
+        <button class="w-schalter" role="switch" aria-checked="${!!s.profil?.leicht}" id="kleicht"><i></i>${s.profil?.leicht?"an":"aus"}</button></div>
+      <div class="kd-karte kd-zeile"><span class="kd-ic blau">${W_IC.bericht}</span><div><b>Lernbericht</b><small>Alle Stationen, zum Drucken oder als PDF.</small></div>
+        <button class="w-btn zwei klein" id="kbericht">Öffnen</button></div>
+      ${k.besetzt?`<div class="kd-karte kd-zeile"><span class="kd-ic">${W_IC.tuer}</span><div><b>Abmelden</b><small>Wenn es sich an einem anderen Platz anmelden muss.</small></div><button class="w-btn zwei klein" id="kfrei">Abmelden</button></div>`:""}
+    </section>
+    <section class="kd-gefahr"><div class="kd-g-reihe">
+      <div class="kd-g-teil"><b>Stand einer Station löschen</b>${mitStand.length?`<div class="kd-reihe"><select id="kst">${mitStand.map(st=>`<option value="${st.id}">${APP.nr(st,P.indexOf(st))}. ${esc(st.titel)}</option>`).join("")}</select><button class="w-btn zwei klein" id="kstweg">Löschen</button></div>`:`<span class="w-tag grau">noch kein Stand</span>`}</div>
+      <div class="kd-g-teil"><b>${APP.tier} ganz löschen</b><button class="w-btn rot klein" id="kweg">${APP.tier} löschen</button></div></div>
+      <small>Gelöschte Stände und ${APP.tiere} lassen sich nicht zurückholen.</small>
+    </section>`;
   const zu=()=>dlg.close();dlg.querySelector(".w-x").onclick=zu;
   dlg.querySelectorAll("[data-ln]").forEach(b=>b.onclick=()=>{const [,stid]=b.dataset.ln.split("|"),st=STATIONEN.find(x=>x.id===stid);if(st)noteDialog(k.id,st,s[stid]||{},name||`${t.emoji} ${t.name}`)});
-  dlg.querySelector("#kleicht").onclick=()=>{const an=!s.profil?.leicht;zu();lAktion(async()=>{await db.lProg(k.id,"profil",p=>{p.leicht=an});toast(an?"🌱 Leichter Modus an – gilt ab der nächsten Anmeldung des Kindes.":"Leichter Modus aus.")})};
+  dlg.querySelector("#kleicht").onclick=()=>{const an=!s.profil?.leicht;zu();lAktion(async()=>{await db.lProg(k.id,"profil",p=>{p.leicht=an});toast(an?"Leichter Modus an. Gilt ab der nächsten Anmeldung des Kindes.":"Leichter Modus aus.")})};
   if(dlg.querySelector("#kgr"))dlg.querySelector("#kgr").onchange=e=>{zu();lAktion(()=>db.lKindGruppe(k.id,parseInt(e.target.value)||null))};
   if(dlg.querySelector("#kfrei"))dlg.querySelector("#kfrei").onclick=()=>{zu();lAktion(()=>db.lAbmeldenKind(k.id))};
   dlg.querySelector("#kbericht").onclick=()=>lernbericht([k]);
@@ -549,7 +565,7 @@ function lehrerZeigen(){
   document.querySelectorAll("[data-stern]").forEach(b=>b.onclick=async()=>{const [id,stid]=b.dataset.stern.split("|"),an=!b.classList.contains("an");
     b.disabled=true;try{await db.lStern(id,stid,an);toast(an?"⭐ Mühe-Stern vergeben":"Mühe-Stern entfernt");await lehrerLaden()}catch(e){b.disabled=false;toast("Das hat nicht geklappt")}});
   document.querySelectorAll("[data-leicht]").forEach(b=>b.onclick=()=>{const id=b.dataset.leicht,an=!(d.staende[id]?.profil?.leicht);
-    lAktion(async()=>{await db.lProg(id,"profil",p=>{p.leicht=an});toast(an?"🌱 Leichter Modus an – gilt ab der nächsten Anmeldung des Kindes.":"Leichter Modus aus.")})});
+    lAktion(async()=>{await db.lProg(id,"profil",p=>{p.leicht=an});toast(an?"Leichter Modus an. Gilt ab der nächsten Anmeldung des Kindes.":"Leichter Modus aus.")})});
   document.querySelectorAll(".vn").forEach(i=>{i.oninput=()=>{const v=i.value.trim();if(v)namen[i.dataset.id]=v;else delete namen[i.dataset.id];namenMerken()};i.onchange=()=>lehrerZeigen()});
   if($("#kopie"))$("#kopie").onclick=async()=>{try{await navigator.clipboard.writeText(window._noten);toast("Noten kopiert. Du kannst sie in eine Tabelle einfügen.")}catch(e){toast("Kopieren hat nicht geklappt")}};
   if(lTab==="stationen"){wStationenAktiv(kl);statistikAktiv(kl)}
