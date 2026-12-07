@@ -4072,6 +4072,143 @@ body.lb-weit .os-schirm .kb-feld.lc,.kb-feld.lc{position:absolute!important;inse
 @media (max-width:1199px){.bj2 .bj-code{font-size:16px;line-height:1.65}.bj2 .bj-links{gap:8px}}
 @media (max-width:900px){.dc-reihe:has(.ww-stapel){gap:12px!important}.dc-reihe:has(.ww-stapel) .dc-knopf{width:96px!important;height:96px!important}.dc-stapel.ww-stapel{max-width:calc(100vw - 340px)}}
 @media (max-width:1199px){.leiste>span,.leiste .lsg-klein{white-space:nowrap}.leiste .steps.in-leiste{min-width:0;flex-wrap:nowrap;overflow:hidden}.dc-reihe:has(.ww-stapel){gap:14px!important}.dc-reihe:has(.ww-stapel) .dc-knopf{width:100px!important;height:100px!important}}
+/* ===== Prompt-Werkstatt (Stunde 21, 06.12.) ===== */
+.kb-feld.wk.pw{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 12px!important}
+.pw-i{display:inline-flex;width:18px;height:18px;vertical-align:-4px;flex:none}.pw-i svg{width:100%;height:100%}
+.pw-links{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.pw-prompt{background:#fff;border-radius:16px;border:3px solid var(--i7-tinte);padding:7px 12px;box-shadow:0 5px 0 var(--i7-koralle);flex:none}
+.pw-pk{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.pw-pk b{font:700 .9rem var(--sans);color:var(--i7-tinte);display:flex;align-items:center;gap:6px}.pw-pk small{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--i7-grau)}
+.pw-text{font:600 1rem/1.75 var(--sans);color:var(--i7-tinte);min-height:1.75em}
+.pw-leer{color:var(--i7-grau);font-weight:500}
+.pw-m{display:inline;font:inherit;background:var(--mh);color:var(--i7-tinte);border:0;border-bottom:3px solid var(--m);border-radius:5px;padding:0 4px;cursor:default;animation:pm-mark .5s both;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-decoration-color:var(--i7-rot)}
+.pw-m.m-schlecht{text-decoration:line-through;text-decoration-color:var(--i7-rot)}
+.pw-pool{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around;gap:4px;background:rgba(255,255,255,.96);border-radius:16px;border:3px solid var(--i7-tinte);padding:6px 8px}
+.pw-reihe{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:6px}
+.pw-rk{display:flex;align-items:center;gap:4px;font:700 .72rem var(--sans);color:var(--m)}.pw-rk small{font:inherit;text-transform:uppercase;letter-spacing:.03em}
+.pw-chips{display:flex;flex-wrap:wrap;gap:4px}
+.pw-bs{border:2px solid var(--m);background:#fff;color:var(--i7-tinte);border-radius:99px;padding:2px 9px;font:600 .8rem/1.25 var(--sans);cursor:pointer;transition:transform .1s;white-space:nowrap}
+.pw-bs:hover{transform:translateY(-1px);background:var(--mh)}.pw-bs.an{background:var(--m);color:#fff}
+.pw-spalte{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
+.pw-schild{display:flex;align-items:center;gap:6px;font:700 .85rem var(--sans);color:#fff;text-transform:uppercase;letter-spacing:.05em;min-height:32px}
+.pw-schild small{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:#c9d0f5}
+.pw-botmini{display:inline-flex;width:24px;height:24px}.pw-botmini svg{width:100%;height:100%}
+.pw-senden{margin-left:auto;padding:5px 12px!important;font-size:.9rem!important;display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0}
+.pw-senden[disabled]{opacity:.5;cursor:default}
+.pw-browser{flex:1}.pw-browser.pw-zb{box-shadow:0 0 0 3px var(--i7-sonne),0 10px 24px -10px rgba(0,0,0,.6)}
+.pw-r .wk-web{padding:10px 12px}.pw-r .wk-web h1{font-size:1.5rem}.pw-r .wk-web p,.pw-r .wk-web ul{font-size:.92rem;margin:3px 0}
+.pw-bild{display:flex;align-items:center;gap:8px}.pw-bild svg{width:72px;height:72px}.pw-bild small{font-size:.8rem;font-style:italic;opacity:.8}
+.pw-fakt{margin:5px 0;padding:5px 9px;border-radius:9px;border:2px dashed currentColor;font-size:.88rem}.pw-fakt b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.pw-geraten{position:absolute;right:8px;top:8px;background:var(--i7-rot);color:#fff;font:700 .72rem var(--sans);text-transform:uppercase;padding:2px 8px;border-radius:6px;transform:rotate(6deg);z-index:2}
+.pw-r{position:relative}
+.pw-antwort{display:flex;gap:8px;align-items:flex-start;padding:12px;font:500 .95rem/1.45 var(--sans);color:var(--i7-tinte)}.pw-antwort p{margin:0;background:#f6f5fb;border-radius:4px 14px 14px 14px;padding:8px 12px}
+.pw-antwort.gedicht p{font-family:Georgia,serif}
+.pw-wartet{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--i7-grau);font:600 .95rem var(--sans);text-align:center;padding:10px}.pw-wartet p{margin:0}
+.pw-vgl{display:flex;flex-wrap:wrap;gap:3px;background:#fff;border-radius:12px;padding:4px 6px;flex:none}
+.pw-v{display:inline-flex;align-items:center;gap:3px;font:700 .72rem var(--sans);border-radius:8px;padding:2px 5px}
+.pw-v.ok{background:var(--i7-minze-hell);color:var(--i7-minze-dunkel)}.pw-v.nein{background:var(--i7-rot-hell);color:var(--i7-rot-dunkel)}
+.pw-v .pw-i{width:14px;height:14px;vertical-align:-2px}
+.pw-weiter{flex:none;align-self:stretch;animation:pm-auf .4s both}
+/* Detektiv */
+.pw-frage{flex:1;background:#fff;border-radius:16px;border:3px solid var(--i7-tinte);padding:10px 12px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.pw-frage>b{font:700 1rem var(--sans);color:var(--i7-tinte)}
+.pw-wahl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pw-mw{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:12px;border:3px solid var(--m);background:var(--mh);font:700 .95rem var(--sans);color:var(--i7-tinte);cursor:pointer;box-shadow:0 3px 0 var(--m)}
+.pw-mw:hover{transform:translateY(-1px)}.pw-mw.gut{background:var(--i7-minze);color:#fff;border-color:var(--i7-minze-dunkel)}.pw-mw.falsch{opacity:.4;cursor:default}
+/* Ranking */
+.kb-feld.wk.pw.pw-rang{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+.pw-rkopf{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font:600 1rem var(--sans)}.pw-rkopf small{color:#c9d0f5;white-space:nowrap}.pw-rkopf u{text-decoration-color:var(--i7-sonne);text-decoration-thickness:3px}
+.pw-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-height:0}
+.pw-karte{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border-radius:16px;border:3px solid var(--i7-tinte);padding:10px 12px;cursor:pointer;min-height:0;box-shadow:0 5px 0 var(--i7-lila);transition:transform .12s}
+.pw-karte:hover{transform:translateY(-2px)}.pw-karte.platz{box-shadow:0 5px 0 var(--i7-sonne-dunkel)}
+.pw-karte .pw-text{font-size:.95rem;line-height:1.7}
+.pw-karte .pw-browser{min-height:90px}
+.pw-platz{position:absolute;right:-8px;top:-10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 1.15rem "Lilita One",sans-serif;color:#fff;border:3px solid var(--i7-tinte);background:var(--i7-minze)}
+.pw-platz.p1{background:var(--i7-sonne-dunkel)}.pw-platz.p2{background:var(--i7-grau)}
+.pw-sterne{display:flex;gap:2px}.pw-sterne i{width:16px;height:16px;opacity:.18}.pw-sterne i.an{opacity:1}.pw-sterne svg{width:100%;height:100%}
+.pw-rang .pw-weiter{justify-self:center}
+/* Faktencheck */
+.kb-feld.wk.pw.pw-check{grid-template-columns:minmax(200px,30%) 1fr}
+.pw-akte{display:flex;min-height:0}.pw-akte .wk-mini{flex:1;overflow:hidden}.pw-akte .wk-mini small{text-align:center;margin-bottom:2px}
+.pw-akte.zu{align-items:center;justify-content:center}.pw-auf{display:flex;flex-direction:column;align-items:center;gap:2px}.pw-auf small{font-size:.75rem;color:var(--i7-grau)}
+.pw-kichat{display:flex;flex-direction:column;gap:6px;min-height:0}
+.pw-frage-k{align-self:flex-end;background:var(--i7-blau);color:#fff;border-radius:14px 14px 4px 14px;padding:6px 12px;font:600 .92rem var(--sans)}
+.pw-kiantw{flex:1;min-height:0;display:flex;gap:8px;align-items:flex-start}.pw-kiantw>div{flex:1;background:#fff;border-radius:4px 16px 16px 16px;padding:8px 12px;min-width:0}
+.pw-kiantw p{margin:0 0 4px;font:600 .9rem var(--sans);color:var(--i7-tinte)}
+.pw-zeilen{display:grid;gap:4px}
+.pw-zeile{display:grid;grid-template-columns:1fr auto 22px;align-items:center;gap:8px;text-align:left;border:2px solid var(--i7-linie);background:#f8f7fd;border-radius:10px;padding:4px 10px;font:500 .92rem var(--sans);color:var(--i7-tinte);cursor:pointer}
+.pw-zeile b{font-weight:700}.pw-zeile i{width:20px;height:20px;opacity:0}.pw-zeile i svg{width:100%;height:100%}
+.pw-zeile:hover{border-color:var(--i7-rot)}.pw-zeile.mark{background:var(--i7-rot-hell);border-color:var(--i7-rot);text-decoration:line-through;text-decoration-color:var(--i7-rot)}.pw-zeile.mark i{opacity:1}
+.pw-zeile.richtig{background:var(--i7-minze-hell);border-color:var(--i7-minze)}.pw-zeile.unnoetig{animation:bj-wackel .4s}
+.pw-cfuss{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;font:600 .92rem var(--sans)}.pw-cfuss .btn{margin:0}
+/* Nachbessern */
+.kb-feld.wk.pw.pw-nach{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pw-problem{display:flex;align-items:center;gap:6px;background:var(--i7-rot-hell);color:var(--i7-rot-dunkel);border-radius:12px;padding:6px 10px;font:700 .92rem var(--sans);flex:none}.pw-problem.geloest{background:var(--i7-minze-hell);color:var(--i7-minze-dunkel)}
+.pw-rueck{justify-content:center;gap:10px}
+.pw-rt{color:#fff;font:700 1.05rem var(--sans)}
+.pw-bubble{text-align:left;background:var(--i7-blau);color:#fff;border:3px solid var(--i7-tinte);border-radius:16px 16px 4px 16px;padding:9px 14px;font:600 1rem/1.35 var(--sans);cursor:pointer;box-shadow:0 4px 0 var(--i7-tinte);transition:transform .12s}
+.pw-bubble:hover{transform:translateY(-2px)}.pw-bubble.gut{background:var(--i7-minze)}.pw-bubble.falsch{background:#9a98b0;opacity:.7}
+/* Selbst tippen */
+.pw-tipp textarea{width:100%;box-sizing:border-box;height:118px;resize:none;border:2px solid var(--i7-linie);border-radius:10px;padding:8px 10px;font:600 1rem/1.4 var(--sans);color:var(--i7-tinte);outline:none}
+.pw-tipp textarea:focus{border-color:var(--i7-koralle)}
+.pw-verst{background:#fff;border-radius:14px;padding:6px 10px;flex:none}.pw-verst small{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--i7-grau)}
+.pw-verst #pwv{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.pw-v.leer{background:#f0eff5;color:#9a98b0}.pw-v.leer .pw-i{opacity:.35;filter:grayscale(1)}
+.pw-verst .pw-v[class*="m-"]{background:var(--mh);color:var(--i7-tinte);box-shadow:inset 0 -2px 0 var(--m)}
+@media (max-height:720px){
+  .pw-text{font-size:.9rem;line-height:1.65}.pw-bs{font-size:.74rem;padding:1px 7px}.pw-reihe{grid-template-columns:20px 1fr;gap:5px}.pw-rk small{display:none}.pw-rk .pw-i{width:18px;height:18px}.pw-pk small{display:none}
+  .pw-prompt{padding:5px 10px}.pw-pk{margin-bottom:2px}.pw-pool{padding:4px 6px;gap:2px}.pw-schild{min-height:28px;font-size:.78rem}
+  .pw-v{font-size:.66rem;padding:1px 4px}.pw-frage{padding:7px 10px;gap:6px}.pw-mw{padding:5px 8px;font-size:.88rem}
+  .pw-zeile{padding:2px 8px;font-size:.85rem}.pw-kiantw p{font-size:.82rem}.pw-frage-k{font-size:.85rem;padding:4px 10px}
+  .pw-bubble{padding:7px 12px;font-size:.92rem}.pw-tipp textarea{height:92px;font-size:.92rem}
+  .pw-karte .pw-text{font-size:.86rem;line-height:1.6}.pw-karte{padding:7px 10px}
+}
+@media (min-height:900px){.pw-bs{font-size:.92rem;padding:4px 11px}.pw-text{font-size:1.1rem}.pw-reihe{grid-template-columns:100px 1fr}.pw-r .wk-web h1{font-size:1.8rem}.pw-r .wk-web p,.pw-r .wk-web ul{font-size:1.02rem}}
+@media (max-width:900px){
+  .kb-feld.wk.pw{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)}.kb-feld.wk.pw>.pw-links{grid-column:1/-1}
+  .kb-feld.wk.pw.pw-check{grid-template-columns:150px 1fr;grid-template-rows:1fr}.kb-feld.wk.pw.pw-nach{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.kb-feld.wk.pw.pw-nach>.pw-links{grid-column:auto}
+  .kb-feld.wk.pw.pw-rang{grid-template-columns:1fr}.pw-karten{grid-template-columns:1fr;gap:6px}.pw-karte .pw-browser{display:none}
+  .pw-reihe{grid-template-columns:70px 1fr}
+}
+.pw-m{white-space:nowrap}
+.pw-rang .pw-m.m-schlecht{text-decoration:none}
+.pw-rang .pw-text{font-size:1.1rem;line-height:1.8}
+.pw-karte .pw-fragez{flex:1;display:grid;place-items:center;border:3px dashed var(--i7-linie);border-radius:12px;min-height:60px}.pw-fragez .pm2-botav{width:48px;height:48px}.pw-fragez .pm2-botav svg{width:38px;height:38px}
+.pw-wartet .pm2-botav{flex:none;width:64px;height:64px}
+.pw-tipp .pw-prompt{flex:1;display:flex;flex-direction:column}.pw-tipp textarea{flex:1;min-height:70px}
+.pw-zeilen{grid-template-columns:1fr 1fr}
+.pw-zeile{grid-template-columns:1fr 18px;grid-template-rows:auto auto;gap:0 6px;padding:4px 10px}.pw-zeile span{font-size:.78rem;color:var(--i7-grau)}.pw-zeile b{grid-column:1;font-size:1rem}.pw-zeile i{grid-row:1/3;grid-column:2;width:18px;height:18px}
+@media (max-height:720px){.pw-kiantw>div>p{display:none}.pw-zeile{padding:2px 8px}.pw-zeile b{font-size:.92rem}.pw-akte .wk-mini svg{width:40px;height:40px}.pw-akte .wk-mini li{font-size:.76rem}.pw-rang .pw-text{font-size:.98rem}}
+/* ===== Tags erklären (Stunde 22, 06.12.) ===== */
+.kb-feld.wk.et{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;background:linear-gradient(160deg,#2f3a8f,#1b1e33)}
+.et-karte{background:#fff;border-radius:18px;border:3px solid var(--i7-tinte);padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 6px 0 var(--i7-sonne);min-height:0}
+.et-karte small,.et-liste small{font:700 .75rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--i7-grau)}
+.et-tag{align-self:center;font:700 2.6rem "Hyperlegible Mono",monospace;color:#ff8fb1;background:var(--i7-code);border-radius:16px;padding:10px 26px}
+.et-zeile{display:flex;gap:8px}.et-zeile input{flex:1;min-width:0;border:3px solid var(--i7-linie);border-radius:12px;padding:9px 12px;font:600 1.1rem var(--sans);color:var(--i7-tinte);outline:none}
+.et-zeile input:focus{border-color:var(--i7-koralle)}.et-zeile input.ok{border-color:var(--i7-minze);background:var(--i7-minze-hell)}.et-zeile .btn{margin:0}
+.et-hinweis{min-height:1.4em;font:600 .98rem/1.35 var(--sans);color:var(--i7-tinte)}.et-hinweis.bad{color:var(--i7-rot-dunkel)}.et-hinweis.gut{color:var(--i7-minze-dunkel)}.et-hinweis.hilfe{color:var(--i7-lila-dunkel)}
+.et-liste{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:16px;padding:8px 12px;display:flex;flex-direction:column;gap:4px;min-height:0;overflow:hidden}
+.et-liste small{color:#c9d0f5}.et-liste p{margin:0;display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline;color:#fff;font:500 .92rem/1.3 var(--sans)}
+.et-liste p code{font:700 .9rem "Hyperlegible Mono",monospace;color:#8fe0a8}.et-liste p.hilfe code{color:#c3a6ff}.et-liste p.leer{display:block;color:#aab3e0}
+@media (max-height:720px){.et-tag{font-size:2rem;padding:6px 20px}.et-karte{gap:8px;padding:10px 14px}.et-liste p{font-size:.82rem}}
+@media (max-width:900px){.kb-feld.wk.et{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}}
+.kb-feld.wk.et .et-tag{align-self:center;font:700 2.6rem "Hyperlegible Mono",monospace;color:#ff8fb1;background:var(--i7-code);border-radius:16px;padding:10px 26px}
+@media (max-height:720px){.kb-feld.wk.et .et-tag{font-size:2rem;padding:6px 20px}}
+.i7-med>span>svg{width:1.4em;height:1.4em;display:block}
+.dc-knopf>span>svg{width:46px;height:46px;display:block;margin:0 auto}
+.ww-erkl b svg{width:20px;height:20px;vertical-align:-4px}
+.ph-vor{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px}.ph-vor small{font:700 .75rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--i7-grau)}
+.ph-vor u{font:700 1.6rem var(--sans);color:#2f6fd6}.ph-status{background:#eef0f7;border:1px solid var(--i7-linie);border-radius:6px;padding:4px 10px;font:500 .9rem "Hyperlegible Mono",monospace;color:#4b4f6b}
+.ph-status b{font:700 .9rem "Hyperlegible Mono",monospace;color:var(--i7-tinte);word-break:break-all}
+.pw-wartet .pm2-botav.gross{width:64px;height:64px;flex:none}
+@media (max-width:1199px){
+  .pw-reihe{grid-template-columns:20px 1fr;gap:5px}.pw-rk small{display:none}.pw-rk .pw-i{width:18px;height:18px}.pw-pk small{display:none}
+  .pw-bs{font-size:.76rem;padding:1px 7px}.pw-text{font-size:.92rem;line-height:1.65}.pw-schild{font-size:.75rem}
+  .kb-feld.wk.pw{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:900px){.kb-feld.wk.pw{grid-template-columns:1fr 1fr}.pw-bs{font-size:.85rem;padding:2px 9px}.pw-pool{flex:none}}
+.pw-wartet .pm2-botav.gross{height:64px!important;max-height:64px;aspect-ratio:1}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -5446,7 +5583,7 @@ body.welt .kpz-zelle .kpz-txt small,body.sn .kpz-zelle .kpz-txt small{white-spac
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="ce6b037434";
+const VERSION="44f80ead37";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -11194,6 +11331,293 @@ function lueckenCode({titel,punkte=10,merke,auftrag,runden:R,art="Lücken"}){ret
   ctx.loesung=()=>{d.r=R.length;ctx.speichern();zeichne()};
 }}}
 
+/* ===== Prompt-Werkstatt (WP7 Stunde 21, neu 06.12.2026) =====
+   Simulierte KI (Talib 04.12.: erst simuliert, echte KI nur mit Okay der Schule). Das Kind baut Prompts aus Bausteinen,
+   die KI baut daraus eine Planetenseite. Was im Prompt fehlt, muss die KI raten – das sieht man sofort.
+   Sechs Prompt-Bausteine in festen Farben: Ziel, Thema, Aufbau, Aussehen, Zielgruppe, Details.
+   Kein freier Text erscheint je auf einer Seite: Auch beim Selbst-Tippen (Profi) liest die KI nur Stichwörter heraus
+   und baut die Seite aus vorbereiteten Teilen. Keine Emojis: eigene Symbole (I7_ICONS). */
+I7_ICONS.planet=`<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="3.6" fill="none" stroke="#e0a500" stroke-width="2" transform="rotate(-18 12 12)"/><circle cx="12" cy="12" r="6.4" fill="#2f6fd6" ${I7_K}/><path d="M5.2 13.4a10.5 3.6 -18 0 0 13.9-4.4" fill="none" stroke="#e0a500" stroke-width="2" stroke-linecap="round"/></svg>`;
+I7_ICONS.bloecke=`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="5" rx="1.5" fill="#19b48f" ${I7_K}/><rect x="3" y="10" width="11" height="5" rx="1.5" fill="#8fe0a8" ${I7_K}/><rect x="16" y="10" width="5" height="5" rx="1.5" fill="#19b48f" ${I7_K}/><rect x="3" y="17" width="18" height="4" rx="1.5" fill="#8fe0a8" ${I7_K}/></svg>`;
+I7_ICONS.pinsel=`<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2.1-1 1.6-2.2-.5-1.3.4-2.4 1.8-2.4H18a3 3 0 0 0 3-3C21 7 17 3 12 3z" fill="#fff" ${I7_K}/><circle cx="7.4" cy="11" r="1.7" fill="#f2643b"/><circle cx="9.8" cy="6.9" r="1.7" fill="#ffd23f"/><circle cx="14.4" cy="6.7" r="1.7" fill="#19b48f"/><circle cx="17.2" cy="10.6" r="1.7" fill="#2f6fd6"/></svg>`;
+I7_ICONS.leute=`<svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.1" fill="#ffd23f" ${I7_K}/><path d="M2.8 20.5a5.7 5.7 0 0 1 11.4 0z" fill="#ffd23f" ${I7_K}/><circle cx="16.4" cy="9.2" r="2.6" fill="#ffbf7a" ${I7_K}/><path d="M12.6 20.5a4.8 4.8 0 0 1 9.4 0z" fill="#ffbf7a" ${I7_K}/></svg>`;
+I7_ICONS.stern=`<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.4.9-4.6 4.5 1.1 6.4L12 17.3l-5.8 3 1.1-6.4-4.6-4.5 6.4-.9z" fill="#ffd23f" ${I7_K}/></svg>`;
+I7_ICONS.nein=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ff5a4f" ${I7_K}/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+I7_ICONS.senden=`<svg viewBox="0 0 24 24"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z" fill="#fff" ${I7_K}/><path d="M11.3 13.7L21 3" ${I7_K} fill="none"/></svg>`;
+I7_ICONS.schild=`<svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="#2f6fd6" ${I7_K}/><path d="M8.3 12.2l2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const PW_M={ziel:["Ziel","ziel"],thema:["Thema","planet"],aufbau:["Aufbau","bloecke"],farbe:["Aussehen","pinsel"],wer:["Zielgruppe","leute"],detail:["Details","lupe"]};
+const PW_REIHE=["ziel","thema","aufbau","farbe","wer","detail"];
+const pwUeber=id=>"über "+wkP(id).h1.replace(/^Der /,"den ").replace(/^Die /,"die ");
+const pwDem=id=>wkP(id).h1.replace(/^Der /,"dem ").replace(/^Die /,"der ");
+/* Alle Bausteine. themen = Planeten, die als Thema angeboten werden. Schlechte Bausteine stehen mitten in ihrer Reihe. */
+function pwBausteine(themen){return[
+  ["z_seite","ziel","Erstelle eine Infoseite","ziel",s=>s.art="seite"],
+  ["z_gedicht","ziel","Schreib ein Gedicht","ziel",s=>s.art="gedicht"],
+  ["x_krass","ziel","mach was Krasses","ziel",null,"„Was Krasses“ – die KI weiß nicht, was sie bauen soll.",1],
+  ...themen.map(id=>["t_"+id,"thema",pwUeber(id),"thema",s=>s.planet=id]),
+  ["t_alle","thema","über Planeten","thema",s=>s.planet="?","„Über Planeten“ ist zu ungenau. Die KI muss raten, welcher gemeint ist.",1],
+  ["a_bild","aufbau","mit einem Bild","",s=>s.img=1],
+  ["a_abs","aufbau","mit zwei Absätzen","",s=>s.p=2],
+  ["a_liste","aufbau","mit Steckbrief-Liste","",s=>s.ul=1],
+  ["a_link","aufbau","mit Link zu den Rekorden","",s=>s.a=1],
+  ["f_dunkel","farbe","dunkler Hintergrund","bg",s=>{s.bg="midnightblue";s.fg="white"}],
+  ["f_hell","farbe","heller Hintergrund","bg",s=>{s.bg="lightyellow";s.fg="navy"}],
+  ["x_bunt","farbe","schön bunt","",s=>s.bunt=1,"„Schön bunt“ – die KI nimmt irgendwelche Farben. Nenn genaue Farben!",1],
+  ["f_gold","farbe","Überschrift gold","h1",s=>s.h1="gold"],
+  ["f_rot","farbe","Überschrift dunkelrot","h1",s=>s.h1="darkred"],
+  ["f_font","farbe","Schrift Verdana","",s=>s.font="Verdana"],
+  ["w_k5","wer","für Klasse 5","wer",s=>s.wer="k5"],
+  ["w_profi","wer","für Forscher","wer",s=>s.wer="profi"],
+  ["x_alle","wer","für alle irgendwie","wer",null,"„Für alle irgendwie“ hilft nicht. Für wen genau?",1],
+  ["d_fakt","detail","mit Fun Fact","",s=>s.fakt=1],
+  ["d_unter","detail","mit Bildunterschrift","",s=>s.unter=1],
+  ["x_schnell","detail","bitte schnell!!!","",null,"Druck und Ausrufezeichen machen das Ergebnis nicht besser.",1],
+].map(([id,m,t,g,fx,warum,schlecht])=>({id,m,t,g,fx,warum,schlecht:!!schlecht}))}
+const PW_START=()=>({art:null,planet:null,img:0,p:1,ul:0,a:0,bg:"white",fg:"black",h1:"black",font:"Times New Roman",wer:"",fakt:0,unter:0,bunt:0});
+function pwSpec(ids,alle){const s=PW_START();ids.forEach(i=>alle.find(b=>b.id===i)?.fx?.(s));return s}
+/* Vergleich Ziel ↔ KI-Ergebnis, je Prompt-Baustein */
+const PW_VGL={ziel:s=>s.art,thema:s=>s.planet,aufbau:s=>[s.img,s.p,s.ul,s.a].join(),farbe:s=>[s.bg,s.fg,s.h1,s.font,s.bunt].join(),wer:s=>s.wer,detail:s=>[s.fakt,s.unter].join()};
+const pwVergleich=(ist,soll)=>PW_REIHE.map(k=>[k,String(PW_VGL[k](ist))===String(PW_VGL[k](soll))]);
+/* Text je Zielgruppe: Klasse 5 = die einfachen Sätze, Forscher = Fachchinesisch, ohne Angabe = lang und nichtssagend */
+function pwTexte(s,id){const P=wkP(id),S=P.saetze.map(([a,b])=>a+" "+b);
+  if(s.wer==="k5")return[S[0],S[1]];
+  if(s.wer==="profi")return[`Albedo, Exzentrizität und Inklination bestimmen die Bahnparameter im heliozentrischen System.`,`Die mittlere Oberflächentemperatur liegt bei ${P.steck[5][2]}, abhängig von der Dichte der Atmosphäre.`];
+  return[`${P.h1} ist ein Himmelskörper. Viele Menschen haben sich schon mit ${pwDem(id)} beschäftigt.`,`Es gibt sehr viel darüber zu sagen und man könnte noch lange weiterschreiben.`]}
+/* Die KI rät, wenn kein genauer Planet im Prompt steht */
+const pwRat=(soll,n=0)=>{const l=WK_IDS.filter(x=>x!==soll);return l[(n*3+4)%l.length]};
+function pwSeite(s,rat){
+  if(!s.art)return`<div class="pw-antwort"><span class="pm2-botav">${PM_BOT}</span><p>Was soll ich denn machen? Eine Seite, ein Bild, ein Gedicht? Ich schreibe einfach mal etwas:<br><i>„Planeten sind rund.“</i></p></div>`;
+  const id=s.planet&&s.planet!=="?"?s.planet:rat,P=wkP(id);
+  if(s.art==="gedicht")return`<div class="pw-antwort gedicht"><span class="pm2-botav">${PM_BOT}</span><p><b>Ein Gedicht ${esc(pwUeber(id))}</b><br>${esc(P.name)}, so fern,<br>ich hab dich gern.<br>Du drehst dich sacht<br>bei Tag und Nacht.</p></div>`;
+  let {bg,fg,h1,font}=s;if(s.bunt){bg="#ff3fd0";fg="#fff200";h1="#00ff6a"}
+  const ff=font==="Times New Roman"?'"Times New Roman",Times,serif':font+",sans-serif",T=pwTexte(s,id);
+  return`<div class="wk-web pw-web" style="background:${bg};color:${fg};font-family:${ff}">${s.planet&&s.planet!=="?"?"":`<span class="pw-geraten">geraten</span>`}
+    <h1 style="color:${h1}">${esc(P.h1)}</h1>
+    ${s.img?`<div class="pw-bild">${planetSVG(id)}${s.unter?`<small>Bild: ${esc(P.h1)}</small>`:""}</div>`:""}
+    ${T.slice(0,s.p).map(t=>`<p>${esc(t)}</p>`).join("")}
+    ${s.ul?`<ul>${WK_SEITEN["index.html"].liste(P).map(([,l,w])=>`<li>${esc(l)}: ${esc(w)}</li>`).join("")}</ul>`:""}
+    ${s.fakt?`<div class="pw-fakt"><b>Fun Fact</b> ${esc(P.saetze[2][1])}</div>`:""}
+    ${s.a?`<p><a>Zu den Rekorden →</a></p>`:""}</div>`}
+const pwBrowser=(inhalt,adr,cls="")=>`<div class="wk-browser pw-browser ${cls}"><div class="wk-bl"><i></i><i></i><i></i><span class="wk-adr">${adr}</span></div><div class="wk-rahmen pw-r">${inhalt}</div></div>`;
+const pwEinpassen=el=>requestAnimationFrame(()=>el.querySelectorAll(".pw-r").forEach(r=>{if(r.firstElementChild?.classList.contains("wk-web"))wkEinpassen(r)}));
+/* Prompt als Text mit farbigen Markierungen */
+const pwText=(ids,alle,klick)=>ids.map(i=>{const b=alle.find(x=>x.id===i);if(!b)return"";return`<${klick?"button":"span"} class="pw-m m-${b.schlecht?"schlecht":b.m}" data-id="${b.id}">${esc(b.t)}</${klick?"button":"span"}>`}).join(" ");
+const pwIco=k=>i7Ico(PW_M[k][1],"pw-i");
+const pwVglHTML=(v)=>`<div class="pw-vgl">${v.map(([k,ok])=>`<span class="pw-v ${ok?"ok":"nein"}" title="${PW_M[k][0]}">${i7Ico(ok?"haken":"nein","pw-i")}${PW_M[k][0]}</span>`).join("")}</div>`;
+const pwMission=(m,mein)=>m.map(i=>i==="t_mein"?"t_"+mein:i);
+const pwThemen=(soll,n)=>{const l=WK_IDS.filter(x=>x!==soll),a=l[(n*2+1)%l.length];return WK_IDS.filter(x=>x===soll||x===a)};
+const pwSollPlanet=ids=>(ids.find(i=>/^t_/.test(i)&&i!=="t_alle")||"t_mars").slice(2);
+const PW_SAUBER=ids=>alle=>!ids.some(i=>alle.find(b=>b.id===i)?.schlecht);
+
+/* Baustein-Auswahl: tippen = rein/raus, gleiche Gruppe ersetzt sich */
+function pwWaehle(wahl,b,alle){const i=wahl.indexOf(b.id);if(i>=0){wahl.splice(i,1);return false}
+  if(b.g){const alt=wahl.findIndex(x=>{const y=alle.find(z=>z.id===x);return y&&y.g===b.g});if(alt>=0)wahl.splice(alt,1)}
+  wahl.push(b.id);return true}
+const pwPool=(alle,wahl)=>`<div class="pw-pool">${PW_REIHE.map(k=>`<div class="pw-reihe m-${k}"><span class="pw-rk" title="${PW_M[k][0]}">${pwIco(k)}<small>${PW_M[k][0]}</small></span><span class="pw-chips">${alle.filter(b=>b.m===k).map(b=>`<button class="pw-bs${wahl.includes(b.id)?" an":""}" data-id="${b.id}">${esc(b.t)}</button>`).join("")}</span></div>`).join("")}</div>`;
+
+/* ===== 1. Prompt-Bauer: Zielbild nachbauen. missionen:[[Baustein-IDs der Lösung]] („t_mein“ = Planet des Kindes) ===== */
+function promptBauer({titel,punkte=15,merke,auftrag,missionen,art="Prompt"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.r=d.r||0;d.f=d.f||0;d.wahl=d.wahl||[];let warte=false,ist=null;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const mein=wkMein(),N=missionen.length,fertig=()=>d.r>=N;
+  const lage=()=>{const ziel=pwMission(missionen[Math.min(d.r,N-1)],mein),soll=pwSollPlanet(ziel),alle=pwBausteine(pwThemen(soll,d.r));return{ziel,soll,alle,spec:pwSpec(ziel,alle)}};
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld wk pw"></div>`,{leiste:"Prompt-Werkstatt",fort:[N,N]});tfFertig(el,"Alle Aufträge erledigt!");return}
+    const {alle,spec,soll}=lage(),rat=pwRat(soll,d.r),v=ist?pwVergleich(ist,spec):null,sauber=PW_SAUBER(d.wahl)(alle),geschafftR=v&&v.every(x=>x[1])&&sauber;
+    el.innerHTML=laptop(`<div class="kb-feld wk pw">${WK_STERNE}
+      <div class="pw-links"><div class="pw-prompt"><div class="pw-pk"><b>${i7Ico("senden","pw-i")} Dein Prompt</b><small>${N>1?`Auftrag ${d.r+1} von ${N}`:"Tipp Bausteine an"}</small></div>
+          <div class="pw-text">${d.wahl.length?pwText(d.wahl,alle,true):`<span class="pw-leer">Tipp unten Bausteine an. Nochmal tippen = wieder raus.</span>`}</div></div>
+        ${pwPool(alle,d.wahl)}</div>
+      <div class="pw-spalte"><div class="pw-schild">${i7Ico("ziel","pw-i")} So soll es aussehen</div>${pwBrowser(pwSeite(spec,rat),"ziel","pw-zb")}</div>
+      <div class="pw-spalte"><div class="pw-schild ki"><span class="pw-botmini">${PM_BOT}</span> KI-Ergebnis<button class="btn pw-senden" id="pws"${d.wahl.length?"":" disabled"}>Senden ${i7Ico("senden","pw-i")}</button></div>
+        ${pwBrowser(ist?pwSeite(ist,rat):`<div class="pw-wartet"><span class="pm2-botav gross">${PM_BOT}</span><p>Bau deinen Prompt und schick ihn ab.</p></div>`,"ki-ergebnis","pw-kb")}
+        ${v?pwVglHTML(v):""}${geschafftR?`<button class="btn pw-weiter" id="pww">${d.r+1<N?"Nächster Auftrag":"Fertig"}</button>`:""}</div></div>`,{leiste:"Prompt-Werkstatt",fort:[d.r,N]});
+    pwEinpassen(el);binde(alle,spec,rat)};
+  const binde=(alle,spec,rat)=>{const fx=lpFx(el);
+    el.querySelectorAll(".pw-bs,.pw-m").forEach(x=>x.onclick=()=>{if(warte)return;const b=alle.find(y=>y.id===x.dataset.id);const rein=pwWaehle(d.wahl,b,alle);
+      if(rein&&b.schlecht)agentSag(b.warum,"oops");ist=null;ctx.speichern();zeichne()});
+    el.querySelector("#pws").onclick=()=>{if(warte||!d.wahl.length)return;warte=true;
+      el.querySelector(".pw-browser.pw-kb .pw-r").innerHTML=`<div class="pm2-bot"><span class="pm2-botav">${PM_BOT}</span><span class="pm2-denkt"><i></i><i></i><i></i><small>KI denkt nach …</small></span></div>`;
+      tims.push(setTimeout(()=>{warte=false;if(!el.isConnected)return;ist=pwSpec(d.wahl,alle);const v=pwVergleich(ist,spec),sauber=PW_SAUBER(d.wahl)(alle);
+        zeichne();const k=el.querySelector(".pw-browser.pw-kb");
+        if(v.every(x=>x[1])&&sauber){lpSchrei(el,"VOLLTREFFER!","Genauer Prompt = genau das Ergebnis","#19b48f");fx.jubel(k,"Wow!")}
+        else{d.f++;ctx.speichern();const falsch=v.filter(x=>!x[1]).map(x=>PW_M[x[0]][0]);
+          agentSag(falsch.length?`Vergleich mal genau: Bei ${falsch.join(", ")} passt es noch nicht.`:"Fast! Nimm die grauen Bausteine raus – die helfen der KI nicht.","oops")}},1100))};
+    const w=el.querySelector("#pww");if(w)w.onclick=()=>{d.r++;d.wahl=[];ist=null;ctx.speichern();zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f))}};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Bau zuerst für jeden Auftrag den passenden Prompt.");return false};
+  ctx.loesung=()=>{d.r=N;d.wahl=[];ctx.speichern();zeichne()};
+}}}
+
+/* ===== 2. Prompt-Detektiv: Was fehlt im Prompt? runden:[{ziel:[IDs], weg:"farbe"}] – der Prompt ist das Ziel ohne den Baustein „weg“ ===== */
+function promptDetektiv({titel,punkte=10,merke,auftrag,runden:R,art="Prompt"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.r=d.r||0;d.f=d.f||0;let warte=false;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const mein=wkMein(),N=R.length,fertig=()=>d.r>=N;
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld wk pw"></div>`,{leiste:"Prompt-Detektiv",fort:[N,N]});tfFertig(el,"Fall gelöst!");return}
+    const r=R[d.r],ziel=pwMission(r.ziel,mein),soll=pwSollPlanet(ziel),alle=pwBausteine(pwThemen(soll,d.r)),prompt=ziel.filter(i=>alle.find(b=>b.id===i)?.m!==r.weg),rat=pwRat(soll,d.r+2);
+    el.innerHTML=laptop(`<div class="kb-feld wk pw pw-det">${WK_STERNE}
+      <div class="pw-links"><div class="pw-prompt"><div class="pw-pk"><b>${i7Ico("lupe","pw-i")} Dieser Prompt wurde geschickt</b><small>Fall ${d.r+1} von ${N}</small></div><div class="pw-text">${pwText(prompt,alle,false)}</div></div>
+        <div class="pw-frage"><b>Welcher Baustein fehlt im Prompt?</b><div class="pw-wahl">${PW_REIHE.map(k=>`<button class="pw-mw m-${k}" data-k="${k}">${pwIco(k)}${PW_M[k][0]}</button>`).join("")}</div></div></div>
+      <div class="pw-spalte"><div class="pw-schild">${i7Ico("ziel","pw-i")} Gewünscht war</div>${pwBrowser(pwSeite(pwSpec(ziel,alle),rat),"ziel","pw-zb")}</div>
+      <div class="pw-spalte"><div class="pw-schild ki"><span class="pw-botmini">${PM_BOT}</span> Das kam heraus</div>${pwBrowser(pwSeite(pwSpec(prompt,alle),rat),"ki-ergebnis","pw-kb")}</div></div>`,{leiste:"Prompt-Detektiv",fort:[d.r,N]});
+    pwEinpassen(el);const fx=lpFx(el);
+    el.querySelectorAll(".pw-mw").forEach(b=>b.onclick=()=>{if(warte||b.disabled)return;
+      if(b.dataset.k===r.weg){warte=true;b.classList.add("gut");fx.jubel(b,"Erwischt!");agentSag((r.warum||`Genau: Ohne ${PW_M[r.weg][0]} muss die KI raten.`).replace(/<[^>]+>/g,""),"gut");
+        tims.push(setTimeout(()=>{warte=false;d.r++;ctx.speichern();zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))},1500))}
+      else{d.f++;ctx.speichern();ctx.fehler();b.disabled=true;b.classList.add("falsch");fx.nein(b,"Steht doch drin!");agentSag("Vergleich die beiden Seiten: Was ist anders?","oops")}})};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Löse zuerst alle Fälle.");return false};
+  ctx.loesung=()=>{d.r=N;ctx.speichern();zeichne()};
+}}}
+
+/* ===== 3. Prompt-Ranking: drei Prompts vom besten zum schlechtesten antippen. runden:[[IDs],[IDs],[IDs]] (Reihenfolge egal, Güte wird gezählt) ===== */
+const pwGuete=(ids,alle)=>{const g=new Set(),s=ids.filter(i=>alle.find(b=>b.id===i)?.schlecht).length;ids.forEach(i=>{const b=alle.find(x=>x.id===i);if(b&&!b.schlecht)g.add(b.m)});return g.size*2-s};
+function promptRanking({titel,punkte=10,merke,auftrag,runden:R,art="Prompt"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.r=d.r||0;d.f=d.f||0;let gew=[],geloest=false;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const mein=wkMein(),N=R.length,fertig=()=>d.r>=N;
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld wk pw"></div>`,{leiste:"Prompt-Ranking",fort:[N,N]});tfFertig(el,"Ranking-Profi!");return}
+    const ps=R[d.r].map(p=>pwMission(p,mein)),soll=pwSollPlanet(ps[0]),alle=pwBausteine(WK_IDS),rat=pwRat(soll,d.r+1);
+    if(!d.mix||d.mix.r!==d.r){d.mix={r:d.r,o:lpMisch([0,1,2])};ctx.speichern()}
+    const g=ps.map(p=>pwGuete(p,alle));
+    el.innerHTML=laptop(`<div class="kb-feld wk pw pw-rang">${WK_STERNE}<div class="pw-rkopf"><b>Tipp die Prompts an: erst den <u>besten</u>, dann den zweitbesten, dann den schlechtesten.</b><small>Runde ${d.r+1} von ${N}</small></div>
+      <div class="pw-karten">${d.mix.o.map(k=>{const p=gew.indexOf(k);return`<button class="pw-karte${p>=0?" platz":""}" data-k="${k}">${p>=0?`<span class="pw-platz p${p}">${p+1}.</span>`:""}
+        <div class="pw-text">${pwText(ps[k],alle,false)}</div>${geloest?`<div class="pw-sterne">${[0,1,2,3,4,5].map(x=>`<i class="${x<Math.max(0,g[k]/2)?"an":""}">${I7_ICONS.stern}</i>`).join("")}</div>${pwBrowser(pwSeite(pwSpec(ps[k],alle),rat),"ki-ergebnis")}`:`<div class="pw-fragez"><span class="pm2-botav">${PM_BOT}</span></div>`}</button>`}).join("")}</div>
+      ${geloest?`<button class="btn pw-weiter" id="pww">${d.r+1<N?"Nächste Runde":"Fertig"}</button>`:""}</div>`,{leiste:"Prompt-Ranking",fort:[d.r,N]});
+    pwEinpassen(el);const fx=lpFx(el);
+    el.querySelectorAll(".pw-karte").forEach(b=>b.onclick=()=>{if(geloest)return;const k=+b.dataset.k;if(gew.includes(k))return;gew.push(k);zeichne();
+      if(gew.length===3){const ok=gew.every((x,i)=>i===0||g[gew[i-1]]>=g[x]);
+        if(ok){geloest=true;zeichne();lpSchrei(el,"RICHTIG!","Mehr Bausteine = besseres Ergebnis","#19b48f",true)}
+        else{d.f++;ctx.speichern();ctx.fehler();fx.blitz();agentSag("Nicht ganz. Zähl die farbigen Bausteine: Je mehr gute, desto besser. Graue zählen minus!","oops");tims.push(setTimeout(()=>{gew=[];zeichne()},900))}}});
+    const w=el.querySelector("#pww");if(w)w.onclick=()=>{d.r++;gew=[];geloest=false;ctx.speichern();zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))}};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Bring zuerst alle Prompts in die richtige Reihenfolge.");return false};
+  ctx.loesung=()=>{d.r=N;ctx.speichern();zeichne()};
+}}}
+
+/* ===== 4. Faktencheck: Die KI schreibt einen Steckbrief – mit Fehlern. Kind tippt die falschen Zeilen an.
+   runden:["mein"|Planet-ID], schwer: falsche Werte nur leicht verdreht (687 → 678) und ohne Steckbrief daneben (nur zum Aufklappen) ===== */
+const pwVerdreh=(w,id,k)=>{const z=w.match(/\d[\d.]*\d|\d/);if(z){const s=z[0].replace(/\./g,"");let n=s;
+    if(s.length>=2){const a=s.split("");const i=a.length-2;[a[i],a[i+1]]=[a[i+1],a[i]];n=a.join("");if(n===s||n[0]==="0")n=String(+s+1)}else n=String(+s+1);
+    const f=n.length>3?n.replace(/\B(?=(\d{3})+(?!\d))/g,"."):n;return w.replace(z[0],f)}
+  const anders=WK_IDS.filter(x=>x!==id).map(x=>wkP(x).steck[k]?.[2]).find(x=>x&&x!==w);return anders||w};
+function kiCheck({titel,punkte=10,merke,auftrag,runden:R,schwer=false,art="Prüfen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.r=d.r||0;d.f=d.f||0;let markiert=[],warte=false,akte=!schwer;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const N=R.length,fertig=()=>d.r>=N;
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld wk pw"></div>`,{leiste:"Faktencheck",fort:[N,N]});tfFertig(el,"Alle KI-Fehler gefunden!");return}
+    const id=R[d.r]==="mein"?wkMein():R[d.r],P=wkP(id);
+    if(!d.fehl||d.fehl.r!==d.r){const n=schwer?3:2;d.fehl={r:d.r,k:lpMisch([0,1,2,3,4,5]).slice(0,n)};ctx.speichern()}
+    const zeilen=P.steck.map(([,l,w],k)=>[l,d.fehl.k.includes(k)?(schwer?pwVerdreh(w,id,k):(WK_IDS.filter(x=>x!==id).map(x=>wkP(x).steck[k][2]).find(x=>x!==w)||w)):w]);
+    el.innerHTML=laptop(`<div class="kb-feld wk pw pw-check">${WK_STERNE}
+      <div class="pw-akte${akte?"":" zu"}">${akte?`<div class="wk-mini" style="--pf:${P.farbe}">${planetSVG(id,56)}<b>${esc(P.h1)}</b><small>Steckbrief der Agentur (stimmt sicher)</small><ul>${P.steck.map(([,l,w])=>`<li>${esc(l)}<em>${esc(w)}</em></li>`).join("")}</ul></div>`:`<button class="btn ghost pw-auf" id="pwa">${i7Ico("ordner","pw-i")} Steckbrief aufklappen<small>kostet einen Punkt</small></button>`}</div>
+      <div class="pw-kichat"><div class="pw-schild ki"><span class="pw-botmini">${PM_BOT}</span> Die KI antwortet<small>Runde ${d.r+1} von ${N}</small></div>
+        <div class="pw-frage-k">Gib mir einen Steckbrief ${esc(pwUeber(id))}.</div>
+        <div class="pw-kiantw"><span class="pm2-botav">${PM_BOT}</span><div><p>Gern! Hier ist der Steckbrief ${esc(pwUeber(id).replace(/^über /,"für "))}:</p>
+          <div class="pw-zeilen">${zeilen.map(([l,w],k)=>`<button class="pw-zeile${markiert.includes(k)?" mark":""}" data-k="${k}"><span>${esc(l)}</span><b>${esc(w)}</b><i>${I7_ICONS.nein}</i></button>`).join("")}</div></div></div>
+        <div class="pw-cfuss"><span>Tipp die <b>falschen</b> Zeilen an. Es sind ${d.fehl.k.length}.</span><button class="btn" id="pwp">Prüfen</button></div></div></div>`,{leiste:"Faktencheck",fort:[d.r,N]});
+    const fx=lpFx(el);
+    el.querySelectorAll(".pw-zeile").forEach(b=>b.onclick=()=>{if(warte)return;const k=+b.dataset.k,i=markiert.indexOf(k);if(i>=0)markiert.splice(i,1);else markiert.push(k);b.classList.toggle("mark")});
+    const a=el.querySelector("#pwa");if(a)a.onclick=()=>{akte=true;d.f+=2;ctx.speichern();zeichne()};
+    el.querySelector("#pwp").onclick=()=>{if(warte)return;const soll=d.fehl.k,ok=markiert.length===soll.length&&soll.every(k=>markiert.includes(k));
+      el.querySelectorAll(".pw-zeile").forEach(b=>{const k=+b.dataset.k;b.classList.toggle("richtig",soll.includes(k)&&markiert.includes(k));b.classList.toggle("unnoetig",markiert.includes(k)&&!soll.includes(k))});
+      if(ok){warte=true;lpSchrei(el,"ERWISCHT!","Die KI hat sich geirrt – du nicht","#19b48f",true);agentSag("Stark! KI klingt immer sicher – auch wenn sie falsch liegt. Darum: immer nachprüfen.","gut");
+        tims.push(setTimeout(()=>{warte=false;markiert=[];d.r++;ctx.speichern();zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))},1800))}
+      else{d.f++;ctx.speichern();ctx.fehler();fx.blitz();const zuviel=markiert.filter(k=>!soll.includes(k)).length,fehlt=soll.filter(k=>!markiert.includes(k)).length;
+        agentSag(zuviel?"Eine Zeile, die du markiert hast, stimmt doch. Vergleich mit dem Steckbrief!":`Da ${fehlt>1?`fehlen noch ${fehlt} falsche Zeilen`:"fehlt noch eine falsche Zeile"}.`,"oops")}}};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Find zuerst alle KI-Fehler.");return false};
+  ctx.loesung=()=>{d.r=N;ctx.speichern();zeichne()};
+}}}
+
+/* ===== 5. Nachbessern: Das Ergebnis hat ein Problem – welche Rückfrage an die KI hilft?
+   runden:[{start:[IDs], problem, antworten:[[Text, fx(spec) oder null]], richtig:k}] ===== */
+function nachbessern({titel,punkte=10,merke,auftrag,runden:R,art="Prompt"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.r=d.r||0;d.f=d.f||0;let warte=false,neu=null,gewaehlt=-1;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const mein=wkMein(),N=R.length,fertig=()=>d.r>=N;
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld wk pw"></div>`,{leiste:"Nachbessern",fort:[N,N]});tfFertig(el,"Alles nachgebessert!");return}
+    const r=R[d.r],start=pwMission(r.start,mein),soll=pwSollPlanet(start),alle=pwBausteine(WK_IDS),rat=pwRat(soll,d.r),s0=pwSpec(start,alle);
+    const txt=t=>t.replace(/\{mein\}/g,pwUeber(mein).replace(/^über /,"")).replace(/\{rat\}/g,wkP(rat).h1.replace(/^Der /,"den ").replace(/^Die /,"die "));
+    el.innerHTML=laptop(`<div class="kb-feld wk pw pw-nach">${WK_STERNE}
+      <div class="pw-spalte"><div class="pw-schild ki"><span class="pw-botmini">${PM_BOT}</span> ${neu?"Neue Antwort der KI":"Antwort der KI"}<small>Runde ${d.r+1} von ${N}</small></div>
+        ${pwBrowser(pwSeite(neu||s0,rat),"ki-ergebnis","pw-kb")}<div class="pw-problem${neu&&gewaehlt===r.richtig?" geloest":""}">${i7Ico(neu&&gewaehlt===r.richtig?"haken":"kaputt","pw-i")}<b>${neu&&gewaehlt===r.richtig?"Problem gelöst!":"Problem: "+esc(txt(r.problem))}</b></div></div>
+      <div class="pw-links pw-rueck"><b class="pw-rt">Was schreibst du der KI zurück?</b>${r.antworten.map(([t],k)=>`<button class="pw-bubble${gewaehlt===k?(k===r.richtig?" gut":" falsch"):""}" data-k="${k}">${esc(txt(t))}</button>`).join("")}
+        ${neu&&gewaehlt===r.richtig?`<button class="btn pw-weiter" id="pww">${d.r+1<N?"Nächste Runde":"Fertig"}</button>`:""}</div></div>`,{leiste:"Nachbessern",fort:[d.r,N]});
+    pwEinpassen(el);const fx=lpFx(el);
+    el.querySelectorAll(".pw-bubble").forEach(b=>b.onclick=()=>{if(warte||(neu&&gewaehlt===r.richtig))return;const k=+b.dataset.k;gewaehlt=k;warte=true;
+      const s=JSON.parse(JSON.stringify(s0));r.antworten[k][1]?.(s,mein);
+      el.querySelector(".pw-browser.pw-kb .pw-r").innerHTML=`<div class="pm2-bot"><span class="pm2-botav">${PM_BOT}</span><span class="pm2-denkt"><i></i><i></i><i></i><small>KI denkt nach …</small></span></div>`;
+      tims.push(setTimeout(()=>{warte=false;if(!el.isConnected)return;neu=s;zeichne();
+        if(k===r.richtig){lpSchrei(el,"PASST!","Genau gesagt, was anders sein soll","#19b48f",true)}
+        else{d.f++;ctx.speichern();ctx.fehler();agentSag(r.antworten[k][2]||"Die KI weiß damit nicht, was sie ändern soll. Sag es genau!","oops")}},900))});
+    const w=el.querySelector("#pww");if(w)w.onclick=()=>{d.r++;neu=null;gewaehlt=-1;ctx.speichern();zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))}};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Bessere zuerst alle Ergebnisse nach.");return false};
+  ctx.loesung=()=>{d.r=N;ctx.speichern();zeichne()};
+}}}
+
+/* ===== 6. Profi: Prompt selbst tippen. Die KI liest nur Stichwörter – der getippte Text erscheint nie auf der Seite. ===== */
+function pwLies(t){const s=PW_START(),x=" "+t.toLowerCase().replace(/[.,;:!?„“"()]/g," ")+" ",gef={};
+  if(/gedicht/.test(x)){s.art="gedicht";gef.ziel=1}
+  else if(/(infoseite|webseite|website|homepage|internetseite|seite)/.test(x)&&/(erstell|bau|mach|programmier|schreib|gestalt|entwickel|infoseite)/.test(x)){s.art="seite";gef.ziel=1}
+  for(const id of WK_IDS){const n=wkP(id).name.toLowerCase();if(new RegExp("\\b"+n+"\\b").test(x)){s.planet=id;gef.thema=1;break}}
+  if(!s.planet&&/planet/.test(x)){s.planet="?"}
+  if(/\b(bild|foto|abbildung)/.test(x)){s.img=1;gef.aufbau=1}
+  if(/(zwei|2)\s+abs[äa]tz/.test(x)){s.p=2;gef.aufbau=1}
+  if(/(liste|steckbrief)/.test(x)){s.ul=1;gef.aufbau=1}
+  if(/(link|verlink|rekord)/.test(x)){s.a=1;gef.aufbau=1}
+  const hg=x.match(/(\S+)\s+hintergrund|hintergrund\s+(?:in\s+|ist\s+|soll\s+)?(\S+)/);const hw=hg?(hg[1]||"")+" "+(hg[2]||""):"";
+  if(/dunk|schwarz|nacht/.test(hw)||(!hg&&/dunkl|dunkel/.test(x)&&!/hell/.test(x))){s.bg="midnightblue";s.fg="white";gef.farbe=1}
+  else if(/hell|weiß|weiss|gelb/.test(hw)||(!hg&&/hell/.test(x)&&!/dunk/.test(x))){s.bg="lightyellow";s.fg="navy";gef.farbe=1}
+  if(/gold/.test(x)){s.h1="gold";gef.farbe=1}else if(/(dunkel)?rot/.test(x)&&/[üu]berschrift/.test(x)){s.h1="darkred";gef.farbe=1}
+  if(/verdana|moderne schrift/.test(x)){s.font="Verdana";gef.farbe=1}
+  if(/bunt/.test(x))s.bunt=1;
+  if(/(klasse\s*5|5\.\s*klasse|f[üu]nft|kinder|einfach)/.test(x)){s.wer="k5";gef.wer=1}else if(/(forscher|profis?\b|experte|wissenschaft)/.test(x)){s.wer="profi";gef.wer=1}
+  if(/(fun ?fact|besonder|kasten)/.test(x)){s.fakt=1;gef.detail=1}
+  if(/unterschrift/.test(x)){s.unter=1;gef.detail=1}
+  return{s,gef}}
+function promptTippen({titel,punkte=15,merke,auftrag,missionen,art="Prompt"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.r=d.r||0;d.f=d.f||0;d.t=d.t||"";let warte=false,ist=null;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const mein=wkMein(),N=missionen.length,fertig=()=>d.r>=N;
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld wk pw"></div>`,{leiste:"Prompt-Profi",fort:[N,N]});tfFertig(el,"Du kannst prompten!");return}
+    const ziel=pwMission(missionen[d.r],mein),soll=pwSollPlanet(ziel),alle=pwBausteine(WK_IDS),spec=pwSpec(ziel,alle),rat=pwRat(soll,d.r+3),v=ist?pwVergleich(ist,spec):null,ok=v&&v.every(x=>x[1]);
+    el.innerHTML=laptop(`<div class="kb-feld wk pw pw-tipp">${WK_STERNE}
+      <div class="pw-links"><div class="pw-prompt"><div class="pw-pk"><b>${i7Ico("senden","pw-i")} Schreib deinen Prompt selbst</b><small>Auftrag ${d.r+1} von ${N}</small></div>
+        <textarea id="pwt" maxlength="400" spellcheck="false" autocomplete="off" placeholder="Erstelle eine Infoseite über …">${esc(d.t)}</textarea></div>
+        <div class="pw-verst"><small>Die KI hat verstanden:</small><div id="pwv"></div></div></div>
+      <div class="pw-spalte"><div class="pw-schild">${i7Ico("ziel","pw-i")} So soll es aussehen</div>${pwBrowser(pwSeite(spec,rat),"ziel","pw-zb")}</div>
+      <div class="pw-spalte"><div class="pw-schild ki"><span class="pw-botmini">${PM_BOT}</span> KI-Ergebnis<button class="btn pw-senden" id="pws">Senden ${i7Ico("senden","pw-i")}</button></div>
+        ${pwBrowser(ist?pwSeite(ist,rat):`<div class="pw-wartet"><span class="pm2-botav gross">${PM_BOT}</span><p>Tipp links deinen Prompt.</p></div>`,"ki-ergebnis","pw-kb")}
+        ${v?pwVglHTML(v):""}${ok?`<button class="btn pw-weiter" id="pww">${d.r+1<N?"Nächster Auftrag":"Fertig"}</button>`:""}</div></div>`,{leiste:"Prompt-Profi",fort:[d.r,N]});
+    pwEinpassen(el);
+    const t=el.querySelector("#pwt"),verst=()=>{const {gef}=pwLies(t.value);el.querySelector("#pwv").innerHTML=PW_REIHE.map(k=>`<span class="pw-v ${gef[k]?"ok m-"+k:"leer"}">${pwIco(k)}${PW_M[k][0]}</span>`).join("")};
+    verst();t.oninput=()=>{d.t=t.value;ctx.speichern();verst()};
+    el.querySelector("#pws").onclick=()=>{if(warte)return;if(t.value.trim().length<10){agentSag("Schreib zuerst einen ganzen Prompt.","oops");return}warte=true;
+      el.querySelector(".pw-browser.pw-kb .pw-r").innerHTML=`<div class="pm2-bot"><span class="pm2-botav">${PM_BOT}</span><span class="pm2-denkt"><i></i><i></i><i></i><small>KI denkt nach …</small></span></div>`;
+      tims.push(setTimeout(()=>{warte=false;if(!el.isConnected)return;ist=pwLies(d.t).s;const v=pwVergleich(ist,spec);zeichne();
+        if(v.every(x=>x[1]))lpSchrei(el,"VOLLTREFFER!","Selbst geschrieben – wie ein Profi","#19b48f");
+        else{d.f++;ctx.speichern();agentSag(`Vergleich: Bei ${v.filter(x=>!x[1]).map(x=>PW_M[x[0]][0]).join(", ")} passt es noch nicht.`,"oops")}},1100))};
+    const w=el.querySelector("#pww");if(w)w.onclick=()=>{d.r++;d.t="";ist=null;ctx.speichern();zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f))}};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Schaff zuerst alle Aufträge.");return false};
+  ctx.loesung=()=>{d.r=N;ctx.speichern();zeichne()};
+}}}
+
+/* ---------- Labore in Stunde 21: auf der eigenen Website aus Stunde 20 weiterbauen ---------- */
+const pwCss=h=>[...lbDoc(h||"").querySelectorAll("style")].map(x=>x.textContent).join("\n");
+/* irgendeine Regel für sel enthält eig (auch mehrere Regeln für denselben Selektor) */
+const pwHat=(css,sel,eig)=>[...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].split(",").some(s=>s.trim().toLowerCase()===sel)&&new RegExp("(^|[;\\s])"+eig+"\\s*:","i").test(m[2]));
+const pwNotSeite=()=>{const id=wkMein(),des=wkDes();return{"index.html":wkCode([{t:"h1"},{t:"img"},{t:"p",i:0},{t:"p",i:1},{t:"ul"},{t:"a"}],"index.html",id,des),"rekorde.html":wkCode([{t:"h1"},{t:"ul"},{t:"a"}],"rekorde.html",id,des)}};
+/* CSS-Regel einfügen: in den vorhandenen style-Bereich, sonst neuen anlegen; ohne head notfalls ganz oben */
+function pwRegelRein(F,datei,regel){let h=F[datei]||"";
+  if(/<\/style>/i.test(h))h=h.replace(/<\/style>/i,"  "+regel+"\n    </style>");
+  else if(/<\/head>/i.test(h))h=h.replace(/<\/head>/i,"  <style>\n      "+regel+"\n    </style>\n  </head>");
+  else h="<style>\n  "+regel+"\n</style>\n"+h;F[datei]=h}
+function pwBodyRein(F,datei,html){let h=F[datei]||"";if(/<\/body>/i.test(h))h=h.replace(/<\/body>/i,"  "+html+"\n  </body>");else h+="\n"+html;F[datei]=h}
+
 /* WP7 · Wort-Karten (Talib 04.12.2026): Fachwörter im Auftrag werden markiert. Zeigen oder Tippen erklärt sie.
    Beim ersten Mal öffnet sich die Erklärung von selbst. */
 const WP7_WOERTER=[
@@ -11617,7 +12041,7 @@ station({
   ]});
 }
 
-/* WP7 Stunden 19–21 · Projekt: eigene Website (Blätter 19–21 als Code-Labor). Die Website wandert von Stunde zu Stunde mit (erbe). */
+/* WP7 Stunden 19–20 (21 in 21-prompt.js) · Projekt: eigene Website (Blätter 19–21 als Code-Labor). Die Website wandert von Stunde zu Stunde mit (erbe). */
 {
 const LEER={"index.html":""};
 /* Wer Stunde 19 verpasst hat, startet in 20/21 mit einem Grundgerüst */
@@ -11848,35 +12272,7 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
         F[RK]=F[RK].replace("</head>",`  <style> body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; } </style>\n  </head>`).replace("</body>",`  <ul>\n${L.map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>\n  </body>`)}}),
   ]});
 
-station({id:"projekt3",nr:21,ico:"🎨",titel:"Projekt III: Fertig und zeigen",kapitel:"projekt",
-  kurz:"Bild und Gestaltung dazu, die Pflichtliste abhaken und die Website zeigen",
-  klp:"Informatiksysteme: Inhalt (HTML) und Gestaltung (CSS) trennen; ein eigenes Produkt präsentieren",
-  schritte:[
-    labor({titel:"Ein Bild mit alt",punkte:10,files:NOTSTART,erbe:"projekt2",offen:"index.html",ansicht:"index.html",pflicht:true,assets:PROJ_ASSETS,
-      auftrag:"Im Ordner liegen Bilder (unten im Editor). Bau eins ein, das zu deinem Thema passt – mit alt-Text.",
-      tipp:"So: <code>&lt;img src=\"ball.png\" alt=\"Ein Basketball\"&gt;</code>",
-      pruef:F=>pf(F,"Bild mit alt"),
-      teil:F=>Object.values(F).some(h=>[...lbDoc(h).querySelectorAll("img")].some(i=>!LB_ASSETS[(i.getAttribute("src")||"").trim()]))?"Ein Bild wird nicht gefunden. Prüf den Dateinamen im src.":Object.values(F).some(h=>/<img/i.test(h))?"Es fehlt noch der alt-Text.":"",
-      gut:"Bild mit alt-Text: erledigt.",
-      loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <img src="ball.png" alt="Ein Basketball">\n  </body>')}}),
-    labor({titel:"Gestaltung",punkte:15,files:NOTSTART,erbe:"projekt2",offen:"index.html",ansicht:"index.html",pflicht:true,assets:PROJ_ASSETS,
-      auftrag:"Schreib in den head ALLER Seiten einen style-Bereich mit Hintergrundfarbe, Textfarbe und Schriftart. Achte darauf, dass man den Text gut lesen kann.",
-      tipp:"<code>&lt;style&gt; body { background-color: lightyellow; color: darkblue; font-family: Verdana; } h1 { color: darkred; } img { max-width: 100%; } &lt;/style&gt;</code>",
-      pruef:F=>Object.values(F).every(h=>{const c=[...lbDoc(h).querySelectorAll("style")].map(x=>x.textContent).join("");return/background(-color)?\s*:/.test(c)&&/(^|[^-])color\s*:/.test(c)&&/font-family\s*:/.test(c)}),
-      teil:F=>{const f=Object.keys(F).filter(k=>{const c=[...lbDoc(F[k]).querySelectorAll("style")].map(x=>x.textContent).join("");return!(/background(-color)?\s*:/.test(c)&&/(^|[^-])color\s*:/.test(c)&&/font-family\s*:/.test(c))});return f.length&&f.length<Object.keys(F).length?`Noch ohne komplette Gestaltung: <code>${f.join("</code>, <code>")}</code>`:""},
-      gut:"Jetzt sieht deine Website nach dir aus.",
-      loesung:F=>{Object.keys(F).forEach(k=>F[k]=F[k].replace("</head>","  <style>\n      body { background-color: lightyellow; color: darkblue; font-family: Verdana; }\n    </style>\n  </head>"))}}),
-    labor({titel:"Die Abnahme",punkte:20,files:NOTSTART,erbe:"projekt2",offen:"index.html",ansicht:"index.html",pflicht:true,assets:PROJ_ASSETS,neueDatei:true,
-      auftrag:"Jetzt muss alles auf der Pflichtliste grün sein. Was fehlt noch? Bau es ein.",
-      pruef:F=>lbPflicht(F).every(x=>x[1]),
-      teil:F=>{const f=lbPflicht(F).filter(x=>!x[1]).map(x=>x[0]);return f.length?"Noch offen: "+f.join(", "):""},
-      gut:"Alles grün. Deine Website ist fertig!",
-      loesung:F=>{const st='<style> body { background-color: lightyellow; color: darkblue; font-family: Verdana; } </style>';const n=["index.html","regeln.html","teams.html"];
-        const m="<p>"+n.map(z=>`<a href="${z}">${z}</a>`).join(" | ")+"</p>";Object.keys(F).forEach(k=>delete F[k]);
-        n.forEach((z,i)=>F[z]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>${z}</title>\n    ${st}\n  </head>\n  <body>\n    ${m}\n    <h1>Seite ${i+1}</h1>\n    <p>Ein ganzer Absatz Text auf Seite ${i+1}.</p>\n  </body>\n</html>`);
-        F["index.html"]=F["index.html"].replace("</body>",'  <ul><li>Eins</li><li>Zwei</li></ul>\n    <img src="ball.png" alt="Ball">\n    <p><a href="https://de.wikipedia.org">Wikipedia</a></p>\n  </body>')}}),
-    zeigen({titel:"Zeigen",punkte:5,auftrag:"Gleich zeigst du deine Website. Schreib dir drei Sätze auf: Worum geht es? Was war am schwierigsten? Worauf bist du stolz?"}),
-  ]});
+/* Stunde 21 (projekt3) seit 06.12.2026 neu als Prompt-Werkstatt: src/stationen/21-prompt.js */
 
 /* Teil: drei Sätze zum Zeigen */
 function zeigen(o){return{titel:o.titel,punkte:o.punkte,auftrag:o.auftrag,art:"Schreiben",labor:true,zeige(el,ctx){
@@ -11888,18 +12284,168 @@ function zeigen(o){return{titel:o.titel,punkte:o.punkte,auftrag:o.auftrag,art:"S
 }}}
 }
 
-/* WP7 Stunde 22 · Wiederholung vor der Klassenarbeit 2 (Blatt 22 als Code-Labor, gleiche Aufgabenarten wie die Arbeit) */
+/* WP7 Stunde 21 · Projekt III: Prompt-Werkstatt (neu 06.12.2026, Konzept Talib 04.12.: simulierte KI, Prompt-Qualität bestimmt das Ergebnis).
+   Spiele in src/stationen/00-weltraum2.js. Die Labore bauen auf der eigenen Planetenseite aus Stunde 20 weiter (erbe projekt2);
+   wer 20 verpasst hat, bekommt eine fertige Seite aus seinem Planeten (pwNotSeite). Profi-Zone = Teile 17–20, zählen voll. */
 {
-const GERUEST=`<!DOCTYPE html>
-<____>
-  <____>
-    <title>Meine Seite</title>
-  </____>
-  <____>
-    <h1>Hallo</h1>
-  </____>
-</____>`;
-const LEERSEITE=`<!DOCTYPE html>
+const IX="index.html";
+const D=F=>lbDoc(F[IX]||"");
+const footerOk=F=>{const f=D(F).querySelector("footer");return!!f&&/\bki\b/i.test(f.textContent)};
+const bildAlt=F=>[...D(F).querySelectorAll("img")].some(i=>(i.getAttribute("alt")||"").trim().length>1);
+const absaetze=F=>[...D(F).querySelectorAll("p")].filter(p=>!p.querySelector("a")&&p.textContent.trim().length>=15).length;
+const liste3=F=>[...D(F).querySelectorAll("ul,ol")].some(u=>u.querySelectorAll("li").length>=3);
+const h2Ok=F=>!!D(F).querySelector("h2")?.textContent.trim();
+const faktOk=F=>[...D(F).querySelectorAll("p")].some(p=>/fun ?fact/i.test(p.textContent)&&p.textContent.trim().length>=20);
+const design=F=>["background-color","color","font-family"].every(e=>pwHat(pwCss(F[IX]),"body",e));
+const LAB={files:pwNotSeite,erbe:"projekt2",offen:IX,ansicht:IX,assets:()=>[wkDatei(wkMein())]};
+
+station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",kapitel:"projekt",
+  kurz:"Mit einer simulierten KI Planetenseiten bauen: genaue Prompts schreiben, KI-Antworten prüfen und KI-Tipps selbst einbauen",
+  klp:"Informatik, Mensch und Gesellschaft: KI-Werkzeuge zielgerichtet nutzen und ihre Ergebnisse kritisch prüfen; Website mit HTML und CSS weiterentwickeln",
+  schritte:[
+    blitz({titel:"KI-Führerschein",punkte:10,auftrag:"Heute arbeitest du mit einer KI. Erst der Führerschein: acht schnelle Fragen.",fragen:[
+      ["Was ist ein <b>Prompt</b>?",["der Auftrag, den du der KI gibst","ein Computer-Virus","eine Programmiersprache"],0],
+      ["Kann eine KI Fehler machen?",["nein, nie","ja – und sie klingt dabei trotzdem sicher","nur am Wochenende"],1],
+      ["Was macht einen guten Prompt aus?",["er ist möglichst kurz","er sagt genau, was ich will","er hat viele Ausrufezeichen"],1],
+      ["Was gehört <b>nie</b> in einen Prompt?",["dein Passwort","das Thema","die Farben"],0],
+      ["Die KI schreibt: „Der Mars hat 5 Monde.“ Was tust du?",["glauben","im Steckbrief nachprüfen","sofort auf die Seite schreiben"],1],
+      ["Die Antwort der KI ist schlecht. Was hilft am meisten?",["aufgeben","den Prompt genauer machen","denselben Prompt nochmal schicken"],1],
+      ["Woher „weiß“ eine KI etwas?",["sie hat aus riesigen Mengen Text gelernt","sie denkt wie ein Mensch","sie fragt heimlich die Lehrkraft"],0],
+      ["Wer ist verantwortlich für das, was auf <b>deiner</b> Seite steht?",["die KI","du selbst","niemand"],1]],
+      merke:"Eine KI ist ein Werkzeug: Sie ist schnell, kann sich aber irren. Du gibst den Auftrag – und du prüfst das Ergebnis."}),
+    memoryPaare({titel:"Die sechs Prompt-Bausteine",punkte:10,auftrag:"Ein guter Prompt hat sechs Bausteine. Finde zu jedem Baustein das passende Beispiel.",
+      paare:[["Ziel","„Erstelle eine Infoseite …“","Was soll die KI tun?"],["Thema","„… über den Mars …“","Worum geht es?"],["Aufbau","„… mit Bild und Liste …“","Welche Teile kommen hinein?"],
+        ["Aussehen","„… dunkler Hintergrund …“","Farben und Schrift"],["Zielgruppe","„… für Klasse 5 …“","Für wen ist es?"],["Details","„… mit Fun Fact …“","Was soll besonders sein?"]],
+      merke:"<b>Ziel</b>, <b>Thema</b>, <b>Aufbau</b>, <b>Aussehen</b>, <b>Zielgruppe</b>, <b>Details</b>: Je mehr davon im Prompt steht, desto weniger muss die KI raten."}),
+    promptDetektiv({titel:"Prompt-Detektiv",punkte:10,auftrag:"Links siehst du, was gewünscht war, rechts, was die KI gebaut hat. Welcher Baustein fehlte im Prompt?",
+      runden:[{ziel:["z_seite","t_mein","a_bild","a_liste","f_dunkel","f_gold","w_k5"],weg:"farbe",warum:"Genau: Ohne <b>Aussehen</b> nimmt die KI weiß und schwarz – langweilig."},
+        {ziel:["z_seite","t_jupiter","a_bild","a_abs","w_k5"],weg:"thema",warum:"Genau: Ohne <b>Thema</b> rät die KI den Planeten – und liegt daneben."},
+        {ziel:["z_seite","t_mein","a_bild","a_abs","a_liste","w_k5"],weg:"aufbau",warum:"Genau: Ohne <b>Aufbau</b> gibt es nur Überschrift und einen Absatz."},
+        {ziel:["z_seite","t_venus","a_bild","a_abs","w_k5"],weg:"wer",warum:"Genau: Ohne <b>Zielgruppe</b> schreibt die KI lang und nichtssagend."},
+        {ziel:["z_seite","t_mein","a_bild","d_fakt","f_hell","w_k5"],weg:"detail",warum:"Genau: Den Fun Fact gibt es nur, wenn man ihn als <b>Detail</b> nennt."},
+        {ziel:["z_seite","t_erde","a_bild","a_liste","w_k5"],weg:"ziel",warum:"Genau: Ohne <b>Ziel</b> weiß die KI nicht mal, dass sie eine Seite bauen soll."}],
+      merke:"Was im Prompt fehlt, muss die KI <b>raten</b>. Und Raten geht oft schief."}),
+    promptBauer({titel:"Dein erster Auftrag",punkte:15,auftrag:"Bau einen Prompt, damit die KI genau die Seite in der Mitte baut. Tipp Bausteine an und schick ab!",
+      missionen:[["z_seite","t_mein","a_bild","a_liste","w_k5"]],
+      merke:"Schau dir das Ziel genau an und übersetze jedes Teil in einen Baustein: Bild → <b>mit einem Bild</b>, Liste → <b>mit Steckbrief-Liste</b>."}),
+    promptRanking({titel:"Prompt-Ranking",punkte:10,auftrag:"Drei Prompts, eine KI. Welcher bringt das beste Ergebnis?",
+      runden:[[["z_seite","t_mein","a_bild","a_liste","f_dunkel"],["z_seite","t_mein"],["t_alle","x_schnell"]],
+        [["z_seite","t_mars","a_bild","w_k5","d_fakt"],["z_seite","t_mars","x_krass"],["z_seite","t_mars","a_bild","a_abs","x_bunt"]],
+        [["z_seite","t_saturn","a_bild","a_liste","f_hell","f_rot","w_k5"],["z_seite","t_saturn","a_bild","f_hell"],["z_seite","t_saturn","a_bild","x_bunt","x_schnell","x_alle"]],
+        [["z_seite","t_uranus","a_bild","w_k5"],["x_krass","t_alle","x_bunt","x_alle","x_schnell"],["z_seite","t_uranus","a_bild","a_abs","a_liste","x_bunt","x_schnell"]]],
+      merke:"Länger ist nicht automatisch besser. Zähl die <b>guten</b> Bausteine – graue wie „schön bunt“ oder „bitte schnell!!!“ helfen nie."}),
+    promptBauer({titel:"Auftrag: Nachtdesign",punkte:15,auftrag:"Die Agentur will deine Seite im Nachtdesign – für echte Weltraum-Forscher. Bau den Prompt!",
+      missionen:[["z_seite","t_mein","a_bild","a_abs","f_dunkel","f_gold","w_profi"]],
+      merke:"Farben immer genau nennen: Hintergrund, Schrift und Überschrift."}),
+    codeInvasion({titel:"Prompt-Invasion",punkte:15,auftrag:"Die UFOs tragen Prompt-Wörter. Tipp sie ab – dann feuert dein Laser!",
+      wellen:[{s:"ANGRIFF!",sub:"Prompt-Wörter!",woerter:["Erstelle","Infoseite","Bild","Liste","Thema","Prompt"],n:6},
+        {s:"WELLE 2!",sub:"Ganze Bausteine!",woerter:["mit einem Bild","für Klasse 5","Überschrift gold","dunkler Hintergrund","mit Fun Fact"],n:5}],
+      boss:"Erstelle eine Infoseite über den Mars",
+      merke:"Wer schnell tippt, schreibt bessere Prompts – weil er sich traut, mehr Details hineinzuschreiben."}),
+    kiCheck({titel:"Faktencheck",punkte:15,auftrag:"Die KI liefert Steckbriefe – mit Fehlern. Vergleich mit dem Steckbrief der Agentur und tipp die falschen Zeilen an.",
+      runden:["mein","jupiter"],
+      merke:"Eine KI erfindet manchmal Fakten und klingt dabei total sicher. Darum: <b>immer mit einer sicheren Quelle vergleichen</b>."}),
+    nachbessern({titel:"Nachbessern",punkte:15,auftrag:"Die KI hat etwas gebaut, aber da stimmt etwas nicht. Welche Antwort an die KI hilft wirklich?",
+      runden:[{start:["z_seite","t_mein","a_bild","a_abs","x_bunt"],problem:"Man kann den Text kaum lesen.",richtig:1,antworten:[["Mach es schöner.",null,"„Schöner“ – was heißt das? Die KI ändert nichts."],["Nimm einen dunklen Hintergrund mit heller Schrift statt bunter Farben.",s=>{s.bunt=0;s.bg="midnightblue";s.fg="white"}],["Noch bunter!!!",null,"Damit wird es nicht lesbarer."]]},
+        {start:["z_seite","t_alle","a_bild","a_liste"],problem:"Das ist der falsche Planet!",richtig:1,antworten:[["Falsch!!!",null,"Was ist falsch? Die KI rät wieder."],["Nein: Die Seite soll über {mein} sein, nicht über {rat}.",(s,m)=>{s.planet=m}],["Mach eine andere Seite.",null,"Eine andere – welche? Die KI rät wieder."]]},
+        {start:["z_seite","t_mein","a_abs","w_profi"],problem:"Die 5. Klasse versteht kein Wort.",richtig:0,antworten:[["Schreib es einfacher: für Kinder in Klasse 5, in kurzen Sätzen.",s=>{s.wer="k5"}],["Was soll das???",null,"Die KI weiß nicht, was sie ändern soll."],["Schreib mehr Text.",null,"Mehr Fachwörter helfen der 5. Klasse nicht."]]},
+        {start:["z_seite","t_mein","a_abs","w_k5"],problem:"Es fehlen das Bild und der Steckbrief.",richtig:2,antworten:[["Da fehlt was.",null,"Was denn? Die KI kann nicht raten."],["Mach alles neu.",null,"Dann ist vielleicht auch das Gute weg."],["Füge ein Bild vom Planeten und eine Steckbrief-Liste hinzu.",s=>{s.img=1;s.ul=1}]]},
+        {start:["z_seite","t_mein","a_bild","a_liste","f_dunkel","w_k5"],problem:"Man kommt nicht zur Rekorde-Seite.",richtig:0,antworten:[["Füge ganz unten einen Link zur Datei rekorde.html ein.",s=>{s.a=1}],["Link!!!",null,"Wohin soll der Link führen – und wo soll er stehen?"],["Mach es klickbar.",null,"Was soll klickbar sein?"]]}],
+      merke:"Passt das Ergebnis nicht, sag der KI <b>genau</b>, was anders sein soll. „Mach es schöner“ hilft nie."}),
+    promptBauer({titel:"Auftrag: Für die 5. Klasse",punkte:15,auftrag:"Die 5. Klasse lernt über den Saturn. Bau den Prompt für genau diese Seite!",
+      missionen:[["z_seite","t_saturn","a_bild","a_abs","f_hell","f_rot","w_k5","d_fakt"]],
+      merke:"Die <b>Zielgruppe</b> verändert den Text: Für die 5. Klasse schreibt die KI einfach und kurz."}),
+    bugJagd({titel:"KI-Code mit Bugs",punkte:15,auftrag:"Die KI hat Code für eine Mars-Seite geschrieben. Klingt sicher – hat aber fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","mars.png","rekorde.html"],
+      code:["<style>","  body { background-color: midnightblue; color: white[[,|;|Am Ende jeder CSS-Zeile steht ein Semikolon ;]] }","  h1 { color: gold; }","</style>","<h1>Der Mars</h1>",
+        '<img src="mars.png" alt=[[Der Mars|"Der Mars"|Der alt-Text gehört in Anführungszeichen.]]>',"<p>Der Mars hat [[5|2|Die KI hat sich geirrt: Der Mars hat 2 Monde. Fakten immer prüfen!]] Monde.</p>","<ul>","  <li>Platz: 4. Planet</li>","  <li>Ein Jahr: 687 Erdtage[[</il>|</li>|Es heißt </li> – list item.]]","</ul>",'<a href="rekorde.html">Zu den Rekorden[[</b>|</a>|Ein Link wird mit </a> geschlossen.]]']}),
+    wkLabor({titel:"KI-Tipps einbauen",punkte:15,...LAB,
+      auftrag:"Der KI-Coach schlägt für deine Seite vor: Überschrift in die Mitte, Bild mit runden Ecken. Bau es selbst in den `<style>`-Bereich ein.",
+      schritte:()=>[["Überschrift in die Mitte: `h1 { text-align: center; }`",F=>pwHat(pwCss(F[IX]),"h1","text-align")],["Bild mit runden Ecken: `img { border-radius: 20px; }`",F=>pwHat(pwCss(F[IX]),"img","border-radius")]],
+      tipp:"Beides gehört zwischen <code>&lt;style&gt;</code> und <code>&lt;/style&gt;</code> im head. Es gibt schon eine Regel für h1? Dann schreib <code>text-align: center;</code> mit in die Klammern.",
+      merke:"Die KI darf dir Tipps geben. Einbauen und verstehen musst du sie selbst.",
+      pruef:F=>pwHat(pwCss(F[IX]),"h1","text-align")&&pwHat(pwCss(F[IX]),"img","border-radius"),
+      teil:F=>pwHat(pwCss(F[IX]),"h1","text-align")?"Die Überschrift ist in der Mitte. Jetzt noch das Bild.":"",gut:"Sieht gleich viel professioneller aus!",
+      loesung:F=>{if(!pwHat(pwCss(F[IX]),"h1","text-align"))pwRegelRein(F,IX,"h1 { text-align: center; }");if(!pwHat(pwCss(F[IX]),"img","border-radius"))pwRegelRein(F,IX,"img { border-radius: 20px; }")}}),
+    blitz({titel:"Darf das in den Prompt?",punkte:10,auftrag:"Was du einer KI schreibst, landet auf fremden Computern. Was ist okay, was lieber nicht?",fragen:[
+      ["„Mein Planet ist der Mars.“",["okay","lieber nicht"],0],["„Mein Passwort ist tiger123.“",["okay","lieber nicht"],1],
+      ["„Ich wohne in der Hauptstraße 12.“",["okay","lieber nicht"],1],["„Die Seite ist für Klasse 5.“",["okay","lieber nicht"],0],
+      ["ein Foto von deinem Gesicht",["okay","lieber nicht"],1],["„Die Überschrift soll gold sein.“",["okay","lieber nicht"],0],
+      ["der volle Name eines Mitschülers und was ihm Peinliches passiert ist",["okay","lieber nicht"],1],["dein Code mit einem Fehler darin",["okay","lieber nicht"],0]],
+      merke:"In einen Prompt gehören Aufgaben und Fakten – <b>keine</b> Passwörter, Adressen, Fotos oder Infos über andere Menschen."}),
+    wkLabor({titel:"Ehrlich bleiben",punkte:10,...LAB,
+      auftrag:"Wer mit KI arbeitet, sagt das ehrlich. Deine Seite bekommt einen Fußbereich mit einem KI-Hinweis.",
+      schritte:()=>[["Ganz unten im body: `<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>`",footerOk],["Im `<style>` klein machen: `footer { font-size: 12px; }`",F=>pwHat(pwCss(F[IX]),"footer","font-size")]],
+      tipp:"Der footer steht direkt vor <code>&lt;/body&gt;</code>. Die CSS-Regel kommt in den style-Bereich im head.",
+      merke:"<code>&lt;footer&gt;</code> ist der Fußbereich ganz unten auf einer Seite. Dort stehen oft Quellen und Hinweise.",
+      pruef:F=>footerOk(F)&&pwHat(pwCss(F[IX]),"footer","font-size"),teil:F=>footerOk(F)?"Der footer ist da. Jetzt noch die CSS-Regel.":"",gut:"Ehrlich und sauber – so machen es Profis.",
+      loesung:F=>{if(!footerOk(F))pwBodyRein(F,IX,"<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>");if(!pwHat(pwCss(F[IX]),"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")}}),
+    promptBauer({titel:"Boss-Auftrag",punkte:20,auftrag:"Der große Auftrag: Deine Planetenseite mit allem Drum und Dran. Schau genau hin – jedes Detail zählt!",
+      missionen:[["z_seite","t_mein","a_bild","a_abs","a_liste","a_link","f_dunkel","f_gold","f_font","w_k5","d_fakt","d_unter"]],
+      merke:"Profi-Prompts sind lang, aber jedes Wort hat eine Aufgabe: Ziel, Thema, Aufbau, Aussehen, Zielgruppe, Details."}),
+    blitz({titel:"Blitzrunde",punkte:10,auftrag:"Acht schnelle Fragen. Wie viele schaffst du ohne Fehler?",fragen:[
+      ["Welcher Baustein sagt, <b>für wen</b> die Seite ist?",["Ziel","Zielgruppe","Aufbau"],1],
+      ["„mit Bild und Steckbrief-Liste“ ist der Baustein …",["Aufbau","Thema","Aussehen"],0],
+      ["Was macht die KI, wenn das Thema fehlt?",["sie fragt immer nach","sie rät – oft falsch","gar nichts"],1],
+      ["Welcher Prompt ist am genauesten?",["Mach was Cooles!","Erstelle eine Infoseite über den Mars für Klasse 5","Seite Mars bitte schnell!!!"],1],
+      ["Die KI schreibt etwas über deinen Planeten. Was tust du?",["mit dem Steckbrief vergleichen","sofort übernehmen","die KI fragen, ob sie lügt"],0],
+      ["Das Ergebnis passt nicht. Was hilft?",["genau sagen, was anders sein soll","„Nochmal!“ schreiben","den PC neu starten"],0],
+      ["Welcher Tag ist der Fußbereich einer Seite?",["<code>&lt;footer&gt;</code>","<code>&lt;foot&gt;</code>","<code>&lt;end&gt;</code>"],0],
+      ["Welche CSS-Zeile rückt die Überschrift in die Mitte?",["<code>text-align: center;</code>","<code>color: center;</code>","<code>font-family: center;</code>"],0]]}),
+
+    /* ===== Profi-Zone: für alle, die schneller sind (zählt voll) ===== */
+    promptTippen({titel:"Profi: Prompt selbst tippen",punkte:20,auftrag:"Keine Bausteine mehr: Schreib den Prompt selbst. Unten siehst du, was die KI verstanden hat.",
+      missionen:[["z_seite","t_mein","a_bild","a_liste","f_dunkel","f_gold","w_k5"],["z_seite","t_merkur","a_abs","f_hell","w_k5","d_fakt"]],
+      merke:"Echte KI-Werkzeuge haben keine Bausteine. Aber die sechs Bausteine im Kopf machen jeden Prompt besser."}),
+    kiCheck({titel:"Profi: Faktencheck schwer",punkte:15,schwer:true,auftrag:"Jetzt sind nur Ziffern vertauscht. Der Steckbrief ist zu – aufklappen kostet einen Punkt.",
+      runden:["neptun","venus"],merke:"Gerade bei Zahlen erfindet eine KI gern etwas. Profis prüfen jede Zahl nach."}),
+    promptBauer({titel:"Profi: Doppel-Auftrag",punkte:15,auftrag:"Zwei Aufträge, zwei Planeten. Nur ein perfekter Prompt bringt dich weiter.",
+      missionen:[["z_seite","t_neptun","a_bild","a_liste","f_dunkel","f_gold","w_profi","d_unter"],["z_seite","t_mond","a_abs","a_liste","a_link","f_hell","f_font","w_k5","d_fakt"]]}),
+    wkLabor({titel:"Profi: Der letzte Schliff",punkte:20,...LAB,
+      auftrag:()=>`Die Agentur will noch mehr: eine Zwischenüberschrift, den Fun Fact als Absatz und mehr Stil. Dein Fun Fact: „${wkP(wkMein()).saetze[2][1]}“`,
+      schritte:()=>[["Über die Liste: `<h2>Steckbrief</h2>`",h2Ok],[`Ein Absatz mit deinem Fun Fact: \`<p>Fun Fact: ...</p>\``,faktOk],["Im `<style>`: `h2 { color: orange; }`",F=>pwHat(pwCss(F[IX]),"h2","color")],["Im `<style>`: `img { width: 200px; }`",F=>pwHat(pwCss(F[IX]),"img","width")],["Link zu `rekorde.html` und `<footer>` mit KI-Hinweis sind da",F=>lbLink(F,IX,"rekorde.html")&&footerOk(F)]],
+      tipp:"<code>&lt;h2&gt;</code> ist eine kleinere Überschrift. Neue CSS-Regeln kommen in den <code>&lt;style&gt;</code>-Bereich im head.",
+      merke:"<code>&lt;h1&gt;</code> gibt es einmal, <code>&lt;h2&gt;</code> so oft wie nötig: Zwischenüberschriften machen lange Seiten übersichtlich.",
+      pruef:F=>h2Ok(F)&&faktOk(F)&&pwHat(pwCss(F[IX]),"h2","color")&&pwHat(pwCss(F[IX]),"img","width")&&lbLink(F,IX,"rekorde.html")&&footerOk(F),
+      gut:"Abgenommen! Deine Planetenseite ist fertig.",
+      loesung:F=>{if(!lbLink(F,IX,"rekorde.html")||!D(F).querySelector("h1"))F[IX]=pwNotSeite()[IX];
+        if(!h2Ok(F))F[IX]=/<ul>/i.test(F[IX])?F[IX].replace(/<ul>/i,"<h2>Steckbrief</h2>\n    <ul>"):F[IX].replace(/<\/body>/i,"  <h2>Steckbrief</h2>\n  </body>");
+        if(!faktOk(F))pwBodyRein(F,IX,`<p>Fun Fact: ${wkP(wkMein()).saetze[2][1]}</p>`);
+        if(!pwHat(pwCss(F[IX]),"h2","color"))pwRegelRein(F,IX,"h2 { color: orange; }");if(!pwHat(pwCss(F[IX]),"img","width"))pwRegelRein(F,IX,"img { width: 200px; }");
+        if(!footerOk(F))pwBodyRein(F,IX,"<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>")}}),
+  ]});
+}
+
+/* WP7 Stunde 22 · Wiederholung vor der Klassenarbeit 2 (neu 06.12.2026).
+   Gleiche Aufgabenarten wie die Arbeit (Tags erklären, Grundgerüst-Lücken, Fehlersuche mit Begründung, HTML oder CSS,
+   Liste, Link und CSS-Regel ohne Vorlage schreiben, Bonus: gefährliche Links) – aber mit anderen Werten als in der Arbeit.
+   Erst erkennen, dann selbst schreiben, am Ende eine ganze Probe-Seite. Profi-Zone = Teile 18–21, zählen voll. */
+{
+/* ===== Tags erklären wie auf dem Papier: Kind tippt eine kurze Erklärung, die App prüft Schlüsselwörter =====
+   karten:[[Tag (Text), /Schlüsselwörter/, "Musterantwort"]] */
+function erklaerTipp({titel,punkte=15,merke,auftrag,karten:K,art="Erklären"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten;d.i=d.i||0;d.f=d.f||0;d.erg=d.erg||[];let versuch=0,warte=false;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const N=K.length,fertig=()=>d.i>=N;
+  const zeichne=()=>{
+    if(fertig()){el.innerHTML=laptop(`<div class="kb-feld wk et"></div>`,{leiste:"Erklären",fort:[N,N]});tfFertig(el,"Alles erklärt!");return}
+    const [tag,,muster]=K[d.i];
+    el.innerHTML=laptop(`<div class="kb-feld wk et"><div class="et-karte"><small>Wofür ist er da? · ${d.i+1} von ${N}</small><code class="et-tag">${esc(tag)}</code>
+        <div class="et-zeile"><input id="eti" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Schreib es in eigenen Worten …"><button class="btn" id="etp">Prüfen</button></div>
+        <div class="et-hinweis" id="eth"></div></div>
+      <div class="et-liste"><small>Deine Antworten</small>${d.erg.map(([t,a,ok])=>`<p class="${ok?"ok":"hilfe"}"><code>${esc(t)}</code><span>${esc(a)}</span></p>`).join("")||`<p class="leer">Noch keine – so sieht dein Spickzettel gleich aus.</p>`}</div></div>`,{leiste:"Erklären",fort:[d.i,N]});
+    const inp=el.querySelector("#eti"),fx=lpFx(el),h=el.querySelector("#eth");inp.focus();
+    const weiter=(ok,text)=>{warte=true;d.erg.push([tag,text,ok]);d.i++;versuch=0;ctx.speichern();tims.push(setTimeout(()=>{warte=false;zeichne();if(fertig())ctx.geschafft(tfStrafe(punkte,d.f*2))},ok?900:2600))};
+    const pruef=()=>{if(warte)return;const v=inp.value.trim();if(v.length<3){h.className="et-hinweis bad";h.textContent="Schreib ein paar Wörter dazu.";return}
+      if(K[d.i][1].test(v.toLowerCase())){inp.classList.add("ok");fx.jubel(inp,"Richtig!");h.className="et-hinweis gut";h.innerHTML=`Genau. In der Arbeit reicht: <b>${esc(muster)}</b>`;weiter(true,v)}
+      else{versuch++;d.f++;ctx.speichern();ctx.fehler();fx.wackel(inp);
+        if(versuch<2){h.className="et-hinweis bad";h.textContent="Noch nicht. Denk daran, was man im Browser davon sieht."}
+        else{h.className="et-hinweis hilfe";h.innerHTML=`Merk dir: <b>${esc(muster)}</b>`;weiter(false,muster)}}};
+    el.querySelector("#etp").onclick=pruef;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();pruef()}}};
+  zeichne();
+  ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Erklär zuerst alle Tags.");return false};
+  ctx.loesung=()=>{while(d.i<N){d.erg.push([K[d.i][0],K[d.i][2],true]);d.i++}ctx.speichern();zeichne()};
+}}}
+
+const LEER=`<!DOCTYPE html>
 <html>
   <head>
     <title>Übung</title>
@@ -11908,11 +12454,22 @@ const LEERSEITE=`<!DOCTYPE html>
 
   </body>
 </html>`;
+const L={files:{"uebung.html":LEER},offen:"uebung.html",ansicht:"uebung.html"};
+const D=F=>lbDoc(F["uebung.html"]||"");
+const leeren=F=>{F["uebung.html"]=LEER};
+const cssU=F=>[...D(F).querySelectorAll("style")].map(x=>x.textContent).join("\n");
+const hat=(F,sel,eig,wert)=>[...cssU(F).matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].split(",").some(s=>s.trim().toLowerCase()===sel)&&new RegExp("(^|[;\\s])"+eig+"\\s*:\\s*"+(wert||"[^;}]+"),"i").test(m[2]));
+const ganzeSeite=F=>{const h=F["probe.html"]||"",d=lbDoc(h);return{geruest:/<!doctype html>/i.test(h)&&/<html/i.test(h)&&/<head/i.test(h)&&/<body/i.test(h),title:!!d.querySelector("title")?.textContent.trim(),
+  h1:!!d.querySelector("h1")?.textContent.trim(),p:[...d.querySelectorAll("p")].some(p=>p.textContent.trim().length>=10),ul:[...d.querySelectorAll("ul")].some(u=>u.querySelectorAll("li").length>=3),
+  a:[...d.querySelectorAll("a")].some(a=>/^https:\/\/\S+\.\S+/.test((a.getAttribute("href")||"").trim())&&a.textContent.trim()),
+  css:[...[...d.querySelectorAll("style")].map(x=>x.textContent).join("\n").matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].trim().toLowerCase()==="body"&&/background-color\s*:/i.test(m[2]))}};
+const PROBE=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Mein Lieblingsspiel</title>\n    <style>\n      body { background-color: lightyellow; }\n    </style>\n  </head>\n  <body>\n    <h1>Mein Lieblingsspiel</h1>\n    <p>Ich spiele es jeden Freitag.</p>\n    <ul>\n      <li>Level 1</li>\n      <li>Level 2</li>\n      <li>Level 3</li>\n    </ul>\n    <a href="https://www.wikipedia.de">Mehr dazu</a>\n  </body>\n</html>`;
+
 station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
-  kurz:"Alles für die Klassenarbeit: Tags, Grundgerüst, Fehler finden, HTML oder CSS, Liste und Link schreiben",
-  klp:"Informatiksysteme: HTML-Grundstruktur und Tags sicher anwenden; Inhalt und Gestaltung unterscheiden",
+  kurz:"Fit für die Klassenarbeit: Tags erklären, Grundgerüst, Fehler finden und begründen, HTML oder CSS, Liste, Link und CSS selbst schreiben",
+  klp:"Informatiksysteme: HTML-Grundstruktur und Tags sicher anwenden; Inhalt (HTML) und Gestaltung (CSS) unterscheiden",
   schritte:[
-    blitz({titel:"Wofür ist der Tag?",punkte:10,auftrag:"In der Arbeit musst du Tags erklären. Wie schnell weißt du es?",fragen:[
+    blitz({titel:"Tag-Blitz",punkte:10,auftrag:"In der Arbeit musst du Tags erklären. Wie schnell weißt du es?",fragen:[
       ["Wofür ist <code>&lt;p&gt;</code>?",["ein Absatz","ein Bild","ein Link"],0],
       ["Wofür ist <code>&lt;li&gt;</code>?",["eine Überschrift","ein Listeneintrag","ein Link"],1],
       ["Wofür ist <code>&lt;a&gt;</code>?",["ein Absatz","ein Bild","ein Link"],2],
@@ -11921,45 +12478,122 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
       ["Wofür ist <code>&lt;h2&gt;</code>?",["eine kleinere Überschrift","ein Link","eine Liste mit Zahlen"],0],
       ["Wofür ist <code>&lt;ol&gt;</code>?",["eine Liste mit Punkten","ein Bild","eine Liste mit Zahlen"],2],
       ["Wofür ist <code>&lt;style&gt;</code>?",["das Aussehen (CSS)","ein Absatz","der Titel"],0]]}),
-    labor({titel:"Das Grundgerüst",punkte:15,files:{"geruest.html":GERUEST},offen:"geruest.html",ansicht:"geruest.html",
-      auftrag:"Im Grundgerüst fehlen sechs Tags. Ersetze jedes ____ durch den richtigen Tag.",
-      tipp:"Von außen nach innen: <code>html</code>, dann <code>head</code> (mit title), dann <code>body</code>. Jeder Tag wird wieder geschlossen.",
-      merke:"Grundgerüst: html → head (title) → body (alles, was man sieht).",
-      pruef:F=>{const h=F["geruest.html"].replace(/\s+/g," ");return!h.includes("____")&&/<html> <head> <title>Meine Seite<\/title> <\/head> <body> <h1>Hallo<\/h1> <\/body> <\/html>/i.test(h)},
-      teil:F=>{const n=(F["geruest.html"].match(/____/g)||[]).length;return n?`Noch ${n} Lücken.`:"Prüf die Reihenfolge: html, head, /head, body, /body, /html."},
-      gut:"Grundgerüst komplett.",
-      loesung:F=>{const t=["html","head","head","body","body","html"];let k=0;F["geruest.html"]=F["geruest.html"].replace(/____/g,()=>t[k++])}}),
-    bugJagd({titel:"Fehlersuche",punkte:15,auftrag:"Fünf Bugs – wie in der Arbeit. Klick genau auf die falsche Stelle!",
+    memoryPaare({titel:"Tag-Memory",punkte:10,auftrag:"Dreh zwei Karten um: Finde zu jedem Tag, wofür er da ist.",
+      paare:[["<h1>","die größte Überschrift","<h1>Mein Hobby</h1>"],["<p>","ein Absatz Text","<p>Ich spiele Fußball.</p>"],["<li>","ein Eintrag in einer Liste","<li>Training</li>"],
+        ["<a>","ein Link zu einer anderen Seite",'<a href="team.html">Team</a>'],["<img>","ein Bild",'<img src="ball.png" alt="Ball">'],["<title>","der Name im Browser-Tab","<title>Mein Hobby</title>"]]}),
+    erklaerTipp({titel:"Tags erklären – wie in der Arbeit",punkte:15,auftrag:"In der Arbeit schreibst du selbst. Erklär jeden Tag in ein paar Wörtern – die App prüft mit.",
+      karten:[["<p>",/absatz|text|abschnitt/,"ein Absatz (Text)"],["<li>",/liste|punkt|eintrag|aufz/,"ein Eintrag (Punkt) in einer Liste"],["<a>",/link|verlink|verweis|andere seite|weiterleit/,"ein Link zu einer anderen Seite"],
+        ["<img>",/bild|foto|grafik/,"ein Bild"],["<title>",/titel|tab|reiter|name|browser/,"der Name oben im Browser-Tab"],["<h2>",/[üu]e?berschrift|headline|titel/,"eine kleinere Überschrift"],
+        ["<ul>",/liste/,"eine Liste mit Punkten"],["<body>",/sicht|inhalt|k[öo]rper|alles|seite/,"alles, was man auf der Seite sieht"]],
+      merke:"Kurz und klar reicht: <b>&lt;a&gt;</b> = ein Link zu einer anderen Seite. Ganze Sätze sind nicht nötig."}),
+    codePuzzle({titel:"Grundgerüst-Puzzle",punkte:10,auftrag:"Das Grundgerüst kommt sicher in der Arbeit. Bau es aus den Stücken – in der richtigen Reihenfolge!",
+      runden:[{ziel:[[i7Ico("datei","mini"),"Kopf","mit Titel"]],teile:["<!DOCTYPE html>","<html>","<head>","<title>Mein Hobby</title>","</head>"],extra:["<body>"],warum:"Erst kommt der Kopf (head), danach der Körper (body).",vorschau:'<div class="cp2-hin">Im Browser-Tab steht: <b>Mein Hobby</b></div>'},
+        {ziel:[[i7Ico("datei","mini"),"Körper","und Ende"]],teile:["<body>","<h1>Mein Hobby</h1>","</body>","</html>"],extra:["</head>","<html>"],warum:"Der head ist schon zu. Jetzt nur noch body und das Ende.",vorschau:'<b style="font:400 1.6rem \'Lilita One\',sans-serif">Mein Hobby</b>'}],
+      merke:"<b>DOCTYPE</b> → <b>html</b> → <b>head</b> (mit title) → <b>body</b> (alles Sichtbare) → alles wieder zu."}),
+    lueckenCode({titel:"Gerüst-Lücken",punkte:10,auftrag:"Genau wie in der Arbeit: Tipp die fehlenden Tags in die Lücken.",
+      runden:["<!DOCTYPE html>\n<[[html]]>\n  <[[head]]>\n    <title>Meine Seite</title>\n  </[[head]]>\n  <[[body]]>\n    <h1>Hallo</h1>\n  </[[body]]>\n</[[html]]>",
+        "<!DOCTYPE html>\n<html>\n  <head>\n    <[[title]]>Mein Verein</[[title]]>\n  </head>\n  <body>\n    <[[h1]]>Mein Verein</[[h1]]>\n    <[[p]]>Wir trainieren montags.</[[p]]>\n  </body>\n</html>",
+        "<[[!DOCTYPE html]]>\n<[[html]]>\n  <[[head]]>\n    <[[title]]>Ferien</[[title]]>\n  </[[head]]>\n  <[[body]]>\n    <h1>Ferien</h1>\n  </[[body]]>\n</[[html]]>"],
+      merke:"Was aufgeht, geht wieder zu – in umgekehrter Reihenfolge: zuerst <code>&lt;/head&gt;</code>, ganz am Ende <code>&lt;/html&gt;</code>."}),
+    bugJagd({titel:"Fehlersuche 1",punkte:15,auftrag:"Fünf Fehler – wie in der Arbeit. Klick genau auf die falsche Stelle!",
       code:['<h2>Meine Hobbys[[</h3>|</h2>|h2 auf, also h2 zu.]]','<p>Ich spiele gern Basketball.[[<p>|</p>|Der schließende Tag braucht einen Schrägstrich: </p>.]]','<ul>','  <li>Training</li>','  <li>Spiele</li>','[[</ol>|</ul>|Die Liste fängt mit <ul> an – also </ul>.]]','<img [[scr|src|Es heißt src (source = Quelle), nicht scr.]]="ball.png" alt="Ball">','<a href=[[https://wikipedia.de"|"https://wikipedia.de"|Vor https fehlt das Anführungszeichen.]]>Mehr dazu</a>']}),
-    blitz({titel:"HTML oder CSS?",punkte:10,auftrag:"Was macht man mit HTML (was auf der Seite ist), was mit CSS (wie es aussieht)?",fragen:[
-      ["ein Bild einfügen",["HTML","CSS"],0],["den Hintergrund färben",["HTML","CSS"],1],["eine Liste bauen",["HTML","CSS"],0],
-      ["die Schriftart bestimmen",["HTML","CSS"],1],["einen Link setzen",["HTML","CSS"],0],["die Textfarbe ändern",["HTML","CSS"],1],
-      ["eine Überschrift einbauen",["HTML","CSS"],0],["Text in die Mitte rücken",["HTML","CSS"],1]]}),
-    labor({titel:"Eine Liste schreiben",punkte:10,files:{"liste.html":LEERSEITE},offen:"liste.html",ansicht:"liste.html",
+    blitz({titel:"Fehler begründen",punkte:10,auftrag:"In der Arbeit musst du aufschreiben, WAS falsch ist. Welche Begründung passt?",fragen:[
+      ["<code>&lt;h1&gt;Mein Hund&lt;/h2&gt;</code>",["Anfang und Ende passen nicht zusammen","Hunde sind verboten","Der Text ist zu kurz"],0],
+      ["<code>&lt;p&gt;Hallo&lt;p&gt;</code>",["Beim schließenden Tag fehlt der Schrägstrich","Hallo ist kein Wort","p gibt es nicht"],0],
+      ["<code>&lt;img scr=\"hund.png\"&gt;</code>",["Es muss src heißen","Das Bild ist zu groß","img braucht ein Ende-Tag"],0],
+      ["<code>&lt;a href=\"https://wdr.de&gt;WDR&lt;/a&gt;</code>",["Hinter der Adresse fehlt das Anführungszeichen","WDR ist falsch geschrieben","Links brauchen kein href"],0],
+      ["<code>&lt;ul&gt;&lt;li&gt;Eis&lt;/li&gt;&lt;/ol&gt;</code>",["Die Liste beginnt mit ul, endet aber mit ol","Eis ist kein Listeneintrag","li muss groß geschrieben werden"],0],
+      ["<code>&lt;titel&gt;Ferien&lt;/titel&gt;</code>",["Der Tag heißt title, nicht titel","Ferien gehört in den body","titel braucht kein Ende"],0]],
+      merke:"Eine gute Begründung nennt die Stelle und sagt, wie es richtig wäre: „Es muss <code>&lt;/p&gt;</code> heißen.“"}),
+    bugJagd({titel:"Fehlersuche 2",punkte:15,auftrag:"Neue Seite, neue Fehler. Fünf Stück – klick genau drauf!",
+      code:["<head>","  <title>Mein Verein[[</titel>|</title>|Es heißt title, nicht titel.]]","</head>","<body>","  <h1>FC Homberg[[</h2>|</h1>|h1 auf, also h1 zu.]]",'  <img src="team.png" [[alt=Mannschaft|alt="Mannschaft"|Der alt-Text gehört in Anführungszeichen.]]>',"  <p>Training ist montags.[[</b>|</p>|Ein Absatz endet mit </p>.]]","  <ol>","    [[<il>|<li>|Ein Listeneintrag heißt <li>.]]Montag</li>","  </ol>",'  <a [[herf|href|Es heißt href.]]="kontakt.html">Kontakt</a>',"</body>"]}),
+    fliessband({titel:"HTML oder CSS?",punkte:10,tempo:60,leiste:"HTML oder CSS?",auftrag:"Was macht man mit HTML (was auf der Seite ist), was mit CSS (wie es aussieht)? Ab in die richtige Kiste!",
+      toepfe:[["h","HTML",I7_ICONS.datei],["c","CSS",I7_ICONS.pinsel]],
+      karten:[["ein Bild einfügen","","h","ein Bild einfügen"],["den Hintergrund färben","","c","den Hintergrund färben"],["eine Liste bauen","","h","eine Liste bauen"],["die Schriftart bestimmen","","c","die Schriftart bestimmen"],
+        ["einen Link setzen","","h","einen Link setzen"],["die Textfarbe ändern","","c","die Textfarbe ändern"],["eine Überschrift einbauen","","h","eine Überschrift einbauen"],["Text in die Mitte rücken","","c","Text in die Mitte rücken"],
+        ["einen Absatz schreiben","","h","einen Absatz schreiben"],["die Schrift größer machen","","c","die Schrift größer machen"],["den Seitentitel festlegen","","h","den Seitentitel festlegen"],["dem Bild runde Ecken geben","","c","dem Bild runde Ecken geben"]],
+      merke:"<b>HTML</b> = was auf der Seite ist (Inhalt). <b>CSS</b> = wie es aussieht (Farben, Schrift, Größe)."}),
+    labor({titel:"Eine Liste schreiben",punkte:10,...L,
       auftrag:"Schreib in den body eine Liste mit Punkten und drei Einträgen deiner Wahl – ganz ohne Vorlage.",
       tipp:"Eine Liste mit Punkten beginnt mit <code>&lt;ul&gt;</code>, jeder Eintrag steht in <code>&lt;li&gt;…&lt;/li&gt;</code>.",
-      pruef:F=>{const h=F["liste.html"];return/<ul>[\s\S]*<\/ul>/i.test(h)&&(h.match(/<li>[^<]+<\/li>/gi)||[]).length>=3},
-      teil:F=>/<ol/i.test(F["liste.html"])?"Das ist eine Liste mit Zahlen. Gefragt ist eine mit Punkten.":(F["liste.html"].match(/<li>/gi)||[]).length>0?"Prüf: drei Einträge, jeder mit <code>&lt;li&gt;</code> und <code>&lt;/li&gt;</code>, außen <code>&lt;ul&gt;</code>…<code>&lt;/ul&gt;</code>.":"",
+      vorher:leeren,
+      pruef:F=>[...D(F).querySelectorAll("ul")].some(u=>[...u.querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=3)&&/<\/ul>/i.test(F["uebung.html"]),
+      teil:F=>/<ol/i.test(F["uebung.html"])?"Das ist eine Liste mit Zahlen. Gefragt ist eine mit Punkten.":(F["uebung.html"].match(/<li>/gi)||[]).length>0?"Prüf: drei Einträge, jeder mit <code>&lt;li&gt;</code> und <code>&lt;/li&gt;</code>, außen <code>&lt;ul&gt;</code>…<code>&lt;/ul&gt;</code>.":"",
       gut:"Genau so steht es in der Arbeit richtig.",
-      loesung:F=>{F["liste.html"]=F["liste.html"].replace("<body>\n","<body>\n    <ul>\n      <li>Pizza</li>\n      <li>Döner</li>\n      <li>Sushi</li>\n    </ul>\n")}}),
-    labor({titel:"Einen Link schreiben",punkte:10,files:{"liste.html":LEERSEITE},offen:"liste.html",ansicht:"liste.html",
-      auftrag:"Schreib einen Link zur Seite https://www.ekgho.de. Auf der Seite soll „Unsere Schule“ stehen.",
-      tipp:"<code>&lt;a href=\"Adresse\"&gt;Text&lt;/a&gt;</code>",
-      pruef:F=>[...lbDoc(F["liste.html"]).querySelectorAll("a")].some(a=>/^https:\/\/(www\.)?ekgho\.de\/?$/.test((a.getAttribute("href")||"").trim())&&a.textContent.trim()==="Unsere Schule"),
-      teil:F=>/<a/i.test(F["liste.html"])?"Prüf genau: Adresse im href, „Unsere Schule“ zwischen den Tags.":"",
-      gut:"Perfekt.",
-      loesung:F=>{F["liste.html"]=F["liste.html"].replace("</body>",'  <a href="https://www.ekgho.de">Unsere Schule</a>\n  </body>')}}),
+      loesung:F=>{F["uebung.html"]=LEER.replace("<body>\n","<body>\n    <ul>\n      <li>Pizza</li>\n      <li>Döner</li>\n      <li>Sushi</li>\n    </ul>\n")}}),
+    labor({titel:"Eine Liste mit Zahlen",punkte:10,...L,
+      auftrag:"Jetzt eine Liste mit Zahlen: deine Top 4 (Spiele, Serien, Essen …). Lösch die alte Liste vorher.",
+      tipp:"Eine Liste mit Zahlen beginnt mit <code>&lt;ol&gt;</code> (ordered list) – die Einträge bleiben <code>&lt;li&gt;</code>.",
+      pruef:F=>[...D(F).querySelectorAll("ol")].some(u=>[...u.querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=4)&&/<\/ol>/i.test(F["uebung.html"]),
+      teil:F=>/<ol/i.test(F["uebung.html"])?"Prüf: vier Einträge mit <code>&lt;li&gt;</code>, am Ende <code>&lt;/ol&gt;</code>.":/<ul/i.test(F["uebung.html"])?"Das ist noch die Liste mit Punkten. Für Zahlen brauchst du <code>&lt;ol&gt;</code>.":"",
+      merke:"<code>&lt;ul&gt;</code> = Punkte, <code>&lt;ol&gt;</code> = Zahlen. Die Einträge sind bei beiden <code>&lt;li&gt;</code>.",
+      gut:"Top 4 steht!",
+      loesung:F=>{F["uebung.html"]=LEER.replace("<body>\n","<body>\n    <ol>\n      <li>Minecraft</li>\n      <li>Fortnite</li>\n      <li>FIFA</li>\n      <li>Mario Kart</li>\n    </ol>\n")}}),
+    labor({titel:"Einen Link schreiben",punkte:10,...L,
+      auftrag:"Schreib einen Link, der auf die Datei videos.html im selben Ordner führt. Der Text soll „Meine Videos“ lauten.",
+      tipp:"<code>&lt;a href=\"Datei\"&gt;Text&lt;/a&gt;</code> – bei einer Datei im selben Ordner reicht ihr Name.",
+      pruef:F=>lbLink(F,"uebung.html","videos.html")&&[...D(F).querySelectorAll("a")].some(a=>a.textContent.trim()==="Meine Videos"),
+      teil:F=>/<a/i.test(F["uebung.html"])?"Prüf genau: <code>videos.html</code> im href (mit Anführungszeichen), „Meine Videos“ zwischen den Tags.":"",
+      gut:"Perfekt – genau so geht es in der Arbeit.",
+      loesung:F=>{F["uebung.html"]=F["uebung.html"].replace("</body>",'  <a href="videos.html">Meine Videos</a>\n  </body>')}}),
+    labor({titel:"Eine CSS-Regel schreiben",punkte:10,...L,
+      auftrag:"Schreib eine CSS-Regel, die den Hintergrund der ganzen Seite lightgreen färbt. Der `<style>`-Bereich gehört in den head.",
+      tipp:"<code>&lt;style&gt; body { background-color: lightgreen; } &lt;/style&gt;</code> – zwischen <code>&lt;head&gt;</code> und <code>&lt;/head&gt;</code>.",
+      pruef:F=>hat(F,"body","background-color","lightgreen")&&/<head>[\s\S]*<style[\s\S]*<\/head>/i.test(F["uebung.html"]),
+      teil:F=>/<style/i.test(F["uebung.html"])?"Prüf: <code>body { background-color: lightgreen; }</code> – mit Doppelpunkt, Semikolon und geschweiften Klammern, im head.":"",
+      merke:"Eine CSS-Regel: <b>wer</b> (body) <b>{ was: wie; }</b>. Für die ganze Seite nimmt man <code>body</code>.",
+      gut:"Grün! Diese Regel kannst du jetzt im Schlaf.",
+      loesung:F=>{F["uebung.html"]=F["uebung.html"].replace("</head>","  <style>\n      body { background-color: lightgreen; }\n    </style>\n  </head>")}}),
+    webWisch({titel:"Echt oder Falle?",punkte:10,klein:"Link",oben:k=>{const h=(k[0].match(/href="([^"]*)"/)||[])[1]||"",t=(k[0].match(/&gt;([^&]*)&lt;\/a/)||[])[1]||"";return`<div class="ph-vor"><small>So sieht man ihn im Browser:</small><u>${t}</u><span class="ph-status">Unten links beim Draufzeigen: <b>${h}</b></span></div>`},links:[I7_ICONS.kaputt,"Falle"],rechts:[I7_ICONS.haken,"echt"],
+      auftrag:"Bonus-Frage der Arbeit: Ein Link kann etwas anderes zeigen, als er öffnet. Vergleich Linktext und href!",
+      karten:[['&lt;a href="https://www.wdr.de"&gt;WDR&lt;/a&gt;',true,"Text und Ziel passen zusammen."],['&lt;a href="https://gratis-handy.win"&gt;Deine Bank&lt;/a&gt;',false,"Da steht „Bank“, es öffnet aber eine ganz fremde Seite."],
+        ['&lt;a href="https://www.wikipedia.de"&gt;Wikipedia&lt;/a&gt;',true,"Text und Ziel passen zusammen."],['&lt;a href="https://login-paypa1.ru"&gt;PayPal&lt;/a&gt;',false,"paypa1 mit einer 1 – eine gefälschte Seite."],
+        ['&lt;a href="hausaufgaben.html"&gt;Hausaufgaben&lt;/a&gt;',true,"Eine Datei im selben Ordner – alles in Ordnung."],['&lt;a href="https://free-skins.xyz"&gt;Schulportal&lt;/a&gt;',false,"Das ist nicht das Schulportal. Hier sollen Passwörter geklaut werden."],
+        ['&lt;a href="https://www.tagesschau.de"&gt;Nachrichten&lt;/a&gt;',true,"Die Tagesschau bringt Nachrichten – passt."],['&lt;a href="https://amaz0n-gewinn.de"&gt;Amazon&lt;/a&gt;',false,"amaz0n mit einer Null – eine Falle."]],
+      merke:"Der Linktext kann lügen – das Ziel steht im <b>href</b>. Darum vor dem Klicken mit der Maus drauf zeigen und unten links die echte Adresse lesen."}),
+    labor({titel:"Probe-Arbeit: Eine ganze Seite",punkte:25,files:{"probe.html":""},offen:"probe.html",ansicht:"probe.html",
+      auftrag:"Die Generalprobe: Schreib eine ganze Seite über dein Lieblingsspiel – ohne Vorlage. Die Liste oben hakt sich selbst ab.",
+      schritte:[["Grundgerüst mit `<title>`",F=>{const s=ganzeSeite(F);return s.geruest&&s.title}],["`<h1>` und ein Absatz `<p>`",F=>{const s=ganzeSeite(F);return s.h1&&s.p}],["Eine Liste mit 3 Punkten",F=>ganzeSeite(F).ul],["Ein Link zu einer Website mit `https://`",F=>ganzeSeite(F).a],["Im `<style>`: `body` mit `background-color`",F=>ganzeSeite(F).css]],
+      tipp:"Fang mit dem Grundgerüst an und arbeite dich von oben nach unten durch die Liste.",
+      merke:"Wenn du das kannst, kannst du die ganze Arbeit.",
+      pruef:F=>Object.values(ganzeSeite(F)).every(Boolean),gut:"Generalprobe bestanden. Du bist bereit für die Arbeit!",
+      loesung:F=>{F["probe.html"]=PROBE}}),
+    blitz({titel:"Prompt-Check: Lernen mit KI",punkte:5,auftrag:"Du willst mit einer KI für die Arbeit üben. Welcher Prompt hilft dir wirklich?",fragen:[
+      ["Du willst üben. Welcher Prompt ist besser?",["„Gib mir 5 Fehlersuch-Aufgaben zu HTML für Klasse 7, ohne Lösung.“","„HTML!!!“","„Mach meine Hausaufgaben.“"],0],
+      ["Du verstehst <code>&lt;ol&gt;</code> nicht. Welcher Prompt ist besser?",["„Liste???“","„Erklär mir in zwei Sätzen den Unterschied zwischen ul und ol, mit Beispiel.“","„Was ist alles in HTML?“"],1],
+      ["Die KI sagt: „title steht im body.“ Was tust du?",["glauben","im Heft nachschauen – der title steht im head","die Arbeit so schreiben"],1],
+      ["Was hilft beim Lernen am meisten?",["die KI alles lösen lassen","selbst lösen und die KI nur zum Prüfen fragen","gar nicht üben"],1]]}),
     blitz({titel:"Große Blitzrunde",punkte:10,auftrag:"Zum Schluss: zehn Fragen quer durch alles.",fragen:[
       ["Welche Endung hat eine Webseite?",[".txt",".html",".png"],1],
       ["Welche Taste lädt eine Seite neu?",["F5","F12","Strg + U"],0],
       ["Was zeigt <code>Strg + U</code>?",["den Quelltext","ein neues Fenster","die Lautstärke"],0],
-      ["Was macht der Browser mit deinen Zeilenumbrüchen?",["er zeigt sie","er ignoriert sie","er macht Absätze"],1],
+      ["Was macht der Browser mit deinen Zeilenumbrüchen im Code?",["er zeigt sie","er ignoriert sie","er macht Absätze"],1],
       ["Wie viele Überschriften-Größen gibt es?",["3","6","10"],1],
       ["Was steht in <code>src</code>?",["der Dateiname des Bildes","der alt-Text","die Breite"],0],
       ["Wo steht der <code>style</code>-Bereich?",["im body","im head","im title"],1],
       ["Was steht am Ende jeder CSS-Zeile?",["ein Punkt","ein Semikolon ;","ein Komma"],1],
       ["Was ist ein Tag?",["ein Befehl in spitzen Klammern","ein Wochentag","eine Datei"],0],
       ["Ändert F12 die echte Webseite?",["ja, für alle","nein, nur bei mir","nur am Wochenende"],1]]}),
+
+    /* ===== Profi-Zone: für alle, die schneller sind (zählt voll) ===== */
+    erklaerTipp({titel:"Profi: Fachwörter erklären",punkte:15,auftrag:"Profis kennen nicht nur Tags, sondern auch die Fachwörter. Erklär sie in ein paar Wörtern.",
+      karten:[["href",/ziel|adresse|link|wohin|datei|seite/,"das Ziel eines Links"],["src",/quelle|datei|bild|pfad|name/,"die Bilddatei (Quelle) bei img"],["alt",/beschreib|text|blind|ersatz|vorlese|nicht (geladen|angezeigt)/,"der Ersatztext, der das Bild beschreibt"],
+        ["CSS",/aussehen|design|farb|gestalt|schrift|style|stil/,"die Sprache für das Aussehen einer Seite"],["Browser",/programm|app|seiten (an|öffn)|internet|anzeig|öffnet|chrome|firefox|safari|edge/,"das Programm, das Webseiten anzeigt"],["Quelltext",/code|html|text der seite|hinter|strg|bauplan/,"der HTML-Code hinter einer Seite"]],
+      merke:"Fachwörter in einem Satz erklären können – das bringt in der Arbeit sichere Punkte."}),
+    bugJagd({titel:"Profi: CSS-Fehler",punkte:15,auftrag:"Jetzt im CSS: fünf Fehler. Klick genau drauf!",
+      code:["<style>","  body {","    [[backgroud-color|background-color|Es heißt background – mit n.]]: lightblue;","    color: navy[[,|;|Am Ende jeder CSS-Zeile steht ein Semikolon.]]","    font-family: Verdana;","  [[)|}|Die Regel endet mit einer geschweiften Klammer }.]]","  h1 { [[colour|color|In CSS heißt es color – amerikanisch, ohne u.]]: darkred; }","  img { width[[=|:|Zwischen Eigenschaft und Wert steht ein Doppelpunkt.]] 200px; }","</style>"]}),
+    labor({titel:"Profi: Bild mit alt und Größe",punkte:15,...L,assets:["ball.png"],
+      auftrag:"Im Ordner liegt ball.png. Bau es mit alt-Text ein und mach es mit CSS genau 150px breit.",
+      schritte:[["Im body: `<img src=\"ball.png\" alt=\"...\">`",F=>[...D(F).querySelectorAll("img")].some(i=>(i.getAttribute("src")||"").trim()==="ball.png"&&(i.getAttribute("alt")||"").trim().length>1)],["Im `<style>`: `img { width: 150px; }`",F=>hat(F,"img","width","150px")]],
+      pruef:F=>[...D(F).querySelectorAll("img")].some(i=>(i.getAttribute("src")||"").trim()==="ball.png"&&(i.getAttribute("alt")||"").trim().length>1)&&hat(F,"img","width","150px"),
+      gut:"Bild mit alt-Text und fester Breite – Profi-Arbeit.",
+      loesung:F=>{let h=F["uebung.html"];if(!/<img[^>]*ball\.png/i.test(h))h=h.replace("</body>",'  <img src="ball.png" alt="Ein Fußball">\n  </body>');if(/<\/style>/i.test(h))h=h.replace(/<\/style>/i,"  img { width: 150px; }\n    </style>");else h=h.replace("</head>","  <style>\n      img { width: 150px; }\n    </style>\n  </head>");F["uebung.html"]=h}}),
+    labor({titel:"Profi: Zwei Seiten verbinden",punkte:20,files:{"start.html":LEER.replace("Übung","Start").replace("<body>\n","<body>\n    <h1>Start</h1>\n"),"galerie.html":LEER.replace("Übung","Galerie").replace("<body>\n","<body>\n    <h1>Galerie</h1>\n")},offen:"start.html",ansicht:"start.html",
+      auftrag:"Zwei Seiten, eine Website: Verbinde start.html und galerie.html hin und zurück und klick dich durch.",
+      schritte:[["In `start.html`: Link zu `galerie.html`",F=>lbLink(F,"start.html","galerie.html")],["In `galerie.html`: Link zurück zu `start.html`",F=>lbLink(F,"galerie.html","start.html"),"galerie.html"],["Klick dich im Browser hin und zurück",(F,s)=>s.geklickt.join(">").includes("galerie.html>start.html")]],
+      pruef:F=>lbLink(F,"start.html","galerie.html")&&lbLink(F,"galerie.html","start.html"),tour:"galerie.html>start.html",ok:"Beide Links sind da. Klick dich einmal hin und zurück!",
+      gut:"Eine echte kleine Website. Viel Erfolg in der Arbeit!",
+      loesung:F=>{F["start.html"]=F["start.html"].replace("</body>",'  <a href="galerie.html">Zur Galerie</a>\n  </body>');F["galerie.html"]=F["galerie.html"].replace("</body>",'  <a href="start.html">Zurück</a>\n  </body>')}}),
   ]});
 }
 
