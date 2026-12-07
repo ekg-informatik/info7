@@ -110,12 +110,24 @@ async function seiteTier(klasse){
       :`<p class="muted">In dieser ${APP.klasse} gibt es noch keine ${APP.tiere}. Frag Herrn Gündoğdu.</p>`}</section>
     <div id="m" class="w-meldung no"></div>
     <div class="w-fuss"><span>${APP.deinsG} ist grau? Dann sag sofort Herrn Gündoğdu Bescheid.</span><span>Du weißt ${APP.deins} nicht mehr? Frag Herrn Gündoğdu.</span></div>`;
-  const rein=async(tier,knoepfe)=>{knoepfe.forEach(x=>x.disabled=true);
+  const listeEl=$("#liste");
+  const rein=async(tier,knoepfe)=>{knoepfe.forEach(x=>x.disabled=true);listeEl.dataset.busy="1";
     let r;try{r=await db.anmelden(klasse,tier)}catch(e){r={fehler:"netz"}}
-    anmeldeErgebnis(klasse,tier,r,()=>{knoepfe.forEach(x=>x.disabled=false)})};
+    anmeldeErgebnis(klasse,tier,r,()=>{delete listeEl.dataset.busy;knoepfe.forEach(x=>x.disabled=false)})};
+  /* Seit 07.12.2026: Die Auswahl fragt alle 5 Sekunden selbst nach, welche Tiere frei sind.
+     Ein graues Tier wird von allein wieder bunt, sobald es frei ist – ohne Neuladen. */
+  clearInterval(window._tierPoll);
+  window._tierPoll=setInterval(async()=>{
+    if(!document.body.contains(listeEl)||sitzung){clearInterval(window._tierPoll);return}
+    if(document.hidden||listeEl.dataset.busy)return;
+    let r2;try{r2=await db.tiere(klasse)}catch(e){return}
+    if(!document.body.contains(listeEl)||listeEl.dataset.busy||!r2||!r2.offen)return;
+    (r2.liste||[]).forEach(x=>{const b=[...listeEl.querySelectorAll(".w-tier[data-t]")].find(e=>e.dataset.t===x.tier);if(!b)return;
+      const bes=!!x.besetzt;if(b.disabled===bes)return;b.disabled=bes;const s=b.querySelector(".w-besetzt");
+      if(bes&&!s)b.insertAdjacentHTML("afterbegin",`<span class="w-besetzt">besetzt</span>`);if(!bes&&s)s.remove()})},5000);
   if(zt)$("#dasbinich").onclick=()=>rein(zt.tier,[...document.querySelectorAll("#app button")]);
   /* Fremdes Tier? Einmal nachfragen – Kinder tippen gern auf das Tier, das ihnen gefällt */
-  document.querySelectorAll(".w-tier[data-t]:not([disabled])").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".w-tier[data-t]").forEach(b=>b.onclick=()=>{if(b.disabled)return;
     if(zt&&b.dataset.t===zt.tier)return rein(zt.tier,[...document.querySelectorAll("#app button")]);
     const t=tierInfo(b.dataset.t),dlg=wDialog("w-dlg-mitte");
     dlg.innerHTML=`${wBild(t.name,110)}<h2>Bist du ${artikel(t.name)} ${esc(t.name)}?</h2>
