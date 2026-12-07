@@ -4209,6 +4209,7 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 }
 @media (max-width:900px){.kb-feld.wk.pw{grid-template-columns:1fr 1fr}.pw-bs{font-size:.85rem;padding:2px 9px}.pw-pool{flex:none}}
 .pw-wartet .pm2-botav.gross{height:64px!important;max-height:64px;aspect-ratio:1}
+.ph-zeichen{display:flex;gap:8px}.ph-zeichen b{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--i7-code);color:var(--i7-sonne);font:700 1.3rem "Hyperlegible Mono",monospace}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -5668,7 +5669,7 @@ button.kd-st:hover{transform:translateY(-2px)}
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="f90702380b";
+const VERSION="9e25d8f6d9";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -12198,6 +12199,11 @@ station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapi
         {hinweise:["Ich habe keinen Mond.","Mich umhüllen dicke Wolken.","Ich bin der heißeste Planet."],richtig:"Venus",falsch:["Merkur","Mars"],erkl:"ist heißer als der Merkur, weil ihre Wolken die Hitze festhalten.",demo:planetSVG("venus",96)},
         {hinweise:["Ich bin tiefblau.","Ein Jahr dauert bei mir 165 Erdjahre.","Ich bin am weitesten von der Sonne entfernt."],richtig:"Neptun",falsch:["Uranus","Saturn"],erkl:"hat die stärksten Winde im ganzen Sonnensystem.",demo:planetSVG("neptun",96)}]}),
     satzWerkstatt({titel:"Satz-Werkstatt",punkte:10,auftrag:"Deine Seite braucht Text. Such zu jedem Satzanfang das Ende, das zu DEINEM Planeten passt. Der Steckbrief hilft!"}),
+    fliessband({titel:"Steckbrief-Sortierer",punkte:10,tempo:60,leiste:"Agentur-Archiv",auftrag:"Im Archiv sind Steckbrief-Zettel durcheinander. Zu welchem Planeten gehört der Fakt? Ab in die richtige Kiste!",
+      toepfe:[["ma","Mars",planetSVG("mars")],["ju","Jupiter",planetSVG("jupiter")],["sa","Saturn",planetSVG("saturn")],["er","Erde",planetSVG("erde")]],
+      karten:[["2 Monde","","ma","2 Monde"],["Boden voller Rost","","ma","Boden voller Rost"],["höchster Vulkan: Olympus Mons","","ma","Olympus Mons"],["über 90 Monde","","ju","über 90 Monde"],["Großer Roter Fleck","","ju","Großer Roter Fleck"],["der größte Planet","","ju","der größte Planet"],
+        ["Ringe aus Eis und Gestein","","sa","Ringe aus Eis"],["würde in Wasser schwimmen","","sa","schwimmt in Wasser"],["über 200 Monde","","sa","über 200 Monde"],["ein Jahr: 365 Tage","","er","365 Tage"],["der einzige Planet mit bekanntem Leben","","er","Leben"],["fast drei Viertel Wasser","","er","viel Wasser"]],
+      merke:"Eine Infoseite ist nur so gut wie ihre Fakten. Die Agentur prüft jeden Fakt mit dem Steckbrief."}),
     memoryPaare({titel:"Bausteine einer Website",punkte:10,auftrag:"Jede Website besteht aus Bausteinen. Finde zu jedem Baustein, was er macht.",
       paare:[["🔠 <h1>","große Überschrift","<h1>Der Mars</h1>"],["📝 <p>","ein Absatz Text","<p>Der Mars ist rot.</p>"],["📋 <ul>","Liste mit Punkten","<ul><li>2 Monde</li></ul>"],["• <li>","ein Punkt der Liste","<li>687 Tage</li>"],["🖼️ <img>","ein Bild","<img src=\"mars.png\" alt=\"Mars\">"],["🔗 <a>","ein Link","<a href=\"rekorde.html\">Rekorde</a>"]]}),
     seitenBaukasten({titel:"Die Startseite bauen",punkte:20,seite:"index.html",bauplan:BP_START,
@@ -12212,6 +12218,14 @@ station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapi
       merke:"Jeder Baustein hat seinen Tag: <b>h1</b>, <b>p</b>, <b>ul/li</b>, <b>img</b>."}),
     designStudio({titel:"Design-Studio",punkte:15,auftrag:"Gib deiner Seite Stil: Hintergrund, Textfarbe, Überschrift und Schrift. Der Messer zeigt, ob man alles gut lesen kann!",
       merke:"Das Aussehen steht im <b>&lt;style&gt;</b>-Bereich (CSS). Wichtig: genug <b>Kontrast</b> – heller Text auf dunklem Grund oder umgekehrt."}),
+    webWisch({titel:"Gut lesbar?",punkte:10,klein:"CSS",links:[I7_ICONS.kaputt,"schlecht lesbar"],rechts:[I7_ICONS.haken,"gut lesbar"],
+      oben:k=>{const b=(k[0].match(/background-color: (\w+)/)||[])[1],c=(k[0].match(/; color: (\w+)/)||[])[1];return`<div style="background:${b};color:${c};padding:12px 22px;border-radius:12px;font:700 1.3rem var(--sans);border:2px solid #1f2340">Der Mars ist der rote Planet.</div>`},
+      auftrag:"Kann man das gut lesen? Schau dir Hintergrund und Textfarbe an.",
+      karten:[["body { background-color: midnightblue; color: white; }",true,"Weiß auf Dunkelblau: super lesbar."],["body { background-color: yellow; color: white; }",false,"Gelb und Weiß sind beide hell – kaum lesbar."],
+        ["body { background-color: lightyellow; color: navy; }",true,"Dunkelblau auf Hellgelb: gut lesbar."],["body { background-color: red; color: green; }",false,"Rot und Grün flimmern und sind für manche gar nicht zu unterscheiden."],
+        ["body { background-color: white; color: black; }",true,"Schwarz auf Weiß: der Klassiker."],["body { background-color: blue; color: purple; }",false,"Beide Farben sind dunkel – zu wenig Unterschied."],
+        ["body { background-color: indigo; color: gold; }",true,"Gold auf Dunkellila: gut lesbar und schick."],["body { background-color: black; color: darkslategray; }",false,"Dunkelgrau auf Schwarz – fast unsichtbar."]],
+      merke:"Gut lesbar ist, wenn Text und Hintergrund sich stark unterscheiden: <b>hell auf dunkel</b> oder <b>dunkel auf hell</b>."}),
     codeKlick({titel:"Röntgenblick",punkte:10,auftrag:"So sieht deine Seite im Code aus. Klick auf das Stück, nach dem gefragt wird.",
       runden:[{teile:[["<h1>Der Saturn</h1>","h"],['<img src="saturn.png" alt="Der Saturn">',"i"],["<p>Der Saturn hat Ringe.</p>","p"]],
         vorschau:`<div class="ck2-info" data-k="h"><b style="font:400 1.5rem 'Lilita One',sans-serif;color:#1f2340">Der Saturn</b></div><div class="ck2-info" data-k="i">${planetSVG("saturn",70)}</div><div class="ck2-info" data-k="p">Der Saturn hat Ringe.</div>`,
@@ -12237,6 +12251,13 @@ station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapi
       wellen:[{s:"ANGRIFF!",sub:"Bausteine!",woerter:["<h1>","</h1>","<p>","</p>","<ul>","<li>"],n:6},{s:"WELLE 2!",sub:"Planeten-Code!",woerter:["mars.png","alt=","</ul>","<img","Saturn"],n:6}],
       boss:"<h1>Der Saturn</h1>",
       merke:"Wer die spitzen Klammern &lt; &gt; und den Schrägstrich / schnell findet, baut schneller Websites."}),
+    blitzQuiz({titel:"Welcher Planet bin ich? Teil 2",punkte:10,auftrag:"Neue Agenten-Rätsel: Lies die Hinweise. Wer ist gemeint?",
+      fragen:[{hinweise:["Ich bin der kleinste Planet.","Ein Tag dauert bei mir länger als ein Jahr.","Ich bin der Sonne am nächsten."],richtig:"Merkur",falsch:["Mars","Venus"],erkl:"ist tagsüber über 400 °C heiß und nachts minus 170 °C kalt.",demo:planetSVG("merkur",96)},
+        {hinweise:["Ich habe einen Mond.","Fast drei Viertel von mir sind Wasser.","Auf mir wohnst du."],richtig:"Erde",falsch:["Neptun","Uranus"],erkl:"ist der einzige Planet, auf dem wir Leben kennen.",demo:planetSVG("erde",96)},
+        {hinweise:["Ich bin eisblau.","Ich liege auf der Seite.","Ein Jahr dauert bei mir 84 Erdjahre."],richtig:"Uranus",falsch:["Neptun","Saturn"],erkl:"rollt sozusagen auf seiner Bahn um die Sonne.",demo:planetSVG("uranus",96)},
+        {hinweise:["Ich bin kein Planet.","Ich zeige der Erde immer dieselbe Seite.","Menschen waren schon auf mir."],richtig:"Mond",falsch:["Merkur","Mars"],erkl:"wurde 1969 zum ersten Mal von Menschen betreten.",demo:planetSVG("mond",96)}]}),
+    memoryPaare({titel:"Planeten-Memory",punkte:10,auftrag:"Finde zu jedem Himmelskörper seine Besonderheit.",
+      paare:[["Mars","der rote Planet","Boden voller Rost"],["Jupiter","der größte Planet","Großer Roter Fleck"],["Saturn","die größten Ringe","Ringe aus Eis"],["Venus","der heißeste Planet","etwa 465 °C"],["Neptun","die stärksten Winde","über 2.000 km/h"],["Mond","schon von Menschen betreten","1969"]]}),
     bugJagd({titel:"Bug-Jagd im All",punkte:15,auftrag:"Auf dieser Saturn-Seite stecken vier Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","saturn.png"],
       code:["<h1>Der Saturn[[</h2>|</h1>|h1 auf – also auch h1 zu.]]",'<img [[scr|src|Es heißt src (source = Quelle), nicht scr.]]="saturn.png" alt="Saturn mit Ringen">',"<p>Der Saturn hat Ringe aus Eis.[[<p>|</p>|Ein Absatz wird mit </p> geschlossen.]]","<ul>","  [[<il>|<li>|Ein Listenpunkt heißt <li> (list item).]]über 200 Monde</li>","</ul>"]}),
     blitz({titel:"Blitzrunde",punkte:10,auftrag:"Sechs schnelle Fragen. Wie viele schaffst du ohne Fehler?",fragen:[
@@ -12253,6 +12274,11 @@ station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapi
       runden:[{ziel:[["🔠","Überschrift","Der Mars"]],teile:["<h1>","Der Mars","</h1>"],extra:["</h2>"],warum:"Was mit h1 aufgeht, geht mit h1 zu.",vorschau:'<b style="font:400 1.6rem \'Lilita One\',sans-serif">Der Mars</b>'},
         {ziel:[["📁","Bild","mars.png"],["💬","alt-Text","Der rote Planet"]],teile:["<img",'src="mars.png"','alt="Der rote Planet"',">"],extra:["</img>"],warum:"Ein Bild hat kein End-Tag.",vorschau:'<img class="cp2-bild" src="'+LB_ASSETS["mars.png"]+'" alt="">'},
         {ziel:[["📋","Liste","2 Punkte"]],teile:["<ul>","<li>2 Monde</li>","<li>687 Tage</li>","</ul>"],extra:["</ol>"],warum:"Eine Liste, die mit <ul> beginnt, endet mit </ul>.",vorschau:"<ul style=\"text-align:left\"><li>2 Monde</li><li>687 Tage</li></ul>"}]}),
+    bugJagd({titel:"Profi: CSS-Bugs",punkte:15,auftrag:"Im Design-Code der Mars-Seite stecken vier Bugs. Klick genau drauf!",ordner:["index.html","mars.png"],
+      code:["<style>","  body {","    background-color: midnightblue;","    color: white[[:|;|Am Ende jeder CSS-Zeile steht ein Semikolon.]]","    [[font-famly|font-family|Es heißt font-family.]]: Verdana;","  [[)|}|Eine CSS-Regel endet mit einer geschweiften Klammer }.]]","  h1 { color: [[golt|gold|Die Farbe heißt gold.]]; }","</style>"]}),
+    codeInvasion({titel:"Profi: Agenten-Tippen",punkte:15,auftrag:"Die schwersten UFOs tragen echten Planeten-Code. Tipp genau!",
+      wellen:[{s:"PROFI-WELLE!",sub:"Steckbrief-Code!",woerter:["<li>Monde: 2</li>","Durchmesser","Temperatur","<h1>Der Mars</h1>",'alt="Mars"'],n:5},{s:"LETZTE WELLE!",sub:"Design-Code!",woerter:["background-color","font-family","midnightblue","color: gold;"],n:4}],
+      boss:'<img src="mars.png" alt="Der Mars">',merke:"Wer Code sicher abtippt, macht später beim Selbst-Schreiben weniger Fehler."}),
   ]});
 
 /* Stunde 20 neu (05.12.2026): Die Seite aus dem Baukasten jetzt selbst coden – Schritt für Schritt, mit den eigenen Inhalten aus Stunde 19. */
@@ -12312,6 +12338,9 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
       schritte:()=>{const L=WK_SEITEN[IX].liste(W20().P);return[["Beginn die Liste: `<ul>` … `</ul>`",F=>/<ul/i.test(F[IX]||"")&&/<\/ul>/i.test(F[IX]||"")],...L.map(([,l,w],k)=>[`Punkt ${k+1}: \`<li>${l}: ${w}</li>\``,F=>[...d20(F).querySelectorAll("ul li")].length>k])]},
       pruef:listeOk,gut:"Der Steckbrief steht!",
       loesung:F=>{const L=WK_SEITEN[IX].liste(W20().P);F[IX]=F[IX].replace("</body>",`  <ul>\n${L.map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>\n  </body>`)}}),
+    lueckenCode({titel:"Lücken: Bild, Liste, Design",punkte:10,auftrag:"Kurzes Training vor dem Design: Tipp die fehlenden Stücke in die Lücken.",
+      runden:['<img [[src]]="mars.png" [[alt]]="Der Mars">','<[[ul]]>\n  <[[li]]>Monde: 2</[[li]]>\n  <li>Platz: 4. Planet</[[li]]>\n</[[ul]]>','<style>\n  body { [[background-color]]: midnightblue; [[color]]: white; }\n  h1 { color: gold[[;]] }\n</style>'],
+      merke:"<code>src</code> = welche Datei, <code>alt</code> = was man sieht. Hinter jeder CSS-Zeile steht ein <code>;</code>."}),
     promptDuell({titel:"Prompt-Duell: Code-Hilfe",punkte:10,
       runden:[{a:"Mein Code geht nicht.",b:"{ziel:Meine Überschrift wird nicht angezeigt.} {detail:Ich habe <h1>Der Mars</h2> geschrieben.} {aufbau:Was ist falsch und wie schreibe ich es richtig?}",besser:"b",
           ea:pmSeite({schlicht:true,titel:"KI",text:"Was genau geht nicht? Zeig mir deinen Code."}),eb:pmSeite({farbe:"#19b48f",emoji:"✅",titel:"Gefunden!",text:"Du öffnest h1, schließt aber h2. Richtig: <h1>Der Mars</h1>"}),
@@ -12323,6 +12352,10 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
           ea:pmSeite({farbe:"#9a98b0",emoji:"🤖",titel:"Fertig!",text:"Hier ist eine Seite. Gelernt hast du dabei nichts."}),eb:pmSeite({farbe:"#f2643b",emoji:"🔍",titel:"Tipp",text:"Schau in Zeile 7: Da fehlt ein Schrägstrich."}),
           warum:[["🧠","selbst lernen"],["🔍","nur Hinweis"],["🎯","klarer Auftrag"]],lehre:"Profis nutzen KI als Trainer, nicht als Abschreib-Maschine."}],
       merke:"Bei Code-Fragen an eine KI: <b>Code zeigen</b>, sagen <b>was passieren soll</b> und <b>was stattdessen passiert</b>."}),
+    codePuzzle({titel:"CSS-Baukasten",punkte:10,auftrag:"So sieht Design im Code aus. Bau die CSS-Regel aus den Stücken – Vorsicht, Fallen!",
+      runden:[{ziel:[[i7Ico("pinsel","mini"),"Hintergrund","midnightblue"],[i7Ico("datei","mini"),"Text","white"]],teile:["body","{","background-color: midnightblue;","color: white;","}"],extra:["color = white;"],warum:"In CSS steht zwischen Eigenschaft und Wert ein Doppelpunkt.",vorschau:'<div style="background:midnightblue;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700">Der Mars ist der rote Planet.</div>'},
+        {ziel:[[i7Ico("pinsel","mini"),"Überschrift","gold"]],teile:["h1","{","color: gold;","}"],extra:["(","colour: gold;"],warum:"Eine CSS-Regel steht in geschweiften Klammern { } – und es heißt color.",vorschau:'<div style="background:midnightblue;padding:8px 18px;border-radius:10px"><b style="font:400 1.6rem \'Lilita One\',sans-serif;color:gold">Der Mars</b></div>'}],
+      merke:"Eine CSS-Regel: <b>Selektor</b> (für wen) <b>{ Eigenschaft: Wert; }</b>."}),
     wkLabor({titel:"Dein Design",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:"Jetzt das Design aus deinem Design-Studio: Schreib einen style-Bereich in den head.",
       schritte:()=>{const D=W20().D;return[["Im head: `<style>` … `</style>`",F=>/<style/i.test(F[IX]||"")],[`\`body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; }\``,F=>{const c=css20(F[IX]);return regel(c,"body","background-color")&&regel(c,"body","color")&&regel(c,"body","font-family")}],[`\`h1 { color: ${D.h1}; }\``,F=>regel(css20(F[IX]),"h1","color")]]},
@@ -12335,6 +12368,12 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
       loesung:F=>{F[RK]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n    <h1>Zahlen und Rekorde</h1>\n    <a href="index.html">Zurück</a>\n  </body>\n</html>`;F[IX]=F[IX].replace("</body>",'  <a href="rekorde.html">Zu den Rekorden</a>\n  </body>')}}),
     bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Jupiter-Seite hat fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","jupiter.png","rekorde.html"],
       code:["<head>","  <title>Jupiter[[</titel>|</title>|Es heißt title, nicht titel.]]","</head>","<h1>Der Jupiter</h1>",'<img src=[["jupiter.jpg"|"jupiter.png"|Die Datei heißt jupiter.png.]] alt="Der Jupiter">',"<p>Der Jupiter ist riesig.[[</b>|</p>|Ein Absatz endet mit </p>.]]","<ul>","  <li>Monde: über 90</li>","[[</ol>|</ul>|Die Liste beginnt mit <ul>, also endet sie mit </ul>.]]",'<a [[herf|href|Es heißt href.]]="rekorde.html">Rekorde</a>']}),
+    webWisch({titel:"Klappt der Code?",punkte:10,oben:()=>`<div class="ph-vor"><small>Prüf diese Zeichen genau</small><span class="ph-zeichen"><b>&lt;</b><b>&gt;</b><b>/</b><b>"</b><b>=</b><b>:</b><b>;</b></span></div>`,links:[I7_ICONS.kaputt,"kaputt"],rechts:[I7_ICONS.haken,"klappt"],auftrag:"Klappt die Zeile – oder ist sie kaputt? Schau genau auf Klammern, Anführungszeichen und Schrägstriche.",
+      karten:[['&lt;img src="mars.png" alt="Der Mars"&gt;',true,"Alles richtig."],['&lt;img src="mars.png alt="Der Mars"&gt;',false,"Nach mars.png fehlt ein Anführungszeichen."],
+        ["&lt;li&gt;Monde: 2&lt;/li&gt;",true,"Alles richtig."],["&lt;h1&gt;Der Mars&lt;h1&gt;",false,"Beim Schließen fehlt der Schrägstrich."],
+        ["body { color: white; }",true,"Alles richtig."],["body { color white; }",false,"Zwischen color und white fehlt der Doppelpunkt."],
+        ["&lt;p&gt;Der Mars ist rot.&lt;/p&gt;",true,"Alles richtig."],["&lt;ul&gt;&lt;li&gt;2 Monde&lt;/li&gt;&lt;/ol&gt;",false,"Die Liste beginnt mit ul, also endet sie mit /ul."]],
+      merke:"Die häufigsten Fehler: fehlendes <b>\"</b>, fehlender <b>/</b> beim Schließen, fehlender <b>:</b> oder <b>;</b> im CSS."}),
     blitz({titel:"Blitzrunde",punkte:10,auftrag:"Acht schnelle Fragen. Wie viele schaffst du ohne Fehler?",fragen:[
       ["Womit beginnt jede HTML-Datei?",["<code>&lt;html&gt;</code>","<code>&lt;!DOCTYPE html&gt;</code>","<code>&lt;head&gt;</code>"],1],
       ["Wo steht der title?",["im head","im body","ganz unten"],0],
@@ -12355,6 +12394,14 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
       pruef:F=>[...lbDoc(F[RK]||"").querySelectorAll("ul li")].length>=3&&regel(css20(F[RK]),"body","background-color"),gut:"Beide Seiten sehen jetzt gleich gut aus.",
       loesung:F=>{const L=WK_SEITEN[RK].liste(W20().P),D=W20().D;if(F[RK]==null)F[RK]="<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n  </body>\n</html>";
         F[RK]=F[RK].replace("</head>",`  <style> body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; } </style>\n  </head>`).replace("</body>",`  <ul>\n${L.map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>\n  </body>`)}}),
+    wkLabor({titel:"Profi: Mehr Infos",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
+      auftrag:"Deine Seite bekommt noch zwei Absätze: die übrigen Sätze aus deiner Satz-Werkstatt.",
+      schritte:()=>W20().S.slice(2,4).map((t,k)=>[`Absatz ${k+3}: \`<p>${t}</p>\``,F=>absaetze(F)>k+2]),
+      pruef:F=>absaetze(F)>=4,gut:"Vier Absätze – jetzt ist deine Seite richtig informativ.",
+      loesung:F=>{if(!hatGeruest(F[IX]||""))seite20(F,"");const n=absaetze(F);F[IX]=F[IX].replace("</body>",W20().S.slice(Math.min(n,2),4).map(t=>`  <p>${t}</p>\n`).join("")+"  </body>")}}),
+    codeInvasion({titel:"Profi: CSS-Invasion",punkte:15,auftrag:"Die letzte Welle trägt CSS. Tipp genau – mit Doppelpunkt und Semikolon!",
+      wellen:[{s:"CSS-WELLE!",sub:"Eigenschaften!",woerter:["color:","background-color:","font-family:","max-width:","text-align:"],n:5},{s:"LETZTE WELLE!",sub:"Ganze Zeilen!",woerter:["color: gold;","font-family: Verdana;","text-align: center;","max-width: 100%;"],n:4}],
+      boss:"body { background-color: midnightblue; }",merke:"CSS-Zeilen haben immer dieselbe Form: <b>Eigenschaft: Wert;</b>"}),
   ]});
 
 /* Stunde 21 (projekt3) seit 06.12.2026 neu als Prompt-Werkstatt: src/stationen/21-prompt.js */

@@ -1220,3 +1220,4 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 }
 @media (max-width:900px){.kb-feld.wk.pw{grid-template-columns:1fr 1fr}.pw-bs{font-size:.85rem;padding:2px 9px}.pw-pool{flex:none}}
 .pw-wartet .pm2-botav.gross{height:64px!important;max-height:64px;aspect-ratio:1}
+.ph-zeichen{display:flex;gap:8px}.ph-zeichen b{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--i7-code);color:var(--i7-sonne);font:700 1.3rem "Hyperlegible Mono",monospace}
