@@ -468,6 +468,8 @@ function lehrerZeigen(){
   const ohneNamen=kinder.length&&!kinder.some(k=>namen[k.id]);
   const namenFehlen=ohneNamen?`<section class="w-namen-fehlen noprint"><span class="w-nf-ic">${W_IC.liste}</span><div><b>Die Namen fehlen noch</b><small>Lade einmal deine Namensliste${APP.pre==="if7"?" (Datei <code>WP7-Namensliste.json</code>)":""}. Danach stehen die Namen hier statt „${esc(tierInfo(kinder[0].tier).name)} – wer?“. Sie bleiben nur in deinem Lehrer-Konto.</small></div>
     <label class="w-btn"><input type="file" id="laden2" accept=".json" hidden>${W_IC.ordner}Namensliste laden</label></section>`:"";
+  const namenBereit=ohneNamen&&uebergabe?`<section class="w-namen-fehlen noprint"><span class="w-nf-ic">${W_IC.liste}</span><div><b>Deine Namen liegen bereit</b><small>Tippe den Code ein, den Claude dir gegeben hat. Danach stehen alle Namen hier, verschlüsselt mit deinem Passwort.</small></div>
+    <form id="ubForm" style="display:flex;gap:8px;flex-wrap:wrap"><input id="ubCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="font:600 1rem var(--mono);padding:8px 10px;border-radius:10px;border:2px solid #1f2340;width:12.5em"><button class="w-btn">Namen übernehmen</button></form></section>`:namenFehlen;
   const reiter=`<nav class="w-reiter noprint" role="tablist">${L_TABS.map(([t,n])=>`<button role="tab" class="${t===lTab?"an":""}" aria-selected="${t===lTab}" data-tab="${t}">${n}${t==="heute"&&hilfe?`<em>${hilfe}</em>`:""}</button>`).join("")}</nav>`;
   const nk=(x)=>`<button class="w-note ${noteKl(x.note)}${x.lehrer?" lehrer":""}${x.vorl&&!x.lehrer?" vorl":""}" data-ln="${x.kid}|${x.sid}" title="${x.lehrer?"Von dir festgelegt. ":x.vorl?"Nicht fertig: Note nach demselben Maßstab wie alle. Das Kind sieht sie nicht. ":""}Klicken: Note selbst festlegen">${x.note}${x.lehrer?" ✎":""}</button>`;
   let inhalt="";
@@ -569,8 +571,8 @@ function lehrerZeigen(){
       </div></div>`;
   }
   const y=scrollY;
-  $("#app").innerHTML=kopfHtml+status+namenFehlen+reiter+`<div class="w-seite" id="lb">${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
-  if($("#laden2"))$("#laden2").onchange=namenDateiLaden;
+  $("#app").innerHTML=kopfHtml+status+namenBereit+reiter+`<div class="w-seite" id="lb">${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
+  if($("#laden2"))$("#laden2").onchange=namenDateiLaden;if($("#ubForm"))$("#ubForm").onsubmit=e=>{e.preventDefault();uebergabeOeffnen($("#ubCode").value)};
   scrollTo(0,y);
   binde();
   /* Reiter */

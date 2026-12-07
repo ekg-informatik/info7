@@ -5798,7 +5798,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="a2f514b4a9";
+const VERSION="276739c21e";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -5977,15 +5977,24 @@ const db={
     return crypto.subtle.importKey("raw",Uint8Array.from(atob(b),c=>c.charCodeAt(0)),"AES-GCM",false,["encrypt","decrypt"])},
   /* Verschlüsselte Namensliste der Lehrkraft holen / sichern (nur online) */
   async lGeheimLaden(){
-    if(!CLOUD)return null;const key=await this._key();if(!key)return null;
+    if(!CLOUD)return null;
     const {data,error}=await sb.from("lehrer_daten7").select("inhalt").maybeSingle();if(error)throw error;if(!data)return null;
+    if(data.inhalt.startsWith("UB:"))return{uebergabe:data.inhalt.slice(3)};
+    const key=await this._key();if(!key)return null;
     const roh=Uint8Array.from(atob(data.inhalt),c=>c.charCodeAt(0));
     const klar=await crypto.subtle.decrypt({name:"AES-GCM",iv:roh.slice(0,12)},key,roh.slice(12));
     return JSON.parse(new TextDecoder().decode(klar));
   },
-  /* Einmalige Übergabe: vorbereitete Namen-Zuordnung abholen; sie wird danach verschlüsselt gesichert und hier gelöscht */
-  async lUebergabeHolen(){return null;const {data,error}=await sb.from("lehrer_uebergabe").select("inhalt").maybeSingle();if(error)throw error;return data?data.inhalt:null},
-  async lUebergabeLoeschen(){if(false)await sb.from("lehrer_uebergabe").delete().eq("id",1)},
+  /* Einmalige Übergabe: Claude legt die Namensliste mit Code verschlüsselt als „UB:…“ in lehrer_daten7 ab.
+     Nach Eingabe des Codes wird sie normal (mit dem Passwort-Schlüssel) gesichert und überschreibt damit die Übergabe. */
+  /* Die Übergabe ist mit einem Code verschlüsselt (nicht mit dem Passwort): Code → PBKDF2 → AES-GCM */
+  async lUebergabeOeffnen(inhalt,code){
+    const enc=new TextEncoder(),c=String(code).toUpperCase().replace(/[^0-9A-Z]/g,"");
+    const roh=await crypto.subtle.importKey("raw",enc.encode(c),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("if7-uebergabe"),iterations:250000,hash:"SHA-256"},roh,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const b=Uint8Array.from(atob(inhalt),x=>x.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12))));
+  },
   async lGeheimSpeichern(obj){
     if(!CLOUD)return false;const key=await this._key();if(!key)return false;
     const {data:u}=await sb.auth.getUser();if(!u?.user)return false;
@@ -6762,13 +6771,18 @@ let namenTimer=null,namenStand="";
 function namenMerken(){lsSet("if7-namen",namen);lsSet("if7-listen",listen);clearTimeout(namenTimer);
   namenTimer=setTimeout(async()=>{try{if(await db.lGeheimSpeichern({namen,listen}))namenStand="gesichert"}catch(e){namenStand="fehler"}},800)}
 async function namenHolen(){
-  try{const g=await db.lGeheimLaden();if(g){namen={...(g.namen||{}),...namen};listen={...(g.listen||{}),...listen};lsSet("if7-namen",namen);lsSet("if7-listen",listen);namenStand="gesichert"}
+  try{const g=await db.lGeheimLaden();if(g&&g.uebergabe){uebergabe=g.uebergabe}else if(g){namen={...(g.namen||{}),...namen};listen={...(g.listen||{}),...listen};lsSet("if7-namen",namen);lsSet("if7-listen",listen);namenStand="gesichert"}
     else if(db.online&&db.hatSchluessel()&&(Object.keys(namen).length||Object.keys(listen).length))namenMerken()}
   catch(e){namenStand="fehler"}
-  try{const u=await db.lUebergabeHolen();
-    if(u){namen={...namen,...(u.namen||{})};listen={...listen,...(u.listen||{})};lsSet("if7-namen",namen);lsSet("if7-listen",listen);
-      if(await db.lGeheimSpeichern({namen,listen})){await db.lUebergabeLoeschen();namenStand="gesichert"}}}
-  catch(e){namenStand="fehler"}}
+}
+/* Vorbereitete Namensliste (mit Code verschlüsselt) wartet? Dann zeigt der Hinweis „Namen fehlen“ ein Code-Feld. */
+let uebergabe=null;
+async function uebergabeOeffnen(code){
+  let u;try{u=await db.lUebergabeOeffnen(uebergabe,code)}catch(e){toast("Der Code passt nicht. Bitte genau abtippen.");return}
+  namen={...namen,...(u.namen||{})};listen={...listen,...(u.listen||{})};lsSet("if7-namen",namen);lsSet("if7-listen",listen);
+  let ok=false;try{ok=await db.lGeheimSpeichern({namen,listen})}catch(e){}
+  uebergabe=null;namenStand=ok?"gesichert":"fehler";
+  toast(ok?`Namen übernommen: ${Object.keys(u.namen||{}).length}`:"Namen sind da, aber nur auf diesem Gerät. Bitte einmal ab- und wieder anmelden, dann sichert die App sie.");lehrerZeigen()}
 
 /* Notenverteilung von heute als Kreis (nur fertige Stationen, ganze Noten 1–6) */
 const N_FARBEN=["#1B7A3E","#58A55C","#E2B93B","#E8833A","#D24B3E","#8E2A2A"];
@@ -14579,6 +14593,8 @@ function lehrerZeigen(){
   const ohneNamen=kinder.length&&!kinder.some(k=>namen[k.id]);
   const namenFehlen=ohneNamen?`<section class="w-namen-fehlen noprint"><span class="w-nf-ic">${W_IC.liste}</span><div><b>Die Namen fehlen noch</b><small>Lade einmal deine Namensliste${APP.pre==="if7"?" (Datei <code>WP7-Namensliste.json</code>)":""}. Danach stehen die Namen hier statt „${esc(tierInfo(kinder[0].tier).name)} – wer?“. Sie bleiben nur in deinem Lehrer-Konto.</small></div>
     <label class="w-btn"><input type="file" id="laden2" accept=".json" hidden>${W_IC.ordner}Namensliste laden</label></section>`:"";
+  const namenBereit=ohneNamen&&uebergabe?`<section class="w-namen-fehlen noprint"><span class="w-nf-ic">${W_IC.liste}</span><div><b>Deine Namen liegen bereit</b><small>Tippe den Code ein, den Claude dir gegeben hat. Danach stehen alle Namen hier, verschlüsselt mit deinem Passwort.</small></div>
+    <form id="ubForm" style="display:flex;gap:8px;flex-wrap:wrap"><input id="ubCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="font:600 1rem var(--mono);padding:8px 10px;border-radius:10px;border:2px solid #1f2340;width:12.5em"><button class="w-btn">Namen übernehmen</button></form></section>`:namenFehlen;
   const reiter=`<nav class="w-reiter noprint" role="tablist">${L_TABS.map(([t,n])=>`<button role="tab" class="${t===lTab?"an":""}" aria-selected="${t===lTab}" data-tab="${t}">${n}${t==="heute"&&hilfe?`<em>${hilfe}</em>`:""}</button>`).join("")}</nav>`;
   const nk=(x)=>`<button class="w-note ${noteKl(x.note)}${x.lehrer?" lehrer":""}${x.vorl&&!x.lehrer?" vorl":""}" data-ln="${x.kid}|${x.sid}" title="${x.lehrer?"Von dir festgelegt. ":x.vorl?"Nicht fertig: Note nach demselben Maßstab wie alle. Das Kind sieht sie nicht. ":""}Klicken: Note selbst festlegen">${x.note}${x.lehrer?" ✎":""}</button>`;
   let inhalt="";
@@ -14680,8 +14696,8 @@ function lehrerZeigen(){
       </div></div>`;
   }
   const y=scrollY;
-  $("#app").innerHTML=kopfHtml+status+namenFehlen+reiter+`<div class="w-seite" id="lb">${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
-  if($("#laden2"))$("#laden2").onchange=namenDateiLaden;
+  $("#app").innerHTML=kopfHtml+status+namenBereit+reiter+`<div class="w-seite" id="lb">${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
+  if($("#laden2"))$("#laden2").onchange=namenDateiLaden;if($("#ubForm"))$("#ubForm").onsubmit=e=>{e.preventDefault();uebergabeOeffnen($("#ubCode").value)};
   scrollTo(0,y);
   binde();
   /* Reiter */

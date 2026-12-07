@@ -724,13 +724,18 @@ let namenTimer=null,namenStand="";
 function namenMerken(){lsSet("if7-namen",namen);lsSet("if7-listen",listen);clearTimeout(namenTimer);
   namenTimer=setTimeout(async()=>{try{if(await db.lGeheimSpeichern({namen,listen}))namenStand="gesichert"}catch(e){namenStand="fehler"}},800)}
 async function namenHolen(){
-  try{const g=await db.lGeheimLaden();if(g){namen={...(g.namen||{}),...namen};listen={...(g.listen||{}),...listen};lsSet("if7-namen",namen);lsSet("if7-listen",listen);namenStand="gesichert"}
+  try{const g=await db.lGeheimLaden();if(g&&g.uebergabe){uebergabe=g.uebergabe}else if(g){namen={...(g.namen||{}),...namen};listen={...(g.listen||{}),...listen};lsSet("if7-namen",namen);lsSet("if7-listen",listen);namenStand="gesichert"}
     else if(db.online&&db.hatSchluessel()&&(Object.keys(namen).length||Object.keys(listen).length))namenMerken()}
   catch(e){namenStand="fehler"}
-  try{const u=await db.lUebergabeHolen();
-    if(u){namen={...namen,...(u.namen||{})};listen={...listen,...(u.listen||{})};lsSet("if7-namen",namen);lsSet("if7-listen",listen);
-      if(await db.lGeheimSpeichern({namen,listen})){await db.lUebergabeLoeschen();namenStand="gesichert"}}}
-  catch(e){namenStand="fehler"}}
+}
+/* Vorbereitete Namensliste (mit Code verschlüsselt) wartet? Dann zeigt der Hinweis „Namen fehlen“ ein Code-Feld. */
+let uebergabe=null;
+async function uebergabeOeffnen(code){
+  let u;try{u=await db.lUebergabeOeffnen(uebergabe,code)}catch(e){toast("Der Code passt nicht. Bitte genau abtippen.");return}
+  namen={...namen,...(u.namen||{})};listen={...listen,...(u.listen||{})};lsSet("if7-namen",namen);lsSet("if7-listen",listen);
+  let ok=false;try{ok=await db.lGeheimSpeichern({namen,listen})}catch(e){}
+  uebergabe=null;namenStand=ok?"gesichert":"fehler";
+  toast(ok?`Namen übernommen: ${Object.keys(u.namen||{}).length}`:"Namen sind da, aber nur auf diesem Gerät. Bitte einmal ab- und wieder anmelden, dann sichert die App sie.");lehrerZeigen()}
 
 /* Notenverteilung von heute als Kreis (nur fertige Stationen, ganze Noten 1–6) */
 const N_FARBEN=["#1B7A3E","#58A55C","#E2B93B","#E8833A","#D24B3E","#8E2A2A"];
