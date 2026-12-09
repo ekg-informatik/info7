@@ -669,3 +669,9 @@ section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):active){transform:translateY(
 }
 
 .kf-feld.bs .bo-banner,.kf-feld.vg .bo-banner{font-size:clamp(30px,7vh,58px);top:6%}
+
+/* Schach: Figuren ziehen (09.12.2026) */
+.bs-brett{touch-action:none;-webkit-user-select:none;user-select:none}
+.bs-fig.haengt{z-index:5;transition:none;filter:drop-shadow(0 10px 6px rgba(31,35,64,.45));pointer-events:none}
+.bs-f.ueber{box-shadow:inset 0 0 0 5px #19b48f,inset 0 0 0 100px rgba(25,180,143,.3)}
+.bs-f.meins .bs-fig{cursor:grab}

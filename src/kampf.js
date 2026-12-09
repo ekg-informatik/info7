@@ -14,7 +14,7 @@ const KAMPF_ARTEN={
   raetsel:{titel:"RÄTSEL-RENNEN",ic:"🧩",regel:"Was kommt als Nächstes? Wer zuerst 6 schafft!",farbe:"#7a5af5",dauer:60},
   reaktion:{titel:"BLITZ-DUELL",ic:"⚡",regel:"Erst bei JETZT! tippen. Wer schneller ist, holt die Runde!",farbe:"#ffb020",dauer:32},
   lauf:{titel:"HÜPF-LAUF",ic:"🏃",regel:"Spring über Bugs und Lücken, sammle Code-Münzen!",farbe:"#35b6d6",dauer:45},
-  minischach:{titel:"MINI-SCHACH",ic:"♟",regel:"Kleines Brett, 8 Sekunden pro Zug. Setz matt oder schlag mehr!",farbe:"#e0569b",dauer:100},
+  minischach:{titel:"MINI-SCHACH",ic:"♟",regel:"Kleines Brett, 12 Sekunden pro Zug. Figur ziehen oder antippen. Setz matt oder schlag mehr!",farbe:"#e0569b",dauer:100},
   vierer:{titel:"VIERER-BLITZ",ic:"●",regel:"Vier in einer Reihe gewinnt. Nur 5 Sekunden pro Zug!",farbe:"#ff8a3c",dauer:60},
   prompt:{titel:"PROMPT-DUELL",ic:"✦",regel:"Bau aus Bausteinen den besseren Prompt für die KI!",farbe:"#13a3a0",dauer:80},
   schach:{titel:"SCHACH",ic:"♚",regel:"Echtes Schach. Jeder hat 4 Minuten Bedenkzeit.",farbe:"#6b4fd8",dauer:560,halle:true},
@@ -1045,10 +1045,10 @@ function brettTakt(api,o){
   T.tick=()=>{if(T.zu)return;const now=performance.now(),wer=T.amZug(),zeit=o.zugZeit(wer);
     if(wer!==ich&&T.post[T.n]!=null){const m=T.post[T.n];delete T.post[T.n];if(o.erlaubt(m))T.ausfuehren(m,false)}
     if(T.zu)return;
-    if(T.letzt&&now-T.wdh>1800&&T.amZug()!==ich){T.wdh=now;api.sende(T.letzt)}
+    if(T.letzt&&now-T.wdh>900&&T.amZug()!==ich){T.wdh=now;api.sende(T.letzt)}
     if(zeit!=null){const ueber=now-T.seit-zeit;
       if(wer===ich&&ueber>=0)T.ausfuehren(o.notZug(T.n),true);
-      else if(wer!==ich&&ueber>=3500)T.ausfuehren(o.notZug(T.n),false)}};
+      else if(wer!==ich&&ueber>=12000)T.ausfuehren(o.notZug(T.n),false)}};   // 09.12.: 3,5 s war im Schul-WLAN zu knapp → Bretter liefen auseinander
   T.com=(w)=>{if(T.zu||T.amZug()!==w.slot||!api.istCom(w.slot))return;
     if(!T.comBis)T.comBis=performance.now()+(o.comDenk?.()??(900+Math.random()*1600));
     if(performance.now()>=T.comBis){T.comBis=0;T.ausfuehren(o.comZug(),false)}};
@@ -1111,7 +1111,7 @@ const SCH_NAME={B:"Bauer",S:"Springer",L:"Läufer",T:"Turm",D:"Dame",K:"König"}
 /* Schach-Spiel für beide Größen. Mini: 8 s pro Zug, 100 s, Matt oder mehr Punkte gewinnt. Groß: 4 Minuten Bedenkzeit pro Person. */
 function schachSpiel(api,gross){
   const ich=api.ich,geg=api.info.wer.find(w=>w.slot!==ich),meins=api.info.wer.find(w=>w.slot===ich);
-  const farbe=s=>s===0?"w":"s",meineF=farbe(ich),N=gross?8:5,ZUG=8000;
+  const farbe=s=>s===0?"w":"s",meineF=farbe(ich),N=gross?8:5,ZUG=12000;
   let st=schachNeu(gross),wahl=-1,ziele=[],letzt=null,fertig=false,uhr={0:240000,1:240000},geschl={0:[],1:[]},ergebnis=null;
   const W=api.W;W[ich]=0;W[geg.slot]=0;
   api.feld.classList.add("bs",gross?"bs-gross":"bs-mini");
@@ -1169,7 +1169,29 @@ function schachSpiel(api,gross){
       if(!fertig&&st.b.filter(Boolean).length===2)schluss(null,"Nur noch die Könige: Unentschieden.");
       status()}});
   let zugStart=performance.now();
-  brett.addEventListener("click",e=>{const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+  /* Ziehen mit Maus oder Finger (09.12.2026: Kinder wollten die Figuren ziehen, Antippen allein hat bei manchen „nicht funktioniert“).
+     Antippen + Zielfeld antippen geht weiter. touch-action:none, damit das iPad beim Ziehen nicht scrollt. */
+  let zug=null;
+  const unter=e=>{const x=document.elementFromPoint(e.clientX,e.clientY);return x?.closest?.(".bs-f")};
+  brett.addEventListener("pointerdown",e=>{const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+    if(!p||p[0]!==meineF)return;
+    wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);malen();
+    if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein");return}
+    const fig=f.querySelector(".bs-fig");fig?.classList.remove("zieht");zug={i,x:e.clientX,y:e.clientY,fig,weit:false,id:e.pointerId};try{brett.setPointerCapture(e.pointerId)}catch(_){}
+    zug.ohneKlick=true});
+  brett.addEventListener("pointermove",e=>{if(!zug||e.pointerId!==zug.id)return;const dx=e.clientX-zug.x,dy=e.clientY-zug.y;
+    if(!zug.weit&&Math.hypot(dx,dy)<8)return;zug.weit=true;if(zug.fig){zug.fig.classList.add("haengt");zug.fig.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`}
+    brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));const u=unter(e);if(u&&ziele.includes(+u.dataset.i))u.classList.add("ueber")});
+  const loslassen=e=>{if(!zug||e.pointerId!==zug.id)return;const z=zug;zug=null;brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));
+    if(z.fig){z.fig.classList.remove("haengt");z.fig.style.transform=""}
+    if(!z.weit)return;   // nur angetippt: Auswahl bleibt, das Zielfeld wird danach angetippt
+    brett._kein=Date.now();
+    const u=e.type==="pointerup"?unter(e):null;if(!u||!T.meinZug())return malen();const i=+u.dataset.i;
+    if(ziele.includes(i)&&schachLegal(st).includes(z.i*100+i)){T.ausfuehren(z.i*100+i,true);return}
+    malen()};
+  brett.addEventListener("pointerup",loslassen);brett.addEventListener("pointercancel",loslassen);
+  brett.addEventListener("click",e=>{if(Date.now()-(brett._kein||0)<350)return;const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+    if(p&&p[0]===meineF&&wahl===i&&ziele.length)return;   // gerade per pointerdown gewählt
     if(ziele.includes(i)){const code=wahl*100+i;if(schachLegal(st).includes(code))T.ausfuehren(code,true);return}
     if(p&&p[0]===meineF){wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein")}}
     else{wahl=-1;ziele=[]}
