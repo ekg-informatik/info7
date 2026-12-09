@@ -30,6 +30,7 @@ const css=h=>[...lbDoc(h).querySelectorAll("style")].map(x=>x.textContent).join(
 const bildLink=h=>[...lbDoc(h||"").querySelectorAll("a[href] img")].some(i=>LB_ASSETS[(i.getAttribute("src")||"").trim()]&&(i.getAttribute("alt")||"").trim().length>1);
 const mitUnterschrift=h=>[...lbDoc(h||"").querySelectorAll("figure")].some(f=>f.querySelector("img")&&(f.querySelector("figcaption")?.textContent||"").trim().length>1);
 const SB="steckbrief.html";
+const sbVoll=F=>{const l=[...lbDoc(F[SB]||"").querySelectorAll("li")];return l.length>=4&&l.every(x=>{const t=x.textContent;return t.includes(":")?t.split(":").slice(1).join(":").trim().length>0:t.trim().length>0})};
 const sbOk=F=>{const h=F[SB];if(!h)return{};const D=lbDoc(h);return{h1:!!(D.querySelector("h1")?.textContent||"").trim(),bild:bilderMitAlt(h,true)>=1,liste:D.querySelectorAll("li").length>=4,vp:vp(h),css:/max-width\s*:\s*100%/.test(css(h)),link:lbLink(F,"index.html",SB)}};
 station({
   id:"handy",nr:18,ico:"📱",titel:"Bilder und Handy",kapitel:"web",
@@ -179,15 +180,22 @@ station({
         {bild:"controller.png",gut:"Ein schwarzer Game-Controller mit bunten Knöpfen",schlecht:[["Cool!","Das ist eine Meinung, keine Beschreibung."],["Ein Bild von einem Ding","Viel zu ungenau – welches Ding?"]]},
         {bild:"auto.png",gut:"Ein rotes Auto auf der Straße",schlecht:[["Fahrzeug, Auto, Wagen, PKW, Karre","Eine Wörter-Liste ist keine Beschreibung."],["Bild 5","Eine Nummer hilft nicht."]]}],
       merke:"Ein guter alt-Text beschreibt in wenigen Wörtern, was <b>auf dem Bild zu sehen ist</b> – kein Dateiname, kein „Bild“, keine Meinung."}),
-    labor({titel:"Profi-Projekt: Dein Steckbrief",punkte:30,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",neueDatei:true,geraet:true,assets:true,handyPruef:true,
-      auftrag:"Bau eine ganz neue Seite: einen Steckbrief über dich, ein Tier oder einen Star. Sie muss auf das Handy passen.",
-      schritte:[["Leg die Datei `steckbrief.html` an (＋ oben)",F=>!!F[SB]],["Eine Überschrift und ein Bild mit alt-Text",F=>{const o=sbOk(F);return o.h1&&o.bild},SB],["Eine Liste mit mindestens 4 Punkten (`<ul>` mit `<li>`)",F=>sbOk(F).liste,SB],["Die Zauber-Zeile und `max-width: 100%` in den head",F=>{const o=sbOk(F);return o.vp&&o.css},SB],["Ein Link von `index.html` zum Steckbrief",F=>sbOk(F).link,"index.html"],["Prüf den Steckbrief auf dem 📱 Handy",(F,s)=>s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2&&!!F[SB]]],
-      tipp:"Schau in deine anderen Dateien: Dort stehen schon die Zauber-Zeile, ein Bild und der style-Bereich. Kopieren ist erlaubt!",
+    labor({titel:"Profi-Projekt: Dein Steckbrief",punkte:30,files:START,erbe:"seiten",offen:SB,ansicht:SB,geraet:true,assets:true,handyPruef:true,
+      /* 09.12.2026 abends (Talib: Projekt-Teile zu hart): festes Thema Katzen-Steckbrief, Datei liegt fertig da, je Schritt eine Lücke, Tab wechselt selbst */
+      sauber:F=>{if(F[SB]==null)F[SB]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Steckbrief</title>\n    ${VP}\n    <style>\n      img { max-width: 100%; }\n    </style>\n  </head>\n  <body>\n    <h1></h1>\n    <img src="katze.png" alt="">\n    <ul>\n      <li>Name: </li>\n      <li>Alter: </li>\n      <li>Mag: </li>\n      <li>Mag nicht: </li>\n    </ul>\n  </body>\n</html>`;
+        if(F["index.html"]!=null&&!lbLink(F,"index.html",SB)&&!/Steckbrief<\/a>/.test(F["index.html"]))F["index.html"]=F["index.html"].replace(/\n\s*<\/body>/,'\n    <p><a href="">Mein Steckbrief</a></p>\n  </body>')},
+      zeileF:F=>lbLueckeZeile(F,SB),
+      auftrag:"Die Katze Mimi bekommt einen Steckbrief. Die Seite liegt schon da – du füllst die Lücken.",
+      schritte:[["Tipp in die gelbe Lücke eine Überschrift, z. B. `Mimi`",F=>sbOk(F).h1,SB],
+        ["Das Bild braucht einen alt-Text. Tipp in die Lücke, z. B. `Meine Katze`",F=>sbOk(F).bild,SB],
+        ["Füll die Liste: Hinter jeden Doppelpunkt ein Wort (z. B. `Mimi`, `3`, `Sofa`, `Wasser`)",F=>sbVoll(F),SB],
+        ["In index.html: Tipp in die Lücke `steckbrief.html`",F=>sbOk(F).link,"index.html"],
+        ["Zum Schluss: Schalt oben auf Handy. Passt der Steckbrief aufs Handy?",(F,s)=>s.geraet==="handy"]],
+      tipp:"Die Lücken sind gelb markiert. Beim Link kommt der Dateiname zwischen die Anführungszeichen: <code>steckbrief.html</code>.",
       merke:"Eine fertige Seite hat: Zauber-Zeile, Überschrift, Bilder mit alt-Text, Listen – und einen Link, damit man sie findet.",
-      pruef:(F,x)=>{const o=sbOk(F);return o.h1&&o.bild&&o.liste&&o.vp&&o.css&&o.link&&x.geraet==="handy"&&!!x.mass&&x.mass.breit<=x.mass.sicht+2},
-      teil:(F,x)=>{if(!F[SB])return"";const o=sbOk(F);if(!o.h1||!o.bild)return"Im Steckbrief fehlt noch die Überschrift oder ein Bild mit alt-Text.";if(!o.liste)return"Die Liste braucht mindestens 4 Punkte.";if(!o.vp||!o.css)return"Im head fehlt noch die Zauber-Zeile oder <code>max-width: 100%</code>.";if(!o.link)return"Von index.html gibt es noch keinen Link zum Steckbrief.";if(x.geraet!=="handy")return"Schalte auf 📱 Handy und öffne den Steckbrief.";return x.mass&&x.mass.breit>x.mass.sicht+2?"Auf dem Handy ist noch etwas zu breit.":""},
+      pruef:(F,x)=>{const o=sbOk(F);return o.h1&&o.bild&&sbVoll(F)&&o.vp&&o.css&&o.link&&x.geraet==="handy"},
       gut:"Ein kompletter Steckbrief, der auf jedes Handy passt. Stark!",
-      loesung:F=>{F[SB]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Steckbrief</title>\n    ${VP}\n    <style>\n      img { max-width: 100%; }\n    </style>\n  </head>\n  <body>\n    <h1>Steckbrief</h1>\n    <img src="katze.png" alt="Meine Katze">\n    <ul>\n      <li>Name: Mimi</li>\n      <li>Alter: 3</li>\n      <li>Mag: Sofa</li>\n      <li>Mag nicht: Wasser</li>\n    </ul>\n  </body>\n</html>`;
-        if(!sbOk(F).link)F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="steckbrief.html">Steckbrief</a></p>\n  </body>')}}),
+      loesung:F=>{F[SB]=(F[SB]||"").replace("<h1></h1>","<h1>Mimi</h1>").replace('alt=""','alt="Meine Katze"').replace("Name: </li>","Name: Mimi</li>").replace("Alter: </li>","Alter: 3</li>").replace("Mag: </li>","Mag: Sofa</li>").replace("Mag nicht: </li>","Mag nicht: Wasser</li>");
+        if(F["index.html"])F["index.html"]=F["index.html"].replace('<a href="">Mein Steckbrief','<a href="steckbrief.html">Mein Steckbrief');if(!sbOk(F).link)F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="steckbrief.html">Mein Steckbrief</a></p>\n  </body>')}}),
   ]});
 }
