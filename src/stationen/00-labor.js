@@ -53,6 +53,19 @@ function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)
   let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
   if(z.some(x=>x.trim()===zeile.trim()))return;
   const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
+/* Menü-Format (Talib 09.12.2026 abends: kein „|“, ein Link pro Zeile, ordentlich untereinander).
+   Intern arbeiten luecke/sauber mit der Ein-Zeilen-Form; vor dem Anzeigen klappt lbMenueAuf jede Menüzeile zum Block auf. */
+const LB_MZ=x=>/^\s*<p>\s*<a\b.*<\/a>\s*<\/p>\s*$/i.test(x)&&/>Start<\/a>/.test(x)&&!x.replace(/<a\b[^>]*>[^<]*<\/a>/gi,"").replace(/<\/?p>|\||\s/gi,"");
+const LB_AZ=/^\s*<a\b[^>]*>[^<]*<\/a>\s*$/i;
+function lbMenueZu(F){Object.keys(F).forEach(d=>{const h=F[d];if(typeof h!=="string")return;const z=h.split("\n"),o=[];
+  for(let i=0;i<z.length;i++){if(LB_AZ.test(z[i])){let j=i;const L=[];while(j<z.length&&LB_AZ.test(z[j])){L.push(z[j].trim());j++}
+      if(L.length>=2&&L.some(x=>/>Start<\/a>/.test(x))){o.push(z[i].match(/^\s*/)[0]+"<p>"+L.join(" | ")+"</p>");i=j-1;continue}}
+    /* ältere Block-Form mit <p> drumherum ebenfalls zusammenfassen */
+    if(/^\s*<p>\s*$/.test(z[i])){let j=i+1;const L=[];while(j<z.length&&LB_AZ.test(z[j])){L.push(z[j].trim());j++}
+      if(L.length>=2&&j<z.length&&/^\s*<\/p>\s*$/.test(z[j])&&L.some(x=>/>Start<\/a>/.test(x))){o.push(z[i].match(/^\s*/)[0]+"<p>"+L.join(" | ")+"</p>");i=j;continue}}
+    o.push(z[i])}F[d]=o.join("\n")})}
+function lbMenueAuf(F){Object.keys(F).forEach(d=>{const h=F[d];if(typeof h!=="string")return;F[d]=h.split("\n").map(x=>{if(!LB_MZ(x))return x;const e=x.match(/^\s*/)[0],L=x.match(/<a\b[^>]*>[^<]*<\/a>/gi)||[];
+  return L.map(a=>e+a).join("\n")}).join("\n")})}
 const LB_ZOOM=1.15;
 const LB_LUECKE=/=""|: ;|<(\w+)[^>]*><\/\1>|: <\/li>/;
 const lbLueckePos=x=>{const m=x.match(LB_LUECKE);if(!m)return -1;return m[0].startsWith("=")||m[0].startsWith(":")?m.index+2:m.index+m[0].indexOf("></")+1};
@@ -88,8 +101,9 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   if(!d.init){d.init=1;if(o.vorher)o.vorher(F);ctx.speichern()}
   /* Lücken-Vorlage (09.12.2026, Talib: Kinder schaffen es nicht, einen Link frei zu tippen): einmal pro Teil, auch wenn der Teil schon offen war */
   /* sauber(F): läuft bei JEDEM Öffnen (09.12.2026 abends: alte Stände mit doppeltem Menü/kaputtem Link reparieren), muss idempotent sein */
-  if(o.sauber){const vor=JSON.stringify(F);o.sauber(F);if(JSON.stringify(F)!==vor)ctx.speichern()}
-  if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2;ctx.speichern()}
+  {const vor=JSON.stringify(F);lbMenueZu(F);if(o.sauber)o.sauber(F);
+    if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2}
+    if(o.sauber)o.sauber(F);lbMenueAuf(F);if(JSON.stringify(F)!==vor)ctx.speichern()}
   if(o.zeileF)o.zeile=o.zeileF(F)||o.zeile;
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
