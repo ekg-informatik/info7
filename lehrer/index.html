@@ -6139,7 +6139,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="70adad8e53";
+const VERSION="844db1883e";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8237,6 +8237,19 @@ function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)
   let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
   if(z.some(x=>x.trim()===zeile.trim()))return;
   const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
+/* Menü-Format (Talib 09.12.2026 abends: kein „|“, ein Link pro Zeile, ordentlich untereinander).
+   Intern arbeiten luecke/sauber mit der Ein-Zeilen-Form; vor dem Anzeigen klappt lbMenueAuf jede Menüzeile zum Block auf. */
+const LB_MZ=x=>/^\s*<p>\s*<a\b.*<\/a>\s*<\/p>\s*$/i.test(x)&&/>Start<\/a>/.test(x)&&!x.replace(/<a\b[^>]*>[^<]*<\/a>/gi,"").replace(/<\/?p>|\||\s/gi,"");
+const LB_AZ=/^\s*<a\b[^>]*>[^<]*<\/a>\s*$/i;
+function lbMenueZu(F){Object.keys(F).forEach(d=>{const h=F[d];if(typeof h!=="string")return;const z=h.split("\n"),o=[];
+  for(let i=0;i<z.length;i++){if(LB_AZ.test(z[i])){let j=i;const L=[];while(j<z.length&&LB_AZ.test(z[j])){L.push(z[j].trim());j++}
+      if(L.length>=2&&L.some(x=>/>Start<\/a>/.test(x))){o.push(z[i].match(/^\s*/)[0]+"<p>"+L.join(" | ")+"</p>");i=j-1;continue}}
+    /* ältere Block-Form mit <p> drumherum ebenfalls zusammenfassen */
+    if(/^\s*<p>\s*$/.test(z[i])){let j=i+1;const L=[];while(j<z.length&&LB_AZ.test(z[j])){L.push(z[j].trim());j++}
+      if(L.length>=2&&j<z.length&&/^\s*<\/p>\s*$/.test(z[j])&&L.some(x=>/>Start<\/a>/.test(x))){o.push(z[i].match(/^\s*/)[0]+"<p>"+L.join(" | ")+"</p>");i=j;continue}}
+    o.push(z[i])}F[d]=o.join("\n")})}
+function lbMenueAuf(F){Object.keys(F).forEach(d=>{const h=F[d];if(typeof h!=="string")return;F[d]=h.split("\n").map(x=>{if(!LB_MZ(x))return x;const e=x.match(/^\s*/)[0],L=x.match(/<a\b[^>]*>[^<]*<\/a>/gi)||[];
+  return L.map(a=>e+a).join("\n")}).join("\n")})}
 const LB_ZOOM=1.15;
 const LB_LUECKE=/=""|: ;|<(\w+)[^>]*><\/\1>|: <\/li>/;
 const lbLueckePos=x=>{const m=x.match(LB_LUECKE);if(!m)return -1;return m[0].startsWith("=")||m[0].startsWith(":")?m.index+2:m.index+m[0].indexOf("></")+1};
@@ -8272,8 +8285,9 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   if(!d.init){d.init=1;if(o.vorher)o.vorher(F);ctx.speichern()}
   /* Lücken-Vorlage (09.12.2026, Talib: Kinder schaffen es nicht, einen Link frei zu tippen): einmal pro Teil, auch wenn der Teil schon offen war */
   /* sauber(F): läuft bei JEDEM Öffnen (09.12.2026 abends: alte Stände mit doppeltem Menü/kaputtem Link reparieren), muss idempotent sein */
-  if(o.sauber){const vor=JSON.stringify(F);o.sauber(F);if(JSON.stringify(F)!==vor)ctx.speichern()}
-  if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2;ctx.speichern()}
+  {const vor=JSON.stringify(F);lbMenueZu(F);if(o.sauber)o.sauber(F);
+    if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2}
+    if(o.sauber)o.sauber(F);lbMenueAuf(F);if(JSON.stringify(F)!==vor)ctx.speichern()}
   if(o.zeileF)o.zeile=o.zeileF(F)||o.zeile;
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
@@ -12552,11 +12566,11 @@ station({
       luecke:F=>["index.html","hobbys.html"].forEach(d=>{if(F[d]==null||menueDa(F,d))return;
         if(/<p><a href="[^"]*">Start<\/a> \| <a href="[^"]*">Hobbys<\/a><\/p>/.test(F[d]))F[d]=F[d].replace(/<p><a href="[^"]*">Start<\/a> \| <a href="[^"]*">Hobbys<\/a><\/p>/,MENUE);
         else F[d]=F[d].replace(/<body>[^\n]*\n/,m=>m+"    "+MENUE+"\n")}),
-      zeileF:F=>{const z=(F["index.html"]||"").split("\n"),k=z.findIndex(x=>x.includes(MENUE));return k>=0?k+1:7},
+      zeileF:F=>{const z=(F["index.html"]||"").split("\n"),k=z.findIndex(x=>/^\s*<a href="hobbys.html">Hobbys<\/a>\s*$/.test(x));return k>=0?k+1:7},
       auftrag:"Ein Menü ist eine Zeile mit Links oben auf jeder Seite – wie auf echten Websites. Wir haben es eingebaut. Probier es aus!",
-      schritte:[["Die gelbe Zeile ist das Menü. Klick rechts im Browser oben auf `Hobbys`",(F,s)=>s.geklickt.includes("hobbys.html")],["Jetzt klick im Menü auf `Start`",(F,s)=>s.geklickt.join(">").includes("hobbys.html>index.html")]],
-      tipp:"Rechts im Browser steht ganz oben: Start | Hobbys. Das ist das Menü. Klick erst auf Hobbys, dann auf Start.",
-      merke:`Das Menü steht auf <b>jeder</b> Seite gleich, ganz oben: <code>${lbEsc(MENUE)}</code>. So kommt man von überall überall hin.`,
+      schritte:[["Das Menü sind die Links ganz oben, einer pro Zeile. Klick rechts im Browser auf `Hobbys`",(F,s)=>s.geklickt.includes("hobbys.html")],["Jetzt klick im Menü auf `Start`",(F,s)=>s.geklickt.join(">").includes("hobbys.html>index.html")]],
+      tipp:"Rechts im Browser stehen ganz oben die Links Start und Hobbys. Das ist das Menü. Klick erst auf Hobbys, dann auf Start.",
+      merke:"Das Menü steht auf <b>jeder</b> Seite gleich, ganz oben: ein Link pro Zeile. So kommt man von überall überall hin.",
       pruef:F=>["index.html","hobbys.html"].every(d=>menueDa(F,d)),
       tour:"hobbys.html>index.html",ok:"Klick dich einmal durch: erst Hobbys, dann Start.",tourText:"Gut! Jetzt im Menü auf Start.",
       loesung:F=>{["index.html","hobbys.html"].forEach(d=>{if(!menueDa(F,d))F[d]=F[d].replace("<body>","<body>\n    "+MENUE)})}}),
@@ -12605,7 +12619,7 @@ station({
         danach:"Genau: Der Browser sucht die Datei und findet sie nicht. Mach den Fehler jetzt wieder rückgängig."},
       ok:"Klick den kaputten Link an!"}),
     bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Im Menü stecken drei Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","hobbys.html","fotos.html"],
-      code:['<p>','  <a href="index.html">Start</a> |','  <a href=[["hobby.html"|"hobbys.html"|Die Datei heißt hobbys.html – mit s.]]>Hobbys</a> |','  <a href=[[fotos.html"|"fotos.html"|Vor fotos.html fehlt ein Anführungszeichen.]]>Fotos</a>','[[</a>|</p>|Das Menü fängt mit <p> an – also endet es mit </p>.]]']}),
+      code:['<a href="index.html">Start[[</p>|</a>|Ein Link endet immer mit </a>.]]','<a href=[["hobby.html"|"hobbys.html"|Die Datei heißt hobbys.html – mit s.]]>Hobbys</a>','<a href=[[fotos.html"|"fotos.html"|Vor fotos.html fehlt ein Anführungszeichen.]]>Fotos</a>']}),
     labor({sauber:sauber17,titel:"Profi: Ein Link ins Internet",punkte:15,files:START,offen:"index.html",ansicht:"index.html",
       luecke:F=>lueckeRein(F,"index.html",'    <p><a href="">Wikipedia</a></p>',F=>[...lbDoc(F["index.html"]).querySelectorAll("a")].some(a=>/^https:\/\/(www\.)?wikipedia\.de\/?$/i.test((a.getAttribute("href")||"").trim())&&a.textContent.trim())),zeileF:F=>lueckeZeile(F,"index.html"),
       auftrag:"Links können auch zu fremden Websites führen. Dann brauchst du die ganze Adresse.",
