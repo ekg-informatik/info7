@@ -53,6 +53,7 @@ function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)
   let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
   if(z.some(x=>x.trim()===zeile.trim()))return;
   const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
+const LB_ZOOM=1.15;
 const LB_LUECKE=/=""|: ;|<(\w+)[^>]*><\/\1>|: <\/li>/;
 const lbLueckePos=x=>{const m=x.match(LB_LUECKE);if(!m)return -1;return m[0].startsWith("=")||m[0].startsWith(":")?m.index+2:m.index+m[0].indexOf("></")+1};
 const lbLueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>LB_LUECKE.test(x));return k>=0?k+1:null};
@@ -110,7 +111,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     const jetzt=fertig()?-1:o.schritte.findIndex((_,k)=>!d.sOk.includes(k));
     /* Seit 09.12.2026 (Talib): Schrittwechsel deutlich zeigen – große Karte „Geschafft! Jetzt Schritt 2“ in der Mitte, dann leuchtet der neue Schritt */
     const neuJetzt=jetzt>0&&schrittAlt!=null&&jetzt!==schrittAlt;const okNeu=neuJetzt?jetzt-1:-1;schrittAlt=jetzt;
-    if(neuJetzt&&typeof agentKonfetti==="function")agentKonfetti(50);
+    if(jetzt<0)zoomAus();if(neuJetzt){zoomAus();if(typeof agentKonfetti==="function")agentKonfetti(50)}
     /* Neuer Schritt in einer anderen Datei (3. Eintrag im Schritt): Tab selbst öffnen und dort die Lücke gelb markieren */
     const sDatei=neuJetzt?o.schritte[jetzt][2]:null;
     if(sDatei&&F[sDatei]!=null)setTimeout(()=>{if(!el.isConnected)return;mOffen=sDatei;mZeile=lbLueckeZeile(F,sDatei)||mZeile;markeAus=!mZeile;marke.gesetzt=0;if(sDatei!==offen)oeffne(sDatei);else marke()},1400);
@@ -184,12 +185,24 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   {let bw=0;const lc=el.querySelector(".lb-code");if(lc&&window.ResizeObserver){const ro=new ResizeObserver(()=>{const w=lc.clientWidth;if(w===bw)return;bw=w;zeichne();marke()});ro.observe(lc);ctx.beimVerlassen(()=>ro.disconnect())}}
   /* Hier-schreiben-Marke: zeile:n (in der Datei o.offen), verschwindet beim ersten Tippen */
   let markeAus=!o.zeile||!!d.init2,mOffen=o.offen,mZeile=o.zeile;
-  const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(mOffen||offen))return;
+  /* Zoom (Talib 09.12.2026 abends): erst die ganze Datei, dann ruhig auf die gelbe Zeile heranzoomen, Rest abgedunkelt; nach dem Schritt wieder heraus.
+     Abschalten: LB_ZOOM=0 (dann nur Abdunkeln). */
+  let zKey=null,zT=0;
+  function zoomAus(){clearTimeout(zT);zKey=null;const b=el.querySelector("#lbbody");if(b){b.classList.remove("lb-zoom");b.style.transform=""}}
+  function zoomRein(y,h,zi){const b=el.querySelector("#lbbody"),code=el.querySelector(".lb-code");if(!b||!code)return;const key=offen+":"+mZeile;
+    b.style.setProperty("--mt",y+"px");b.style.setProperty("--mb",(y+h)+"px");if(zKey===key)return;zKey=key;clearTimeout(zT);b.classList.remove("lb-zoom");b.style.transform="";
+    zT=setTimeout(()=>{if(!el.isConnected||zKey!==key)return;const roh=ta.value.split("\n")[zi]||"",lp=lbLueckePos(roh),col=lp>=0?lp:roh.length;
+      const cw=0.6*(parseFloat(getComputedStyle(el.querySelector("#lbpre")).fontSize)||14),cpl=Math.max(10,Math.floor((code.clientWidth-18)/cw)),cx=(col%cpl)*cw;
+      const ox=0,oy=code.offsetTop+y+h/2-b.scrollTop;
+      b.style.transformOrigin=`${ox}px ${oy}px`;b.classList.add("lb-zoom");
+      if(typeof LB_ZOOM!=="undefined"&&LB_ZOOM>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)b.style.transform=`scale(${LB_ZOOM})`},1000)}
+  const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(mOffen||offen)){zoomAus();return}
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
     const zl=zu&&mZeile-1>zu.a?mZeile-zu.h.length:mZeile;
     const top=hoehen.length>=zl?hoehen.slice(0,zl-1).reduce((x,y)=>x+y,0):(zl-1)*lh,hz=hoehen[zl-1]||lh;
     pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
     /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
+    {const zi=Math.min(mZeile-1-(zu&&mZeile-1>zu.a?zu.h.length:0),ta.value.split("\n").length-1);zoomRein(pt+top,hz,zi)}
     if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(mZeile-1-(zu&&mZeile-1>zu.a?zu.h.length:0),roh.length-1);
       if(zi>=0){const lp=lbLueckePos(roh[zi]),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lp>=0?lp:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;

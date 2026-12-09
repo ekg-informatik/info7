@@ -4413,6 +4413,14 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .ws2-kp{display:block;width:18px;height:18px;border-radius:50%;background:var(--i7-blau);border:3px solid var(--i7-tinte);box-sizing:border-box;transition:.3s}
 .ws2-kp.weg{background:transparent;border-color:var(--i7-linie);transform:scale(.8)}
 .ws-seite>.ws2-tueren:last-child .ws2-tuer .i7-ico{width:3.2rem;height:3.2rem}
+
+/* Labor-Zoom (09.12.2026 abends) */
+.lb-editor .lb-tabs,.lb-editor .lb-fuss{position:relative;z-index:3}
+.lb-editor{isolation:isolate}
+#lbbody{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+#lbbody.lb-zoom #lbpre,#lbbody.lb-zoom .lb-zeilen{-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.32) calc(var(--mt) - 4px),#000 var(--mt),#000 var(--mb),rgba(0,0,0,.32) calc(var(--mb) + 4px));mask-image:linear-gradient(to bottom,rgba(0,0,0,.32) calc(var(--mt) - 4px),#000 var(--mt),#000 var(--mb),rgba(0,0,0,.32) calc(var(--mb) + 4px))}
+#lbbody.lb-zoom .lb-marke>span{opacity:0}
+.kb-feld.ws>#wsm{min-height:0;height:100%}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -6130,7 +6138,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="cd4722ae73";
+const VERSION="70adad8e53";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8228,6 +8236,7 @@ function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)
   let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
   if(z.some(x=>x.trim()===zeile.trim()))return;
   const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
+const LB_ZOOM=1.15;
 const LB_LUECKE=/=""|: ;|<(\w+)[^>]*><\/\1>|: <\/li>/;
 const lbLueckePos=x=>{const m=x.match(LB_LUECKE);if(!m)return -1;return m[0].startsWith("=")||m[0].startsWith(":")?m.index+2:m.index+m[0].indexOf("></")+1};
 const lbLueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>LB_LUECKE.test(x));return k>=0?k+1:null};
@@ -8285,7 +8294,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     const jetzt=fertig()?-1:o.schritte.findIndex((_,k)=>!d.sOk.includes(k));
     /* Seit 09.12.2026 (Talib): Schrittwechsel deutlich zeigen – große Karte „Geschafft! Jetzt Schritt 2“ in der Mitte, dann leuchtet der neue Schritt */
     const neuJetzt=jetzt>0&&schrittAlt!=null&&jetzt!==schrittAlt;const okNeu=neuJetzt?jetzt-1:-1;schrittAlt=jetzt;
-    if(neuJetzt&&typeof agentKonfetti==="function")agentKonfetti(50);
+    if(jetzt<0)zoomAus();if(neuJetzt){zoomAus();if(typeof agentKonfetti==="function")agentKonfetti(50)}
     /* Neuer Schritt in einer anderen Datei (3. Eintrag im Schritt): Tab selbst öffnen und dort die Lücke gelb markieren */
     const sDatei=neuJetzt?o.schritte[jetzt][2]:null;
     if(sDatei&&F[sDatei]!=null)setTimeout(()=>{if(!el.isConnected)return;mOffen=sDatei;mZeile=lbLueckeZeile(F,sDatei)||mZeile;markeAus=!mZeile;marke.gesetzt=0;if(sDatei!==offen)oeffne(sDatei);else marke()},1400);
@@ -8359,12 +8368,24 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   {let bw=0;const lc=el.querySelector(".lb-code");if(lc&&window.ResizeObserver){const ro=new ResizeObserver(()=>{const w=lc.clientWidth;if(w===bw)return;bw=w;zeichne();marke()});ro.observe(lc);ctx.beimVerlassen(()=>ro.disconnect())}}
   /* Hier-schreiben-Marke: zeile:n (in der Datei o.offen), verschwindet beim ersten Tippen */
   let markeAus=!o.zeile||!!d.init2,mOffen=o.offen,mZeile=o.zeile;
-  const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(mOffen||offen))return;
+  /* Zoom (Talib 09.12.2026 abends): erst die ganze Datei, dann ruhig auf die gelbe Zeile heranzoomen, Rest abgedunkelt; nach dem Schritt wieder heraus.
+     Abschalten: LB_ZOOM=0 (dann nur Abdunkeln). */
+  let zKey=null,zT=0;
+  function zoomAus(){clearTimeout(zT);zKey=null;const b=el.querySelector("#lbbody");if(b){b.classList.remove("lb-zoom");b.style.transform=""}}
+  function zoomRein(y,h,zi){const b=el.querySelector("#lbbody"),code=el.querySelector(".lb-code");if(!b||!code)return;const key=offen+":"+mZeile;
+    b.style.setProperty("--mt",y+"px");b.style.setProperty("--mb",(y+h)+"px");if(zKey===key)return;zKey=key;clearTimeout(zT);b.classList.remove("lb-zoom");b.style.transform="";
+    zT=setTimeout(()=>{if(!el.isConnected||zKey!==key)return;const roh=ta.value.split("\n")[zi]||"",lp=lbLueckePos(roh),col=lp>=0?lp:roh.length;
+      const cw=0.6*(parseFloat(getComputedStyle(el.querySelector("#lbpre")).fontSize)||14),cpl=Math.max(10,Math.floor((code.clientWidth-18)/cw)),cx=(col%cpl)*cw;
+      const ox=0,oy=code.offsetTop+y+h/2-b.scrollTop;
+      b.style.transformOrigin=`${ox}px ${oy}px`;b.classList.add("lb-zoom");
+      if(typeof LB_ZOOM!=="undefined"&&LB_ZOOM>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)b.style.transform=`scale(${LB_ZOOM})`},1000)}
+  const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(mOffen||offen)){zoomAus();return}
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
     const zl=zu&&mZeile-1>zu.a?mZeile-zu.h.length:mZeile;
     const top=hoehen.length>=zl?hoehen.slice(0,zl-1).reduce((x,y)=>x+y,0):(zl-1)*lh,hz=hoehen[zl-1]||lh;
     pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
     /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
+    {const zi=Math.min(mZeile-1-(zu&&mZeile-1>zu.a?zu.h.length:0),ta.value.split("\n").length-1);zoomRein(pt+top,hz,zi)}
     if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(mZeile-1-(zu&&mZeile-1>zu.a?zu.h.length:0),roh.length-1);
       if(zi>=0){const lp=lbLueckePos(roh[zi]),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lp>=0?lp:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
@@ -12687,6 +12708,7 @@ const css=h=>[...lbDoc(h).querySelectorAll("style")].map(x=>x.textContent).join(
 const bildLink=h=>[...lbDoc(h||"").querySelectorAll("a[href] img")].some(i=>LB_ASSETS[(i.getAttribute("src")||"").trim()]&&(i.getAttribute("alt")||"").trim().length>1);
 const mitUnterschrift=h=>[...lbDoc(h||"").querySelectorAll("figure")].some(f=>f.querySelector("img")&&(f.querySelector("figcaption")?.textContent||"").trim().length>1);
 const SB="steckbrief.html";
+const sbVoll=F=>{const l=[...lbDoc(F[SB]||"").querySelectorAll("li")];return l.length>=4&&l.every(x=>{const t=x.textContent;return t.includes(":")?t.split(":").slice(1).join(":").trim().length>0:t.trim().length>0})};
 const sbOk=F=>{const h=F[SB];if(!h)return{};const D=lbDoc(h);return{h1:!!(D.querySelector("h1")?.textContent||"").trim(),bild:bilderMitAlt(h,true)>=1,liste:D.querySelectorAll("li").length>=4,vp:vp(h),css:/max-width\s*:\s*100%/.test(css(h)),link:lbLink(F,"index.html",SB)}};
 station({
   id:"handy",nr:18,ico:"📱",titel:"Bilder und Handy",kapitel:"web",
@@ -12836,16 +12858,23 @@ station({
         {bild:"controller.png",gut:"Ein schwarzer Game-Controller mit bunten Knöpfen",schlecht:[["Cool!","Das ist eine Meinung, keine Beschreibung."],["Ein Bild von einem Ding","Viel zu ungenau – welches Ding?"]]},
         {bild:"auto.png",gut:"Ein rotes Auto auf der Straße",schlecht:[["Fahrzeug, Auto, Wagen, PKW, Karre","Eine Wörter-Liste ist keine Beschreibung."],["Bild 5","Eine Nummer hilft nicht."]]}],
       merke:"Ein guter alt-Text beschreibt in wenigen Wörtern, was <b>auf dem Bild zu sehen ist</b> – kein Dateiname, kein „Bild“, keine Meinung."}),
-    labor({titel:"Profi-Projekt: Dein Steckbrief",punkte:30,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",neueDatei:true,geraet:true,assets:true,handyPruef:true,
-      auftrag:"Bau eine ganz neue Seite: einen Steckbrief über dich, ein Tier oder einen Star. Sie muss auf das Handy passen.",
-      schritte:[["Leg die Datei `steckbrief.html` an (＋ oben)",F=>!!F[SB]],["Eine Überschrift und ein Bild mit alt-Text",F=>{const o=sbOk(F);return o.h1&&o.bild},SB],["Eine Liste mit mindestens 4 Punkten (`<ul>` mit `<li>`)",F=>sbOk(F).liste,SB],["Die Zauber-Zeile und `max-width: 100%` in den head",F=>{const o=sbOk(F);return o.vp&&o.css},SB],["Ein Link von `index.html` zum Steckbrief",F=>sbOk(F).link,"index.html"],["Prüf den Steckbrief auf dem 📱 Handy",(F,s)=>s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2&&!!F[SB]]],
-      tipp:"Schau in deine anderen Dateien: Dort stehen schon die Zauber-Zeile, ein Bild und der style-Bereich. Kopieren ist erlaubt!",
+    labor({titel:"Profi-Projekt: Dein Steckbrief",punkte:30,files:START,erbe:"seiten",offen:SB,ansicht:SB,geraet:true,assets:true,handyPruef:true,
+      /* 09.12.2026 abends (Talib: Projekt-Teile zu hart): festes Thema Katzen-Steckbrief, Datei liegt fertig da, je Schritt eine Lücke, Tab wechselt selbst */
+      sauber:F=>{if(F[SB]==null)F[SB]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Steckbrief</title>\n    ${VP}\n    <style>\n      img { max-width: 100%; }\n    </style>\n  </head>\n  <body>\n    <h1></h1>\n    <img src="katze.png" alt="">\n    <ul>\n      <li>Name: </li>\n      <li>Alter: </li>\n      <li>Mag: </li>\n      <li>Mag nicht: </li>\n    </ul>\n  </body>\n</html>`;
+        if(F["index.html"]!=null&&!lbLink(F,"index.html",SB)&&!/Steckbrief<\/a>/.test(F["index.html"]))F["index.html"]=F["index.html"].replace(/\n\s*<\/body>/,'\n    <p><a href="">Mein Steckbrief</a></p>\n  </body>')},
+      zeileF:F=>lbLueckeZeile(F,SB),
+      auftrag:"Die Katze Mimi bekommt einen Steckbrief. Die Seite liegt schon da – du füllst die Lücken.",
+      schritte:[["Tipp in die gelbe Lücke eine Überschrift, z. B. `Mimi`",F=>sbOk(F).h1,SB],
+        ["Das Bild braucht einen alt-Text. Tipp in die Lücke, z. B. `Meine Katze`",F=>sbOk(F).bild,SB],
+        ["Füll die Liste: Hinter jeden Doppelpunkt ein Wort (z. B. `Mimi`, `3`, `Sofa`, `Wasser`)",F=>sbVoll(F),SB],
+        ["In index.html: Tipp in die Lücke `steckbrief.html`",F=>sbOk(F).link,"index.html"],
+        ["Zum Schluss: Schalt oben auf Handy. Passt der Steckbrief aufs Handy?",(F,s)=>s.geraet==="handy"]],
+      tipp:"Die Lücken sind gelb markiert. Beim Link kommt der Dateiname zwischen die Anführungszeichen: <code>steckbrief.html</code>.",
       merke:"Eine fertige Seite hat: Zauber-Zeile, Überschrift, Bilder mit alt-Text, Listen – und einen Link, damit man sie findet.",
-      pruef:(F,x)=>{const o=sbOk(F);return o.h1&&o.bild&&o.liste&&o.vp&&o.css&&o.link&&x.geraet==="handy"&&!!x.mass&&x.mass.breit<=x.mass.sicht+2},
-      teil:(F,x)=>{if(!F[SB])return"";const o=sbOk(F);if(!o.h1||!o.bild)return"Im Steckbrief fehlt noch die Überschrift oder ein Bild mit alt-Text.";if(!o.liste)return"Die Liste braucht mindestens 4 Punkte.";if(!o.vp||!o.css)return"Im head fehlt noch die Zauber-Zeile oder <code>max-width: 100%</code>.";if(!o.link)return"Von index.html gibt es noch keinen Link zum Steckbrief.";if(x.geraet!=="handy")return"Schalte auf 📱 Handy und öffne den Steckbrief.";return x.mass&&x.mass.breit>x.mass.sicht+2?"Auf dem Handy ist noch etwas zu breit.":""},
+      pruef:(F,x)=>{const o=sbOk(F);return o.h1&&o.bild&&sbVoll(F)&&o.vp&&o.css&&o.link&&x.geraet==="handy"},
       gut:"Ein kompletter Steckbrief, der auf jedes Handy passt. Stark!",
-      loesung:F=>{F[SB]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Steckbrief</title>\n    ${VP}\n    <style>\n      img { max-width: 100%; }\n    </style>\n  </head>\n  <body>\n    <h1>Steckbrief</h1>\n    <img src="katze.png" alt="Meine Katze">\n    <ul>\n      <li>Name: Mimi</li>\n      <li>Alter: 3</li>\n      <li>Mag: Sofa</li>\n      <li>Mag nicht: Wasser</li>\n    </ul>\n  </body>\n</html>`;
-        if(!sbOk(F).link)F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="steckbrief.html">Steckbrief</a></p>\n  </body>')}}),
+      loesung:F=>{F[SB]=(F[SB]||"").replace("<h1></h1>","<h1>Mimi</h1>").replace('alt=""','alt="Meine Katze"').replace("Name: </li>","Name: Mimi</li>").replace("Alter: </li>","Alter: 3</li>").replace("Mag: </li>","Mag: Sofa</li>").replace("Mag nicht: </li>","Mag nicht: Wasser</li>");
+        if(F["index.html"])F["index.html"]=F["index.html"].replace('<a href="">Mein Steckbrief','<a href="steckbrief.html">Mein Steckbrief');if(!sbOk(F).link)F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="steckbrief.html">Mein Steckbrief</a></p>\n  </body>')}}),
   ]});
 }
 

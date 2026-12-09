@@ -1411,3 +1411,11 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .ws2-kp{display:block;width:18px;height:18px;border-radius:50%;background:var(--i7-blau);border:3px solid var(--i7-tinte);box-sizing:border-box;transition:.3s}
 .ws2-kp.weg{background:transparent;border-color:var(--i7-linie);transform:scale(.8)}
 .ws-seite>.ws2-tueren:last-child .ws2-tuer .i7-ico{width:3.2rem;height:3.2rem}
+
+/* Labor-Zoom (09.12.2026 abends) */
+.lb-editor .lb-tabs,.lb-editor .lb-fuss{position:relative;z-index:3}
+.lb-editor{isolation:isolate}
+#lbbody{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+#lbbody.lb-zoom #lbpre,#lbbody.lb-zoom .lb-zeilen{-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.32) calc(var(--mt) - 4px),#000 var(--mt),#000 var(--mb),rgba(0,0,0,.32) calc(var(--mb) + 4px));mask-image:linear-gradient(to bottom,rgba(0,0,0,.32) calc(var(--mt) - 4px),#000 var(--mt),#000 var(--mb),rgba(0,0,0,.32) calc(var(--mb) + 4px))}
+#lbbody.lb-zoom .lb-marke>span{opacity:0}
+.kb-feld.ws>#wsm{min-height:0;height:100%}
