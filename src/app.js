@@ -64,7 +64,7 @@ const ZEICHEN_TEXT={"+":"Stark gearbeitet","o":"Ordentlich, da geht mehr","−":
 const NOTEN=[[98,"1+"],[95,"1"],[92,"1−"],[90,"2+"],[86,"2"],[82,"2−"],[78,"3+"],[74,"3"],[70,"3−"],[66,"4+"],[62,"4"],[58,"4−"],[54,"5+"],[50,"5"],[45,"5−"],[0,"6"]];
 const noteAus=p=>NOTEN.find(([g])=>p>=g)[1];
 /* Note während der Station zeigen (Talib 09.12.2026: „damit klar ist, dass es ernst ist“). Schalter: klassen.stationen._noten = true */
-const notenSichtbar=()=>VS||!!(typeof regelVon==="function"&&regelVon(sitzung?.klasse)?.stationen?._noten);
+const notenSichtbar=()=>!!(typeof regelVon==="function"&&regelVon(sitzung?.klasse)?.stationen?._noten);
 const noteJetztHTML=(st,prog)=>notenSichtbar()?`<span class="note-jetzt" title="So stünde deine Note, wenn du jetzt aufhörst">Note bisher: <b>${noteAus(mild(prozent(st,prog)))}</b></span>`:"";
 /* Mühe-Stern (vergibt nur die Lehrkraft): hebt die Note um eine Stufe, z. B. 3+ → 2− */
 const notenIndex=p=>NOTEN.findIndex(([g])=>p>=g);
