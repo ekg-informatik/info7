@@ -6015,7 +6015,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="ad7f9c3d41";
+const VERSION="2186e31daa";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6866,19 +6866,23 @@ function seiteStation(st){
   /* Hilfe-Kasten: nach 3 Fehlversuchen ein Schubs, nach 6 (oder 6 Minuten am selben Teil) darf man überspringen */
   const hilfeBox=mitSkip=>{const h=$("#hilfe");if(!h||VS||erledigt(i))return;
     h.innerHTML=`<div class="hilfe-box"><b>Kurz durchatmen.</b> ${sch.tipp||"Lies die Aufgabe oben noch einmal langsam, Wort für Wort. Schau dir das Beispiel und den Merke-Kasten an."} Kommst du trotzdem nicht weiter? <b>Heb die Hand.</b> Fragen ist schlau, nicht peinlich.
-      ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. <button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen.</span></div>`:""}</div>`;
+      ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. ${ctx.loesung?`<button class="btn" id="hilfLsg">Lösung zeigen</button>`:""}<button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">${ctx.loesung?"Mit Lösung gibt es die halben Punkte, beim Überspringen keine.":"Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen."}</span></div>`:""}</div>`;
+    /* Kein Teil darf blockieren (Talib 09.12.2026): Lösung ansehen, halbe Punkte, weiter */
+    if(mitSkip&&ctx.loesung&&$("#hilfLsg"))$("#hilfLsg").onclick=()=>{if(erledigt(i))return;fk[i]=999;speichern();try{ctx.loesung()}catch(e){}
+      setTimeout(()=>{if(!erledigt(i)){try{if(ctx.pruefer&&ctx.pruefer())return}catch(e){}ctx.geschafft(Math.ceil((sch.punkte||10)/2))}},700)};
     if(mitSkip)$("#skip").onclick=()=>{if(erledigt(i))return;
       if(vb)vb.punkte[i]=0;else{prog.punkte[i]=0;prog.skip=prog.skip||{};prog.skip[i]=1}
       speichern(true);toast("Übersprungen. Weiter geht es mit dem nächsten Teil.");vor()};
     h.scrollIntoView({block:"nearest",behavior:"smooth"})};
-  if(!frei&&!geloest){const t=setTimeout(()=>hilfeBox(true),6*60000);aufraeumListe.push(()=>clearTimeout(t))}
+  if(!frei&&!geloest){const t=setTimeout(()=>hilfeBox(true),3*60000);   // 09.12.: 3 statt 6 Minuten
+   aufraeumListe.push(()=>clearTimeout(t))}
   const ctx={
     daten:prog.daten[i],
     geloest,
     speichern:()=>speichern(),
     /* Ein falscher Versuch kostet 1 Punkt, aber höchstens die Hälfte der Punkte dieses Teils (bis 18.11.2026: 2 Punkte) */
     fehler(){fk[i]=(fk[i]||0)+1;speichern();aufgabeZeigen();if(AG)agentFehler();
-      if(fk[i]>=6)hilfeBox(true);else if(fk[i]%3===0)hilfeBox(false);
+      if(fk[i]>=4)hilfeBox(true);else if(fk[i]%3===0)hilfeBox(false);
       /* Raten erkennen: zwei falsche Versuche innerhalb weniger Sekunden → kurze Lese-Pause statt weiterem Raten */
       const jetzt=Date.now();serie=jetzt-letzterFehler<7000?serie+1:1;letzterFehler=jetzt;
       if(serie>=2&&!frei){serie=0;lesePause(15)}},
