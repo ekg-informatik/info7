@@ -53,7 +53,9 @@ function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)
   let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
   if(z.some(x=>x.trim()===zeile.trim()))return;
   const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
-const lbLueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>/=""|: ;/.test(x));return k>=0?k+1:null};
+const LB_LUECKE=/=""|: ;|<(\w+)[^>]*><\/\1>|: <\/li>/;
+const lbLueckePos=x=>{const m=x.match(LB_LUECKE);if(!m)return -1;return m[0].startsWith("=")||m[0].startsWith(":")?m.index+2:m.index+m[0].indexOf("></")+1};
+const lbLueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>LB_LUECKE.test(x));return k>=0?k+1:null};
 function lbLink(files,datei,ziel){if(files[datei]==null)return false;return[...lbDoc(files[datei]).querySelectorAll("a")].some(a=>(a.getAttribute("href")||"").trim()===ziel&&a.textContent.trim().length>0)}
 
 const LB_SEITE404=n=>`<!DOCTYPE html><html><body style="margin:0;font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh;background:#fafafa;color:#333;text-align:center"><div><div style="font-size:60px">🔍</div><h1 style="font-size:46px;margin:6px 0">404</h1><p style="font-size:19px;margin:6px 16px">Die Datei <b>${n}</b> wurde nicht gefunden.</p><p style="color:#888;margin:6px 16px">Gibt es sie wirklich im Ordner <i>meine-seite</i>?</p></div></body></html>`;
@@ -151,7 +153,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   const zeigText=v=>{if(!zu)return v;const z=v.split("\n");return z.slice(0,zu.a+1).concat(z.slice(zu.a+1+zu.h.length)).join("\n")};
   const vollText=v=>{if(!zu)return v;const z=v.split("\n");let a=z.findIndex(x=>/<head[\s>]/i.test(x));if(a<0)a=Math.min(zu.a,z.length-1);zu.a=a;z.splice(a+1,0,...zu.h);return z.join("\n")};
   const einklappen=()=>{zu=null;if(kopfThema)return false;const z=(F[offen]||"").split("\n"),a=z.findIndex(x=>/<head[\s>]/i.test(x)),b=z.findIndex(x=>/<\/head>/i.test(x));
-    if(a<0||b-a<2)return false;if(z.slice(a+1,b).some(x=>/=""|: ;/.test(x)))return false;   // Lücke im head: nicht einklappen
+    if(a<0||b-a<2)return false;if(z.slice(a+1,b).some(x=>LB_LUECKE.test(x)))return false;   // Lücke im head: nicht einklappen
     zu={a,h:z.slice(a+1,b)};return true};
   const zeilenNr=k=>zu&&k>zu.a?k+1+zu.h.length:k+1;
   const zeichne=()=>{const v=zeigText(F[offen]||"");el.querySelector("#lbpre").innerHTML=lbFarbe(v).split("\n").map((x,k)=>zu&&k===zu.a?x+`<span class="lb-zu">▸ ${zu.h.length} ${zu.h.length===1?"Zeile":"Zeilen"} versteckt</span>`:x).join("\n");/* Zeilen brechen um (kein Seitwärts-Scrollen): Höhe jeder Zeile messen, Zeilennummern passend setzen */
@@ -177,7 +179,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
     /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
     if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(o.zeile-1-(zu&&o.zeile-1>zu.a?zu.h.length:0),roh.length-1);
-      if(zi>=0){const lm=roh[zi].match(/=""|: ;/),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lm?lm.index+2:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
+      if(zi>=0){const lp=lbLueckePos(roh[zi]),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lp>=0?lp:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}

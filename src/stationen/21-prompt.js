@@ -11,6 +11,9 @@ const liste3=F=>[...D(F).querySelectorAll("ul,ol")].some(u=>u.querySelectorAll("
 const h2Ok=F=>!!D(F).querySelector("h2")?.textContent.trim();
 const faktOk=F=>[...D(F).querySelectorAll("p")].some(p=>/fun ?fact/i.test(p.textContent)&&p.textContent.trim().length>=20);
 const design=F=>["background-color","color","font-family"].every(e=>pwHat(pwCss(F[IX]),"body",e));
+/* Seit 09.12.2026 (Talib: Code nur als Lücke): CSS-Werte müssen wirklich drinstehen, eine leere Lücke zählt nicht */
+const hatW=(F,sel,eig)=>[...pwCss(F[IX]).matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].split(",").some(x=>x.trim().toLowerCase()===sel)&&new RegExp("(^|[;\\s])"+eig+"\\s*:\\s*[^;\\s}]","i").test(m[2]));
+const cssLuecke=(F,regel,fertig)=>{if(fertig(F))return;if(!/<\/style>/i.test(F[IX]||""))pwRegelRein(F,IX,"");lbLuecke(F,IX,"      "+regel,{vor:/<\/style>/})};
 const LAB={files:pwNotSeite,erbe:"projekt2",offen:IX,ansicht:IX,assets:()=>[wkDatei(wkMein())]};
 
 station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",kapitel:"projekt",
@@ -73,13 +76,14 @@ station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",ka
       code:["<style>","  body { background-color: midnightblue; color: white[[,|;|Am Ende jeder CSS-Zeile steht ein Semikolon ;]] }","  h1 { color: gold; }","</style>","<h1>Der Mars</h1>",
         '<img src="mars.png" alt=[[Der Mars|"Der Mars"|Der alt-Text gehört in Anführungszeichen.]]>',"<p>Der Mars hat [[5|2|Die KI hat sich geirrt: Der Mars hat 2 Monde. Fakten immer prüfen!]] Monde.</p>","<ul>","  <li>Platz: 4. Planet</li>","  <li>Ein Jahr: 687 Erdtage[[</il>|</li>|Es heißt </li> – list item.]]","</ul>",'<a href="rekorde.html">Zu den Rekorden[[</b>|</a>|Ein Link wird mit </a> geschlossen.]]']}),
     wkLabor({titel:"KI-Tipps einbauen",punkte:15,...LAB,
-      auftrag:"Der KI-Coach schlägt für deine Seite vor: Überschrift in die Mitte, Bild mit runden Ecken. Bau es selbst in den `<style>`-Bereich ein.",
-      schritte:()=>[["Überschrift in die Mitte: `h1 { text-align: center; }`",F=>pwHat(pwCss(F[IX]),"h1","text-align")],["Bild mit runden Ecken: `img { border-radius: 20px; }`",F=>pwHat(pwCss(F[IX]),"img","border-radius")]],
-      tipp:"Beides gehört zwischen <code>&lt;style&gt;</code> und <code>&lt;/style&gt;</code> im head. Es gibt schon eine Regel für h1? Dann schreib <code>text-align: center;</code> mit in die Klammern.",
-      merke:"Die KI darf dir Tipps geben. Einbauen und verstehen musst du sie selbst.",
-      pruef:F=>pwHat(pwCss(F[IX]),"h1","text-align")&&pwHat(pwCss(F[IX]),"img","border-radius"),
-      teil:F=>pwHat(pwCss(F[IX]),"h1","text-align")?"Die Überschrift ist in der Mitte. Jetzt noch das Bild.":"",gut:"Sieht gleich viel professioneller aus!",
-      loesung:F=>{if(!pwHat(pwCss(F[IX]),"h1","text-align"))pwRegelRein(F,IX,"h1 { text-align: center; }");if(!pwHat(pwCss(F[IX]),"img","border-radius"))pwRegelRein(F,IX,"img { border-radius: 20px; }")}}),
+      auftrag:"Der KI-Coach schlägt vor: Überschrift in die Mitte, Bild mit runden Ecken. Füll die zwei Lücken im `<style>`-Bereich.",
+      luecke:F=>{cssLuecke(F,"h1 { text-align: ; }",F=>hatW(F,"h1","text-align"));cssLuecke(F,"img { border-radius: ; }",F=>hatW(F,"img","border-radius"))},zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[["Gelbe Zeile bei h1: nach `text-align:` tippst du `center`",F=>hatW(F,"h1","text-align")],["Bei img: nach `border-radius:` tippst du `20px`",F=>hatW(F,"img","border-radius")]],
+      tipp:"Klick in die Lücke zwischen <code>:</code> und <code>;</code> und tipp nur den Wert.",
+      merke:"Die KI darf dir Tipps geben. Einbauen und verstehen musst du sie selbst. <code>text-align: center</code> = mittig, <code>border-radius</code> = runde Ecken.",
+      pruef:F=>hatW(F,"h1","text-align")&&hatW(F,"img","border-radius"),
+      teil:F=>hatW(F,"h1","text-align")?"Die Überschrift ist in der Mitte. Jetzt noch das Bild.":"",gut:"Sieht gleich viel professioneller aus!",
+      loesung:F=>{F[IX]=(F[IX]||"").replace(/text-align:\s*;/,"text-align: center;").replace(/border-radius:\s*;/,"border-radius: 20px;");if(!hatW(F,"h1","text-align"))pwRegelRein(F,IX,"h1 { text-align: center; }");if(!hatW(F,"img","border-radius"))pwRegelRein(F,IX,"img { border-radius: 20px; }")}}),
     blitz({titel:"Darf das in den Prompt?",punkte:10,auftrag:"Was du einer KI schreibst, landet auf fremden Computern. Was ist okay, was lieber nicht?",fragen:[
       ["„Mein Planet ist der Mars.“",["okay","lieber nicht"],0],["„Mein Passwort ist tiger123.“",["okay","lieber nicht"],1],
       ["„Ich wohne in der Hauptstraße 12.“",["okay","lieber nicht"],1],["„Die Seite ist für Klasse 5.“",["okay","lieber nicht"],0],
@@ -87,12 +91,13 @@ station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",ka
       ["der volle Name eines Mitschülers und was ihm Peinliches passiert ist",["okay","lieber nicht"],1],["dein Code mit einem Fehler darin",["okay","lieber nicht"],0]],
       merke:"In einen Prompt gehören Aufgaben und Fakten – <b>keine</b> Passwörter, Adressen, Fotos oder Infos über andere Menschen."}),
     wkLabor({titel:"Ehrlich bleiben",punkte:10,...LAB,
-      auftrag:"Wer mit KI arbeitet, sagt das ehrlich. Deine Seite bekommt einen Fußbereich mit einem KI-Hinweis.",
-      schritte:()=>[["Ganz unten im body: `<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>`",footerOk],["Im `<style>` klein machen: `footer { font-size: 12px; }`",F=>pwHat(pwCss(F[IX]),"footer","font-size")]],
-      tipp:"Der footer steht direkt vor <code>&lt;/body&gt;</code>. Die CSS-Regel kommt in den style-Bereich im head.",
-      merke:"<code>&lt;footer&gt;</code> ist der Fußbereich ganz unten auf einer Seite. Dort stehen oft Quellen und Hinweise.",
-      pruef:F=>footerOk(F)&&pwHat(pwCss(F[IX]),"footer","font-size"),teil:F=>footerOk(F)?"Der footer ist da. Jetzt noch die CSS-Regel.":"",gut:"Ehrlich und sauber – so machen es Profis.",
-      loesung:F=>{if(!footerOk(F))pwBodyRein(F,IX,"<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>");if(!pwHat(pwCss(F[IX]),"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")}}),
+      auftrag:"Wer mit KI arbeitet, sagt das ehrlich. Deine Seite bekommt unten einen Fußbereich mit einem KI-Hinweis.",
+      luecke:F=>{if(!D(F).querySelector("footer"))lbLuecke(F,IX,"    <footer></footer>",{vor:/<\/body>/});if(!hatW(F,"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")},zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[["In die gelbe Zeile zwischen `<footer>` und `</footer>`: `Texte mit KI-Hilfe. Fakten geprüft.`",footerOk]],
+      tipp:"Klick zwischen <code>&lt;footer&gt;</code> und <code>&lt;/footer&gt;</code>. Wichtig ist das Wort KI.",
+      merke:"<code>&lt;footer&gt;</code> ist der Fußbereich ganz unten auf einer Seite. Dort stehen oft Quellen und Hinweise. Oben im style macht <code>footer { font-size: 12px; }</code> die Schrift dort klein.",
+      pruef:F=>footerOk(F)&&hatW(F,"footer","font-size"),gut:"Ehrlich und sauber – so machen es Profis.",
+      loesung:F=>{if(!footerOk(F)){if(/<footer><\/footer>/.test(F[IX]||""))F[IX]=F[IX].replace("<footer></footer>","<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>");else pwBodyRein(F,IX,"<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>")}F[IX]=F[IX].replace(/font-size:\s*;/,"font-size: 12px;");if(!hatW(F,"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")}}),
     promptBauer({titel:"Boss-Auftrag",punkte:20,auftrag:"Der große Auftrag: Deine Planetenseite mit allem Drum und Dran. Schau genau hin – jedes Detail zählt!",
       missionen:[["z_seite","t_mein","a_bild","a_abs","a_liste","a_link","f_dunkel","f_gold","f_font","w_k5","d_fakt","d_unter"]],
       merke:"Profi-Prompts sind lang, aber jedes Wort hat eine Aufgabe: Ziel, Thema, Aufbau, Aussehen, Zielgruppe, Details."}),
