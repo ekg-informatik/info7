@@ -4261,6 +4261,74 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .pm2-fl small b{color:var(--i7-tinte)}
 .pm2-erg::after{display:block!important;height:16px;background:linear-gradient(rgba(255,255,255,0),#fff)!important;border-radius:0 0 14px 14px}.pm2-chat.verlierer .pm2-erg::after{display:none!important}
 .pm2-bot.da{align-items:stretch}.pm2-bot.da .pm2-botav{align-self:flex-start}.pm-fuell.leer{flex:1;background:repeating-linear-gradient(rgba(0,0,0,0) 0 11px,#e9e9e9 11px 18px);background-clip:content-box;padding-bottom:8px}.pm-fuell.leer i{display:none}
+
+/* ===== Erklär-Film „Was ist ein Prompt?“ (09.12.2026, 00-prompt-erklaer.js) ===== */
+.pe{gap:10px;justify-content:stretch;align-items:stretch}
+.pe-reihe{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);align-items:stretch;position:relative}
+.pe-reihe.s2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.pe-karte{display:flex;flex-direction:column;min-height:0;background:#f6f5fb;border-radius:20px;box-shadow:0 8px 0 -2px #0e1022,0 18px 30px -12px rgba(0,0,0,.6);overflow:hidden;position:relative}
+.pe-inh{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 14px;position:relative}
+.pe-msg{align-self:center;font-size:1.15rem;min-height:1.45em;white-space:nowrap}
+.pe-tag{font:400 1rem/1.2 "Lilita One",sans-serif;padding:4px 14px;border-radius:99px;opacity:0;transform:translateY(10px) scale(.5);transition:.4s cubic-bezier(.2,1.6,.5,1);position:relative;white-space:nowrap}
+.pe-tag::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:inherit}
+.pe-tag.an{opacity:1;transform:none}
+.pe-tag.gelb{background:var(--i7-sonne);color:var(--i7-tinte);border-color:var(--i7-sonne)}
+.pe-tag.minz{background:var(--i7-minze);color:#fff;border-color:var(--i7-minze);order:-1}
+.pe-weg{position:relative;align-self:center;height:6px;margin:0 14px 0 8px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 8px,transparent 8px 15px)}
+.pe-weg::after{content:"";position:absolute;right:-12px;top:-7px;border:10px solid transparent;border-right:0;border-left:14px solid rgba(255,255,255,.6)}
+.pe-funke{position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--i7-sonne);box-shadow:0 0 16px 5px rgba(255,210,63,.75);opacity:0}
+.pe-funke.an{animation:pe-flug .8s ease-in forwards}
+@keyframes pe-flug{0%{left:-14px;opacity:1;transform:scale(.5)}85%{opacity:1}100%{left:calc(100% - 6px);opacity:0;transform:scale(1.2)}}
+.pe-platz{color:var(--i7-grau);font:600 .9rem var(--sans)}
+.pe-denkt{animation:bj-plopp .35s}
+.pe-denkt.klein{position:absolute;top:10px;right:12px;padding:7px 10px;z-index:2}
+.pe-bild{display:block;width:100%;max-width:250px;max-height:100%;height:auto;border-radius:12px;animation:bj-plopp .45s;box-shadow:0 3px 0 var(--i7-linie)}
+.pe-bild.klein{width:128px;animation:none;box-shadow:none}
+.pe-bild .pe-himmel{fill:#dff1ff;transition:fill .9s}.pe-bild.nacht .pe-himmel,.pe-bild .pe-mondloch{fill:#1d2150}
+.pe-bild .pe-boden{fill:#9ee0bb;transition:fill .9s}.pe-bild.nacht .pe-boden{fill:#2f6b55}
+.pe-bild .pe-sonne{transition:opacity .9s}.pe-bild.nacht .pe-sonne{opacity:0}
+.pe-bild .pe-nachtg{opacity:0;transition:opacity .9s}.pe-bild.nacht .pe-nachtg{opacity:1}
+.pe-bild .pe-burg{opacity:0;transform:translateY(30px);transition:opacity .5s,transform .8s cubic-bezier(.2,1.3,.5,1)}.pe-bild.burg .pe-burg{opacity:1;transform:none}
+.pe-bild .pe-fen{fill:#4a4f6e;transition:fill .9s}.pe-bild.nacht .pe-fen{fill:#ffd23f}
+.pe-bild .pe-dr{--dk:#4fbf7f;--dk2:#2c8f5a;transform-origin:0 0;transform:translate(62px,52px);transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
+.pe-bild.burg .pe-dr{transform:translate(118px,16px) scale(.8)}
+.pe-bild.rot .pe-dr{--dk:#ef4b3f;--dk2:#a8261f}
+.pe-dr .k{fill:var(--dk);transition:fill .7s}.pe-dr .k2{fill:var(--dk2);transition:fill .7s}.pe-dr .ks{fill:none;stroke:var(--dk);transition:stroke .7s}
+.pe-fuss{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 10px 8px 16px;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none;position:relative;box-shadow:0 4px 0 #0e1022}
+.pe-fuss.an{opacity:1;transform:none;pointer-events:auto}
+.pe-fuss .btn{min-height:40px;padding:6px 18px;white-space:nowrap}
+.pe-def{flex:1;min-width:0;font:700 1.05rem/1.3 var(--sans);color:var(--i7-tinte)}
+.pe-def b{font:400 1.3rem "Lilita One",sans-serif;color:var(--i7-lila-dunkel)}
+.pe-def small{display:block;font:500 .85rem/1.3 var(--sans);color:var(--i7-grau)}
+.pe-links{display:flex;flex-direction:column;gap:10px;min-height:0;justify-content:center}
+.pe-denk{align-self:flex-start;display:flex;align-items:center;gap:10px;background:#fff;border-radius:24px;padding:6px 8px 6px 14px;position:relative;box-shadow:0 4px 0 #0e1022}
+.pe-denk::before,.pe-denk::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.pe-denk::before{width:14px;height:14px;left:22px;bottom:-12px}.pe-denk::after{width:8px;height:8px;left:14px;bottom:-22px}
+.pe-denk small{font:700 .85rem/1.2 var(--sans);color:var(--i7-grau);width:62px}
+.pe-prompt{font-size:1.08rem;line-height:1.55;margin-top:8px}
+.pe-bs{display:flex;flex-wrap:wrap;gap:8px}
+.pe-bs .pm-bs{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;padding:7px 14px;transition:transform .15s,opacity .3s}
+.pe-bs .pm-bs:hover:not(:disabled){transform:translateY(-2px)}
+.pe-bs .pm-bs.drin{background:var(--mh);color:var(--i7-tinte);border-style:solid;border-color:var(--m);opacity:.55;cursor:default}
+.pe-bs .pm-bs.weg{opacity:.4;text-decoration:line-through;cursor:default}
+.pe-bs .pm-bs:disabled{cursor:default}
+.pe-treff{font:600 .8rem var(--sans)}.pe-treff b{font:400 1rem "Lilita One",sans-serif;color:var(--i7-minze-dunkel);margin-left:3px}
+.pe-drei{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.pe-bsp{align-self:center;max-width:760px;font-size:1.15rem;line-height:1.9;text-align:center}
+.pe-bsp .pm-m{animation:none;background:transparent;border-bottom-color:rgba(31,35,64,.15);transition:background .4s,border-color .4s,transform .2s;display:inline-block;line-height:1.5}
+.pe-bsp .pm-m.an{background:var(--mh);border-bottom-color:var(--m);animation:bj-plopp .4s}
+.pe-bsp.frag .pm-m{cursor:pointer}.pe-bsp.frag .pm-m:hover{transform:translateY(-2px);outline:2px dashed var(--m);outline-offset:2px}
+.pe-bsp .pm-m.pe-ok{outline:3px solid var(--m);outline-offset:2px}
+.pe-fragen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:760px}
+.pe-frage{background:#fff;border-radius:14px;padding:8px 8px 10px;text-align:center;box-shadow:inset 0 -5px 0 var(--m),0 4px 0 #0e1022;opacity:.2;transform:scale(.85);transition:opacity .4s,transform .45s cubic-bezier(.2,1.6,.5,1)}
+.pe-frage.an{opacity:1;transform:none}
+.pe-frage b{display:block;font:400 1.3rem/1.2 "Lilita One",sans-serif;color:var(--m)}
+.pe-frage small{display:block;font:600 .82rem/1.25 var(--sans);color:var(--i7-grau)}
+.pe-check{min-height:26px;font:600 1rem/1.3 var(--sans);color:#fff;text-align:center}
+.pe-check b{color:var(--i7-sonne)}.pe-check .pe-fr{background:var(--i7-sonne-hell);color:var(--i7-tinte);border-radius:6px;padding:0 6px;box-shadow:inset 0 -3px 0 var(--i7-sonne-dunkel)}
+.pe-was{margin-left:12px;vertical-align:1px;background:var(--i7-lila-hell);color:var(--i7-lila-dunkel);border:1.5px solid var(--i7-lila);border-radius:99px;font:700 .76rem var(--sans);padding:4px 12px;cursor:pointer;white-space:nowrap}
+.pe-was:hover,.pe-was:focus-visible{background:var(--i7-lila);color:#fff}
+@media (prefers-reduced-motion:reduce){.pe-funke.an{animation:none}.pe-bild,.pe-bild *{transition:none!important}}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -5967,7 +6035,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="a223712079";
+const VERSION="2c64054b1f";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8332,6 +8400,108 @@ function lbPflicht(F){
     ["Link ins Internet",docs.some(d=>[...d.querySelectorAll("a")].some(a=>/^https?:\/\/\S+\.\S+/.test((a.getAttribute("href")||"").trim())))],
   ]}
 
+/* ===== Erklär-Film „Was ist ein Prompt?“ (Talib 09.12.2026: Der Begriff Prompt wurde nie erklärt – „ordentlich, animiert“)
+   Drei kurze Szenen im Laptop, wenig Text, viel Bild:
+     1  Zusehen: Du tippst einen Prompt, er fliegt zur KI, die KI malt. Prompt = dein Auftrag an die KI.
+     2  Selbst machen: Die KI kann keine Gedanken lesen. Wörter antippen, bis ihr Bild zu deinem Gedanken passt.
+     3  Die vier Fragen eines guten Prompts (Was? Worüber? Für wen? Wie?) leuchten im Beispiel auf, dann ein Tipp-Check.
+   Läuft automatisch vor dem ersten Prompt-Duell, das ein Kind spielt (peGesehen prüft alle Stationen), und lässt sich
+   in jedem Duell über „Was ist ein Prompt?“ wieder ansehen. Gibt keine Punkte und kostet keine. Keine Emojis, alles gezeichnet. */
+const peGesehen=()=>{try{return Object.values(meineStaende()||{}).some(p=>p&&Object.values(p.daten||{}).some(x=>x&&x.lp&&x.lp.pmi))}catch(e){return false}};
+/* Bild der KI: Drache, wahlweise rot, auf einer Burg, in der Nacht – Übergänge per CSS */
+function peBild(z={},cls=""){return`<svg class="pe-bild${z.rot?" rot":""}${z.burg?" burg":""}${z.nacht?" nacht":""} ${cls}" viewBox="0 0 200 130" role="img" aria-label="Bild der KI: ${z.rot?"roter":"grüner"} Drache${z.burg?" auf einer Burg":""}${z.nacht?" in der Nacht":""}">
+  <rect class="pe-himmel" width="200" height="130" rx="12"/>
+  <circle class="pe-sonne" cx="34" cy="26" r="11" fill="#ffd23f"/>
+  <g class="pe-nachtg"><circle cx="160" cy="24" r="11" fill="#fff3c4"/><circle cx="165" cy="20" r="9.5" class="pe-mondloch"/>
+    <circle cx="30" cy="20" r="1.6" fill="#fff"/><circle cx="58" cy="36" r="1.2" fill="#fff"/><circle cx="92" cy="16" r="1.5" fill="#fff"/><circle cx="128" cy="40" r="1.1" fill="#fff"/><circle cx="186" cy="52" r="1.3" fill="#fff"/><circle cx="14" cy="52" r="1.1" fill="#fff"/></g>
+  <path class="pe-boden" d="M0 108 Q60 98 120 106 T200 104 V130 H0Z"/>
+  <g class="pe-burg">
+    <rect x="120" y="62" width="58" height="46" fill="#8d93ad"/><rect x="108" y="42" width="22" height="66" fill="#7a809c"/><rect x="168" y="42" width="22" height="66" fill="#7a809c"/>
+    <path d="M108 42v-7h5v7m3-7h5v7m3-7h6v7M168 42v-7h5v7m3-7h5v7m3-7h6v7" fill="#7a809c"/>
+    <path d="M141 108v-16a8 8 0 0 1 16 0v16z" fill="#3d3f5c"/><rect class="pe-fen" x="115" y="54" width="7" height="10" rx="3.5"/><rect class="pe-fen" x="175" y="54" width="7" height="10" rx="3.5"/>
+  </g>
+  <g class="pe-dr">
+    <path class="ks" d="M16 42 Q2 40 5 28 Q7 20 2 16" stroke-width="6" stroke-linecap="round"/><path class="k2" d="M-3 12 L7 13 L2 21Z"/>
+    <path class="k2" d="M26 32 L17 6 L29 15 L36 3 L42 18 L47 30Z"/>
+    <ellipse class="k" cx="32" cy="41" rx="18" ry="13"/><ellipse cx="36" cy="45" rx="10" ry="7" fill="#ffe9a8"/>
+    <rect class="k" x="21" y="47" width="8" height="11" rx="3.5"/><rect class="k" x="37" y="47" width="8" height="11" rx="3.5"/>
+    <path class="ks" d="M42 36 Q50 27 53 19" stroke-width="10" stroke-linecap="round"/>
+    <path d="M50 10 L47 1 L55 7Z M57 8 L59 0 L62 9Z" fill="#ffd23f"/>
+    <ellipse class="k" cx="56" cy="16" rx="10" ry="8"/><ellipse class="k" cx="64" cy="19" rx="7" ry="5.5"/>
+    <circle cx="57" cy="13" r="3.2" fill="#fff"/><circle cx="58" cy="13" r="1.7" fill="#1f2340"/><circle cx="68" cy="17" r="1" fill="#1f2340"/>
+    <path d="M60 23 Q64 25 68 22" fill="none" stroke="#1f2340" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+  </g></svg>`}
+const PE_BS=[["rot","farbe","rot"],["auf einer Burg","ort","burg"],["bitte bitte!!!","schlecht",null],["in der Nacht","detail","nacht"]];
+const PE_AUF=["Schau zu: So gibst du einer KI einen Auftrag.","Die KI kann keine Gedanken lesen. Tipp Wörter an, bis ihr Bild zu deinem passt!","Ein guter Prompt beantwortet der KI vier Fragen."];
+function promptErklaer(el,{fertig,beimVerlassen,wieder=false}={}){
+  let s=0;const tims=[];if(beimVerlassen)beimVerlassen(()=>tims.forEach(clearTimeout));
+  const t=(f,ms)=>tims.push(setTimeout(()=>{if(el.isConnected)f()},ms));
+  const rahmen=innen=>{tims.splice(0).forEach(clearTimeout);
+    el.innerHTML=laptop(`<div class="kb-feld pm2 pe pe-s${s}">${innen}</div>`,{leiste:"Was ist ein Prompt?",fort:[s,3]});lpSetze(el,typeof wortMarken==="function"?wortMarken(PE_AUF[s]):PE_AUF[s]);return lpFx(el)};
+  const ende=()=>{if(fertig)fertig()};
+  const fuss=(inhalt,knopf,mitNochmal)=>`<div class="pe-fuss" id="pefs"><div class="pe-def">${inhalt}</div>${mitNochmal?`<button class="btn ghost pe-nochmal" id="pen">Nochmal</button>`:""}${wieder&&s<2?`<button class="btn ghost pe-nochmal" id="pex">Schließen</button>`:""}<button class="btn pe-weiter" id="pew">${knopf}</button></div>`;
+  const knoepfe=()=>{const w=el.querySelector("#pew"),n=el.querySelector("#pen"),x=el.querySelector("#pex");
+    if(w)w.onclick=()=>{if(s<2){s++;szene()}else ende()};if(n)n.onclick=()=>szene();if(x)x.onclick=ende};
+  const fussAn=()=>{const f=el.querySelector("#pefs");if(f)f.classList.add("an")};
+  const KI_KOPF=`<div class="pm2-ckopf"><span class="pm2-av bot">${PM_BOT}</span><b>KI</b>`;
+
+  /* 1 · Zusehen */
+  const s1=()=>{rahmen(`<div class="pe-reihe">
+      <div class="pe-karte"><div class="pm2-ckopf"><span class="pm2-av fig">${tierInfo(agentTier()).bild}</span><b>Du</b><small>schreibst</small></div>
+        <div class="pe-inh"><span class="pe-tag gelb" id="pet1">Das ist der Prompt</span><div class="pm2-msg pe-msg"><span id="petx"></span><span class="pm2-cursor" id="pecur"></span></div></div></div>
+      <div class="pe-weg" aria-hidden="true"><i class="pe-funke" id="pefu"></i></div>
+      <div class="pe-karte">${KI_KOPF}<small>antwortet</small></div>
+        <div class="pe-inh" id="peki"><span class="pe-tag minz" id="pet2">Das ist die Antwort</span><div class="pe-platz" id="pepl">wartet auf einen Auftrag …</div></div></div></div>
+      ${fuss(`<b>Prompt</b> = dein Auftrag an die KI.<small>Das Wort kommt aus dem Englischen: <i>prompt</i> heißt Aufforderung.</small>`,"Weiter",true)}`);
+    knoepfe();const txt="Mal mir einen Drachen.";let i=0;
+    const tipp=()=>{const x=el.querySelector("#petx");if(!x)return;x.textContent=txt.slice(0,++i);if(i<txt.length)t(tipp,60);else t(los,350)};
+    const los=()=>{el.querySelector("#pecur")?.remove();el.querySelector("#pet1").classList.add("an");
+      t(()=>{el.querySelector("#pefu").classList.add("an");
+        t(()=>{const pl=el.querySelector("#pepl");pl.outerHTML=`<span class="pm2-denkt pe-denkt" id="pepl"><i></i><i></i><i></i><small>KI denkt nach …</small></span>`;
+          t(()=>{el.querySelector("#pepl").outerHTML=peBild({});el.querySelector("#pet2").classList.add("an");t(fussAn,700)},1300)},800)},600)};
+    t(tipp,500)};
+
+  /* 2 · Selbst machen */
+  const s2=()=>{const z={},weg=new Set();let warte=false;
+    const promptText=()=>`Mal mir einen ${z.rot?`<mark class="pm-m m-farbe">roten</mark> `:""}Drachen${z.burg?` <mark class="pm-m m-ort">auf einer Burg</mark>`:""}${z.nacht?` <mark class="pm-m m-detail">in der Nacht</mark>`:""}.`;
+    const fx=rahmen(`<div class="pe-reihe s2">
+      <div class="pe-links">
+        <div class="pe-denk"><small>Du denkst an:</small>${peBild({rot:1,burg:1,nacht:1},"klein")}</div>
+        <div class="pm2-msg mein pe-prompt" id="pepr">${promptText()}</div>
+        <div class="pe-bs">${PE_BS.map(([w,m],k)=>`<button class="pm-bs m-${m}" data-k="${k}">${w}</button>`).join("")}</div>
+      </div>
+      <div class="pe-karte">${KI_KOPF}<small class="pe-treff">passt zu deinem Bild: <b id="petr">0 von 3</b></small></div>
+        <div class="pe-inh" id="peki">${peBild(z)}</div></div></div>
+      ${fuss(`Die KI weiß nur, was in deinem Prompt steht.<small>Was du nur denkst, kann sie nicht sehen.</small>`,"Weiter",false)}`);
+    knoepfe();
+    el.querySelectorAll(".pe-bs .pm-bs").forEach(b=>b.onclick=()=>{if(warte||b.disabled)return;const [w,m,key]=PE_BS[+b.dataset.k];
+      if(!key){b.disabled=true;b.classList.add("weg");fx.nein(b,"Hilft nicht");agentSag("Nett gemeint. Aber die KI weiß dadurch nicht mehr über dein Bild.","oops");return}
+      warte=true;b.disabled=true;b.classList.add("drin");z[key]=1;el.querySelector("#pepr").innerHTML=promptText();
+      const ki=el.querySelector("#peki");ki.insertAdjacentHTML("beforeend",`<span class="pm2-denkt pe-denkt klein" id="pedk"><i></i><i></i><i></i></span>`);
+      t(()=>{warte=false;el.querySelector("#pedk")?.remove();const svg=ki.querySelector(".pe-bild");svg.classList.add(key);
+        const n=["rot","burg","nacht"].filter(k=>z[k]).length;el.querySelector("#petr").textContent=`${n} von 3`;
+        if(n>=3){el.querySelectorAll(".pe-bs .pm-bs").forEach(x=>x.disabled=true);lpSchrei(el,"TREFFER!","Genau dein Bild","#19b48f");fx.jubel(ki.parentElement,"Passt!");
+          agentSag("Genau! Je genauer dein Prompt, desto besser trifft die KI.","gut");t(fussAn,900)}
+        else fx.jubel(svg,"Besser!")},750)})};
+
+  /* 3 · Die vier Fragen */
+  const F=[["ziel","Was?","Was soll die KI tun?","Erstelle eine Website"],["thema","Worüber?","Welches Thema?","über unseren Basketball-Club"],
+    ["wer","Für wen?","Wer soll es lesen?","für Kinder aus Klasse 5"],["farbe","Wie?","Wie soll es aussehen?","in Orange und Schwarz"]];
+  const mk=k=>`<mark class="pm-m m-${F[k][0]}" data-k="${k}">${F[k][3]}</mark>`;
+  const s3=()=>{const fx=rahmen(`<div class="pe-drei">
+      <div class="pm2-msg mein pe-bsp" id="pebsp">${mk(0)} ${mk(1)} ${mk(2)}, ${mk(3)}.</div>
+      <div class="pe-fragen">${F.map(([m,f,u],k)=>`<div class="pe-frage m-${m}" data-k="${k}"><b>${f}</b><small>${u}</small></div>`).join("")}</div>
+      <div class="pe-check" id="peck" aria-live="polite"></div></div>
+      ${fuss(`Je genauer der Prompt, desto besser das Ergebnis.<small>Prompt = dein Auftrag an die KI.</small>`,wieder?"Zurück zum Duell":"Los: Prompt-Duell",false)}`);
+    knoepfe();
+    F.forEach((_,k)=>t(()=>{el.querySelector(`.pe-frage[data-k="${k}"]`).classList.add("an");el.querySelector(`#pebsp .pm-m[data-k="${k}"]`).classList.add("an")},600+k*900));
+    t(()=>{const ck=el.querySelector("#peck"),b=el.querySelector("#pebsp");b.classList.add("frag");ck.innerHTML=`Kurzer Check: Tipp im Prompt auf den Teil, der sagt <b class="pe-fr">Für wen?</b>`;
+      b.querySelectorAll(".pm-m").forEach(m=>m.onclick=()=>{if(!b.classList.contains("frag"))return;
+        if(m.dataset.k!=="2"){fx.nein(m,"Nein");agentSag("Such den Teil, der sagt, wer die Seite lesen soll.","oops");return}
+        b.classList.remove("frag");m.classList.add("pe-ok");fx.jubel(m,"Genau!");ck.innerHTML=`Richtig: <b>für Kinder aus Klasse 5</b> sagt der KI, für wen.`;t(fussAn,500)})},600+4*900+300)};
+  const szene=()=>[s1,s2,s3][s]();
+  szene()}
+
 /* ===== Prompt-Duell v2 (Talib 04.12.2026: „essenziell für den Verlauf des Lebens“ – mit Liebe gestaltet)
    Zwei Teams fragen dieselbe KI. Das Kind tippt auf den besseren Prompt. Dann denkt die KI sichtbar nach und
    beide Ergebnisse erscheinen als Antwort im Chat. Im guten Prompt leuchten die Bausteine farbig auf (Ziel, Thema, Aufbau …).
@@ -8342,6 +8512,7 @@ function lbPflicht(F){
      ea/eb = Ergebnis-Seiten als pmSeite({...}). lehre = ein Satz zum Mitnehmen (optional).
    verbessern:{start, bausteine:[[text,ico,merkmal,gut,fehlText]], ergebnis:(stufe,schlecht)=>html} ===== */
 const PM_MERKMALE={ziel:["🎯","Ziel"],thema:["📌","Thema"],aufbau:["🧱","Aufbau"],farbe:["🎨","Aussehen"],wer:["👥","Für wen"],detail:["🔍","Details"],ort:["📍","Wo genau"]};
+const PE_WAS=`<button class="pe-was" type="button">Was ist ein Prompt?</button>`;
 const PM_TEAMS=[["Drache","Team Drache"],["Ninja","Team Ninja"]];
 /* 07.12.2026: keine Emojis mehr (Talib) – Team-Bilder gezeichnet, Bild-Platzhalter als kleine Zeichnung */
 const pmTeamBild=n=>(typeof figurBild==="function"&&figurBild(n,30))||"";
@@ -8361,6 +8532,8 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
   const stufe=k=>{const s=runden.length<2?0:Math.round(2*k/(runden.length-1));return[["Leicht",1],["Mittel",2],["Knifflig",3]][s]};
   const zeichne=()=>{
     if(fertig()){el.innerHTML=laptop(`<div class="kb-feld pm2"></div>`,{leiste:"Prompt-Duell",fort:[N,N]});tfFertig(el,"Prompt-Profi!");return}
+    /* 09.12.2026: vor dem allerersten Duell erst der Erklär-Film „Was ist ein Prompt?“ (00-prompt-erklaer.js) */
+    if(!d.pmi&&!peGesehen())return promptErklaer(el,{beimVerlassen:ctx.beimVerlassen,fertig:()=>{d.pmi=1;ctx.speichern();zeichne()}});
     if(d.r>=runden.length)return zeichneVerb();
     const r=runden[d.r],[sn,sp]=stufe(d.r);
     const chat=(w,k)=>`<div class="pm2-chat" data-w="${w}" role="button" tabindex="0" aria-label="Prompt ${w.toUpperCase()} ist besser">
@@ -8368,8 +8541,8 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
       <div class="pm2-verlauf"><div class="pm2-msg">${pmText(r[w],false)}</div><div class="pm2-antwort"><div class="pm2-platz" aria-hidden="true"><div class="pm2-pf"><span class="pm2-pf-leiste"><i></i><i></i><i></i></span><div class="pm2-pf-inhalt"><b></b><i></i><i></i><i class="kurz"></i></div></div><span class="pm2-pf-frage">Was baut die KI daraus?</span></div></div></div>
       <div class="pm2-wahl">Dieser Prompt ist besser</div></div>`;
     el.innerHTML=laptop(`<div class="kb-feld pm2"><div class="pm2-kopf"><span class="pm2-runde">Duell ${d.r+1} von ${N}</span><span class="pm2-stufe s${sp}">${"●".repeat(sp)}${"○".repeat(3-sp)} ${sn}</span></div>
-      <div class="pm2-buehne">${chat("a",0)}<div class="pm2-vs">VS</div>${chat("b",1)}</div><div class="pm2-fazit" id="pmf"></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
-    const fx=lpFx(el);
+      <div class="pm2-buehne">${chat("a",0)}<div class="pm2-vs">VS</div>${chat("b",1)}</div><div class="pm2-fazit" id="pmf"></div></div>`,{leiste:"Prompt-Duell"+PE_WAS,fort:[d.r,N]});
+    const fx=lpFx(el);peWasAn();
     const wahl=c=>{if(warte)return;const w=c.dataset.w,ok=w===r.besser;
       if(!ok){d.f++;ctx.speichern();fx.nein(c,"Schau genauer!");agentSag("Welcher Prompt sagt der KI genauer, was sie tun soll?","oops");return}
       warte=true;const buehne=el.querySelector(".pm2-buehne");buehne.classList.add("zeigt");
@@ -8388,6 +8561,8 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
     el.querySelectorAll(".pm2-chat").forEach(c=>{c.onclick=()=>wahl(c);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();wahl(c)}}})};
 
   /* Prompt-Werkstatt: Bausteine antippen, Prompt abschicken, Ergebnis wächst mit der Qualität */
+  /* „Was ist ein Prompt?“ – Erklär-Film jederzeit wieder ansehen */
+  const peWasAn=()=>{const b=el.querySelector(".pe-was");if(b)b.onclick=()=>promptErklaer(el,{wieder:true,beimVerlassen:ctx.beimVerlassen,fertig:()=>{d.pmi=1;ctx.speichern();zeichne()}})};
   let gesendet=null;
   const zeichneVerb=()=>{const V=verbessern;d.wahl=d.wahl.filter(i=>V.bausteine[i]);
     const gute=d.wahl.filter(i=>V.bausteine[i][3]).length,st=Math.min(3,gute),schlecht=d.wahl.some(i=>!V.bausteine[i][3]);
@@ -8403,8 +8578,8 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
         <button class="btn pm2-senden" id="pmsend">Senden ➤</button></div>
       <div class="pm2-chat ki"><div class="pm2-ckopf"><span class="pm2-av bot">${PM_BOT}</span><b>KI</b><small class="pm-sterne">${[0,1,2].map(k=>`<i class="${k<sterne?"an":""}">★</i>`).join("")}</small></div>
         <div class="pm2-verlauf" id="pmki">${erg}</div>
-        ${ok?`<button class="btn pm-weiter" id="pmfertig">Fertig ✓</button>`:gesendet?`<p class="pm2-tipp">${gesendet.schlecht?"Nimm die grauen Bausteine wieder raus – sie helfen der KI nicht.":`Noch ${3-gesendet.st} guter Baustein${3-gesendet.st>1?"e":""} fehlt. Was soll die KI noch wissen?`}</p>`:""}</div></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
-    const fx=lpFx(el);
+        ${ok?`<button class="btn pm-weiter" id="pmfertig">Fertig ✓</button>`:gesendet?`<p class="pm2-tipp">${gesendet.schlecht?"Nimm die grauen Bausteine wieder raus – sie helfen der KI nicht.":`Noch ${3-gesendet.st} guter Baustein${3-gesendet.st>1?"e":""} fehlt. Was soll die KI noch wissen?`}</p>`:""}</div></div></div>`,{leiste:"Prompt-Duell"+PE_WAS,fort:[d.r,N]});
+    const fx=lpFx(el);peWasAn();
     el.querySelectorAll(".pm-bs,.pm-raus").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,i=d.wahl.indexOf(k);if(i>=0)d.wahl.splice(i,1);else{d.wahl.push(k);if(!V.bausteine[k][3]){d.f++;agentSag(V.bausteine[k][4]||"Das hilft der KI nicht. Nimm es wieder raus.","oops")}}ctx.speichern();zeichneVerb()});
     el.querySelector("#pmsend").onclick=()=>{if(warte)return;warte=true;
       el.querySelector("#pmki").innerHTML=`<div class="pm2-bot"><span class="pm2-botav">${PM_BOT}</span><span class="pm2-denkt"><i></i><i></i><i></i><small>KI denkt nach …</small></span></div>`;
@@ -12047,6 +12222,8 @@ const WP7_WOERTER=[
   [["CSS"],"🎨","Die Sprache für das Aussehen: Farben, Größen, Abstände."],
   [["Sprungmarke","Sprungmarken"],"📍","Ein Ziel auf derselben Seite. Man setzt es mit id und springt mit href=\"#…\" dorthin."],
   [["404"],"🤖","Fehler 404 heißt: Diese Seite wurde nicht gefunden."],
+  [["Prompt","Prompts"],"","Dein Auftrag an eine KI, zum Beispiel: „Mal mir einen roten Drachen.“ Je genauer der Prompt, desto besser das Ergebnis."],
+  [["KI"],"","Künstliche Intelligenz: ein Programm, das aus riesig vielen Texten und Bildern gelernt hat. Es ist schnell, kann sich aber irren."],
   [["Vorlese-Programm"],"🔊","Ein Programm, das blinden Menschen vorliest, was auf dem Bildschirm steht."]];
 const WP7_W={};WP7_WOERTER.forEach(([f,ico,t])=>f.forEach(x=>WP7_W[x]={ico,t,haupt:f[0]}));
 const WP7_W_RE=new RegExp("(^|[^\\wÄÖÜäöüß-])("+Object.keys(WP7_W).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[-.]/g,"\\$&")).join("|")+")(?![\\wÄÖÜäöüß])","g");
@@ -12055,7 +12232,7 @@ function wortMarken(html){if(!html)return html;const schon=new Set();let inCode=
   return String(html).split(/(<[^>]+>)/).map(t=>{if(t.startsWith("<")){if(/^<code\b/i.test(t))inCode++;else if(/^<\/code/i.test(t))inCode=Math.max(0,inCode-1);return t}
     if(inCode)return t;
     return t.replace(WP7_W_RE,(alles,vor,m)=>{const w=WP7_W[m];if(!w||schon.has(w.haupt))return alles;schon.add(w.haupt);
-      return vor+`<span class="fw" tabindex="0" data-w="${w.haupt}">${m}<span class="fw-def" role="tooltip"><b>${w.ico} ${w.haupt}</b>${w.t}</span></span>`})}).join("")}
+      return vor+`<span class="fw" tabindex="0" data-w="${w.haupt}">${m}<span class="fw-def" role="tooltip"><b>${w.ico?w.ico+" ":""}${w.haupt}</b>${w.t}</span></span>`})}).join("")}
 /* Neue Wörter beim ersten Mal von selbst erklären (pro Gerät einmal) */
 (()=>{let gesehen=[];try{gesehen=JSON.parse(localStorage.getItem("if7-woerter")||"[]")}catch(e){}
   const pruef=()=>{const w=[...document.querySelectorAll(".fw:not(.geprueft)")];w.forEach(x=>x.classList.add("geprueft"));
