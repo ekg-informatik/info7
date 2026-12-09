@@ -162,7 +162,7 @@ function wwHandy(code){const t=wwText(code),m=t.match(/width\s*[=:]\s*"?(\d+)/i)
       <div class="wwh2-home"></div></div><span class="wwh2-frage">?</span></div>
     <div class="wwh2-urteil ${zu?"zu":"ok"}">${zu?`↔ ragt ${raus} px heraus`:txt?"Text bricht um ✓":"passt ✓"}</div></div>`}
 function wwOrdner(dateien,code){const z=(wwText(code).match(/href="([^"]*)"/)||[])[1]||"",da=dateien.includes(z);
-  return`<div class="wwo"><div class="wwo-kopf">${i7Ico("ordner")}<b>meine-seite</b></div><div class="wwo-dateien">${dateien.map(n=>`<span class="wwo-d${n===z?" treffer":""}">${i7Ico("datei")}<i>${n}</i></span>`).join("")}${da?"":`<span class="wwo-d fehlt">${i7Ico("kaputt")}<i>${wsEsc(z)}</i></span>`}</div></div>`}
+  return`<div class="wwo"><div class="wwo-kopf">${i7Ico("ordner")}<b>meine-seite</b></div><div class="wwo-such">Link sucht: <code>${wsEsc(z)}</code></div><div class="wwo-dateien">${dateien.map(n=>`<span class="wwo-d${n===z?" treffer":""}">${i7Ico("datei")}<i>${n}</i></span>`).join("")}${da?"":`<span class="wwo-d fehlt">${i7Ico("kaputt")}<i>${wsEsc(z)}</i></span>`}</div></div>`}
 
 /* ===== 5. Code-Invasion: UFOs tragen Code-Stücke. Abtippen = Laser. Übt die Sonderzeichen < > / = " ===== */
 /* Tasten-Tipp: nur die nächste schwierige Taste, als kleine Tasten-Bilder (PC). Auf dem iPad gibt es stattdessen eine Code-Tastatur. */

@@ -633,7 +633,7 @@ function seiteStation(st){
         if(AG)agentGeschafft(p,sch.auftrag?sch.merke:"");else if(p>0)toast(`Geschafft, +${p} Punkte`);
         $(".pts").textContent=`${summe(prog)} Punkte`;
         $(".steps").children[i].className="ok";
-        if(!frei)setTimeout(()=>{if(!sperre)autoWeiter()},0);
+        if(!st.spiel)setTimeout(()=>{if(!sperre)autoWeiter()},0);   // seit 09.12.2026 auch in der Vorschau, damit die Lehrkraft dasselbe sieht wie die Kinder
         if(typeof kampfTeilGeschafft==="function")kampfTeilGeschafft()}   // Zufallskampf möglich (kampf.js)   // Teil von selbst gelöst (nicht über „Weiter“): gleich automatisch weiter
       ctx.geloest=true},
     pruefer:null,   // Teil setzt hier eine Prüf-Funktion (true = richtig); „Weiter“ ruft sie auf
