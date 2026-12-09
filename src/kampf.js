@@ -42,6 +42,8 @@ function kampfTeilGeschafft(){
     if(n>=2&&(Math.random()<p||n>=({selten:7,normal:4,viel:2}[r.takt]||4))){KAMPF.vsLetzt=KAMPF.vsTeile;setTimeout(()=>kampfCom(),1900)}
     return}
   if(!sitzung||!db.online)return;
+  /* Gesunde Mitte (Talib 09.12.2026): während der Stunde höchstens ein Zufallskampf alle 15 Minuten */
+  if(kampfInStunde()&&Date.now()-(lsGet("if7-kz")||0)<15*60000)return;
   KAMPF.bereitBis=Date.now()+170000;kampfPuls();
 }
 
@@ -64,7 +66,7 @@ async function kampfPuls(){
     KAMPF.an=!!data?.an;KAMPF.takt=data?.takt||"normal";
     if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Herr Gündoğdu hat die Kämpfe gestoppt.");
     const k=data?.kampf;
-    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;kampfStart({...k,online:true})}
+    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;lsSet("if7-kz",Date.now());kampfStart({...k,online:true})}
   }catch(e){KAMPF.fehlerBis=Date.now()+5*60000}   // Datenbank-Teil fehlt noch o. Ä.: 5 Minuten Ruhe
   finally{kampfPulsLaeuft=false}
 }
@@ -1467,6 +1469,8 @@ async function kampfPlatzPuls(da){
 }
 function kampfPlatzZu(){PLATZ.dlg?.remove();PLATZ.dlg=null;PLATZ.warteBis=0}
 function kampfPlatzDialog(){
+  /* Herausfordern erst nach der Stunde (Talib 09.12.2026: in Stunde 17 gab es 59 Herausforderungen in 30 Minuten) */
+  if(kampfInStunde()){toast("Herausfordern geht nach der Stunde wieder. Jetzt zählt deine Station!");return}
   kampfPlatzZu();const halleZu=kampfInStunde(),chip=(a,aus)=>`<button class="kpz-chip" data-art="${a}" type="button" ${aus?"disabled":""}>${kampfIc(a,22)}${kampfNm(KAMPF_ARTEN[a].titel)}</button>`;
   const d=document.createElement("div");d.className="kpz-dlg";d.setAttribute("role","dialog");d.setAttribute("aria-label","Herausfordern");
   d.innerHTML=`<div class="kpz-box"><button class="kpz-x" type="button" aria-label="Schließen">✕</button>

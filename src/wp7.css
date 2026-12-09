@@ -184,7 +184,7 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 /* ===== Code-Labor ohne Scrollen (Talib 04.12. abends) ===== */
 .lb-code pre,.lb-code textarea,.lb-mess{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 12px 10px 6px!important}
 .lb-mess{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;color:transparent}
-.lb-mess>div{min-height:1.5em}
+.lb-mess>div{min-height:0}
 .lb-zeilen{white-space:normal!important;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 8px 10px 10px!important;min-width:2.2em}
 .lb-body{overflow-x:hidden!important}
 .lb-schirm .lb{grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;gap:12px}

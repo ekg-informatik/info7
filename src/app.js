@@ -350,6 +350,7 @@ if(LEHRER_SEITE&&!location.hash)history.replaceState(null,"",location.pathname+l
 function lehrerHash(){if(LEHRER_SEITE&&!/^#(lehrer|v)(\/|$)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#lehrer")}
 lehrerHash();
 function render(){
+  if(neuBereit&&!VS&&!location.hash.startsWith("#lehrer")){neuLaden();return}
   lehrerHash();
   aufraeumen();
   document.body.dataset.seite=location.hash.startsWith("#lehrer")?"lehrer":"kind";
@@ -551,6 +552,7 @@ function lernBinden(){
 }
 
 function seiteStation(st){
+  if(neuBereit&&!VS){neuLaden();return}
   aufraeumen();
   const stt=status(st);
   if(stt==="zu"||stt==="morgen"||stt==="schluss"||stt==="vorbei"){location.hash=home();return}
@@ -1005,10 +1007,17 @@ async function versionPruefen(){if(!/github\.io$/.test(location.hostname))return
     /* höchstens ein Neuladen pro Version (sonst Schleife, solange GitHub noch die alte Seite ausliefert) */
     let schon=null;try{schon=sessionStorage.getItem("if7-neu")}catch(e){}
     if(schon===v)return;try{sessionStorage.setItem("if7-neu",v)}catch(e){}
-    await hochladen();location.replace(location.pathname+"?v="+v+location.hash)}catch(e){}}
+    neuBereit=v;if(!laufend||laufend.st.spiel)neuLaden()}catch(e){}}
+/* Seit 09.12.2026: Eine neue Version wirft niemanden mehr aus der Arbeit. Mitten in einem Teil wird nur vorgemerkt;
+   geladen wird erst beim nächsten Teil- oder Stationswechsel (bzw. sofort, wenn das Kind gerade in keiner Station ist).
+   Beim Neuladen wird das Tier NICHT freigegeben (kein db.pause), damit die neue Seite die Anmeldung nahtlos übernimmt. */
+var neuBereit=null,neuLaedt=false;
+async function neuLaden(){if(!neuBereit||neuLaedt||VS||location.hash.startsWith("#lehrer"))return false;
+  neuLaedt=true;try{if(laufend)speichern(true);clearTimeout(pushTimer);await hochladen()}catch(e){}
+  location.replace(location.pathname+"?v="+neuBereit+location.hash);return true}
 /* Tab wird unsichtbar (auch kurz vor dem Schließen): Tier schon jetzt freigeben. Das klappt zuverlässiger als beim Schließen selbst (Firefox).
    Bleibt der Tab nur im Hintergrund offen, holt das nächste Lebenszeichen (≤ 20 s) das Tier mit demselben Schlüssel zurück. */
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS&&!neuLaedt){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
 /* Tab oder Fenster zu (seit 27.11.2026): Tier sofort wieder frei. Beim nächsten Öffnen tippt das Kind einfach wieder auf sein Tier.
    Solange die Seite offen ist, meldet sie sich regelmäßig („lebt“), siehe unten. */
 /* Seit 07.12.2026: Lebenszeichen alle 20 Sekunden, auch wenn der Tab im Hintergrund ist (das Kind sitzt ja noch am PC).
@@ -1017,10 +1026,10 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPr
    Antwortet der Server „gibt es nicht mehr“ (Lehrkraft hat abgemeldet oder jemand anderes ist jetzt drin), wird das Kind hier abgemeldet. */
 function lebenszeichen(){if(!sitzung||VS)return;const t=sitzung.token;
   db.lebt(t).then(ok=>{if(ok===false&&sitzung&&sitzung.token===t)rauswurf("Du wurdest abgemeldet. Bitte melde dich neu an.")},()=>{})}
-addEventListener("pagehide",()=>{if(!sitzung)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
+addEventListener("pagehide",()=>{if(!sitzung||neuLaedt)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
 /* Zurück aus dem Seiten-Zwischenspeicher (Zurück-Knopf): Tier wieder belegen */
 addEventListener("pageshow",e=>{if(e.persisted)lebenszeichen()});
 setInterval(lebenszeichen,20000);
 lebenszeichen();
-versionPruefen();
+versionPruefen();setInterval(versionPruefen,120000);
 if("serviceWorker"in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});

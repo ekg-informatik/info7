@@ -3185,7 +3185,7 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 /* ===== Code-Labor ohne Scrollen (Talib 04.12. abends) ===== */
 .lb-code pre,.lb-code textarea,.lb-mess{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 12px 10px 6px!important}
 .lb-mess{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;color:transparent}
-.lb-mess>div{min-height:1.5em}
+.lb-mess>div{min-height:0}
 .lb-zeilen{white-space:normal!important;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 8px 10px 10px!important;min-width:2.2em}
 .lb-body{overflow-x:hidden!important}
 .lb-schirm .lb{grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;gap:12px}
@@ -6016,7 +6016,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="2186e31daa";
+const VERSION="caa28a6fef";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6615,6 +6615,7 @@ if(LEHRER_SEITE&&!location.hash)history.replaceState(null,"",location.pathname+l
 function lehrerHash(){if(LEHRER_SEITE&&!/^#(lehrer|v)(\/|$)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#lehrer")}
 lehrerHash();
 function render(){
+  if(neuBereit&&!VS&&!location.hash.startsWith("#lehrer")){neuLaden();return}
   lehrerHash();
   aufraeumen();
   document.body.dataset.seite=location.hash.startsWith("#lehrer")?"lehrer":"kind";
@@ -6816,6 +6817,7 @@ function lernBinden(){
 }
 
 function seiteStation(st){
+  if(neuBereit&&!VS){neuLaden();return}
   aufraeumen();
   const stt=status(st);
   if(stt==="zu"||stt==="morgen"||stt==="schluss"||stt==="vorbei"){location.hash=home();return}
@@ -8107,7 +8109,9 @@ function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)
   let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
   if(z.some(x=>x.trim()===zeile.trim()))return;
   const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
-const lbLueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>/=""|: ;/.test(x));return k>=0?k+1:null};
+const LB_LUECKE=/=""|: ;|<(\w+)[^>]*><\/\1>|: <\/li>/;
+const lbLueckePos=x=>{const m=x.match(LB_LUECKE);if(!m)return -1;return m[0].startsWith("=")||m[0].startsWith(":")?m.index+2:m.index+m[0].indexOf("></")+1};
+const lbLueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>LB_LUECKE.test(x));return k>=0?k+1:null};
 function lbLink(files,datei,ziel){if(files[datei]==null)return false;return[...lbDoc(files[datei]).querySelectorAll("a")].some(a=>(a.getAttribute("href")||"").trim()===ziel&&a.textContent.trim().length>0)}
 
 const LB_SEITE404=n=>`<!DOCTYPE html><html><body style="margin:0;font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh;background:#fafafa;color:#333;text-align:center"><div><div style="font-size:60px">🔍</div><h1 style="font-size:46px;margin:6px 0">404</h1><p style="font-size:19px;margin:6px 16px">Die Datei <b>${n}</b> wurde nicht gefunden.</p><p style="color:#888;margin:6px 16px">Gibt es sie wirklich im Ordner <i>meine-seite</i>?</p></div></body></html>`;
@@ -8205,7 +8209,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   const zeigText=v=>{if(!zu)return v;const z=v.split("\n");return z.slice(0,zu.a+1).concat(z.slice(zu.a+1+zu.h.length)).join("\n")};
   const vollText=v=>{if(!zu)return v;const z=v.split("\n");let a=z.findIndex(x=>/<head[\s>]/i.test(x));if(a<0)a=Math.min(zu.a,z.length-1);zu.a=a;z.splice(a+1,0,...zu.h);return z.join("\n")};
   const einklappen=()=>{zu=null;if(kopfThema)return false;const z=(F[offen]||"").split("\n"),a=z.findIndex(x=>/<head[\s>]/i.test(x)),b=z.findIndex(x=>/<\/head>/i.test(x));
-    if(a<0||b-a<2)return false;if(z.slice(a+1,b).some(x=>/=""|: ;/.test(x)))return false;   // Lücke im head: nicht einklappen
+    if(a<0||b-a<2)return false;if(z.slice(a+1,b).some(x=>LB_LUECKE.test(x)))return false;   // Lücke im head: nicht einklappen
     zu={a,h:z.slice(a+1,b)};return true};
   const zeilenNr=k=>zu&&k>zu.a?k+1+zu.h.length:k+1;
   const zeichne=()=>{const v=zeigText(F[offen]||"");el.querySelector("#lbpre").innerHTML=lbFarbe(v).split("\n").map((x,k)=>zu&&k===zu.a?x+`<span class="lb-zu">▸ ${zu.h.length} ${zu.h.length===1?"Zeile":"Zeilen"} versteckt</span>`:x).join("\n");/* Zeilen brechen um (kein Seitwärts-Scrollen): Höhe jeder Zeile messen, Zeilennummern passend setzen */
@@ -8231,7 +8235,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
     /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
     if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(o.zeile-1-(zu&&o.zeile-1>zu.a?zu.h.length:0),roh.length-1);
-      if(zi>=0){const lm=roh[zi].match(/=""|: ;/),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lm?lm.index+2:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
+      if(zi>=0){const lp=lbLueckePos(roh[zi]),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lp>=0?lp:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}
@@ -12726,8 +12730,14 @@ const absaetze=F=>[...d20(F).querySelectorAll("p")].filter(p=>!p.querySelector("
 const listeOk=F=>[...d20(F).querySelectorAll("ul")].some(u=>u.querySelectorAll("li").length>=3);
 const css20=h=>[...lbDoc(h||"").querySelectorAll("style")].map(x=>x.textContent).join("\n");
 const regel=(c,sel,eig)=>{const m=c.match(new RegExp("(^|[^a-z0-9-])"+sel+"\\s*\\{([^}]*)\\}","i"));return!!m&&new RegExp("(^|[;\\s{])"+eig+"\\s*:","i").test(m[2])};
-const designOk=F=>{const c=css20(F[IX]);return regel(c,"body","background-color")&&regel(c,"body","color")&&regel(c,"body","font-family")&&regel(c,"h1","color")};
+const designOk=F=>{const c=css20(F[IX]);return wert(c,"body","background-color")&&wert(c,"body","color")&&wert(c,"body","font-family")&&wert(c,"h1","color")};
 const leer20=()=>({[IX]:""});
+/* Lücken statt frei tippen (Talib 09.12.2026): Werte prüfen, nicht nur ob die Eigenschaft dasteht */
+const wert=(c,sel,eig)=>{const m=c.match(new RegExp("(^|[^a-z0-9-])"+sel+"\\s*\\{([^}]*)\\}","i"));return!!m&&new RegExp("(^|[;\\s{])"+eig+"\\s*:\\s*[^;\\s}]","i").test(m[2])};
+const liWert=(F,k)=>{const li=[...d20(F).querySelectorAll("ul li")][k];if(!li)return false;const t=li.textContent,i=t.indexOf(":");return(i<0?t:t.slice(i+1)).trim().length>0};
+const g20=F=>{if(!/<body/i.test(F[IX]||""))F[IX]=GERUEST20()};
+const mitG20=f=>F=>{g20(F);return f(F)};
+const GERUEST20=n=>`<!DOCTYPE html>\n<html>\n  <head>\n    <title></title>\n  </head>\n  <body>\n  </body>\n</html>`;
 const seite20=(F,body)=>{F[IX]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>${W20().P.name}</title>\n  </head>\n  <body>\n${body}\n  </body>\n</html>`};
 station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",kapitel:"projekt",
   kurz:"Die Planetenseite aus dem Baukasten jetzt selbst in HTML und CSS schreiben",
@@ -12745,32 +12755,37 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
     codeInvasion({titel:"Gerüst-Invasion",punkte:10,auftrag:"Die UFOs tragen das Grundgerüst. Abtippen, dann feuert dein Laser!",
       wellen:[{s:"ANGRIFF!",sub:"Gerüst-Teile!",woerter:["<html>","<head>","<body>","</head>","</body>","<title>"],n:6},{s:"WELLE 2!",sub:"Jetzt ganz!",woerter:["<!DOCTYPE html>","</html>","</title>","<h1>","</h1>"],n:5}],
       boss:"<!DOCTYPE html>",merke:"Wer das Grundgerüst blind tippen kann, ist in 30 Sekunden startklar."}),
-    wkLabor({titel:"Das Grundgerüst – ganz allein",punkte:15,files:leer20,offen:IX,ansicht:IX,
-      auftrag:"Deine index.html ist leer. Schreib das Grundgerüst – ganz ohne Vorlage!",
-      schritte:()=>[["Erste Zeile: `<!DOCTYPE html>`",F=>/<!doctype html>/i.test(F[IX]||"")],["`<html>` mit `<head>` und `<body>` darin",F=>/<html/i.test(F[IX]||"")&&/<head/i.test(F[IX]||"")&&/<body/i.test(F[IX]||"")],[`Im head: \`<title>${W20().P.name}</title>\``,F=>!!d20(F).querySelector("title")?.textContent.trim()]],
+    wkLabor({titel:"Dein Grundgerüst",punkte:15,files:leer20,offen:IX,ansicht:IX,
+      luecke:F=>{if(!hatGeruest(F[IX]||"")&&!/<html/i.test(F[IX]||""))F[IX]=GERUEST20()},zeileF:F=>lbLueckeZeile(F,IX),
+      auftrag:"Das Grundgerüst steht schon in deiner index.html. Schau es dir an: head oben, body darunter.",
+      schritte:()=>[[`Tipp in die gelbe Zeile zwischen \`<title>\` und \`</title>\`: \`${W20().P.name}\``,F=>!!d20(F).querySelector("title")?.textContent.trim()],["Schau oben im Browser-Tab: Dort steht jetzt dein Titel",F=>!!d20(F).querySelector("title")?.textContent.trim()]],
       tipp:()=>`Das Grundgerüst: <code>${lbEsc(SPICK).replace(/\n/g," ")}</code>`,
       pruef:F=>hatGeruest(F[IX]||""),gut:"Das Grundgerüst steht – ganz allein. Stark!",
       loesung:F=>seite20(F,"")}),
     wkLabor({titel:"Deine Überschrift",punkte:10,files:leer20,offen:IX,ansicht:IX,
       auftrag:()=>`Jetzt kommt Inhalt. Deine Überschrift aus dem Baukasten: „${W20().P.h1}“.`,
-      schritte:()=>[[`Schreib in den body: \`<h1>${W20().P.h1}</h1>\``,h1Ok]],
+      luecke:mitG20(F=>lbLuecke(F,IX,"    <h1></h1>",{vor:/<\/body>/},h1Ok)),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[[`Tipp in die gelbe Zeile zwischen \`<h1>\` und \`</h1>\`: \`${W20().P.h1}\``,h1Ok]],
       pruef:h1Ok,gut:"Da ist sie – deine Überschrift!",
       loesung:F=>{if(!hatGeruest(F[IX]||""))seite20(F,"");F[IX]=F[IX].replace("</body>",`  <h1>${W20().P.h1}</h1>\n  </body>`)}}),
     wkLabor({titel:"Dein Planetenbild",punkte:10,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:()=>`Im Ordner liegt ${W20().bild}. Bau es unter die Überschrift – mit alt-Text!`,
-      schritte:()=>[[`Unter die h1: \`<img src="${W20().bild}" alt="...">\``,F=>bildOk(F)],["Schreib bei alt, was man sieht",F=>bildOk(F,true)]],
+      luecke:mitG20(F=>lbLuecke(F,IX,'    <img src="" alt="">',{vor:/<\/body>/},F=>bildOk(F))),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[[`In der gelben Zeile bei src: \`${W20().bild}\``,F=>bildOk(F)],["Bei alt: was man auf dem Bild sieht",F=>bildOk(F,true)]],
       tipp:()=>`So: <code>&lt;img src="${W20().bild}" alt="${lbEsc(W20().P.h1)}"&gt;</code>`,
       pruef:F=>bildOk(F,true),teil:F=>bildOk(F)?"Das Bild ist da. Jetzt noch der alt-Text.":"",gut:"Dein Planet ist auf der Seite!",
       loesung:F=>{F[IX]=F[IX].replace("</body>",`  <img src="${W20().bild}" alt="${W20().P.h1}">\n  </body>`)}}),
     wkLabor({titel:"Zwei Absätze",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:"Deine Sätze aus der Satz-Werkstatt kommen auf die Seite. Jeder Satz bekommt einen eigenen Absatz.",
-      schritte:()=>W20().S.slice(0,2).map((t,k)=>[`Absatz ${k+1}: \`<p>${t}</p>\``,F=>absaetze(F)>k]),
+      luecke:mitG20(F=>{const fehlt=2-absaetze(F)-(F[IX]||"").split("\n").filter(x=>x.trim()==="<p></p>").length;for(let k=0;k<fehlt;k++){const z=F[IX].split("\n"),e=z.findIndex(x=>/<\/body>/.test(x));if(e<0)return;z.splice(e,0,"    <p></p>");F[IX]=z.join("\n")}}),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>W20().S.slice(0,2).map((t,k)=>[`In ${k?"die zweite":"die erste"} Lücke \`<p></p>\`: \`${t}\``,F=>absaetze(F)>k]),
       pruef:F=>absaetze(F)>=2,gut:"Zwei Absätze – jetzt hat deine Seite echte Infos.",
       loesung:F=>{F[IX]=F[IX].replace("</body>",W20().S.slice(0,2).map(t=>`  <p>${t}</p>\n`).join("")+"  </body>")}}),
     wkLabor({titel:"Der Steckbrief",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:"Jetzt der Steckbrief als Liste mit drei Punkten.",
-      schritte:()=>{const L=WK_SEITEN[IX].liste(W20().P);return[["Beginn die Liste: `<ul>` … `</ul>`",F=>/<ul/i.test(F[IX]||"")&&/<\/ul>/i.test(F[IX]||"")],...L.map(([,l,w],k)=>[`Punkt ${k+1}: \`<li>${l}: ${w}</li>\``,F=>[...d20(F).querySelectorAll("ul li")].length>k])]},
-      pruef:listeOk,gut:"Der Steckbrief steht!",
+      luecke:mitG20(F=>{if(listeOk(F))return;const L=WK_SEITEN[IX].liste(W20().P);lbLuecke(F,IX,`    <ul>\n${L.map(([,l])=>`      <li>${l}: </li>`).join("\n")}\n    </ul>`,{vor:/<\/body>/})}),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>{const L=WK_SEITEN[IX].liste(W20().P);return L.map(([,l,w],k)=>[`Punkt ${k+1}: Tipp hinter „${l}:“ den Wert \`${w}\``,F=>liWert(F,k)])},
+      pruef:F=>listeOk(F)&&[0,1,2].every(k=>liWert(F,k)),gut:"Der Steckbrief steht!",
       loesung:F=>{const L=WK_SEITEN[IX].liste(W20().P);F[IX]=F[IX].replace("</body>",`  <ul>\n${L.map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>\n  </body>`)}}),
     lueckenCode({titel:"Lücken: Bild, Liste, Design",punkte:10,auftrag:"Kurzes Training vor dem Design: Tipp die fehlenden Stücke in die Lücken.",
       runden:['<img [[src]]="mars.png" [[alt]]="Der Mars">','<[[ul]]>\n  <[[li]]>Monde: 2</[[li]]>\n  <li>Platz: 4. Planet</[[li]]>\n</[[ul]]>','<style>\n  body { [[background-color]]: midnightblue; [[color]]: white; }\n  h1 { color: gold[[;]] }\n</style>'],
@@ -12792,12 +12807,15 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
       merke:"Eine CSS-Regel: <b>Selektor</b> (für wen) <b>{ Eigenschaft: Wert; }</b>."}),
     wkLabor({titel:"Dein Design",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:"Jetzt das Design aus deinem Design-Studio: Schreib einen style-Bereich in den head.",
-      schritte:()=>{const D=W20().D;return[["Im head: `<style>` … `</style>`",F=>/<style/i.test(F[IX]||"")],[`\`body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; }\``,F=>{const c=css20(F[IX]);return regel(c,"body","background-color")&&regel(c,"body","color")&&regel(c,"body","font-family")}],[`\`h1 { color: ${D.h1}; }\``,F=>regel(css20(F[IX]),"h1","color")]]},
+      luecke:mitG20(F=>{if(designOk(F))return;lbLuecke(F,IX,"    <style>\n      body { background-color: ; color: ; font-family: ; }\n      h1 { color: ; }\n    </style>",{vor:/<\/head>/})}),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>{const D=W20().D;return[[`Füll die Lücken im body: \`${D.bg}\`, \`${D.fg}\` und \`${D.font}\``,F=>{const c=css20(F[IX]);return wert(c,"body","background-color")&&wert(c,"body","color")&&wert(c,"body","font-family")}],[`Und bei h1: \`${D.h1}\``,F=>wert(css20(F[IX]),"h1","color")]]},
       pruef:designOk,gut:"Jetzt sieht deine Seite aus wie im Design-Studio!",
       loesung:F=>{const D=W20().D;F[IX]=F[IX].replace("</head>",`  <style>\n      body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; }\n      h1 { color: ${D.h1}; }\n    </style>\n  </head>`)}}),
-    wkLabor({titel:"Die Rekorde-Seite",punkte:20,files:leer20,offen:IX,ansicht:IX,neueDatei:true,assets:()=>[W20().bild],
-      auftrag:"Deine Website bekommt eine zweite Seite: rekorde.html. Verbinde beide Seiten mit Links.",
-      schritte:()=>[["Leg mit ＋ die Datei `rekorde.html` an",F=>F[RK]!=null],[`In rekorde.html: \`<h1>Zahlen und Rekorde</h1>\``,F=>!!lbDoc(F[RK]||"").querySelector("h1")?.textContent.trim()],["In rekorde.html: `<a href=\"index.html\">Zurück</a>`",F=>lbLink(F,RK,IX)],["In index.html unten: `<a href=\"rekorde.html\">Zu den Rekorden</a>`",F=>lbLink(F,IX,RK),IX]],
+    wkLabor({titel:"Die Rekorde-Seite",punkte:20,files:leer20,offen:RK,ansicht:RK,assets:()=>[W20().bild],
+      luecke:F=>{if(F[RK]==null)F[RK]="<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n    <h1></h1>\n    <a href=\"\">Zurück</a>\n  </body>\n</html>";
+        lbLuecke(F,IX,'    <a href="">Zu den Rekorden</a>',{vor:/<\/body>/},G=>lbLink(G,IX,RK))},zeileF:F=>lbLueckeZeile(F,RK),
+      auftrag:"Deine Website hat jetzt eine zweite Seite: rekorde.html. Füll die Lücken und verbinde beide Seiten.",
+      schritte:()=>[[`In rekorde.html zwischen \`<h1>\` und \`</h1>\`: \`Zahlen und Rekorde\``,F=>!!lbDoc(F[RK]||"").querySelector("h1")?.textContent.trim(),RK],["Im Link darunter bei href: `index.html`",F=>lbLink(F,RK,IX),RK],["Klick oben auf den Tab index.html: im Link unten bei href `rekorde.html`",F=>lbLink(F,IX,RK),IX]],
       pruef:F=>F[RK]!=null&&!!lbDoc(F[RK]).querySelector("h1")&&lbLink(F,RK,IX)&&lbLink(F,IX,RK),gut:"Zwei Seiten, hin und zurück verbunden!",
       loesung:F=>{F[RK]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n    <h1>Zahlen und Rekorde</h1>\n    <a href="index.html">Zurück</a>\n  </body>\n</html>`;F[IX]=F[IX].replace("</body>",'  <a href="rekorde.html">Zu den Rekorden</a>\n  </body>')}}),
     bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Jupiter-Seite hat fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","jupiter.png","rekorde.html"],
@@ -12863,6 +12881,9 @@ const liste3=F=>[...D(F).querySelectorAll("ul,ol")].some(u=>u.querySelectorAll("
 const h2Ok=F=>!!D(F).querySelector("h2")?.textContent.trim();
 const faktOk=F=>[...D(F).querySelectorAll("p")].some(p=>/fun ?fact/i.test(p.textContent)&&p.textContent.trim().length>=20);
 const design=F=>["background-color","color","font-family"].every(e=>pwHat(pwCss(F[IX]),"body",e));
+/* Seit 09.12.2026 (Talib: Code nur als Lücke): CSS-Werte müssen wirklich drinstehen, eine leere Lücke zählt nicht */
+const hatW=(F,sel,eig)=>[...pwCss(F[IX]).matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].split(",").some(x=>x.trim().toLowerCase()===sel)&&new RegExp("(^|[;\\s])"+eig+"\\s*:\\s*[^;\\s}]","i").test(m[2]));
+const cssLuecke=(F,regel,fertig)=>{if(fertig(F))return;if(!/<\/style>/i.test(F[IX]||""))pwRegelRein(F,IX,"");lbLuecke(F,IX,"      "+regel,{vor:/<\/style>/})};
 const LAB={files:pwNotSeite,erbe:"projekt2",offen:IX,ansicht:IX,assets:()=>[wkDatei(wkMein())]};
 
 station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",kapitel:"projekt",
@@ -12925,13 +12946,14 @@ station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",ka
       code:["<style>","  body { background-color: midnightblue; color: white[[,|;|Am Ende jeder CSS-Zeile steht ein Semikolon ;]] }","  h1 { color: gold; }","</style>","<h1>Der Mars</h1>",
         '<img src="mars.png" alt=[[Der Mars|"Der Mars"|Der alt-Text gehört in Anführungszeichen.]]>',"<p>Der Mars hat [[5|2|Die KI hat sich geirrt: Der Mars hat 2 Monde. Fakten immer prüfen!]] Monde.</p>","<ul>","  <li>Platz: 4. Planet</li>","  <li>Ein Jahr: 687 Erdtage[[</il>|</li>|Es heißt </li> – list item.]]","</ul>",'<a href="rekorde.html">Zu den Rekorden[[</b>|</a>|Ein Link wird mit </a> geschlossen.]]']}),
     wkLabor({titel:"KI-Tipps einbauen",punkte:15,...LAB,
-      auftrag:"Der KI-Coach schlägt für deine Seite vor: Überschrift in die Mitte, Bild mit runden Ecken. Bau es selbst in den `<style>`-Bereich ein.",
-      schritte:()=>[["Überschrift in die Mitte: `h1 { text-align: center; }`",F=>pwHat(pwCss(F[IX]),"h1","text-align")],["Bild mit runden Ecken: `img { border-radius: 20px; }`",F=>pwHat(pwCss(F[IX]),"img","border-radius")]],
-      tipp:"Beides gehört zwischen <code>&lt;style&gt;</code> und <code>&lt;/style&gt;</code> im head. Es gibt schon eine Regel für h1? Dann schreib <code>text-align: center;</code> mit in die Klammern.",
-      merke:"Die KI darf dir Tipps geben. Einbauen und verstehen musst du sie selbst.",
-      pruef:F=>pwHat(pwCss(F[IX]),"h1","text-align")&&pwHat(pwCss(F[IX]),"img","border-radius"),
-      teil:F=>pwHat(pwCss(F[IX]),"h1","text-align")?"Die Überschrift ist in der Mitte. Jetzt noch das Bild.":"",gut:"Sieht gleich viel professioneller aus!",
-      loesung:F=>{if(!pwHat(pwCss(F[IX]),"h1","text-align"))pwRegelRein(F,IX,"h1 { text-align: center; }");if(!pwHat(pwCss(F[IX]),"img","border-radius"))pwRegelRein(F,IX,"img { border-radius: 20px; }")}}),
+      auftrag:"Der KI-Coach schlägt vor: Überschrift in die Mitte, Bild mit runden Ecken. Füll die zwei Lücken im `<style>`-Bereich.",
+      luecke:F=>{cssLuecke(F,"h1 { text-align: ; }",F=>hatW(F,"h1","text-align"));cssLuecke(F,"img { border-radius: ; }",F=>hatW(F,"img","border-radius"))},zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[["Gelbe Zeile bei h1: nach `text-align:` tippst du `center`",F=>hatW(F,"h1","text-align")],["Bei img: nach `border-radius:` tippst du `20px`",F=>hatW(F,"img","border-radius")]],
+      tipp:"Klick in die Lücke zwischen <code>:</code> und <code>;</code> und tipp nur den Wert.",
+      merke:"Die KI darf dir Tipps geben. Einbauen und verstehen musst du sie selbst. <code>text-align: center</code> = mittig, <code>border-radius</code> = runde Ecken.",
+      pruef:F=>hatW(F,"h1","text-align")&&hatW(F,"img","border-radius"),
+      teil:F=>hatW(F,"h1","text-align")?"Die Überschrift ist in der Mitte. Jetzt noch das Bild.":"",gut:"Sieht gleich viel professioneller aus!",
+      loesung:F=>{F[IX]=(F[IX]||"").replace(/text-align:\s*;/,"text-align: center;").replace(/border-radius:\s*;/,"border-radius: 20px;");if(!hatW(F,"h1","text-align"))pwRegelRein(F,IX,"h1 { text-align: center; }");if(!hatW(F,"img","border-radius"))pwRegelRein(F,IX,"img { border-radius: 20px; }")}}),
     blitz({titel:"Darf das in den Prompt?",punkte:10,auftrag:"Was du einer KI schreibst, landet auf fremden Computern. Was ist okay, was lieber nicht?",fragen:[
       ["„Mein Planet ist der Mars.“",["okay","lieber nicht"],0],["„Mein Passwort ist tiger123.“",["okay","lieber nicht"],1],
       ["„Ich wohne in der Hauptstraße 12.“",["okay","lieber nicht"],1],["„Die Seite ist für Klasse 5.“",["okay","lieber nicht"],0],
@@ -12939,12 +12961,13 @@ station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",ka
       ["der volle Name eines Mitschülers und was ihm Peinliches passiert ist",["okay","lieber nicht"],1],["dein Code mit einem Fehler darin",["okay","lieber nicht"],0]],
       merke:"In einen Prompt gehören Aufgaben und Fakten – <b>keine</b> Passwörter, Adressen, Fotos oder Infos über andere Menschen."}),
     wkLabor({titel:"Ehrlich bleiben",punkte:10,...LAB,
-      auftrag:"Wer mit KI arbeitet, sagt das ehrlich. Deine Seite bekommt einen Fußbereich mit einem KI-Hinweis.",
-      schritte:()=>[["Ganz unten im body: `<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>`",footerOk],["Im `<style>` klein machen: `footer { font-size: 12px; }`",F=>pwHat(pwCss(F[IX]),"footer","font-size")]],
-      tipp:"Der footer steht direkt vor <code>&lt;/body&gt;</code>. Die CSS-Regel kommt in den style-Bereich im head.",
-      merke:"<code>&lt;footer&gt;</code> ist der Fußbereich ganz unten auf einer Seite. Dort stehen oft Quellen und Hinweise.",
-      pruef:F=>footerOk(F)&&pwHat(pwCss(F[IX]),"footer","font-size"),teil:F=>footerOk(F)?"Der footer ist da. Jetzt noch die CSS-Regel.":"",gut:"Ehrlich und sauber – so machen es Profis.",
-      loesung:F=>{if(!footerOk(F))pwBodyRein(F,IX,"<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>");if(!pwHat(pwCss(F[IX]),"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")}}),
+      auftrag:"Wer mit KI arbeitet, sagt das ehrlich. Deine Seite bekommt unten einen Fußbereich mit einem KI-Hinweis.",
+      luecke:F=>{if(!D(F).querySelector("footer"))lbLuecke(F,IX,"    <footer></footer>",{vor:/<\/body>/});if(!hatW(F,"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")},zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[["In die gelbe Zeile zwischen `<footer>` und `</footer>`: `Texte mit KI-Hilfe. Fakten geprüft.`",footerOk]],
+      tipp:"Klick zwischen <code>&lt;footer&gt;</code> und <code>&lt;/footer&gt;</code>. Wichtig ist das Wort KI.",
+      merke:"<code>&lt;footer&gt;</code> ist der Fußbereich ganz unten auf einer Seite. Dort stehen oft Quellen und Hinweise. Oben im style macht <code>footer { font-size: 12px; }</code> die Schrift dort klein.",
+      pruef:F=>footerOk(F)&&hatW(F,"footer","font-size"),gut:"Ehrlich und sauber – so machen es Profis.",
+      loesung:F=>{if(!footerOk(F)){if(/<footer><\/footer>/.test(F[IX]||""))F[IX]=F[IX].replace("<footer></footer>","<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>");else pwBodyRein(F,IX,"<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>")}F[IX]=F[IX].replace(/font-size:\s*;/,"font-size: 12px;");if(!hatW(F,"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")}}),
     promptBauer({titel:"Boss-Auftrag",punkte:20,auftrag:"Der große Auftrag: Deine Planetenseite mit allem Drum und Dran. Schau genau hin – jedes Detail zählt!",
       missionen:[["z_seite","t_mein","a_bild","a_abs","a_liste","a_link","f_dunkel","f_gold","f_font","w_k5","d_fakt","d_unter"]],
       merke:"Profi-Prompts sind lang, aber jedes Wort hat eine Aufgabe: Ziel, Thema, Aufbau, Aussehen, Zielgruppe, Details."}),
@@ -13316,6 +13339,8 @@ function kampfTeilGeschafft(){
     if(n>=2&&(Math.random()<p||n>=({selten:7,normal:4,viel:2}[r.takt]||4))){KAMPF.vsLetzt=KAMPF.vsTeile;setTimeout(()=>kampfCom(),1900)}
     return}
   if(!sitzung||!db.online)return;
+  /* Gesunde Mitte (Talib 09.12.2026): während der Stunde höchstens ein Zufallskampf alle 15 Minuten */
+  if(kampfInStunde()&&Date.now()-(lsGet("if7-kz")||0)<15*60000)return;
   KAMPF.bereitBis=Date.now()+170000;kampfPuls();
 }
 
@@ -13338,7 +13363,7 @@ async function kampfPuls(){
     KAMPF.an=!!data?.an;KAMPF.takt=data?.takt||"normal";
     if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Herr Gündoğdu hat die Kämpfe gestoppt.");
     const k=data?.kampf;
-    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;kampfStart({...k,online:true})}
+    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;lsSet("if7-kz",Date.now());kampfStart({...k,online:true})}
   }catch(e){KAMPF.fehlerBis=Date.now()+5*60000}   // Datenbank-Teil fehlt noch o. Ä.: 5 Minuten Ruhe
   finally{kampfPulsLaeuft=false}
 }
@@ -14741,6 +14766,8 @@ async function kampfPlatzPuls(da){
 }
 function kampfPlatzZu(){PLATZ.dlg?.remove();PLATZ.dlg=null;PLATZ.warteBis=0}
 function kampfPlatzDialog(){
+  /* Herausfordern erst nach der Stunde (Talib 09.12.2026: in Stunde 17 gab es 59 Herausforderungen in 30 Minuten) */
+  if(kampfInStunde()){toast("Herausfordern geht nach der Stunde wieder. Jetzt zählt deine Station!");return}
   kampfPlatzZu();const halleZu=kampfInStunde(),chip=(a,aus)=>`<button class="kpz-chip" data-art="${a}" type="button" ${aus?"disabled":""}>${kampfIc(a,22)}${kampfNm(KAMPF_ARTEN[a].titel)}</button>`;
   const d=document.createElement("div");d.className="kpz-dlg";d.setAttribute("role","dialog");d.setAttribute("aria-label","Herausfordern");
   d.innerHTML=`<div class="kpz-box"><button class="kpz-x" type="button" aria-label="Schließen">✕</button>
@@ -15469,10 +15496,17 @@ async function versionPruefen(){if(!/github\.io$/.test(location.hostname))return
     /* höchstens ein Neuladen pro Version (sonst Schleife, solange GitHub noch die alte Seite ausliefert) */
     let schon=null;try{schon=sessionStorage.getItem("if7-neu")}catch(e){}
     if(schon===v)return;try{sessionStorage.setItem("if7-neu",v)}catch(e){}
-    await hochladen();location.replace(location.pathname+"?v="+v+location.hash)}catch(e){}}
+    neuBereit=v;if(!laufend||laufend.st.spiel)neuLaden()}catch(e){}}
+/* Seit 09.12.2026: Eine neue Version wirft niemanden mehr aus der Arbeit. Mitten in einem Teil wird nur vorgemerkt;
+   geladen wird erst beim nächsten Teil- oder Stationswechsel (bzw. sofort, wenn das Kind gerade in keiner Station ist).
+   Beim Neuladen wird das Tier NICHT freigegeben (kein db.pause), damit die neue Seite die Anmeldung nahtlos übernimmt. */
+var neuBereit=null,neuLaedt=false;
+async function neuLaden(){if(!neuBereit||neuLaedt||VS||location.hash.startsWith("#lehrer"))return false;
+  neuLaedt=true;try{if(laufend)speichern(true);clearTimeout(pushTimer);await hochladen()}catch(e){}
+  location.replace(location.pathname+"?v="+neuBereit+location.hash);return true}
 /* Tab wird unsichtbar (auch kurz vor dem Schließen): Tier schon jetzt freigeben. Das klappt zuverlässiger als beim Schließen selbst (Firefox).
    Bleibt der Tab nur im Hintergrund offen, holt das nächste Lebenszeichen (≤ 20 s) das Tier mit demselben Schlüssel zurück. */
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS&&!neuLaedt){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
 /* Tab oder Fenster zu (seit 27.11.2026): Tier sofort wieder frei. Beim nächsten Öffnen tippt das Kind einfach wieder auf sein Tier.
    Solange die Seite offen ist, meldet sie sich regelmäßig („lebt“), siehe unten. */
 /* Seit 07.12.2026: Lebenszeichen alle 20 Sekunden, auch wenn der Tab im Hintergrund ist (das Kind sitzt ja noch am PC).
@@ -15481,12 +15515,12 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPr
    Antwortet der Server „gibt es nicht mehr“ (Lehrkraft hat abgemeldet oder jemand anderes ist jetzt drin), wird das Kind hier abgemeldet. */
 function lebenszeichen(){if(!sitzung||VS)return;const t=sitzung.token;
   db.lebt(t).then(ok=>{if(ok===false&&sitzung&&sitzung.token===t)rauswurf("Du wurdest abgemeldet. Bitte melde dich neu an.")},()=>{})}
-addEventListener("pagehide",()=>{if(!sitzung)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
+addEventListener("pagehide",()=>{if(!sitzung||neuLaedt)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
 /* Zurück aus dem Seiten-Zwischenspeicher (Zurück-Knopf): Tier wieder belegen */
 addEventListener("pageshow",e=>{if(e.persisted)lebenszeichen()});
 setInterval(lebenszeichen,20000);
 lebenszeichen();
-versionPruefen();
+versionPruefen();setInterval(versionPruefen,120000);
 if("serviceWorker"in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 </script>
