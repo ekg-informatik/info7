@@ -4392,6 +4392,12 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .lb-next{animation-delay:.35s;opacity:0;animation:lbNextAus 2.9s ease .35s forwards}
 @keyframes lbNextAus{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.lb-schritte li.lb-okneu,.lb-schritte li.lb-okneu .lb-sn{animation:none}.lb-next{opacity:1}}
+/* Ruhig statt grell (Talib 09.12.2026): gelbe Zeile dezent, kein Pulsieren */
+.lb-marke{background:rgba(255,210,63,.13)!important;box-shadow:none!important;border-left:3px solid rgba(255,210,63,.85)!important;border-radius:2px;animation:none!important}
+.lb-marke span{background:rgba(255,210,63,.9)!important;font:700 .68rem var(--sans)!important;padding:1px 7px 1px 5px!important;box-shadow:none!important;opacity:.9}
+.lb-marke span svg{width:11px!important;height:11px!important}
+.lb-mpfeil{animation:none!important;width:16px!important;height:16px!important;margin-top:-8px!important;left:-22px!important;opacity:.85}
+.lb-schritte li.jetzt .lb-sn{animation:none!important}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -6109,7 +6115,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="f10279af2e";
+const VERSION="c14209d379";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
