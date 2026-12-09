@@ -101,6 +101,9 @@ function kampfStart(info){
     abbruch(t){if(K.beendet)return;K.beendet=true;K.aufraeumen();toast(t);schliessen()}};
   KAMPF.aktiv=K;
   let kanal=null,sendeTimer=null,letzterSend=-1;
+  /* Endstand jedes Spielers, so wie ER ihn selbst meldet (seit 09.12.2026: vorher entschied jedes Gerät mit seinem eigenen,
+     evtl. veralteten Bild vom Gegner → beide sahen „Sieg“). Beide Geräte vergleichen jetzt dieselben zwei gemeldeten Zahlen. */
+  const endWert={};
   K.aufraeumen=()=>{K.timer.forEach(clearTimeout);clearInterval(sendeTimer);K.spielStopp?.();if(kanal){try{sb.removeChannel(kanal)}catch(e){}kanal=null}};
   const senden=(extra={})=>{if(!kanal)return;try{kanal.send({type:"broadcast",event:"z",payload:{s:info.ich,v:Math.round(W[info.ich]),...extra}})}catch(e){}};
   if(K.online&&sb){
@@ -109,7 +112,7 @@ function kampfStart(info){
       if(p.n){weg[p.s]=true;if(!team&&!K.laeuft)K.abbruch(kampfName(gegner[0].tier)+" hat gerade keine Zeit. Weiter geht's!");return}   // „Nicht jetzt“: kein COM, Duell fällt aus
       if(p.r!=null){K.empfang?.(p);zuletzt[p.s]=Date.now();return}   // Runden-Spiele: Zug eines Mitspielers
       if(!com[p.s]&&!K.spiel?.eigeneWerte){W[p.s]=Math.max(W[p.s],Math.min(+p.v||0,99999));zuletzt[p.s]=Date.now()}
-      if(p.f)K.gegnerFertig?.(p.s)});
+      if(p.f){if(!(p.s in endWert))endWert[p.s]=Math.min(+p.v||0,99999);K.gegnerFertig?.(p.s);K.endWarte?.()}});
     kanal.subscribe();
     sendeTimer=setInterval(()=>{const v=Math.round(W[info.ich]);if(v!==letzterSend){letzterSend=v;senden()}},250);
   }
@@ -191,7 +194,7 @@ function kampfStart(info){
     el.querySelector(".kf-ansage").classList.add("weg");
     const sp=el.querySelector(".kf-spiel");sp.hidden=false;sp.classList.add("art-"+info.art);if(A.halle)sp.classList.add("halle");sp.addEventListener("scroll",()=>{sp.scrollTop=0},{passive:true});
     K.startZeit=Date.now();K.laeuft=true;
-    const dauer=A.dauer*1000;
+    const dauer=A.dauer*1000;K.dauer=dauer;
     sp.innerHTML=`<div class="kf-hud">${team
       ?`<div class="kf-bosshp"><i></i><span></span></div>`
       :`<div class="kf-spieler ich"><div class="kf-port lebt">${kampfFigur(ich.tier)}</div><div class="kf-wert">0</div></div>
@@ -232,7 +235,20 @@ function kampfStart(info){
 
   /* 3. Ende: Sieg oder Niederlage */
   function ende(){if(K.beendet)return;K.beendet=true;K.laeuft=false;
-    senden({f:1});setTimeout(()=>K.aufraeumen(),600);
+    clearInterval(sendeTimer);const st=K.spielStopp;K.spielStopp=null;try{st?.()}catch(e){}
+    const gs=team?null:gegner[0].slot;
+    if(!K.online||team||!kanal||(gs in endWert)){senden({f:1});setTimeout(()=>K.aufraeumen(),2500);return auswerten()}
+    /* Online-Duell: auf den gemeldeten Endstand des Gegners warten (er spielt evtl. noch), solange immer wieder den eigenen schicken */
+    const e0=el.querySelector(".kf-ende");e0.hidden=false;el.querySelector(".kf-spiel")?.classList.add("aus");
+    e0.innerHTML=`<div class="kf-erg remis"><div class="kf-erg-titel" style="font-size:clamp(22px,3.4vw,34px)">Gleich kommt das Ergebnis …</div><div class="kf-erg-zeile">${esc(tierInfo(gegner[0].tier).name)} spielt noch fertig.</div></div>`;
+    senden({f:1});const wieder=setInterval(()=>senden({f:1}),700);
+    const rest=Math.max(0,(K.dauer||60000)-(Date.now()-(K.startZeit||Date.now())));
+    let fertig=false;const los=()=>{if(fertig)return;fertig=true;clearTimeout(t);K.endWarte=null;
+      setTimeout(()=>{clearInterval(wieder);K.aufraeumen()},2500);auswerten()};
+    const t=setTimeout(los,Math.min(rest,90000)+5000);K.endWarte=()=>{if(gs in endWert)los()};
+  }
+  function auswerten(){
+    if(!team&&K.online){W[info.ich]=Math.round(W[info.ich]);if(gegner[0].slot in endWert)W[gegner[0].slot]=endWert[gegner[0].slot]}
     let sieg,knapp=false,remis=false;
     if(team)sieg=!!K.spiel?.vorbei?.();
     else{const a=W[info.ich],b=W[gegner[0].slot];sieg=a>b;remis=a===b;knapp=!A.halle&&Math.abs(a-b)<=Math.max(3,Math.max(a,b)*.12)}
