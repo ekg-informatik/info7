@@ -1397,3 +1397,17 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .lb-marke span svg{width:11px!important;height:11px!important}
 .lb-mpfeil{animation:none!important;width:16px!important;height:16px!important;margin-top:-8px!important;left:-22px!important;opacity:.85}
 .lb-schritte li.jetzt .lb-sn{animation:none!important}
+
+/* 09.12.2026 abends (Talib: Link-Labyrinth „komisch designed“): alles im Rahmen, Türen füllen die Fläche, keine Emojis, ruhige Klick-Punkte */
+.kb-feld.ws{position:absolute!important;grid-template-columns:210px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)}
+.ws-browser{min-width:0}
+.ws2-hero::after{display:none}
+.ws2-bst{font:400 1.5em/1 "Lilita One",sans-serif;color:#fff}
+.i7-med.ws2-med .i7-ico{width:1.3em;height:1.3em;display:block}
+.ws2-art>span{display:none}
+.ws-seite>.ws2-tueren:last-child{flex:1;align-content:center;align-items:stretch;margin-bottom:18px}
+.ws-seite>.ws2-tueren:last-child .ws2-tuer{min-height:120px;max-height:190px}
+.ws2-mis .ws-spuren{gap:8px;padding:4px 0}
+.ws2-kp{display:block;width:18px;height:18px;border-radius:50%;background:var(--i7-blau);border:3px solid var(--i7-tinte);box-sizing:border-box;transition:.3s}
+.ws2-kp.weg{background:transparent;border-color:var(--i7-linie);transform:scale(.8)}
+.ws-seite>.ws2-tueren:last-child .ws2-tuer .i7-ico{width:3.2rem;height:3.2rem}
