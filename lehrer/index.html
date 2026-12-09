@@ -6117,7 +6117,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="4fe6719e2c";
+const VERSION="8147c8607e";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6430,7 +6430,7 @@ const ZEICHEN_TEXT={"+":"Stark gearbeitet","o":"Ordentlich, da geht mehr","−":
 const NOTEN=[[98,"1+"],[95,"1"],[92,"1−"],[90,"2+"],[86,"2"],[82,"2−"],[78,"3+"],[74,"3"],[70,"3−"],[66,"4+"],[62,"4"],[58,"4−"],[54,"5+"],[50,"5"],[45,"5−"],[0,"6"]];
 const noteAus=p=>NOTEN.find(([g])=>p>=g)[1];
 /* Note während der Station zeigen (Talib 09.12.2026: „damit klar ist, dass es ernst ist“). Schalter: klassen.stationen._noten = true */
-const notenSichtbar=()=>VS||!!(typeof regelVon==="function"&&regelVon(sitzung?.klasse)?.stationen?._noten);
+const notenSichtbar=()=>!!(typeof regelVon==="function"&&regelVon(sitzung?.klasse)?.stationen?._noten);
 const noteJetztHTML=(st,prog)=>notenSichtbar()?`<span class="note-jetzt" title="So stünde deine Note, wenn du jetzt aufhörst">Note bisher: <b>${noteAus(mild(prozent(st,prog)))}</b></span>`:"";
 /* Mühe-Stern (vergibt nur die Lehrkraft): hebt die Note um eine Stufe, z. B. 3+ → 2− */
 const notenIndex=p=>NOTEN.findIndex(([g])=>p>=g);
@@ -12738,7 +12738,7 @@ station({
     labor({titel:"Alle Seiten handytauglich",punkte:10,files:START,erbe:"seiten",offen:"hobbys.html",ansicht:"hobbys.html",geraet:true,assets:true,
       luecke:F=>Object.keys(F).forEach(n=>lbLuecke(F,n,'    <meta name="viewport" content="">',{nach:/<\/title>/},G=>vp(G[n]))),zeileF:F=>lbLueckeZeile(F,"hobbys.html"),
       auftrag:"Deine anderen Seiten sind auf dem Handy noch winzig.",
-      schritte:[["Füll in jedem Tab oben die Lücke mit `width=device-width`",F=>Object.values(F).every(vp)],["Prüf jede Seite auf dem 📱 Handy",(F,s)=>Object.values(F).every(vp)&&s.geraet==="handy"]],
+      schritte:[["Hier in hobbys.html: Füll die gelbe Lücke mit `width=device-width`",F=>vp(F["hobbys.html"]),"hobbys.html"],["Jetzt in index.html: dieselbe Lücke, wieder `width=device-width`",F=>vp(F["index.html"]),"index.html"],["Gibt es noch mehr Tabs (z. B. fotos.html)? Dort genauso",F=>Object.values(F).every(vp)],["Prüf auf dem 📱 Handy",(F,s)=>Object.values(F).every(vp)&&s.geraet==="handy"]],
       tipp:`Strg + C bei der Zeile in index.html, dann in jeder Datei Strg + V unter den <code>title</code>.`,
       pruef:F=>Object.values(F).every(vp),
       teil:F=>{const f=Object.keys(F).filter(n=>!vp(F[n]));return f.length&&f.length<Object.keys(F).length?`Noch ohne Zauber-Zeile: <code>${f.join("</code>, <code>")}</code>`:""},
@@ -12752,8 +12752,9 @@ station({
     bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Hier stecken vier Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","bild.png","foto.png","urlaub.png"],
       code:['<meta name="viewport" content=[["width=300"|"width=device-width"|Das Handy soll seine echte Breite nehmen: device-width.]]>','<img src=[[bild.png"|"bild.png"|Vor bild.png fehlt ein Anführungszeichen.]] alt="Mein Hund">','<img [[scr|src|Es heißt src (source = Quelle), nicht scr.]]="foto.png" alt="Mein Foto">','<img src="urlaub.png" [[alt=""|alt="Urlaub am Meer"|Ein leerer alt-Text hilft niemandem. Schreib hinein, was man sieht.]]>','<p>Das ist mein Hund.</p>']}),
     labor({titel:"Profi: Deine Bildergalerie",punkte:20,files:START,erbe:"seiten",offen:"hobbys.html",ansicht:"hobbys.html",geraet:true,assets:["ball.png","gitarre.png","controller.png","katze.png","auto.png","erde.png"],
+      luecke:F=>lbLuecke(F,"hobbys.html",'    <img src="" alt="" width="110">\n    <img src="" alt="" width="110">\n    <img src="" alt="" width="110">',{vor:/<\/body>/},G=>bilderMitAlt(G["hobbys.html"],false)>=3),zeileF:F=>lbLueckeZeile(F,"hobbys.html"),
       auftrag:"Mach aus deiner Hobby-Seite eine kleine Galerie. Klick unten auf 🖼️, um die Bilder zu sehen.",
-      schritte:[["Bau in `hobbys.html` drei Bilder aus dem Ordner ein",F=>bilderMitAlt(F["hobbys.html"],false)>=3,"hobbys.html"],["Jedes Bild bekommt einen passenden alt-Text",F=>bilderMitAlt(F["hobbys.html"],true)>=3],["Prüf auf dem 📱 Handy: nichts ist zu breit",(F,s)=>bilderMitAlt(F["hobbys.html"],true)>=3&&s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2]],
+      schritte:[["Bei jedem `src=\"\"` einen Bildnamen aus dem Ordner, z. B. `ball.png`",F=>bilderMitAlt(F["hobbys.html"],false)>=3,"hobbys.html"],["Bei jedem `alt=\"\"` ein paar Wörter, was man sieht",F=>bilderMitAlt(F["hobbys.html"],true)>=3],["Prüf auf dem 📱 Handy: nichts ist zu breit",(F,s)=>bilderMitAlt(F["hobbys.html"],true)>=3&&s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2]],
       tipp:'Zum Beispiel: <code>&lt;img src="ball.png" alt="Mein Fußball" width="150"&gt;</code>. Drei Bilder nebeneinander passen, wenn jedes 150 breit ist – oder mit max-width.',
       merke:"Eine gute Galerie: jedes Bild mit alt-Text, und auf dem Handy nichts zu breit.",
       pruef:(F,x)=>bilderMitAlt(F["hobbys.html"],true)>=3&&x.geraet==="handy"&&!!x.mass&&x.mass.breit<=x.mass.sicht+2,handyPruef:true,
@@ -12772,15 +12773,17 @@ station({
 
     /* ===== Profi-Zone: für alle, die schneller sind ===== */
     labor({titel:"Profi: Ein Bild als Link",punkte:15,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",assets:true,
-      auftrag:"Auf vielen Websites kann man auf Bilder klicken. Das baust du jetzt.",
-      schritte:[["Pack in `index.html` ein Bild mit alt-Text in einen Link zu `hobbys.html`",F=>bildLink(F["index.html"])],["Klick im Browser auf das Bild",(F,s)=>s.geklickt.includes("hobbys.html")]],
+      luecke:F=>lbLuecke(F,"index.html",'    <a href="hobbys.html"><img src="" alt="" width="150"></a>',{vor:/<\/body>/},G=>bildLink(G["index.html"])),zeileF:F=>lbLueckeZeile(F,"index.html"),
+      auftrag:"Auf vielen Websites kann man auf Bilder klicken. Der Link ist schon da – innen fehlt noch das Bild.",
+      schritte:[["In der gelben Zeile: bei `src` ein Bild wie `ball.png`, bei `alt` z. B. `Zu meinen Hobbys`",F=>bildLink(F["index.html"])],["Klick im Browser auf das Bild",(F,s)=>s.geklickt.includes("hobbys.html")]],
       tipp:'Außen der Link, innen das Bild: <code>&lt;a href="hobbys.html"&gt;&lt;img src="ball.png" alt="Zu meinen Hobbys" width="150"&gt;&lt;/a&gt;</code>',
       merke:"Alles, was zwischen <code>&lt;a&gt;</code> und <code>&lt;/a&gt;</code> steht, kann man anklicken – auch ein Bild.",
       pruef:F=>bildLink(F["index.html"]),klick:"hobbys.html",ok:"Das Bild ist ein Link. Klick es im Browser an!",gut:"Klickbares Bild – wie bei echten Online-Shops.",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <a href="hobbys.html"><img src="ball.png" alt="Zu meinen Hobbys" width="150"></a>\n  </body>')}}),
     labor({titel:"Profi: Bild mit Unterschrift",punkte:15,files:START,erbe:"seiten",offen:"hobbys.html",ansicht:"hobbys.html",assets:true,
       auftrag:"In Zeitungen steht unter Bildern ein kurzer Text. In HTML geht das mit figure.",
-      schritte:[["Schreib in `hobbys.html` ein `<figure>` mit einem Bild darin",F=>[...lbDoc(F["hobbys.html"]).querySelectorAll("figure img")].length>0,"hobbys.html"],["Unter das Bild, noch im figure: `<figcaption>` mit einem Satz",F=>mitUnterschrift(F["hobbys.html"])]],
+      luecke:F=>lbLuecke(F,"hobbys.html",'    <figure>\n      <img src="gitarre.png" alt="Meine Gitarre" width="200">\n      <figcaption></figcaption>\n    </figure>',{vor:/<\/body>/},G=>mitUnterschrift(G["hobbys.html"])),zeileF:F=>lbLueckeZeile(F,"hobbys.html"),
+      schritte:[["Tipp zwischen `<figcaption>` und `</figcaption>` einen Satz, z. B. `Meine erste Gitarre`",F=>mitUnterschrift(F["hobbys.html"])]],
       tipp:'<code>&lt;figure&gt;<br>&nbsp;&nbsp;&lt;img src="gitarre.png" alt="Meine Gitarre" width="200"&gt;<br>&nbsp;&nbsp;&lt;figcaption&gt;Meine erste Gitarre&lt;/figcaption&gt;<br>&lt;/figure&gt;</code>',
       merke:"<code>&lt;figure&gt;</code> hält Bild und Unterschrift zusammen. Die Unterschrift steht in <code>&lt;figcaption&gt;</code>.",
       pruef:F=>mitUnterschrift(F["hobbys.html"]),gut:"Wie in einer echten Zeitung!",
