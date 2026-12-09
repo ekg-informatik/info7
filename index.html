@@ -2851,6 +2851,17 @@ body.agent .stempel{border:3px solid var(--coral);color:var(--coral);border-radi
 body.agent .stempel .z{font-family:var(--serif);font-weight:400}
 
 @media (prefers-reduced-motion:reduce){body.agent *,.ag-ruf{animation:none!important;transition:none!important}}
+
+/* Geschafft-Karte bleibt stehen, bis es weitergeht (aus Info5, Info7 seit 09.12.2026): Knopf „Weiter“ + Balken, der abläuft */
+.ag-ruf.bleibt{pointer-events:auto;animation:ag-ruf-ein .35s cubic-bezier(.2,1.3,.5,1) forwards;z-index:60;border:3px solid var(--mint,#19b48f);min-width:min(90vw,320px)}
+@keyframes ag-ruf-ein{from{opacity:0;transform:translate(-50%,-44%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.wk-los{margin-top:14px;min-height:54px;padding:10px 34px;font-size:1.25rem;background:var(--mint,#19b48f);border-color:var(--mint,#19b48f);color:#fff;animation:wk-glow 1.6s ease-in-out infinite}
+@keyframes wk-glow{50%{box-shadow:0 0 0 8px rgba(25,180,143,.25)}}
+.wk-los em{font-style:normal;opacity:.75;font-size:1rem;margin-left:4px}
+.wk-balken{display:block;width:100%;height:6px;border-radius:3px;background:rgba(25,180,143,.18);overflow:hidden;margin-top:12px}
+.wk-balken u{display:block;height:100%;background:var(--mint,#19b48f);transform-origin:left;animation:wk-ab linear forwards}
+@keyframes wk-ab{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.ag-ruf.bleibt,.wk-los{animation:none!important}.wk-balken{display:none}}
 /* ---------- WP7 · Code-Labor (siehe src/stationen/00-labor.js) ---------- */
 body.lb-weit #app{max-width:1240px}
 body.lb-weit.agent .ag-helfer{position:static;width:auto;flex-direction:row;margin:0 0 10px;align-items:center}
@@ -3099,13 +3110,16 @@ body.agent.wp7-bunt{background:radial-gradient(900px 520px at 6% -6%,#cfeaff 0,t
 .lb-schritte li.ok .lb-sn{background:var(--i7-minze);color:#fff}
 .lb-schritte code{font-size:.85em}
 @keyframes lb-puls{50%{box-shadow:0 0 0 6px rgba(122,90,245,.25)}}
-.lb-marke{position:absolute;left:0;right:0;background:rgba(255,210,63,.16);border-left:3px solid var(--i7-sonne);pointer-events:none;animation:lb-marke 1.6s ease-in-out infinite}
-.lb-marke span{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--i7-sonne);color:var(--i7-code);font:800 .72rem var(--sans);padding:2px 8px;border-radius:999px}
-@keyframes lb-marke{50%{background:rgba(255,210,63,.3)}}
+.lb-marke{position:absolute;left:0;right:0;background:rgba(255,210,63,.34);box-shadow:inset 0 0 0 2px var(--i7-sonne);border-left:6px solid var(--i7-sonne);border-radius:3px;pointer-events:none;animation:lb-marke 1.4s ease-in-out infinite}
+.lb-marke span{position:absolute;right:8px;bottom:calc(100% + 2px);display:flex;align-items:center;gap:4px;background:var(--i7-sonne);color:var(--i7-code);font:800 .8rem var(--sans);padding:3px 10px 3px 7px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.lb-marke span svg{width:15px;height:15px}
+.lb-mpfeil{position:absolute;left:-30px;top:50%;width:22px;height:22px;margin-top:-11px;color:var(--i7-sonne);animation:lb-mpfeil .9s ease-in-out infinite}.lb-mpfeil svg{width:100%;height:100%;display:block}
+@keyframes lb-mpfeil{50%{transform:translateX(5px)}}
+@keyframes lb-marke{50%{background:rgba(255,210,63,.55)}}
 .lb-tab.ruf{animation:lb-ruf 1s ease-in-out infinite;color:#fff!important}
 .lb-tab.ruf::after{content:"👈 hier";margin-left:6px;font:800 .7rem var(--sans);color:var(--i7-sonne)}
 @keyframes lb-ruf{50%{background:rgba(255,210,63,.25)}}
-@media (prefers-reduced-motion:reduce){.lb-marke,.lb-tab.ruf,.lb-schritte li.jetzt .lb-sn,.cp-cursor{animation:none}}
+@media (prefers-reduced-motion:reduce){.lb-marke,.lb-mpfeil,.lb-tab.ruf,.lb-schritte li.jetzt .lb-sn,.cp-cursor{animation:none}}
 
 
 /* ===== Bühne für Code-Labor, Bug-Jagd, Blitzrunde: heller Himmel wie im Laptop, feste Farben (auch im Dunkelmodus lesbar) ===== */
@@ -3170,7 +3184,7 @@ body.lb-weit .os-schirm.lp,body.lb-weit .os-schirm.lp.mit-auftrag,body.lb-weit .
 /* ===== Code-Labor ohne Scrollen (Talib 04.12. abends) ===== */
 .lb-code pre,.lb-code textarea,.lb-mess{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 12px 10px 6px!important}
 .lb-mess{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;color:transparent}
-.lb-mess>div{min-height:1.5em}
+.lb-mess>div{min-height:0}
 .lb-zeilen{white-space:normal!important;font:500 14px/1.5 "Hyperlegible Mono",ui-monospace,monospace!important;padding:10px 8px 10px 10px!important;min-width:2.2em}
 .lb-body{overflow-x:hidden!important}
 .lb-schirm .lb{grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;gap:12px}
@@ -4328,6 +4342,29 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .pe-was{margin-left:12px;vertical-align:1px;background:var(--i7-lila-hell);color:var(--i7-lila-dunkel);border:1.5px solid var(--i7-lila);border-radius:99px;font:700 .76rem var(--sans);padding:4px 12px;cursor:pointer;white-space:nowrap}
 .pe-was:hover,.pe-was:focus-visible{background:var(--i7-lila);color:#fff}
 @media (prefers-reduced-motion:reduce){.pe-funke.an{animation:none}.pe-bild,.pe-bild *{transition:none!important}}
+/* Missions-Einblendung und leuchtende Missions-Karte (09.12.2026, Talib: Kinder sehen die Mission links nicht) */
+.kb-feld.ws{position:relative}
+.ws2-intro{position:absolute;inset:-6px;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(31,35,64,.55);border-radius:18px;cursor:pointer;animation:ws2-iov .3s ease-out}
+.ws2-intro.geht{background:transparent;transition:background .5s}
+@keyframes ws2-iov{from{background:transparent}}
+.ws2-ik{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ws2-intro .ws2-mis{width:340px;height:min(330px,calc(100% - 60px));transform-origin:0 0;outline:6px solid var(--i7-sonne);outline-offset:0;animation:ws2-irein .55s cubic-bezier(.2,1.4,.4,1)}
+.ws2-intro .ws2-ik{max-height:100%}
+.ws2-intro .ws2-kopf{font-size:1.05rem;padding:10px 14px}
+.ws2-intro .ws2-ziel b{font-size:2.2rem}.ws2-intro .ws2-ziel small{font-size:.9rem}.ws2-intro .ws2-ziel code{font-size:1rem}
+.ws2-intro .i7-med.ws2-med{font-size:2.2rem}
+.ws2-intro .ws2-klicks{display:none}
+.ws2-los{font:700 .9rem var(--sans);color:#fff;background:rgba(31,35,64,.6);padding:5px 14px;border-radius:99px;animation:ws2-irein .4s .5s both}
+.ws2-intro.geht .ws2-los{opacity:0;transition:opacity .15s}
+@keyframes ws2-irein{from{opacity:0;transform:scale(.6)}}
+.ws2-mis.ms-wach{outline:3px solid transparent;outline-offset:3px;animation:ms-wach 2.2s ease-in-out infinite}
+@keyframes ms-wach{0%,100%{outline-color:rgba(255,210,63,0);outline-offset:2px}50%{outline-color:rgba(255,210,63,.95);outline-offset:5px}}
+.ws2-mis.ms-blitz{animation:ms-blitz .6s ease-out 2,ms-wach 2.2s 1.2s ease-in-out infinite}
+@keyframes ms-blitz{0%{transform:scale(1);outline:6px solid var(--i7-sonne);outline-offset:0}40%{transform:scale(1.05)}100%{transform:scale(1);outline:6px solid rgba(255,210,63,0);outline-offset:14px}}
+.ws2-mis.ms-wackel{animation:ms-wackel .5s ease-in-out,ms-wach 2.2s .5s ease-in-out infinite}
+@keyframes ms-wackel{20%{transform:translateX(-7px) rotate(-1.5deg)}40%{transform:translateX(7px) rotate(1.5deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.ws2-mis.ok{animation:none;outline:none}
+@media (prefers-reduced-motion:reduce){.ws2-mis.ms-wach,.ws2-mis.ms-blitz,.ws2-mis.ms-wackel{animation:none;outline:3px solid var(--i7-sonne)}}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -4999,6 +5036,17 @@ section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):active){transform:translateY(
 }
 
 .kf-feld.bs .bo-banner,.kf-feld.vg .bo-banner{font-size:clamp(30px,7vh,58px);top:6%}
+
+/* Schach: Figuren ziehen (09.12.2026) */
+.bs-brett{touch-action:none;-webkit-user-select:none;user-select:none}
+.bs-fig.haengt{z-index:5;transition:none;animation:none!important;filter:drop-shadow(0 10px 6px rgba(31,35,64,.45));pointer-events:none}
+.bs-f.ueber{box-shadow:inset 0 0 0 5px #19b48f,inset 0 0 0 100px rgba(25,180,143,.3)}
+.bs-f.meins .bs-fig{cursor:grab}
+.bs-status.wackel{animation:kfWack .4s}
+.bs-status.dran~*{}
+.bs-brett .bs-f.meins:not(.wahl) .bs-fig:not(.haengt){animation:bsAtme 1.8s ease-in-out infinite}
+@keyframes bsAtme{50%{transform:translateY(-4%)}}
+@media (prefers-reduced-motion:reduce){.bs-brett .bs-f.meins .bs-fig{animation:none}}
 /* ===== Startseite im Laptop-Look (06.12.2026) – nur wenn body.sn gesetzt ist (seiteStart in app.js) =====
    Talib: Aufwärmen passte nicht zum Rest, Lernzeit-Eingabefeld verwirrte. Ziel: gleiche Welt wie die Stationen (Pastell-Wand mit Punkten,
    Fredoka, Koralle für die Handlung), alles auf einem Bildschirm, auch 1366×657. Darunter (schmal) darf gescrollt werden. */
@@ -6034,7 +6082,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="2c64054b1f";
+const VERSION="15e87e6164";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6414,6 +6462,7 @@ function status(st){
     const frueh=schalter==="frueh"&&!!von&&von>h;
     if(!jetzt&&schalter!==true&&!frueh)return von&&von>h?"morgen":"vorbei";
     if(!jetzt&&von&&von>h&&i>0&&unfertig(vor))return"zu";   // früher geöffnet: erst die Station davor
+    if(schalter==="nach"&&i>0&&unfertig(vor))return p?"offen":"zu";   // Schalter „nach“ (Talib 09.12.2026): erst wenn die Station davor fertig ist
     return stoppZeit()?"schluss":"offen";
   }
   /* Regeln „frei“ und „tag“ (nur für neue Klassen denkbar): der Reihe nach */
@@ -6633,6 +6682,7 @@ if(LEHRER_SEITE&&!location.hash)history.replaceState(null,"",location.pathname+l
 function lehrerHash(){if(LEHRER_SEITE&&!/^#(lehrer|v)(\/|$)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#lehrer")}
 lehrerHash();
 function render(){
+  if(neuBereit&&!VS&&!location.hash.startsWith("#lehrer")){neuLaden();return}
   lehrerHash();
   aufraeumen();
   document.body.dataset.seite=location.hash.startsWith("#lehrer")?"lehrer":"kind";
@@ -6834,6 +6884,7 @@ function lernBinden(){
 }
 
 function seiteStation(st){
+  if(neuBereit&&!VS){neuLaden();return}
   aufraeumen();
   const stt=status(st);
   if(stt==="zu"||stt==="morgen"||stt==="schluss"||stt==="vorbei"){location.hash=home();return}
@@ -6885,19 +6936,23 @@ function seiteStation(st){
   /* Hilfe-Kasten: nach 3 Fehlversuchen ein Schubs, nach 6 (oder 6 Minuten am selben Teil) darf man überspringen */
   const hilfeBox=mitSkip=>{const h=$("#hilfe");if(!h||VS||erledigt(i))return;
     h.innerHTML=`<div class="hilfe-box"><b>Kurz durchatmen.</b> ${sch.tipp||"Lies die Aufgabe oben noch einmal langsam, Wort für Wort. Schau dir das Beispiel und den Merke-Kasten an."} Kommst du trotzdem nicht weiter? <b>Heb die Hand.</b> Fragen ist schlau, nicht peinlich.
-      ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. <button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen.</span></div>`:""}</div>`;
+      ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. ${ctx.loesung?`<button class="btn" id="hilfLsg">Lösung zeigen</button>`:""}<button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">${ctx.loesung?"Mit Lösung gibt es die halben Punkte, beim Überspringen keine.":"Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen."}</span></div>`:""}</div>`;
+    /* Kein Teil darf blockieren (Talib 09.12.2026): Lösung ansehen, halbe Punkte, weiter */
+    if(mitSkip&&ctx.loesung&&$("#hilfLsg"))$("#hilfLsg").onclick=()=>{if(erledigt(i))return;fk[i]=999;speichern();try{ctx.loesung()}catch(e){}
+      setTimeout(()=>{if(!erledigt(i)){try{if(ctx.pruefer&&ctx.pruefer())return}catch(e){}ctx.geschafft(Math.ceil((sch.punkte||10)/2))}},700)};
     if(mitSkip)$("#skip").onclick=()=>{if(erledigt(i))return;
       if(vb)vb.punkte[i]=0;else{prog.punkte[i]=0;prog.skip=prog.skip||{};prog.skip[i]=1}
       speichern(true);toast("Übersprungen. Weiter geht es mit dem nächsten Teil.");vor()};
     h.scrollIntoView({block:"nearest",behavior:"smooth"})};
-  if(!frei&&!geloest){const t=setTimeout(()=>hilfeBox(true),6*60000);aufraeumListe.push(()=>clearTimeout(t))}
+  if(!frei&&!geloest){const t=setTimeout(()=>hilfeBox(true),3*60000);   // 09.12.: 3 statt 6 Minuten
+   aufraeumListe.push(()=>clearTimeout(t))}
   const ctx={
     daten:prog.daten[i],
     geloest,
     speichern:()=>speichern(),
     /* Ein falscher Versuch kostet 1 Punkt, aber höchstens die Hälfte der Punkte dieses Teils (bis 18.11.2026: 2 Punkte) */
     fehler(){fk[i]=(fk[i]||0)+1;speichern();aufgabeZeigen();if(AG)agentFehler();
-      if(fk[i]>=6)hilfeBox(true);else if(fk[i]%3===0)hilfeBox(false);
+      if(fk[i]>=4)hilfeBox(true);else if(fk[i]%3===0)hilfeBox(false);
       /* Raten erkennen: zwei falsche Versuche innerhalb weniger Sekunden → kurze Lese-Pause statt weiterem Raten */
       const jetzt=Date.now();serie=jetzt-letzterFehler<7000?serie+1:1;letzterFehler=jetzt;
       if(serie>=2&&!frei){serie=0;lesePause(15)}},
@@ -6940,13 +6995,15 @@ function seiteStation(st){
   let sperre=false,pause=0,letzterFehler=0,serie=0,pauseTimer=null;
   /* Automatisch weiter (seit 26.11.2026): Ist ein Teil gelöst, zählt „Weiter“ 5 Sekunden herunter und geht dann von selbst weiter.
      Tippt oder klickt das Kind in der Aufgabe, stoppt der Countdown – der Knopf pulsiert aber weiter. */
-  function autoWeiter(){const w=$("#weiter");if(!w||sperre)return;const text=w.disabled?(w.dataset.text||"Weiter"):w.textContent;let n=5,t=null;
-    const stop=()=>{clearInterval(t);if(w.isConnected){w.textContent=text}};
+  /* Seit 09.12.2026 wie Info5: Klicken oder Tippen in der Aufgabe stoppt den Countdown NICHT mehr (Talib: Kinder mussten in Stunde 17
+     selbst „Weiter“ drücken, weil sie nach dem Lösen weitergeklickt oder -getippt hatten). Dazu die große „Geschafft!“-Karte mit Balken. */
+  function autoWeiter(){const w=$("#weiter");if(!w||sperre)return;const text=w.disabled?(w.dataset.text||"Weiter"):w.textContent;
+    let n=AG&&sch.auftrag&&sch.merke?7:5,t=null;
     w.classList.add("puls");if(!w.disabled)w.textContent=`${text} (${n})`;
-    t=setInterval(()=>{if(!w.isConnected)return clearInterval(t);if(w.disabled||(typeof kampfAktiv==="function"&&kampfAktiv()))return;   // Lese-Pause läuft: erst danach zählen
-      n--;if(n<=0){clearInterval(t);w.textContent=text;w.click()}else w.textContent=`${text} (${n})`},1000);
-    const b=$("#body");const halt=()=>{stop();b?.removeEventListener("pointerdown",halt);b?.removeEventListener("keydown",halt)};
-    b?.addEventListener("pointerdown",halt);b?.addEventListener("keydown",halt);aufraeumListe.push(()=>clearInterval(t))}
+    const k=weiterKarte(n,()=>{clearInterval(t);if(w.isConnected){w.textContent=text;w.click()}});aufraeumListe.push(()=>k.remove());
+    t=setInterval(()=>{if(!w.isConnected){k.remove();return clearInterval(t)}if(w.disabled||(typeof kampfAktiv==="function"&&kampfAktiv()))return;   // Lese-Pause oder Kampf läuft: erst danach zählen
+      n--;k.zahl(n);if(n<=0){clearInterval(t);w.textContent=text;w.click()}else w.textContent=`${text} (${n})`},1000);
+    aufraeumListe.push(()=>clearInterval(t))}
   function lesePause(sek){const w=$("#weiter");if(!w)return;pause=Date.now()+sek*1000;const text=w.textContent.replace(/ \(\d+\)$/,"");w.dataset.text=text;w.disabled=true;
     const tick=()=>{const r=Math.ceil((pause-Date.now())/1000);if(r<=0||!w.isConnected){clearInterval(pauseTimer);if(w.isConnected){w.disabled=false;w.textContent=text}return}
       w.textContent=`Erst lesen (${r})`};
@@ -6957,6 +7014,17 @@ function seiteStation(st){
     if(ctx.pruefer){if(ctx.pruefer()){sperre=true;setTimeout(vor,900)}else aufgabeZeigen();return}
     toast("Löse zuerst diesen Teil.");aufgabeZeigen()};
 }
+
+/* Große „Geschafft!“-Karte mit Weiter-Knopf und ablaufendem Balken (aus Info5, in Info7 seit 09.12.2026).
+   Bei Laptop-Teilen wird die vorhandene Erfolgs-Karte (agentRuf, mit Punkten und Merksatz) genommen und bleibt stehen. */
+function weiterKarte(sek,los){let k=document.querySelector(".ag-ruf");
+  if(!k){k=document.createElement("div");k.className="ag-ruf";k.innerHTML="<b>Geschafft!</b>";document.body.append(k)}
+  k.classList.add("bleibt");k.removeAttribute("aria-hidden");k.setAttribute("role","status");
+  k.insertAdjacentHTML("beforeend",`<button class="btn wk-los" type="button">Weiter <span aria-hidden="true">➜</span> <em>${sek}</em></button><i class="wk-balken" aria-hidden="true"><u style="animation-duration:${sek}s"></u></i>`);
+  k.querySelector(".wk-los").onclick=()=>{k.remove();los()};
+  k.zahl=n=>{const e=k.querySelector(".wk-los em");if(e)e.textContent=n>0?n:"";if(n<=0)k.remove()};
+  setTimeout(()=>k.querySelector(".wk-los")?.focus({preventScroll:true}),50);
+  return k}
 
 /* Runden-Wechsel deutlich machen (seit 26.11.2026): Viele Teile haben mehrere Runden („Auftrag 2 von 4“).
    Springt die Zahl hoch, erscheint kurz „✓ Geschafft – jetzt Auftrag 2 von 4“, die neue Aufgabe gleitet herein und leuchtet kurz blau.
@@ -8102,6 +8170,15 @@ function lbFarbe(src){
 }
 const lbDoc=html=>new DOMParser().parseFromString(html||"","text/html");
 /* Hat datei einen Link nach ziel (mit sichtbarem Text)? */
+/* Lücken-Zeilen (seit 09.12.2026, Talib: Konzepte verstehen statt frei tippen). Fügt einmal pro Teil eine Zeile mit Lücke ein.
+   lbLuecke(F,datei,zeile,{vor:/<\/body>/ oder nach:/<\/title>/},fertig(F)) – halbe Zeilen mit demselben Tag-Anfang werden vorher entfernt. */
+function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)))return;const tag=(zeile.trim().match(/^<\w+/)||[""])[0];
+  let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
+  if(z.some(x=>x.trim()===zeile.trim()))return;
+  const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
+const LB_LUECKE=/=""|: ;|<(\w+)[^>]*><\/\1>|: <\/li>/;
+const lbLueckePos=x=>{const m=x.match(LB_LUECKE);if(!m)return -1;return m[0].startsWith("=")||m[0].startsWith(":")?m.index+2:m.index+m[0].indexOf("></")+1};
+const lbLueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>LB_LUECKE.test(x));return k>=0?k+1:null};
 function lbLink(files,datei,ziel){if(files[datei]==null)return false;return[...lbDoc(files[datei]).querySelectorAll("a")].some(a=>(a.getAttribute("href")||"").trim()===ziel&&a.textContent.trim().length>0)}
 
 const LB_SEITE404=n=>`<!DOCTYPE html><html><body style="margin:0;font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh;background:#fafafa;color:#333;text-align:center"><div><div style="font-size:60px">🔍</div><h1 style="font-size:46px;margin:6px 0">404</h1><p style="font-size:19px;margin:6px 16px">Die Datei <b>${n}</b> wurde nicht gefunden.</p><p style="color:#888;margin:6px 16px">Gibt es sie wirklich im Ordner <i>meine-seite</i>?</p></div></body></html>`;
@@ -8131,6 +8208,9 @@ function lbWeb(start){const p=laufend.prog;
 function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.tipp,art:o.art||"Code schreiben",auftrag:o.auftrag,labor:true,zeige(el,ctx){
   const web=lbWeb(o),F=web.files,d=ctx.daten;
   if(!d.init){d.init=1;if(o.vorher)o.vorher(F);ctx.speichern()}
+  /* Lücken-Vorlage (09.12.2026, Talib: Kinder schaffen es nicht, einen Link frei zu tippen): einmal pro Teil, auch wenn der Teil schon offen war */
+  if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2;ctx.speichern()}
+  if(o.zeileF)o.zeile=o.zeileF(F)||o.zeile;
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
   const fertig=()=>ctx.geloest;
@@ -8196,7 +8276,8 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   const zeigText=v=>{if(!zu)return v;const z=v.split("\n");return z.slice(0,zu.a+1).concat(z.slice(zu.a+1+zu.h.length)).join("\n")};
   const vollText=v=>{if(!zu)return v;const z=v.split("\n");let a=z.findIndex(x=>/<head[\s>]/i.test(x));if(a<0)a=Math.min(zu.a,z.length-1);zu.a=a;z.splice(a+1,0,...zu.h);return z.join("\n")};
   const einklappen=()=>{zu=null;if(kopfThema)return false;const z=(F[offen]||"").split("\n"),a=z.findIndex(x=>/<head[\s>]/i.test(x)),b=z.findIndex(x=>/<\/head>/i.test(x));
-    if(a<0||b-a<2)return false;zu={a,h:z.slice(a+1,b)};return true};
+    if(a<0||b-a<2)return false;if(z.slice(a+1,b).some(x=>LB_LUECKE.test(x)))return false;   // Lücke im head: nicht einklappen
+    zu={a,h:z.slice(a+1,b)};return true};
   const zeilenNr=k=>zu&&k>zu.a?k+1+zu.h.length:k+1;
   const zeichne=()=>{const v=zeigText(F[offen]||"");el.querySelector("#lbpre").innerHTML=lbFarbe(v).split("\n").map((x,k)=>zu&&k===zu.a?x+`<span class="lb-zu">▸ ${zu.h.length} ${zu.h.length===1?"Zeile":"Zeilen"} versteckt</span>`:x).join("\n");/* Zeilen brechen um (kein Seitwärts-Scrollen): Höhe jeder Zeile messen, Zeilennummern passend setzen */
     const ms=el.querySelector("#lbmess");ms.innerHTML=v.split("\n").map(z=>`<div>${lbEsc(z)||"\u200b"}</div>`).join("");hoehen=[...ms.children].map(x=>x.getBoundingClientRect().height);
@@ -8218,7 +8299,10 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
     const zl=zu&&o.zeile-1>zu.a?o.zeile-zu.h.length:o.zeile;
     const top=hoehen.length>=zl?hoehen.slice(0,zl-1).reduce((x,y)=>x+y,0):(zl-1)*lh,hz=hoehen[zl-1]||lh;
-    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><span>✍️ Hier schreiben</span></div>`)};
+    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
+    /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
+    if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(o.zeile-1-(zu&&o.zeile-1>zu.a?zu.h.length:0),roh.length-1);
+      if(zi>=0){const lp=lbLueckePos(roh[zi]),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lp>=0?lp:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}
@@ -11430,7 +11514,7 @@ function wsFarbe(t){const e=wsEsc(t);
 /* ===== 1. Website-Rallye: links die Mission (Bild + Ziel + Fußspuren), rechts ein großer Browser.
    Missionen: {ziel:"datei.html", max} oder {kaputt:true}. Zeigt man auf einen Link, sagt eine Sprechblase, wohin er führt. ===== */
 function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",missionen:M_,art="Surfen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
-  const M=M_,d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false;
+  const M=M_,d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false,intro=-1;
   const fertig=()=>d.m>=M.length;
   const mission=(ok=false)=>{const pkt=`<div class="ws2-pkt">${M.map((_,k)=>`<i class="${k<d.m||(ok&&k===d.m)?"da":k===d.m?"jetzt":""}"></i>`).join("")}</div>`;
     if(fertig())return`<div class="ws2-mis ok"><div class="ws2-kopf">${i7Ico("flagge","mini")}<span>Mission</span>${pkt}</div><div class="ws2-ziel">${i7Ico("haken","riesig")}<b>Alle Missionen geschafft!</b></div></div>`;
@@ -11456,7 +11540,7 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
       <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">${i7Ico("schloss","mini")} <b id="wsadr">${wsEsc(akt)}</b></div></div>
         <div id="wssp">${spur()}</div><div class="ws-inhalt" id="wsin">${seite(akt)}</div><div class="ws-tipp" id="wstipp"></div></div></div>`,{leiste:"Browser",fort:[d.m,M.length]});
     if(fertig()){tfFertig(el,"Alle Missionen geschafft! 🏁");return}
-    binde()};
+    binde();if(intro!==d.m){intro=d.m;wsIntro(el,d.m===0?2600:1900)}};
   const binde=()=>{const tp=el.querySelector("#wstipp"),br=el.querySelector(".ws-browser");
     el.querySelectorAll(".ws-inhalt a").forEach(a=>{
       a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`${i7Ico("tuer","mini")} führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=Math.min(r.bottom-b.top+6,b.height-46)+"px";tp.classList.add("an")};
@@ -11466,7 +11550,9 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
   const neu=()=>{const i=el.querySelector("#wsin");i.innerHTML=seite(akt);i.classList.remove("rein");void i.offsetWidth;i.classList.add("rein");
     el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;
     /* Nur die Klick-Spuren der Mission ändern, nicht die ganze Karte neu zeichnen (sonst springt die schwebende Medaille, Talib 05.12.) */
-    {const m=M[d.m]||{},k=el.querySelector(".ws2-klicks");if(k&&m.max){k.querySelector("small").textContent=`Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks`;k.querySelectorAll(".ws-spuren i").forEach((x,j)=>x.classList.toggle("weg",j<klicks))}}el.querySelector("#wssp").innerHTML=spur();binde();pruef()};
+    {const m=M[d.m]||{},k=el.querySelector(".ws2-klicks");if(k&&m.max){k.querySelector("small").textContent=`Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks`;k.querySelectorAll(".ws-spuren i").forEach((x,j)=>x.classList.toggle("weg",j<klicks))}}el.querySelector("#wssp").innerHTML=spur();binde();pruef();
+    /* falsche Seite: Missions-Karte wackelt kurz, damit der Blick dorthin geht */
+    {const m=M[d.m]||{},mk=el.querySelector(".ws2-mis");if(mk&&!warte&&!m.kaputt&&akt!==start&&seiten[akt]&&akt!==m.ziel){mk.classList.remove("ms-wackel");void mk.offsetWidth;mk.classList.add("ms-wackel")}}};
   const pruef=()=>{const m=M[d.m];
     if(m.kaputt?!seiten[akt]:akt===m.ziel){warte=true;if(m.max&&klicks>m.max){d.f++}
       el.querySelector("#wsm").innerHTML=mission(true);el.querySelector(".ws-browser").classList.add("treffer");lpSchrei(el,m.kaputt?"KAPUTTEN LINK GEFUNDEN!":"GEFUNDEN!",m.kaputt?"So sieht ein Fehler 404 aus.":"","#19b48f",true);
@@ -11478,6 +11564,24 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Schaff zuerst alle Missionen im Browser.");return false};
   ctx.loesung=()=>{d.m=M.length;ctx.speichern();zeichne()};
 }}}
+
+/* Missions-Einblendung (Talib 09.12.2026: Kinder haben die Missions-Karte links nicht wahrgenommen).
+   Die Mission erscheint erst groß mitten im Bildschirm, fliegt dann in ihre Karte links, die Karte blitzt auf und leuchtet danach weiter.
+   Antippen überspringt. Bei „weniger Bewegung“: nur kurz groß zeigen, ohne Flug. */
+function wsIntro(el,ms=2400){const feld=el.querySelector(".kb-feld.ws"),ziel=el.querySelector(".ws2-mis");if(!feld||!ziel)return;
+  el.querySelector(".ws2-intro")?.remove();
+  const ov=document.createElement("div");ov.className="ws2-intro";ov.innerHTML=`<div class="ws2-ik">${ziel.outerHTML}<span class="ws2-los">Antippen und los</span></div>`;
+  const karte=ov.querySelector(".ws2-mis");karte.removeAttribute("id");feld.append(ov);
+  const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;let weg=false,t=0;
+  const fertig=()=>{ov.remove();ziel.classList.remove("ms-blitz");void ziel.offsetWidth;ziel.classList.add("ms-blitz","ms-wach")};
+  const flieg=()=>{if(weg||!ov.isConnected)return;weg=true;clearTimeout(t);
+    if(ruhig||!karte.animate)return fertig();
+    const a=karte.getBoundingClientRect(),b=ziel.getBoundingClientRect();
+    ov.classList.add("geht");
+    const an=karte.animate([{transform:"none",opacity:1},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:650,easing:"cubic-bezier(.55,0,.3,1)",fill:"forwards"});
+    an.onfinish=fertig};
+  ov.addEventListener("pointerdown",e=>{e.preventDefault();flieg()});
+  t=setTimeout(flieg,ms)}
 
 /* ===== 2. Code-Röntgen: links der Code, rechts was der Browser daraus macht. Eine Frage → aufs richtige Code-Stück klicken.
    runden:[{teile:[[text,schlüssel]], vorschau:"HTML mit data-k=…", fragen:[[frage, schlüssel, etikett, tipp?]]}] ===== */
@@ -12236,7 +12340,8 @@ function wortMarken(html){if(!html)return html;const schon=new Set();let inCode=
 (()=>{let gesehen=[];try{gesehen=JSON.parse(localStorage.getItem("if7-woerter")||"[]")}catch(e){}
   const pruef=()=>{const w=[...document.querySelectorAll(".fw:not(.geprueft)")];w.forEach(x=>x.classList.add("geprueft"));
     const neu=w.find(x=>!gesehen.includes(x.dataset.w));if(!neu)return;gesehen.push(neu.dataset.w);try{localStorage.setItem("if7-woerter",JSON.stringify(gesehen))}catch(e){}
-    setTimeout(()=>{neu.classList.add("zeig");setTimeout(()=>neu.classList.remove("zeig"),4000)},700)};
+    /* erst nach einer Missions-Einblendung zeigen, sonst verdeckt die Wort-Karte die Mission (09.12.) */
+    const zeig=()=>{if(document.querySelector(".ws2-intro"))return setTimeout(zeig,400);neu.classList.add("zeig");setTimeout(()=>neu.classList.remove("zeig"),4000)};setTimeout(zeig,700)};
   new MutationObserver(()=>{clearTimeout(pruef.t);pruef.t=setTimeout(pruef,120)}).observe(document.documentElement,{childList:true,subtree:true})})();
 
 /* WP7 Stunde 17 · Seiten verbinden (Blatt 17, seit 04.12.2026 als Spiele + geführtes Code-Labor) */
@@ -12261,6 +12366,11 @@ const START=()=>({
       <li>Basketball</li>
     </ul>
 `)});
+/* Lücke einbauen: halbe/kaputte Link-Zeilen entfernen, dann vor </body> eine Zeile mit leerem href (09.12.2026) */
+const lueckeRein=(F,datei,zeile,fertig)=>{if(F[datei]==null||fertig(F))return;let z=F[datei].split("\n").filter(x=>!(/<a\b/i.test(x)&&!/<\/a>/i.test(x)));
+  const b=z.findIndex(x=>/<\/body>/i.test(x));if(b<0)return;while(b>0&&z[b-1].trim()===""){z.splice(b-1,1);break}
+  const k=z.findIndex(x=>/<\/body>/i.test(x));z.splice(k,0,zeile);F[datei]=z.join("\n")};
+const lueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>/href=""/.test(x));return k>=0?k+1:Math.max(1,z.findIndex(x=>/<\/body>/i.test(x)))};
 const MENUE='<p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a></p>';
 const alleVerlinkt=F=>{const n=Object.keys(F);return n.length>=3&&n.every(d=>n.every(z=>lbLink(F,d,z)))};
 const menueDa=(F,d)=>lbLink(F,d,"index.html")&&lbLink(F,d,"hobbys.html");
@@ -12297,7 +12407,7 @@ station({
   kurz:"Links zwischen eigenen Seiten, ein Menü und kaputte Links finden",
   klp:"Informatiksysteme: Dokumente mit Hyperlinks strukturieren; relative und absolute Verweise unterscheiden",
   schritte:[
-    webSurfer({titel:"Surf-Training",punkte:10,seiten:GAMER,auftrag:"Klick auf die Links, bis du auf der Seite aus deiner Mission bist.",
+    webSurfer({titel:"Surf-Training",punkte:10,seiten:GAMER,auftrag:"Deine Mission steht links. Klick dich über die Links genau zu dieser Seite.",
       missionen:[{ziel:"spiele.html",max:1},{ziel:"highscores.html",max:2},{ziel:"geheim.html",max:2},{kaputt:true}],
       merke:"Ein <b>Link</b> ist eine Tür zu einer anderen Seite. Zeigst du mit der Maus darauf, verrät der Browser unten links das Ziel."}),
     codeKlick({titel:"Ein Link unter der Lupe",punkte:10,auftrag:"So sieht ein Link im Code aus. Klick auf das Stück, nach dem gefragt wird.",
@@ -12310,17 +12420,17 @@ station({
       runden:[{ziel:[["🚪","führt zu","hobbys.html"],["👆","Text","Meine Hobbys"]],teile:["<a",'href="hobbys.html"',">","Meine Hobbys","</a>"],extra:["<p>"],vorschau:'<a class="ck2-link">Meine Hobbys</a><div class="cp2-hin">🚪 führt zu <b>hobbys.html</b></div>'},
         {ziel:[["🚪","führt zu","fotos.html"],["👆","Text","Fotos"]],teile:["<a",'href="fotos.html"',">","Fotos","</a>"],extra:['href="Fotos.html"',"</p>"],warum:"Dateinamen genau so schreiben, wie die Datei heißt – klein!",vorschau:'<a class="ck2-link">Fotos</a><div class="cp2-hin">🚪 führt zu <b>fotos.html</b></div>'},
         {ziel:[["🚪","führt zu","index.html"],["👆","Text","Start"]],teile:["<a",'href="index.html"',">","Start","</a>"],extra:["<a>",'href="start.html"'],warum:"Die Startseite heißt index.html.",vorschau:'<a class="ck2-link">Start</a><div class="cp2-hin">🚪 führt zu <b>index.html</b></div>'}]}),
-    labor({titel:"Dein erster Link",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:9,
+    labor({titel:"Dein erster Link",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:9,luecke:F=>lueckeRein(F,"index.html",'    <a href="">Meine Hobbys</a>',F=>lbLink(F,"index.html","hobbys.html")),zeileF:F=>lueckeZeile(F,"index.html"),
       auftrag:"Deine Seite bekommt eine Tür zur Hobby-Seite.",
-      schritte:[["Schreib in die gelbe Zeile: `<a href=\"hobbys.html\">Meine Hobbys</a>`",F=>lbLink(F,"index.html","hobbys.html")],["Klick rechts im Browser auf deinen Link",(F,s)=>s.geklickt.includes("hobbys.html")]],
+      schritte:[["Klick in der gelben Zeile zwischen die zwei Anführungszeichen \"\" und tipp: `hobbys.html`",F=>lbLink(F,"index.html","hobbys.html")],["Klick rechts im Browser auf deinen Link",(F,s)=>s.geklickt.includes("hobbys.html")]],
       tipp:"Achte auf die Anführungszeichen um <code>hobbys.html</code> und auf den Schrägstrich in <code>&lt;/a&gt;</code>.",
       merke:"Liegt die Datei im selben Ordner, reicht ihr Name im <b>href</b>.",
       pruef:F=>lbLink(F,"index.html","hobbys.html"),klick:"hobbys.html",ok:"Dein Link ist da. Jetzt klick ihn rechts an!",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="hobbys.html">Meine Hobbys</a></p>\n  </body>')}}),
-    labor({titel:"Der Weg zurück",punkte:15,files:START,offen:"hobbys.html",ansicht:"hobbys.html",zeile:13,
+    labor({titel:"Der Weg zurück",punkte:15,files:START,offen:"hobbys.html",ansicht:"hobbys.html",zeile:13,luecke:F=>lueckeRein(F,"hobbys.html",'    <a href="">Zurück</a>',F=>lbLink(F,"hobbys.html","index.html")),zeileF:F=>lueckeZeile(F,"hobbys.html"),
       auftrag:"Auf der Hobby-Seite steckst du fest. Bau eine Tür zurück!",
-      schritte:[["Schreib in die gelbe Zeile einen Link zu `index.html` – diesmal ohne Vorlage",F=>lbLink(F,"hobbys.html","index.html")],["Klick im Browser auf deinen Link",(F,s)=>s.geklickt.includes("index.html")]],
-      tipp:"Schau dir deinen ersten Link an. Was muss jetzt hinter <code>href=</code> stehen?",
+      schritte:[["Klick in der gelben Zeile zwischen die zwei Anführungszeichen \"\" und tipp: `index.html`",F=>lbLink(F,"hobbys.html","index.html")],["Klick im Browser auf deinen Link",(F,s)=>s.geklickt.includes("index.html")]],
+      tipp:"Genau wie beim ersten Link, nur das Ziel ist jetzt <code>index.html</code>: <code>&lt;a href=\"index.html\"&gt;Zurück&lt;/a&gt;</code>",
       pruef:F=>lbLink(F,"hobbys.html","index.html"),klick:"index.html",ok:"Jetzt klick deinen Link im Browser an!",
       loesung:F=>{F["hobbys.html"]=F["hobbys.html"].replace("</ul>",'</ul>\n    <p><a href="index.html">Zurück</a></p>')}}),
     codeInvasion({titel:"Code-Invasion",punkte:15,auftrag:"Tipp den Code auf den UFOs ab – dann feuert dein Laser! Bei schweren Zeichen zeigt dir ein Tipp die Tasten.",
@@ -12334,9 +12444,11 @@ station({
         ['&lt;a href="fotos"&gt;Fotos&lt;/a&gt;',false,"Da fehlt .html am Ende."],['&lt;a href="hobbys.html"&gt;Was ich mag&lt;/a&gt;',true,"Der Linktext ist egal – das Ziel stimmt."],
         ['&lt;a href="meine fotos.html"&gt;Fotos&lt;/a&gt;',false,"So eine Datei gibt es nicht – und Leerzeichen sind verboten."],['&lt;a href="index.html"&gt;Zurück&lt;/a&gt;',true,"Alles richtig."]],
       merke:"Der Dateiname im <b>href</b> muss <b>genau</b> stimmen: jeder Buchstabe, klein, mit <b>.html</b>."}),
-    labor({titel:"Ein Menü für beide Seiten",punkte:15,files:START,offen:"index.html",ansicht:"index.html",
+    labor({titel:"Ein Menü für beide Seiten",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:7,
+      luecke:F=>["index.html","hobbys.html"].forEach(d=>{if(F[d]==null||menueDa(F,d)||/href=""/.test(F[d]))return;F[d]=F[d].replace(/<body>[^\n]*\n/,m=>m+'    <p><a href="">Start</a> | <a href="">Hobbys</a></p>\n')}),
+      zeileF:F=>lueckeZeile(F,"index.html"),
       auftrag:"Echte Websites haben oben ein Menü – auf jeder Seite das gleiche.",
-      schritte:[["In `index.html`: Menü direkt unter `<body>`",F=>menueDa(F,"index.html"),"index.html"],["In `hobbys.html`: das gleiche Menü",F=>menueDa(F,"hobbys.html"),"hobbys.html"],["Klick im Browser: erst Hobbys, dann Start",(F,s)=>s.geklickt.join(">").includes("hobbys.html>index.html")]],
+      schritte:[["Füll die zwei Lücken \"\" in der gelben Zeile: erst `index.html`, dann `hobbys.html`",F=>menueDa(F,"index.html"),"index.html"],["Klick oben auf den Tab `hobbys.html` und füll dort die Lücken genauso",F=>menueDa(F,"hobbys.html"),"hobbys.html"],["Klick im Browser: erst Hobbys, dann Start",(F,s)=>s.geklickt.join(">").includes("hobbys.html>index.html")]],
       tipp:`Das Menü: <code>${lbEsc(MENUE)}</code><br>Profi-Trick: in index.html markieren, <b>Strg + C</b>, Tab wechseln, <b>Strg + V</b>.`,
       pruef:F=>["index.html","hobbys.html"].every(d=>menueDa(F,d)),
       teil:F=>{const f=["index.html","hobbys.html"].filter(d=>!menueDa(F,d));return f.length===1?`In <code>${f[0]}</code> fehlt noch das Menü. Klick oben auf den Tab.`:""},
@@ -12360,21 +12472,30 @@ station({
       verbessern:{start:"Mach eine Website über Haustiere",bausteine:[["mit 3 Seiten: Hunde, Katzen und Hasen","🧱","aufbau",true],["und oben einem Menü zu allen Seiten","🧭","detail",true],["in warmen Orange-Tönen","🎨","farbe",true],["für Kinder aus der 5. Klasse","👥","wer",true],["aber schnell!!!","⚡","",false,"Ausrufezeichen und Druck machen das Ergebnis nicht besser."],["bitte bitte","🙏","",false,"Höflich ist nett, sagt der KI aber nicht, was sie bauen soll."]],
         ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Haustiere",text:"Haustiere sind toll."}):pmSeite({farbe:s>=2?"#f2643b":"#9a98b0",emoji:"🐾",titel:"Haustiere",menue:s>=2?["Hunde","Katzen","Hasen"]:[],bild:s>=3?"🐶 🐱 🐰":"",text:s>=2?"Für Kinder erklärt:":"Hier geht es um Haustiere.",liste:s>=3?["Hunde brauchen Auslauf","Katzen schlafen viel","Hasen mögen Gesellschaft"]:[],link:s>=3?"Zu den Katzen":""})},
       merke:"Je genauer der Prompt, desto besser das Ergebnis: Sag der KI <b>was</b>, <b>wie viele Seiten</b>, <b>welche Links</b> und <b>wie es aussehen</b> soll."}),
-    labor({titel:"Die dritte Seite",punkte:20,files:START,offen:"index.html",ansicht:"index.html",neueDatei:true,
-      auftrag:"Aus zwei Seiten werden drei. Dafür brauchst du eine neue Datei.",
-      schritte:[["Klick oben auf ＋ und tipp `fotos.html` + Enter",F=>Object.keys(F).length>=3],["Schreib in der neuen Seite eine eigene Überschrift in `h1`",F=>{const n=Object.keys(F).filter(x=>x!=="index.html"&&x!=="hobbys.html")[0];if(!n)return false;const h=lbDoc(F[n]).querySelector("h1");return!!h&&!/Hallo, ich bin/.test(h.textContent)&&h.textContent.trim().length>1}],["Ergänze das Menü in allen drei Dateien um die neue Seite",alleVerlinkt]],
-      tipp:"Neue Datei: ＋ und ein Name mit <code>.html</code>. Ins Menü jeder Datei kommt dann noch: <code> | &lt;a href=\"fotos.html\"&gt;Fotos&lt;/a&gt;</code>",
-      merke:"Dateinamen: klein, ohne Leerzeichen, mit <b>.html</b> am Ende.",
-      pruef:F=>alleVerlinkt(F)&&Object.keys(F).filter(x=>x!=="index.html"&&x!=="hobbys.html").every(n=>{const h=lbDoc(F[n]).querySelector("h1");return!!h&&!/Hallo, ich bin/.test(h.textContent)}),
-      teil:F=>{const n=Object.keys(F);if(n.length<3)return"";const f=n.filter(d=>!n.every(z=>lbLink(F,d,z)));return f.length?`Das Menü fehlt noch in: <code>${f.join("</code>, <code>")}</code>.`:""},
+    labor({titel:"Die dritte Seite",punkte:20,files:START,offen:"fotos.html",ansicht:"fotos.html",neueDatei:true,
+      /* Seit 09.12.2026 (Talib: leichter machen): fotos.html liegt schon da, die Kinder füllen nur Lücken */
+      luecke:F=>{if(F["fotos.html"]==null&&Object.keys(F).length<3)F["fotos.html"]=seite("Fotos",'    <p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a> | <a href="fotos.html">Fotos</a></p>\n    <h1></h1>\n');
+        ["index.html","hobbys.html"].forEach(d=>{if(F[d]==null||lbLink(F,d,"fotos.html"))return;const z=F[d].split("\n"),k=menueDa(F,d)?z.findIndex(x=>/<p>.*<a\b.*<\/a>\s*<\/p>/i.test(x)):-1;
+          if(k>=0)z[k]=z[k].replace(/<\/p>\s*$/i,' | <a href="">Fotos</a></p>');else{const bb=z.findIndex(x=>/<body>/i.test(x));if(bb<0)return;z.splice(bb+1,0,'    <p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a> | <a href="">Fotos</a></p>')}F[d]=z.join("\n")})},
+      zeileF:F=>lbLueckeZeile(F,"fotos.html"),
+      auftrag:"Aus zwei Seiten werden drei: Die neue Datei fotos.html liegt schon da. Jetzt kommt sie ins Menü.",
+      schritte:[["Tipp in die gelbe Zeile zwischen `<h1>` und `</h1>` eine Überschrift, z. B. `Meine Fotos`",F=>{const n=Object.keys(F).filter(x=>x!=="index.html"&&x!=="hobbys.html")[0];if(!n)return false;const h=lbDoc(F[n]).querySelector("h1");return!!h&&!!h.textContent.trim()&&!/Hallo, ich bin/.test(h.textContent)}],
+        ["Klick oben auf den Tab index.html und tipp in die Lücke `\"\"` im Menü: `fotos.html`",F=>lbLink(F,"index.html","fotos.html")],
+        ["Dasselbe im Tab hobbys.html",F=>lbLink(F,"hobbys.html","fotos.html")]],
+      tipp:"In index.html und hobbys.html steht im Menü schon <code>&lt;a href=\"\"&gt;Fotos&lt;/a&gt;</code>. Zwischen die Anführungszeichen kommt <code>fotos.html</code>.",
+      merke:"Eine neue Seite ist eine neue Datei. Damit man hinkommt, braucht <b>jede</b> Seite im Menü einen Link darauf. Dateinamen: klein, ohne Leerzeichen, mit <b>.html</b> am Ende.",
+      pruef:F=>alleVerlinkt(F)&&Object.keys(F).filter(x=>x!=="index.html"&&x!=="hobbys.html").every(n=>{const h=lbDoc(F[n]).querySelector("h1");return!!h&&!!h.textContent.trim()&&!/Hallo, ich bin/.test(h.textContent)}),
+      teil:F=>{const n=Object.keys(F);if(n.length<3)return"";const f=n.filter(d=>!n.every(z=>lbLink(F,d,z)));return f.length?`Das Menü ist noch nicht fertig in: <code>${f.join("</code>, <code>")}</code>.`:""},
       gut:"Drei Seiten, ein Menü: Das ist eine echte kleine Website.",
-      loesung:F=>{if(Object.keys(F).length<3)F["fotos.html"]=seite("Fotos","    <h1>Meine Fotos</h1>\n");const n=Object.keys(F),m="<p>"+n.map(z=>`<a href="${z}">${z.replace(".html","")}</a>`).join(" | ")+"</p>";n.forEach(d=>F[d]=F[d].replace("<body>","<body>\n    "+m))}}),
+      loesung:F=>{if(Object.keys(F).length<3)F["fotos.html"]=seite("Fotos","    <h1>Meine Fotos</h1>\n");Object.keys(F).forEach(d=>{F[d]=F[d].replace('href=""','href="fotos.html"').replace(/<h1><\/h1>/,"<h1>Meine Fotos</h1>")});
+        const n=Object.keys(F);if(!alleVerlinkt(F)){const m="<p>"+n.map(z=>`<a href="${z}">${z.replace(".html","")}</a>`).join(" | ")+"</p>";n.forEach(d=>F[d]=F[d].replace("<body>","<body>\n    "+m))}}}),
     webSurfer({titel:"Menü-Profi",punkte:10,seiten:NEWS,auftrag:"Die Schülerzeitung hat oben ein Menü. Nutz es!",
       missionen:[{ziel:"witze.html",max:1},{ziel:"musik.html",max:1},{kaputt:true}],
       merke:"Mit einem Menü kommst du von <b>jeder</b> Seite mit einem Klick überall hin. Aber nur, wenn jeder Link stimmt!"}),
     labor({titel:"Mach es kaputt",punkte:10,files:START,offen:"index.html",ansicht:"index.html",
+      zeileF:F=>{const z=(F["index.html"]||"").split("\n"),k=z.findIndex(x=>/href\s*=\s*"hobbys?\.html"/.test(x));return k>=0?k+1:null},
       auftrag:"Profis testen, was passiert, wenn etwas schiefgeht.",
-      schritte:[["Lösch in `index.html` im Link zu hobbys.html das s – also `hobby.html`",F=>/href\s*=\s*"hobby\.html"/.test(F["index.html"]||"")],["Klick im Browser auf den kaputten Link",(F,s)=>s.geklickt.includes("hobby.html")]],
+      schritte:[["In der gelben Zeile: Lösch bei `hobbys.html` das s – also `hobby.html`",F=>/href\s*=\s*"hobby\.html"/.test(F["index.html"]||"")],["Klick im Browser auf den kaputten Link",(F,s)=>s.geklickt.includes("hobby.html")]],
       pruef:()=>true,frage:{q:"Was zeigt der Browser, wenn der Dateiname falsch ist?",a:["Die Seite wird leer, bleibt aber da","Eine Fehlerseite: „nicht gefunden“","Er findet die Datei trotzdem"],r:1,
         danach:"Genau: Der Browser sucht die Datei und findet sie nicht. Mach den Fehler jetzt wieder rückgängig."},
       ok:"Klick den kaputten Link an!"}),
@@ -12487,8 +12608,9 @@ station({
         {ziel:[["📁","Datei","gitarre.png"],["💬","alt-Text","Meine Gitarre"],["↔️","Breite","200"]],teile:["<img",'src="gitarre.png"','alt="Meine Gitarre"','width="200"',">"],extra:['href="gitarre.png"','width="200px"'],warum:"href ist für Links. Bei width steht nur die Zahl.",vorschau:'<img class="cp2-bild" src="'+LB_ASSETS["gitarre.png"]+'" alt="">'},
         {ziel:[["📁","Bild","erde.png"],["💬","alt-Text","Die Erde"],["🚪","Link zu","planeten.html"]],teile:["<a",'href="planeten.html"',">","<img",'src="erde.png"','alt="Die Erde"',">","</a>"],extra:["</img>"],warum:"Ein Bild hat kein End-Tag.",vorschau:'<img class="cp2-bild link" src="'+LB_ASSETS["erde.png"]+'" alt=""><div class="cp2-hin">🚪 Klick aufs Bild öffnet <b>planeten.html</b></div>'}]}),
     labor({titel:"Ein Bild für deine Seite",punkte:10,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",assets:true,
+      luecke:F=>lbLuecke(F,"index.html",'    <img src="" alt="" width="">',{vor:/<\/body>/},F=>!!bild(F["index.html"])),zeileF:F=>lbLueckeZeile(F,"index.html"),
       auftrag:"Deine Startseite bekommt ein Bild. Es liegt schon im Ordner.",
-      schritte:[["Schreib in `index.html` unten in den body: `<img src=\"bild.png\" alt=\"...\">`",F=>!!bild(F["index.html"])],["Schreib bei alt, was man auf dem Bild sieht",F=>!!(bild(F["index.html"])?.getAttribute("alt")||"").trim()],["Gib dem Bild `width=\"600\"`",F=>(bild(F["index.html"])?.getAttribute("width")||"").trim()==="600"]],
+      schritte:[["In der gelben Zeile: Tipp bei src den Dateinamen `bild.png`",F=>!!bild(F["index.html"])],["Tipp bei alt, was man auf dem Bild sieht",F=>!!(bild(F["index.html"])?.getAttribute("alt")||"").trim()],["Tipp bei width die Breite `600`",F=>(bild(F["index.html"])?.getAttribute("width")||"").trim()==="600"]],
       tipp:'So geht es: <code>&lt;img src="bild.png" alt="Landschaft" width="600"&gt;</code>',
       merke:"In <b>src</b> steht der Dateiname, in <b>alt</b> steht, was man auf dem Bild sieht.",
       pruef:F=>{const i=bild(F["index.html"]);return!!i&&(i.getAttribute("alt")||"").trim().length>0&&(i.getAttribute("width")||"").trim()==="600"},
@@ -12508,8 +12630,9 @@ station({
       frage:{q:"Was ist das Problem auf dem Handy?",a:["Alles ist winzig klein","Die Seite ist verschwunden","Die Farben sind falsch"],r:0,
         danach:"Genau. Das Handy tut so, als wäre es ein breiter PC-Bildschirm, und verkleinert alles."}}),
     labor({titel:"Die Zauber-Zeile",punkte:10,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",geraet:true,assets:true,
+      luecke:F=>lbLuecke(F,"index.html",'    <meta name="viewport" content="">',{nach:/<\/title>/},F=>vp(F["index.html"])),zeileF:F=>lbLueckeZeile(F,"index.html"),
       auftrag:"Eine einzige Zeile repariert das winzige Handy-Bild.",
-      schritte:[[`Schreib in \`index.html\` direkt unter den title: \`${VP}\``,F=>vp(F["index.html"])],["Schalte auf 📱 Handy und schau hin",(F,s)=>vp(F["index.html"])&&s.geraet==="handy"]],
+      schritte:[["Tipp in die Lücke der gelben Zeile: `width=device-width`",F=>vp(F["index.html"])],["Schalte auf 📱 Handy und schau hin",(F,s)=>vp(F["index.html"])&&s.geraet==="handy"]],
       tipp:`Kopiere genau: <code>${lbEsc(VP)}</code> – direkt unter den <code>title</code>.`,
       merke:"Die viewport-Zeile sagt dem Handy: Nimm deine echte Breite.",
       pruef:(F,x)=>vp(F["index.html"])&&x.geraet==="handy",
@@ -12526,8 +12649,9 @@ station({
         ['&lt;div style="width:1200px"&gt;',false,"1200 Pixel – zu breit für jedes Handy."],['&lt;img src="auto.png" width="600"&gt;',false,"600 Pixel – breiter als 400."]],
       merke:"Feste Breiten über 400 Pixel sprengen das Handy. <b>max-width: 100%</b> passt immer."}),
     labor({titel:"Das Bild passt sich an",punkte:15,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",geraet:true,assets:true,handyPruef:true,
+      luecke:F=>lbLuecke(F,"index.html","    <style> img { max-width: ; } </style>",{vor:/<\/head>/},F=>/max-width\s*:\s*100%/.test(css(F["index.html"]))),zeileF:F=>lbLueckeZeile(F,"index.html"),
       auftrag:"Das Bild ist breiter als das Handy. Mach es flexibel!",
-      schritte:[['Lösch im img das `width="600"`',F=>!/width\s*=\s*"600"/.test(F["index.html"])],["Schreib in den head: `<style> img { max-width: 100%; } </style>`",F=>/max-width\s*:\s*100%/.test(css(F["index.html"]))],["Prüf auf dem 📱 Handy: nichts ist zu breit",(F,s)=>s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2&&/max-width\s*:\s*100%/.test(css(F["index.html"]))]],
+      schritte:[['Lösch im img das `width="600"`',F=>!/width\s*=\s*"600"/.test(F["index.html"])],["Tipp in der gelben Zeile hinter max-width: `100%`",F=>/max-width\s*:\s*100%/.test(css(F["index.html"]))],["Prüf auf dem 📱 Handy: nichts ist zu breit",(F,s)=>s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2&&/max-width\s*:\s*100%/.test(css(F["index.html"]))]],
       tipp:"So sieht der style-Bereich aus: <code>&lt;style&gt; img { max-width: 100%; } &lt;/style&gt;</code>",
       merke:"Feste Breiten in Pixeln sind auf dem Handy der häufigste Fehler. <b>max-width: 100%</b> passt immer.",
       pruef:(F,x)=>x.geraet==="handy"&&!!x.mass&&x.mass.breit<=x.mass.sicht+2&&/max-width\s*:\s*100%/.test(css(F["index.html"]))&&vp(F["index.html"]),
@@ -12553,8 +12677,9 @@ station({
         ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Haustier",text:"Ein Haustier."}):pmSeite({farbe:s>=2?"#c3a6ff":"#9a98b0",emoji:"🐱",titel:s>=1?"Kater Mimi":"Mein Haustier",bild:s>=2?"🐱":"",text:s>=3?"Mimi schläft am liebsten auf dem Sofa.":"Das ist mein Haustier.",liste:s>=3?["Alter: 3 Jahre","Mag: Sofa","Mag nicht: Wasser"]:[]})},
       merke:"Eine KI kann nur so gut sein wie dein Prompt: Sag ihr <b>welches Bild</b>, <b>wo</b>, <b>wie groß</b> und <b>für welches Gerät</b>."}),
     labor({titel:"Alle Seiten handytauglich",punkte:10,files:START,erbe:"seiten",offen:"hobbys.html",ansicht:"hobbys.html",geraet:true,assets:true,
+      luecke:F=>Object.keys(F).forEach(n=>lbLuecke(F,n,'    <meta name="viewport" content="">',{nach:/<\/title>/},G=>vp(G[n]))),zeileF:F=>lbLueckeZeile(F,"hobbys.html"),
       auftrag:"Deine anderen Seiten sind auf dem Handy noch winzig.",
-      schritte:[["Bau die Zauber-Zeile in den head von jeder Datei ein – klick dich oben durch alle Tabs",F=>Object.values(F).every(vp)],["Prüf jede Seite auf dem 📱 Handy",(F,s)=>Object.values(F).every(vp)&&s.geraet==="handy"]],
+      schritte:[["Füll in jedem Tab oben die Lücke mit `width=device-width`",F=>Object.values(F).every(vp)],["Prüf jede Seite auf dem 📱 Handy",(F,s)=>Object.values(F).every(vp)&&s.geraet==="handy"]],
       tipp:`Strg + C bei der Zeile in index.html, dann in jeder Datei Strg + V unter den <code>title</code>.`,
       pruef:F=>Object.values(F).every(vp),
       teil:F=>{const f=Object.keys(F).filter(n=>!vp(F[n]));return f.length&&f.length<Object.keys(F).length?`Noch ohne Zauber-Zeile: <code>${f.join("</code>, <code>")}</code>`:""},
@@ -12790,8 +12915,14 @@ const absaetze=F=>[...d20(F).querySelectorAll("p")].filter(p=>!p.querySelector("
 const listeOk=F=>[...d20(F).querySelectorAll("ul")].some(u=>u.querySelectorAll("li").length>=3);
 const css20=h=>[...lbDoc(h||"").querySelectorAll("style")].map(x=>x.textContent).join("\n");
 const regel=(c,sel,eig)=>{const m=c.match(new RegExp("(^|[^a-z0-9-])"+sel+"\\s*\\{([^}]*)\\}","i"));return!!m&&new RegExp("(^|[;\\s{])"+eig+"\\s*:","i").test(m[2])};
-const designOk=F=>{const c=css20(F[IX]);return regel(c,"body","background-color")&&regel(c,"body","color")&&regel(c,"body","font-family")&&regel(c,"h1","color")};
+const designOk=F=>{const c=css20(F[IX]);return wert(c,"body","background-color")&&wert(c,"body","color")&&wert(c,"body","font-family")&&wert(c,"h1","color")};
 const leer20=()=>({[IX]:""});
+/* Lücken statt frei tippen (Talib 09.12.2026): Werte prüfen, nicht nur ob die Eigenschaft dasteht */
+const wert=(c,sel,eig)=>{const m=c.match(new RegExp("(^|[^a-z0-9-])"+sel+"\\s*\\{([^}]*)\\}","i"));return!!m&&new RegExp("(^|[;\\s{])"+eig+"\\s*:\\s*[^;\\s}]","i").test(m[2])};
+const liWert=(F,k)=>{const li=[...d20(F).querySelectorAll("ul li")][k];if(!li)return false;const t=li.textContent,i=t.indexOf(":");return(i<0?t:t.slice(i+1)).trim().length>0};
+const g20=F=>{if(!/<body/i.test(F[IX]||""))F[IX]=GERUEST20()};
+const mitG20=f=>F=>{g20(F);return f(F)};
+const GERUEST20=n=>`<!DOCTYPE html>\n<html>\n  <head>\n    <title></title>\n  </head>\n  <body>\n  </body>\n</html>`;
 const seite20=(F,body)=>{F[IX]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>${W20().P.name}</title>\n  </head>\n  <body>\n${body}\n  </body>\n</html>`};
 station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",kapitel:"projekt",
   kurz:"Die Planetenseite aus dem Baukasten jetzt selbst in HTML und CSS schreiben",
@@ -12809,32 +12940,37 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
     codeInvasion({titel:"Gerüst-Invasion",punkte:10,auftrag:"Die UFOs tragen das Grundgerüst. Abtippen, dann feuert dein Laser!",
       wellen:[{s:"ANGRIFF!",sub:"Gerüst-Teile!",woerter:["<html>","<head>","<body>","</head>","</body>","<title>"],n:6},{s:"WELLE 2!",sub:"Jetzt ganz!",woerter:["<!DOCTYPE html>","</html>","</title>","<h1>","</h1>"],n:5}],
       boss:"<!DOCTYPE html>",merke:"Wer das Grundgerüst blind tippen kann, ist in 30 Sekunden startklar."}),
-    wkLabor({titel:"Das Grundgerüst – ganz allein",punkte:15,files:leer20,offen:IX,ansicht:IX,
-      auftrag:"Deine index.html ist leer. Schreib das Grundgerüst – ganz ohne Vorlage!",
-      schritte:()=>[["Erste Zeile: `<!DOCTYPE html>`",F=>/<!doctype html>/i.test(F[IX]||"")],["`<html>` mit `<head>` und `<body>` darin",F=>/<html/i.test(F[IX]||"")&&/<head/i.test(F[IX]||"")&&/<body/i.test(F[IX]||"")],[`Im head: \`<title>${W20().P.name}</title>\``,F=>!!d20(F).querySelector("title")?.textContent.trim()]],
+    wkLabor({titel:"Dein Grundgerüst",punkte:15,files:leer20,offen:IX,ansicht:IX,
+      luecke:F=>{if(!hatGeruest(F[IX]||"")&&!/<html/i.test(F[IX]||""))F[IX]=GERUEST20()},zeileF:F=>lbLueckeZeile(F,IX),
+      auftrag:"Das Grundgerüst steht schon in deiner index.html. Schau es dir an: head oben, body darunter.",
+      schritte:()=>[[`Tipp in die gelbe Zeile zwischen \`<title>\` und \`</title>\`: \`${W20().P.name}\``,F=>!!d20(F).querySelector("title")?.textContent.trim()],["Schau oben im Browser-Tab: Dort steht jetzt dein Titel",F=>!!d20(F).querySelector("title")?.textContent.trim()]],
       tipp:()=>`Das Grundgerüst: <code>${lbEsc(SPICK).replace(/\n/g," ")}</code>`,
       pruef:F=>hatGeruest(F[IX]||""),gut:"Das Grundgerüst steht – ganz allein. Stark!",
       loesung:F=>seite20(F,"")}),
     wkLabor({titel:"Deine Überschrift",punkte:10,files:leer20,offen:IX,ansicht:IX,
       auftrag:()=>`Jetzt kommt Inhalt. Deine Überschrift aus dem Baukasten: „${W20().P.h1}“.`,
-      schritte:()=>[[`Schreib in den body: \`<h1>${W20().P.h1}</h1>\``,h1Ok]],
+      luecke:mitG20(F=>lbLuecke(F,IX,"    <h1></h1>",{vor:/<\/body>/},h1Ok)),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[[`Tipp in die gelbe Zeile zwischen \`<h1>\` und \`</h1>\`: \`${W20().P.h1}\``,h1Ok]],
       pruef:h1Ok,gut:"Da ist sie – deine Überschrift!",
       loesung:F=>{if(!hatGeruest(F[IX]||""))seite20(F,"");F[IX]=F[IX].replace("</body>",`  <h1>${W20().P.h1}</h1>\n  </body>`)}}),
     wkLabor({titel:"Dein Planetenbild",punkte:10,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:()=>`Im Ordner liegt ${W20().bild}. Bau es unter die Überschrift – mit alt-Text!`,
-      schritte:()=>[[`Unter die h1: \`<img src="${W20().bild}" alt="...">\``,F=>bildOk(F)],["Schreib bei alt, was man sieht",F=>bildOk(F,true)]],
+      luecke:mitG20(F=>lbLuecke(F,IX,'    <img src="" alt="">',{vor:/<\/body>/},F=>bildOk(F))),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[[`In der gelben Zeile bei src: \`${W20().bild}\``,F=>bildOk(F)],["Bei alt: was man auf dem Bild sieht",F=>bildOk(F,true)]],
       tipp:()=>`So: <code>&lt;img src="${W20().bild}" alt="${lbEsc(W20().P.h1)}"&gt;</code>`,
       pruef:F=>bildOk(F,true),teil:F=>bildOk(F)?"Das Bild ist da. Jetzt noch der alt-Text.":"",gut:"Dein Planet ist auf der Seite!",
       loesung:F=>{F[IX]=F[IX].replace("</body>",`  <img src="${W20().bild}" alt="${W20().P.h1}">\n  </body>`)}}),
     wkLabor({titel:"Zwei Absätze",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:"Deine Sätze aus der Satz-Werkstatt kommen auf die Seite. Jeder Satz bekommt einen eigenen Absatz.",
-      schritte:()=>W20().S.slice(0,2).map((t,k)=>[`Absatz ${k+1}: \`<p>${t}</p>\``,F=>absaetze(F)>k]),
+      luecke:mitG20(F=>{const fehlt=2-absaetze(F)-(F[IX]||"").split("\n").filter(x=>x.trim()==="<p></p>").length;for(let k=0;k<fehlt;k++){const z=F[IX].split("\n"),e=z.findIndex(x=>/<\/body>/.test(x));if(e<0)return;z.splice(e,0,"    <p></p>");F[IX]=z.join("\n")}}),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>W20().S.slice(0,2).map((t,k)=>[`In ${k?"die zweite":"die erste"} Lücke \`<p></p>\`: \`${t}\``,F=>absaetze(F)>k]),
       pruef:F=>absaetze(F)>=2,gut:"Zwei Absätze – jetzt hat deine Seite echte Infos.",
       loesung:F=>{F[IX]=F[IX].replace("</body>",W20().S.slice(0,2).map(t=>`  <p>${t}</p>\n`).join("")+"  </body>")}}),
     wkLabor({titel:"Der Steckbrief",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:"Jetzt der Steckbrief als Liste mit drei Punkten.",
-      schritte:()=>{const L=WK_SEITEN[IX].liste(W20().P);return[["Beginn die Liste: `<ul>` … `</ul>`",F=>/<ul/i.test(F[IX]||"")&&/<\/ul>/i.test(F[IX]||"")],...L.map(([,l,w],k)=>[`Punkt ${k+1}: \`<li>${l}: ${w}</li>\``,F=>[...d20(F).querySelectorAll("ul li")].length>k])]},
-      pruef:listeOk,gut:"Der Steckbrief steht!",
+      luecke:mitG20(F=>{if(listeOk(F))return;const L=WK_SEITEN[IX].liste(W20().P);lbLuecke(F,IX,`    <ul>\n${L.map(([,l])=>`      <li>${l}: </li>`).join("\n")}\n    </ul>`,{vor:/<\/body>/})}),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>{const L=WK_SEITEN[IX].liste(W20().P);return L.map(([,l,w],k)=>[`Punkt ${k+1}: Tipp hinter „${l}:“ den Wert \`${w}\``,F=>liWert(F,k)])},
+      pruef:F=>listeOk(F)&&[0,1,2].every(k=>liWert(F,k)),gut:"Der Steckbrief steht!",
       loesung:F=>{const L=WK_SEITEN[IX].liste(W20().P);F[IX]=F[IX].replace("</body>",`  <ul>\n${L.map(([,l,w])=>`      <li>${l}: ${w}</li>`).join("\n")}\n    </ul>\n  </body>`)}}),
     lueckenCode({titel:"Lücken: Bild, Liste, Design",punkte:10,auftrag:"Kurzes Training vor dem Design: Tipp die fehlenden Stücke in die Lücken.",
       runden:['<img [[src]]="mars.png" [[alt]]="Der Mars">','<[[ul]]>\n  <[[li]]>Monde: 2</[[li]]>\n  <li>Platz: 4. Planet</[[li]]>\n</[[ul]]>','<style>\n  body { [[background-color]]: midnightblue; [[color]]: white; }\n  h1 { color: gold[[;]] }\n</style>'],
@@ -12856,12 +12992,15 @@ station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",
       merke:"Eine CSS-Regel: <b>Selektor</b> (für wen) <b>{ Eigenschaft: Wert; }</b>."}),
     wkLabor({titel:"Dein Design",punkte:15,files:leer20,offen:IX,ansicht:IX,assets:()=>[W20().bild],
       auftrag:"Jetzt das Design aus deinem Design-Studio: Schreib einen style-Bereich in den head.",
-      schritte:()=>{const D=W20().D;return[["Im head: `<style>` … `</style>`",F=>/<style/i.test(F[IX]||"")],[`\`body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; }\``,F=>{const c=css20(F[IX]);return regel(c,"body","background-color")&&regel(c,"body","color")&&regel(c,"body","font-family")}],[`\`h1 { color: ${D.h1}; }\``,F=>regel(css20(F[IX]),"h1","color")]]},
+      luecke:mitG20(F=>{if(designOk(F))return;lbLuecke(F,IX,"    <style>\n      body { background-color: ; color: ; font-family: ; }\n      h1 { color: ; }\n    </style>",{vor:/<\/head>/})}),zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>{const D=W20().D;return[[`Füll die Lücken im body: \`${D.bg}\`, \`${D.fg}\` und \`${D.font}\``,F=>{const c=css20(F[IX]);return wert(c,"body","background-color")&&wert(c,"body","color")&&wert(c,"body","font-family")}],[`Und bei h1: \`${D.h1}\``,F=>wert(css20(F[IX]),"h1","color")]]},
       pruef:designOk,gut:"Jetzt sieht deine Seite aus wie im Design-Studio!",
       loesung:F=>{const D=W20().D;F[IX]=F[IX].replace("</head>",`  <style>\n      body { background-color: ${D.bg}; color: ${D.fg}; font-family: ${D.font}; }\n      h1 { color: ${D.h1}; }\n    </style>\n  </head>`)}}),
-    wkLabor({titel:"Die Rekorde-Seite",punkte:20,files:leer20,offen:IX,ansicht:IX,neueDatei:true,assets:()=>[W20().bild],
-      auftrag:"Deine Website bekommt eine zweite Seite: rekorde.html. Verbinde beide Seiten mit Links.",
-      schritte:()=>[["Leg mit ＋ die Datei `rekorde.html` an",F=>F[RK]!=null],[`In rekorde.html: \`<h1>Zahlen und Rekorde</h1>\``,F=>!!lbDoc(F[RK]||"").querySelector("h1")?.textContent.trim()],["In rekorde.html: `<a href=\"index.html\">Zurück</a>`",F=>lbLink(F,RK,IX)],["In index.html unten: `<a href=\"rekorde.html\">Zu den Rekorden</a>`",F=>lbLink(F,IX,RK),IX]],
+    wkLabor({titel:"Die Rekorde-Seite",punkte:20,files:leer20,offen:RK,ansicht:RK,assets:()=>[W20().bild],
+      luecke:F=>{if(F[RK]==null)F[RK]="<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n    <h1></h1>\n    <a href=\"\">Zurück</a>\n  </body>\n</html>";
+        lbLuecke(F,IX,'    <a href="">Zu den Rekorden</a>',{vor:/<\/body>/},G=>lbLink(G,IX,RK))},zeileF:F=>lbLueckeZeile(F,RK),
+      auftrag:"Deine Website hat jetzt eine zweite Seite: rekorde.html. Füll die Lücken und verbinde beide Seiten.",
+      schritte:()=>[[`In rekorde.html zwischen \`<h1>\` und \`</h1>\`: \`Zahlen und Rekorde\``,F=>!!lbDoc(F[RK]||"").querySelector("h1")?.textContent.trim(),RK],["Im Link darunter bei href: `index.html`",F=>lbLink(F,RK,IX),RK],["Klick oben auf den Tab index.html: im Link unten bei href `rekorde.html`",F=>lbLink(F,IX,RK),IX]],
       pruef:F=>F[RK]!=null&&!!lbDoc(F[RK]).querySelector("h1")&&lbLink(F,RK,IX)&&lbLink(F,IX,RK),gut:"Zwei Seiten, hin und zurück verbunden!",
       loesung:F=>{F[RK]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n    <h1>Zahlen und Rekorde</h1>\n    <a href="index.html">Zurück</a>\n  </body>\n</html>`;F[IX]=F[IX].replace("</body>",'  <a href="rekorde.html">Zu den Rekorden</a>\n  </body>')}}),
     bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Diese Jupiter-Seite hat fünf Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","jupiter.png","rekorde.html"],
@@ -12927,6 +13066,9 @@ const liste3=F=>[...D(F).querySelectorAll("ul,ol")].some(u=>u.querySelectorAll("
 const h2Ok=F=>!!D(F).querySelector("h2")?.textContent.trim();
 const faktOk=F=>[...D(F).querySelectorAll("p")].some(p=>/fun ?fact/i.test(p.textContent)&&p.textContent.trim().length>=20);
 const design=F=>["background-color","color","font-family"].every(e=>pwHat(pwCss(F[IX]),"body",e));
+/* Seit 09.12.2026 (Talib: Code nur als Lücke): CSS-Werte müssen wirklich drinstehen, eine leere Lücke zählt nicht */
+const hatW=(F,sel,eig)=>[...pwCss(F[IX]).matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].split(",").some(x=>x.trim().toLowerCase()===sel)&&new RegExp("(^|[;\\s])"+eig+"\\s*:\\s*[^;\\s}]","i").test(m[2]));
+const cssLuecke=(F,regel,fertig)=>{if(fertig(F))return;if(!/<\/style>/i.test(F[IX]||""))pwRegelRein(F,IX,"");lbLuecke(F,IX,"      "+regel,{vor:/<\/style>/})};
 const LAB={files:pwNotSeite,erbe:"projekt2",offen:IX,ansicht:IX,assets:()=>[wkDatei(wkMein())]};
 
 station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",kapitel:"projekt",
@@ -12989,13 +13131,14 @@ station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",ka
       code:["<style>","  body { background-color: midnightblue; color: white[[,|;|Am Ende jeder CSS-Zeile steht ein Semikolon ;]] }","  h1 { color: gold; }","</style>","<h1>Der Mars</h1>",
         '<img src="mars.png" alt=[[Der Mars|"Der Mars"|Der alt-Text gehört in Anführungszeichen.]]>',"<p>Der Mars hat [[5|2|Die KI hat sich geirrt: Der Mars hat 2 Monde. Fakten immer prüfen!]] Monde.</p>","<ul>","  <li>Platz: 4. Planet</li>","  <li>Ein Jahr: 687 Erdtage[[</il>|</li>|Es heißt </li> – list item.]]","</ul>",'<a href="rekorde.html">Zu den Rekorden[[</b>|</a>|Ein Link wird mit </a> geschlossen.]]']}),
     wkLabor({titel:"KI-Tipps einbauen",punkte:15,...LAB,
-      auftrag:"Der KI-Coach schlägt für deine Seite vor: Überschrift in die Mitte, Bild mit runden Ecken. Bau es selbst in den `<style>`-Bereich ein.",
-      schritte:()=>[["Überschrift in die Mitte: `h1 { text-align: center; }`",F=>pwHat(pwCss(F[IX]),"h1","text-align")],["Bild mit runden Ecken: `img { border-radius: 20px; }`",F=>pwHat(pwCss(F[IX]),"img","border-radius")]],
-      tipp:"Beides gehört zwischen <code>&lt;style&gt;</code> und <code>&lt;/style&gt;</code> im head. Es gibt schon eine Regel für h1? Dann schreib <code>text-align: center;</code> mit in die Klammern.",
-      merke:"Die KI darf dir Tipps geben. Einbauen und verstehen musst du sie selbst.",
-      pruef:F=>pwHat(pwCss(F[IX]),"h1","text-align")&&pwHat(pwCss(F[IX]),"img","border-radius"),
-      teil:F=>pwHat(pwCss(F[IX]),"h1","text-align")?"Die Überschrift ist in der Mitte. Jetzt noch das Bild.":"",gut:"Sieht gleich viel professioneller aus!",
-      loesung:F=>{if(!pwHat(pwCss(F[IX]),"h1","text-align"))pwRegelRein(F,IX,"h1 { text-align: center; }");if(!pwHat(pwCss(F[IX]),"img","border-radius"))pwRegelRein(F,IX,"img { border-radius: 20px; }")}}),
+      auftrag:"Der KI-Coach schlägt vor: Überschrift in die Mitte, Bild mit runden Ecken. Füll die zwei Lücken im `<style>`-Bereich.",
+      luecke:F=>{cssLuecke(F,"h1 { text-align: ; }",F=>hatW(F,"h1","text-align"));cssLuecke(F,"img { border-radius: ; }",F=>hatW(F,"img","border-radius"))},zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[["Gelbe Zeile bei h1: nach `text-align:` tippst du `center`",F=>hatW(F,"h1","text-align")],["Bei img: nach `border-radius:` tippst du `20px`",F=>hatW(F,"img","border-radius")]],
+      tipp:"Klick in die Lücke zwischen <code>:</code> und <code>;</code> und tipp nur den Wert.",
+      merke:"Die KI darf dir Tipps geben. Einbauen und verstehen musst du sie selbst. <code>text-align: center</code> = mittig, <code>border-radius</code> = runde Ecken.",
+      pruef:F=>hatW(F,"h1","text-align")&&hatW(F,"img","border-radius"),
+      teil:F=>hatW(F,"h1","text-align")?"Die Überschrift ist in der Mitte. Jetzt noch das Bild.":"",gut:"Sieht gleich viel professioneller aus!",
+      loesung:F=>{F[IX]=(F[IX]||"").replace(/text-align:\s*;/,"text-align: center;").replace(/border-radius:\s*;/,"border-radius: 20px;");if(!hatW(F,"h1","text-align"))pwRegelRein(F,IX,"h1 { text-align: center; }");if(!hatW(F,"img","border-radius"))pwRegelRein(F,IX,"img { border-radius: 20px; }")}}),
     blitz({titel:"Darf das in den Prompt?",punkte:10,auftrag:"Was du einer KI schreibst, landet auf fremden Computern. Was ist okay, was lieber nicht?",fragen:[
       ["„Mein Planet ist der Mars.“",["okay","lieber nicht"],0],["„Mein Passwort ist tiger123.“",["okay","lieber nicht"],1],
       ["„Ich wohne in der Hauptstraße 12.“",["okay","lieber nicht"],1],["„Die Seite ist für Klasse 5.“",["okay","lieber nicht"],0],
@@ -13003,12 +13146,13 @@ station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",ka
       ["der volle Name eines Mitschülers und was ihm Peinliches passiert ist",["okay","lieber nicht"],1],["dein Code mit einem Fehler darin",["okay","lieber nicht"],0]],
       merke:"In einen Prompt gehören Aufgaben und Fakten – <b>keine</b> Passwörter, Adressen, Fotos oder Infos über andere Menschen."}),
     wkLabor({titel:"Ehrlich bleiben",punkte:10,...LAB,
-      auftrag:"Wer mit KI arbeitet, sagt das ehrlich. Deine Seite bekommt einen Fußbereich mit einem KI-Hinweis.",
-      schritte:()=>[["Ganz unten im body: `<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>`",footerOk],["Im `<style>` klein machen: `footer { font-size: 12px; }`",F=>pwHat(pwCss(F[IX]),"footer","font-size")]],
-      tipp:"Der footer steht direkt vor <code>&lt;/body&gt;</code>. Die CSS-Regel kommt in den style-Bereich im head.",
-      merke:"<code>&lt;footer&gt;</code> ist der Fußbereich ganz unten auf einer Seite. Dort stehen oft Quellen und Hinweise.",
-      pruef:F=>footerOk(F)&&pwHat(pwCss(F[IX]),"footer","font-size"),teil:F=>footerOk(F)?"Der footer ist da. Jetzt noch die CSS-Regel.":"",gut:"Ehrlich und sauber – so machen es Profis.",
-      loesung:F=>{if(!footerOk(F))pwBodyRein(F,IX,"<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>");if(!pwHat(pwCss(F[IX]),"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")}}),
+      auftrag:"Wer mit KI arbeitet, sagt das ehrlich. Deine Seite bekommt unten einen Fußbereich mit einem KI-Hinweis.",
+      luecke:F=>{if(!D(F).querySelector("footer"))lbLuecke(F,IX,"    <footer></footer>",{vor:/<\/body>/});if(!hatW(F,"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")},zeileF:F=>lbLueckeZeile(F,IX),
+      schritte:()=>[["In die gelbe Zeile zwischen `<footer>` und `</footer>`: `Texte mit KI-Hilfe. Fakten geprüft.`",footerOk]],
+      tipp:"Klick zwischen <code>&lt;footer&gt;</code> und <code>&lt;/footer&gt;</code>. Wichtig ist das Wort KI.",
+      merke:"<code>&lt;footer&gt;</code> ist der Fußbereich ganz unten auf einer Seite. Dort stehen oft Quellen und Hinweise. Oben im style macht <code>footer { font-size: 12px; }</code> die Schrift dort klein.",
+      pruef:F=>footerOk(F)&&hatW(F,"footer","font-size"),gut:"Ehrlich und sauber – so machen es Profis.",
+      loesung:F=>{if(!footerOk(F)){if(/<footer><\/footer>/.test(F[IX]||""))F[IX]=F[IX].replace("<footer></footer>","<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>");else pwBodyRein(F,IX,"<footer>Texte mit KI-Hilfe. Fakten geprüft.</footer>")}F[IX]=F[IX].replace(/font-size:\s*;/,"font-size: 12px;");if(!hatW(F,"footer","font-size"))pwRegelRein(F,IX,"footer { font-size: 12px; }")}}),
     promptBauer({titel:"Boss-Auftrag",punkte:20,auftrag:"Der große Auftrag: Deine Planetenseite mit allem Drum und Dran. Schau genau hin – jedes Detail zählt!",
       missionen:[["z_seite","t_mein","a_bild","a_abs","a_liste","a_link","f_dunkel","f_gold","f_font","w_k5","d_fakt","d_unter"]],
       merke:"Profi-Prompts sind lang, aber jedes Wort hat eine Aufgabe: Ziel, Thema, Aufbau, Aussehen, Zielgruppe, Details."}),
@@ -13090,9 +13234,12 @@ const leeren=F=>{F["uebung.html"]=LEER};
 const cssU=F=>[...D(F).querySelectorAll("style")].map(x=>x.textContent).join("\n");
 const hat=(F,sel,eig,wert)=>[...cssU(F).matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].split(",").some(s=>s.trim().toLowerCase()===sel)&&new RegExp("(^|[;\\s])"+eig+"\\s*:\\s*"+(wert||"[^;}]+"),"i").test(m[2]));
 const ganzeSeite=F=>{const h=F["probe.html"]||"",d=lbDoc(h);return{geruest:/<!doctype html>/i.test(h)&&/<html/i.test(h)&&/<head/i.test(h)&&/<body/i.test(h),title:!!d.querySelector("title")?.textContent.trim(),
-  h1:!!d.querySelector("h1")?.textContent.trim(),p:[...d.querySelectorAll("p")].some(p=>p.textContent.trim().length>=10),ul:[...d.querySelectorAll("ul")].some(u=>u.querySelectorAll("li").length>=3),
+  h1:!!d.querySelector("h1")?.textContent.trim(),p:[...d.querySelectorAll("p")].some(p=>p.textContent.trim().length>=10),ul:[...d.querySelectorAll("ul")].some(u=>[...u.querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=3),
   a:[...d.querySelectorAll("a")].some(a=>/^https:\/\/\S+\.\S+/.test((a.getAttribute("href")||"").trim())&&a.textContent.trim()),
-  css:[...[...d.querySelectorAll("style")].map(x=>x.textContent).join("\n").matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].trim().toLowerCase()==="body"&&/background-color\s*:/i.test(m[2]))}};
+  css:[...[...d.querySelectorAll("style")].map(x=>x.textContent).join("\n").matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].trim().toLowerCase()==="body"&&/background-color\s*:\s*[^;\s}]/i.test(m[2]))}};
+/* Seit 09.12.2026 (Talib: Code nur als Lücke, frei tippen nur Profi): Pflicht-Labore bekommen eine gelbe Lücken-Zeile */
+const UZ=F=>lbLueckeZeile(F,"uebung.html");
+const PROBE_L=`<!DOCTYPE html>\n<html>\n  <head>\n    <title></title>\n    <style>\n      body { background-color: ; }\n    </style>\n  </head>\n  <body>\n    <h1></h1>\n    <p></p>\n    <ul>\n      <li></li>\n      <li></li>\n      <li></li>\n    </ul>\n    <a href="">Mehr dazu</a>\n  </body>\n</html>`;
 const PROBE=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Mein Lieblingsspiel</title>\n    <style>\n      body { background-color: lightyellow; }\n    </style>\n  </head>\n  <body>\n    <h1>Mein Lieblingsspiel</h1>\n    <p>Ich spiele es jeden Freitag.</p>\n    <ul>\n      <li>Level 1</li>\n      <li>Level 2</li>\n      <li>Level 3</li>\n    </ul>\n    <a href="https://www.wikipedia.de">Mehr dazu</a>\n  </body>\n</html>`;
 
 station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
@@ -13144,15 +13291,20 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
         ["einen Absatz schreiben","","h","einen Absatz schreiben"],["die Schrift größer machen","","c","die Schrift größer machen"],["den Seitentitel festlegen","","h","den Seitentitel festlegen"],["dem Bild runde Ecken geben","","c","dem Bild runde Ecken geben"]],
       merke:"<b>HTML</b> = was auf der Seite ist (Inhalt). <b>CSS</b> = wie es aussieht (Farben, Schrift, Größe)."}),
     labor({titel:"Eine Liste schreiben",punkte:10,...L,
-      auftrag:"Schreib in den body eine Liste mit Punkten und drei Einträgen deiner Wahl – ganz ohne Vorlage.",
-      tipp:"Eine Liste mit Punkten beginnt mit <code>&lt;ul&gt;</code>, jeder Eintrag steht in <code>&lt;li&gt;…&lt;/li&gt;</code>.",
+      auftrag:"Die Liste mit Punkten steht schon. Schreib in jede gelbe Zeile einen Eintrag deiner Wahl.",
+      luecke:F=>lbLuecke(F,"uebung.html","    <ul>\n      <li></li>\n      <li></li>\n      <li></li>\n    </ul>",{vor:/<\/body>/}),zeileF:UZ,
+      schritte:[["Zwischen jedes `<li>` und `</li>` ein Wort, zum Beispiel `Pizza`",F=>[...D(F).querySelectorAll("ul li")].filter(l=>l.textContent.trim()).length>=3]],
+      tipp:"Klick zwischen <code>&lt;li&gt;</code> und <code>&lt;/li&gt;</code> und tipp ein Wort. Das machst du dreimal.",
+      merke:"<code>&lt;ul&gt;</code> macht eine Liste mit Punkten. Jeder Eintrag steht in <code>&lt;li&gt;…&lt;/li&gt;</code>. Genau das wird in der Arbeit gefragt.",
       vorher:leeren,
       pruef:F=>[...D(F).querySelectorAll("ul")].some(u=>[...u.querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=3)&&/<\/ul>/i.test(F["uebung.html"]),
       teil:F=>/<ol/i.test(F["uebung.html"])?"Das ist eine Liste mit Zahlen. Gefragt ist eine mit Punkten.":(F["uebung.html"].match(/<li>/gi)||[]).length>0?"Prüf: drei Einträge, jeder mit <code>&lt;li&gt;</code> und <code>&lt;/li&gt;</code>, außen <code>&lt;ul&gt;</code>…<code>&lt;/ul&gt;</code>.":"",
       gut:"Genau so steht es in der Arbeit richtig.",
       loesung:F=>{F["uebung.html"]=LEER.replace("<body>\n","<body>\n    <ul>\n      <li>Pizza</li>\n      <li>Döner</li>\n      <li>Sushi</li>\n    </ul>\n")}}),
     labor({titel:"Eine Liste mit Zahlen",punkte:10,...L,
-      auftrag:"Jetzt eine Liste mit Zahlen: deine Top 4 (Spiele, Serien, Essen …). Lösch die alte Liste vorher.",
+      auftrag:"Mach aus deiner Punkte-Liste eine Zahlen-Liste mit 4 Einträgen.",
+      luecke:F=>{let h=F["uebung.html"]||LEER;if(!/<(ul|ol)/i.test(h))h=h.replace("</body>","  <ul>\n      <li>Pizza</li>\n      <li>Döner</li>\n      <li>Sushi</li>\n    </ul>\n  </body>");F["uebung.html"]=h.replace(/(\n[ \t]*)<\/(ul|ol)>/i,"$1  <li></li>$1</$2>")},zeileF:UZ,
+      schritte:[["Tausch oben `<ul>` gegen `<ol>` und unten `</ul>` gegen `</ol>`",F=>/<ol/i.test(F["uebung.html"])&&/<\/ol>/i.test(F["uebung.html"])],["Füll die neue gelbe Zeile mit deinem 4. Eintrag",F=>[...D(F).querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=4]],
       tipp:"Eine Liste mit Zahlen beginnt mit <code>&lt;ol&gt;</code> (ordered list) – die Einträge bleiben <code>&lt;li&gt;</code>.",
       pruef:F=>[...D(F).querySelectorAll("ol")].some(u=>[...u.querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=4)&&/<\/ol>/i.test(F["uebung.html"]),
       teil:F=>/<ol/i.test(F["uebung.html"])?"Prüf: vier Einträge mit <code>&lt;li&gt;</code>, am Ende <code>&lt;/ol&gt;</code>.":/<ul/i.test(F["uebung.html"])?"Das ist noch die Liste mit Punkten. Für Zahlen brauchst du <code>&lt;ol&gt;</code>.":"",
@@ -13160,14 +13312,19 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
       gut:"Top 4 steht!",
       loesung:F=>{F["uebung.html"]=LEER.replace("<body>\n","<body>\n    <ol>\n      <li>Minecraft</li>\n      <li>Fortnite</li>\n      <li>FIFA</li>\n      <li>Mario Kart</li>\n    </ol>\n")}}),
     labor({titel:"Einen Link schreiben",punkte:10,...L,
-      auftrag:"Schreib einen Link, der auf die Datei videos.html im selben Ordner führt. Der Text soll „Meine Videos“ lauten.",
+      auftrag:"Der Link „Meine Videos“ soll die Datei videos.html öffnen. Füll das Ziel aus.",
+      luecke:F=>lbLuecke(F,"uebung.html",'    <a href="">Meine Videos</a>',{vor:/<\/body>/},F=>lbLink(F,"uebung.html","videos.html")),zeileF:UZ,
+      schritte:[["In der gelben Zeile zwischen die Anführungszeichen `\"\"` tippst du `videos.html`",F=>lbLink(F,"uebung.html","videos.html")]],
       tipp:"<code>&lt;a href=\"Datei\"&gt;Text&lt;/a&gt;</code> – bei einer Datei im selben Ordner reicht ihr Name.",
+      merke:"Im <b>href</b> steht, wohin der Link führt. Zwischen <code>&gt;</code> und <code>&lt;/a&gt;</code> steht der Text, den man sieht.",
       pruef:F=>lbLink(F,"uebung.html","videos.html")&&[...D(F).querySelectorAll("a")].some(a=>a.textContent.trim()==="Meine Videos"),
       teil:F=>/<a/i.test(F["uebung.html"])?"Prüf genau: <code>videos.html</code> im href (mit Anführungszeichen), „Meine Videos“ zwischen den Tags.":"",
       gut:"Perfekt – genau so geht es in der Arbeit.",
       loesung:F=>{F["uebung.html"]=F["uebung.html"].replace("</body>",'  <a href="videos.html">Meine Videos</a>\n  </body>')}}),
     labor({titel:"Eine CSS-Regel schreiben",punkte:10,...L,
-      auftrag:"Schreib eine CSS-Regel, die den Hintergrund der ganzen Seite lightgreen färbt. Der `<style>`-Bereich gehört in den head.",
+      auftrag:"Die ganze Seite soll einen hellgrünen Hintergrund bekommen. Füll die Lücke in der CSS-Regel.",
+      luecke:F=>{const h=F["uebung.html"]||LEER;if(!/<\/style>/i.test(h))F["uebung.html"]=h.replace("</head>","  <style>\n      body { background-color: ; }\n    </style>\n  </head>");else lbLuecke(F,"uebung.html","      body { background-color: ; }",{vor:/<\/style>/},F=>hat(F,"body","background-color","lightgreen"))},zeileF:UZ,
+      schritte:[["Nach `background-color:` tippst du `lightgreen`",F=>hat(F,"body","background-color","lightgreen")]],
       tipp:"<code>&lt;style&gt; body { background-color: lightgreen; } &lt;/style&gt;</code> – zwischen <code>&lt;head&gt;</code> und <code>&lt;/head&gt;</code>.",
       pruef:F=>hat(F,"body","background-color","lightgreen")&&/<head>[\s\S]*<style[\s\S]*<\/head>/i.test(F["uebung.html"]),
       teil:F=>/<style/i.test(F["uebung.html"])?"Prüf: <code>body { background-color: lightgreen; }</code> – mit Doppelpunkt, Semikolon und geschweiften Klammern, im head.":"",
@@ -13182,9 +13339,10 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
         ['&lt;a href="https://www.tagesschau.de"&gt;Nachrichten&lt;/a&gt;',true,"Die Tagesschau bringt Nachrichten – passt."],['&lt;a href="https://amaz0n-gewinn.de"&gt;Amazon&lt;/a&gt;',false,"amaz0n mit einer Null – eine Falle."]],
       merke:"Der Linktext kann lügen – das Ziel steht im <b>href</b>. Darum vor dem Klicken mit der Maus drauf zeigen und unten links die echte Adresse lesen."}),
     labor({titel:"Probe-Arbeit: Eine ganze Seite",punkte:25,files:{"probe.html":""},offen:"probe.html",ansicht:"probe.html",
-      auftrag:"Die Generalprobe: Schreib eine ganze Seite über dein Lieblingsspiel – ohne Vorlage. Die Liste oben hakt sich selbst ab.",
-      schritte:[["Grundgerüst mit `<title>`",F=>{const s=ganzeSeite(F);return s.geruest&&s.title}],["`<h1>` und ein Absatz `<p>`",F=>{const s=ganzeSeite(F);return s.h1&&s.p}],["Eine Liste mit 3 Punkten",F=>ganzeSeite(F).ul],["Ein Link zu einer Website mit `https://`",F=>ganzeSeite(F).a],["Im `<style>`: `body` mit `background-color`",F=>ganzeSeite(F).css]],
-      tipp:"Fang mit dem Grundgerüst an und arbeite dich von oben nach unten durch die Liste.",
+      auftrag:"Die Generalprobe: Das Gerüst steht. Füll alle Lücken für eine Seite über dein Lieblingsspiel.",
+      luecke:F=>{if(!/<body/i.test(F["probe.html"]||""))F["probe.html"]=PROBE_L},zeileF:F=>lbLueckeZeile(F,"probe.html"),
+      schritte:[["Bei `<title>`: der Name deines Spiels",F=>{const s=ganzeSeite(F);return s.geruest&&s.title}],["Eine Farbe nach `background-color:`, z. B. `lightyellow`",F=>ganzeSeite(F).css],["`<h1>` = Name des Spiels, `<p>` = ein Satz dazu",F=>{const s=ganzeSeite(F);return s.h1&&s.p}],["Drei Wörter in die Liste",F=>ganzeSeite(F).ul],["Link-Ziel mit `https://`, z. B. `https://www.wikipedia.de`",F=>ganzeSeite(F).a]],
+      tipp:"Arbeite von oben nach unten: jede gelbe Lücke einmal füllen.",
       merke:"Wenn du das kannst, kannst du die ganze Arbeit.",
       pruef:F=>Object.values(ganzeSeite(F)).every(Boolean),gut:"Generalprobe bestanden. Du bist bereit für die Arbeit!",
       loesung:F=>{F["probe.html"]=PROBE}}),
@@ -13299,7 +13457,7 @@ let agRuf=null;
 /* merke: Merksatz des Teils – erscheint im Erfolgs-Kärtchen als „Das hast du gelernt“, das Kärtchen bleibt dann länger */
 function agentRuf(gross,klein="",merke=""){if(agRuf)agRuf.remove();const el=document.createElement("div");el.className="ag-ruf"+(merke?" lang":"");el.setAttribute("aria-hidden","true");
   el.innerHTML=`<b>${gross}</b>${klein?`<span>${klein}</span>`:""}${merke?`<p class="ag-gelernt"><em>Das hast du gelernt</em>${merke}</p>`:""}`;document.body.append(el);agRuf=el;
-  setTimeout(()=>{el.remove();if(agRuf===el)agRuf=null},merke?3400:1500)}
+  setTimeout(()=>{if(el.classList.contains("bleibt"))return;el.remove();if(agRuf===el)agRuf=null},merke?3400:1500)}
 
 /* Konfetti als Papierschnipsel (Canvas), respektiert „weniger Bewegung“ */
 function agentKonfetti(n=120){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -13352,7 +13510,7 @@ const KAMPF_ARTEN={
   raetsel:{titel:"RÄTSEL-RENNEN",ic:"🧩",regel:"Was kommt als Nächstes? Wer zuerst 6 schafft!",farbe:"#7a5af5",dauer:60},
   reaktion:{titel:"BLITZ-DUELL",ic:"⚡",regel:"Erst bei JETZT! tippen. Wer schneller ist, holt die Runde!",farbe:"#ffb020",dauer:32},
   lauf:{titel:"HÜPF-LAUF",ic:"🏃",regel:"Spring über Bugs und Lücken, sammle Code-Münzen!",farbe:"#35b6d6",dauer:45},
-  minischach:{titel:"MINI-SCHACH",ic:"♟",regel:"Kleines Brett, 8 Sekunden pro Zug. Setz matt oder schlag mehr!",farbe:"#e0569b",dauer:100},
+  minischach:{titel:"MINI-SCHACH",ic:"♟",regel:"Kleines Brett, 12 Sekunden pro Zug. Figur ziehen oder antippen. Setz matt oder schlag mehr!",farbe:"#e0569b",dauer:100},
   vierer:{titel:"VIERER-BLITZ",ic:"●",regel:"Vier in einer Reihe gewinnt. Nur 5 Sekunden pro Zug!",farbe:"#ff8a3c",dauer:60},
   prompt:{titel:"PROMPT-DUELL",ic:"✦",regel:"Bau aus Bausteinen den besseren Prompt für die KI!",farbe:"#13a3a0",dauer:80},
   schach:{titel:"SCHACH",ic:"♚",regel:"Echtes Schach. Jeder hat 4 Minuten Bedenkzeit.",farbe:"#6b4fd8",dauer:560,halle:true},
@@ -13380,6 +13538,8 @@ function kampfTeilGeschafft(){
     if(n>=2&&(Math.random()<p||n>=({selten:7,normal:4,viel:2}[r.takt]||4))){KAMPF.vsLetzt=KAMPF.vsTeile;setTimeout(()=>kampfCom(),1900)}
     return}
   if(!sitzung||!db.online)return;
+  /* Gesunde Mitte (Talib 09.12.2026): während der Stunde höchstens ein Zufallskampf alle 15 Minuten */
+  if(kampfInStunde()&&Date.now()-(lsGet("if7-kz")||0)<15*60000)return;
   KAMPF.bereitBis=Date.now()+170000;kampfPuls();
 }
 
@@ -13402,7 +13562,7 @@ async function kampfPuls(){
     KAMPF.an=!!data?.an;KAMPF.takt=data?.takt||"normal";
     if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Herr Gündoğdu hat die Kämpfe gestoppt.");
     const k=data?.kampf;
-    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;kampfStart({...k,online:true})}
+    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;lsSet("if7-kz",Date.now());kampfStart({...k,online:true})}
   }catch(e){KAMPF.fehlerBis=Date.now()+5*60000}   // Datenbank-Teil fehlt noch o. Ä.: 5 Minuten Ruhe
   finally{kampfPulsLaeuft=false}
 }
@@ -13437,6 +13597,9 @@ function kampfStart(info){
     abbruch(t){if(K.beendet)return;K.beendet=true;K.aufraeumen();toast(t);schliessen()}};
   KAMPF.aktiv=K;
   let kanal=null,sendeTimer=null,letzterSend=-1;
+  /* Endstand jedes Spielers, so wie ER ihn selbst meldet (seit 09.12.2026: vorher entschied jedes Gerät mit seinem eigenen,
+     evtl. veralteten Bild vom Gegner → beide sahen „Sieg“). Beide Geräte vergleichen jetzt dieselben zwei gemeldeten Zahlen. */
+  const endWert={};
   K.aufraeumen=()=>{K.timer.forEach(clearTimeout);clearInterval(sendeTimer);K.spielStopp?.();if(kanal){try{sb.removeChannel(kanal)}catch(e){}kanal=null}};
   const senden=(extra={})=>{if(!kanal)return;try{kanal.send({type:"broadcast",event:"z",payload:{s:info.ich,v:Math.round(W[info.ich]),...extra}})}catch(e){}};
   if(K.online&&sb){
@@ -13445,7 +13608,7 @@ function kampfStart(info){
       if(p.n){weg[p.s]=true;if(!team&&!K.laeuft)K.abbruch(kampfName(gegner[0].tier)+" hat gerade keine Zeit. Weiter geht's!");return}   // „Nicht jetzt“: kein COM, Duell fällt aus
       if(p.r!=null){K.empfang?.(p);zuletzt[p.s]=Date.now();return}   // Runden-Spiele: Zug eines Mitspielers
       if(!com[p.s]&&!K.spiel?.eigeneWerte){W[p.s]=Math.max(W[p.s],Math.min(+p.v||0,99999));zuletzt[p.s]=Date.now()}
-      if(p.f)K.gegnerFertig?.(p.s)});
+      if(p.f){if(!(p.s in endWert))endWert[p.s]=Math.min(+p.v||0,99999);K.gegnerFertig?.(p.s);K.endWarte?.()}});
     kanal.subscribe();
     sendeTimer=setInterval(()=>{const v=Math.round(W[info.ich]);if(v!==letzterSend){letzterSend=v;senden()}},250);
   }
@@ -13527,7 +13690,7 @@ function kampfStart(info){
     el.querySelector(".kf-ansage").classList.add("weg");
     const sp=el.querySelector(".kf-spiel");sp.hidden=false;sp.classList.add("art-"+info.art);if(A.halle)sp.classList.add("halle");sp.addEventListener("scroll",()=>{sp.scrollTop=0},{passive:true});
     K.startZeit=Date.now();K.laeuft=true;
-    const dauer=A.dauer*1000;
+    const dauer=A.dauer*1000;K.dauer=dauer;
     sp.innerHTML=`<div class="kf-hud">${team
       ?`<div class="kf-bosshp"><i></i><span></span></div>`
       :`<div class="kf-spieler ich"><div class="kf-port lebt">${kampfFigur(ich.tier)}</div><div class="kf-wert">0</div></div>
@@ -13568,7 +13731,20 @@ function kampfStart(info){
 
   /* 3. Ende: Sieg oder Niederlage */
   function ende(){if(K.beendet)return;K.beendet=true;K.laeuft=false;
-    senden({f:1});setTimeout(()=>K.aufraeumen(),600);
+    clearInterval(sendeTimer);const st=K.spielStopp;K.spielStopp=null;try{st?.()}catch(e){}
+    const gs=team?null:gegner[0].slot;
+    if(!K.online||team||!kanal||(gs in endWert)){senden({f:1});setTimeout(()=>K.aufraeumen(),2500);return auswerten()}
+    /* Online-Duell: auf den gemeldeten Endstand des Gegners warten (er spielt evtl. noch), solange immer wieder den eigenen schicken */
+    const e0=el.querySelector(".kf-ende");e0.hidden=false;el.querySelector(".kf-spiel")?.classList.add("aus");
+    e0.innerHTML=`<div class="kf-erg remis"><div class="kf-erg-titel" style="font-size:clamp(22px,3.4vw,34px)">Gleich kommt das Ergebnis …</div><div class="kf-erg-zeile">${esc(tierInfo(gegner[0].tier).name)} spielt noch fertig.</div></div>`;
+    senden({f:1});const wieder=setInterval(()=>senden({f:1}),700);
+    const rest=Math.max(0,(K.dauer||60000)-(Date.now()-(K.startZeit||Date.now())));
+    let fertig=false;const los=()=>{if(fertig)return;fertig=true;clearTimeout(t);K.endWarte=null;
+      setTimeout(()=>{clearInterval(wieder);K.aufraeumen()},2500);auswerten()};
+    const t=setTimeout(los,Math.min(rest,90000)+5000);K.endWarte=()=>{if(gs in endWert)los()};
+  }
+  function auswerten(){
+    if(!team&&K.online){W[info.ich]=Math.round(W[info.ich]);if(gegner[0].slot in endWert)W[gegner[0].slot]=endWert[gegner[0].slot]}
     let sieg,knapp=false,remis=false;
     if(team)sieg=!!K.spiel?.vorbei?.();
     else{const a=W[info.ich],b=W[gegner[0].slot];sieg=a>b;remis=a===b;knapp=!A.halle&&Math.abs(a-b)<=Math.max(3,Math.max(a,b)*.12)}
@@ -14383,10 +14559,10 @@ function brettTakt(api,o){
   T.tick=()=>{if(T.zu)return;const now=performance.now(),wer=T.amZug(),zeit=o.zugZeit(wer);
     if(wer!==ich&&T.post[T.n]!=null){const m=T.post[T.n];delete T.post[T.n];if(o.erlaubt(m))T.ausfuehren(m,false)}
     if(T.zu)return;
-    if(T.letzt&&now-T.wdh>1800&&T.amZug()!==ich){T.wdh=now;api.sende(T.letzt)}
+    if(T.letzt&&now-T.wdh>900&&T.amZug()!==ich){T.wdh=now;api.sende(T.letzt)}
     if(zeit!=null){const ueber=now-T.seit-zeit;
       if(wer===ich&&ueber>=0)T.ausfuehren(o.notZug(T.n),true);
-      else if(wer!==ich&&ueber>=3500)T.ausfuehren(o.notZug(T.n),false)}};
+      else if(wer!==ich&&ueber>=12000)T.ausfuehren(o.notZug(T.n),false)}};   // 09.12.: 3,5 s war im Schul-WLAN zu knapp → Bretter liefen auseinander
   T.com=(w)=>{if(T.zu||T.amZug()!==w.slot||!api.istCom(w.slot))return;
     if(!T.comBis)T.comBis=performance.now()+(o.comDenk?.()??(900+Math.random()*1600));
     if(performance.now()>=T.comBis){T.comBis=0;T.ausfuehren(o.comZug(),false)}};
@@ -14449,7 +14625,7 @@ const SCH_NAME={B:"Bauer",S:"Springer",L:"Läufer",T:"Turm",D:"Dame",K:"König"}
 /* Schach-Spiel für beide Größen. Mini: 8 s pro Zug, 100 s, Matt oder mehr Punkte gewinnt. Groß: 4 Minuten Bedenkzeit pro Person. */
 function schachSpiel(api,gross){
   const ich=api.ich,geg=api.info.wer.find(w=>w.slot!==ich),meins=api.info.wer.find(w=>w.slot===ich);
-  const farbe=s=>s===0?"w":"s",meineF=farbe(ich),N=gross?8:5,ZUG=8000;
+  const farbe=s=>s===0?"w":"s",meineF=farbe(ich),N=gross?8:5,ZUG=12000;
   let st=schachNeu(gross),wahl=-1,ziele=[],letzt=null,fertig=false,uhr={0:240000,1:240000},geschl={0:[],1:[]},ergebnis=null;
   const W=api.W;W[ich]=0;W[geg.slot]=0;
   api.feld.classList.add("bs",gross?"bs-gross":"bs-mini");
@@ -14479,7 +14655,7 @@ function schachSpiel(api,gross){
       box.querySelector(".bs-weg").innerHTML=geschl[s].map(p=>`<span class="bs-mini-fig">${schachFigur(p)}</span>`).join("");
       box.classList.toggle("dran",!fertig&&T.amZug()===s);if(gross)box.querySelector(".bs-uhr").textContent=brettRest(uhr[s])})};
   const status=()=>{if(fertig)return;const dran=T.amZug(),t=$f(".bs-txt");
-    t.textContent=dran===ich?(schachImSchach(st,st.am)?"Schach! Rette deinen König!":"Du bist dran!"):`${tierInfo(geg.tier).name} überlegt …`;
+    t.textContent=dran===ich?(schachImSchach(st,st.am)?"Schach! Rette deinen König!":"Du bist dran! Zieh eine Figur."):`${tierInfo(geg.tier).name} überlegt …`;
     $f(".bs-status").classList.toggle("dran",dran===ich)};
   const schluss=(sieger,grund)=>{if(fertig)return;fertig=true;T.zu=true;ergebnis={sieger,grund};
     if(sieger==null){const m=Math.max(W[ich],W[geg.slot]);W[ich]=W[geg.slot]=m}
@@ -14507,7 +14683,30 @@ function schachSpiel(api,gross){
       if(!fertig&&st.b.filter(Boolean).length===2)schluss(null,"Nur noch die Könige: Unentschieden.");
       status()}});
   let zugStart=performance.now();
-  brett.addEventListener("click",e=>{const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+  /* Ziehen mit Maus oder Finger (09.12.2026: Kinder wollten die Figuren ziehen, Antippen allein hat bei manchen „nicht funktioniert“).
+     Antippen + Zielfeld antippen geht weiter. touch-action:none, damit das iPad beim Ziehen nicht scrollt. */
+  let zug=null;
+  const unter=(e,von)=>{for(const f of brett.children){if(+f.dataset.i===von)continue;const r=f.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom)return f}return null};   // nach Lage, nicht elementFromPoint (die gezogene Figur liegt darüber)
+  const warteHinweis=()=>{if(fertig)return;const sx=$f(".bs-status");sx.classList.remove("wackel");void sx.offsetWidth;sx.classList.add("wackel")};
+  brett.addEventListener("pointerdown",e=>{const f=e.target.closest(".bs-f");if(!f)return;if(!T.meinZug())return warteHinweis();const i=+f.dataset.i,p=st.b[i];
+    if(!p||p[0]!==meineF)return;
+    wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);malen();
+    if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein");return}
+    const fig=f.querySelector(".bs-fig");fig?.classList.remove("zieht");zug={i,x:e.clientX,y:e.clientY,fig,weit:false,id:e.pointerId};try{brett.setPointerCapture(e.pointerId)}catch(_){}
+    zug.ohneKlick=true});
+  brett.addEventListener("pointermove",e=>{if(!zug||e.pointerId!==zug.id)return;const dx=e.clientX-zug.x,dy=e.clientY-zug.y;
+    if(!zug.weit&&Math.hypot(dx,dy)<8)return;zug.weit=true;if(zug.fig){zug.fig.classList.add("haengt");zug.fig.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`}
+    brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));const u=unter(e,zug.i);if(u&&ziele.includes(+u.dataset.i))u.classList.add("ueber")});
+  const loslassen=e=>{if(!zug||e.pointerId!==zug.id)return;const z=zug;zug=null;brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));
+    if(z.fig){z.fig.classList.remove("haengt");z.fig.style.transform=""}
+    if(!z.weit)return;   // nur angetippt: Auswahl bleibt, das Zielfeld wird danach angetippt
+    brett._kein=Date.now();
+    const u=e.type==="pointerup"?unter(e,z.i):null;if(!u||!T.meinZug())return malen();const i=+u.dataset.i;
+    if(ziele.includes(i)&&schachLegal(st).includes(z.i*100+i)){T.ausfuehren(z.i*100+i,true);return}
+    malen()};
+  brett.addEventListener("pointerup",loslassen);brett.addEventListener("pointercancel",loslassen);
+  brett.addEventListener("click",e=>{if(Date.now()-(brett._kein||0)<350)return;const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+    if(p&&p[0]===meineF&&wahl===i&&ziele.length)return;   // gerade per pointerdown gewählt
     if(ziele.includes(i)){const code=wahl*100+i;if(schachLegal(st).includes(code))T.ausfuehren(code,true);return}
     if(p&&p[0]===meineF){wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein")}}
     else{wahl=-1;ziele=[]}
@@ -14782,6 +14981,8 @@ async function kampfPlatzPuls(da){
 }
 function kampfPlatzZu(){PLATZ.dlg?.remove();PLATZ.dlg=null;PLATZ.warteBis=0}
 function kampfPlatzDialog(){
+  /* Herausfordern erst nach der Stunde (Talib 09.12.2026: in Stunde 17 gab es 59 Herausforderungen in 30 Minuten) */
+  if(kampfInStunde()){toast("Herausfordern geht nach der Stunde wieder. Jetzt zählt deine Station!");return}
   kampfPlatzZu();const halleZu=kampfInStunde(),chip=(a,aus)=>`<button class="kpz-chip" data-art="${a}" type="button" ${aus?"disabled":""}>${kampfIc(a,22)}${kampfNm(KAMPF_ARTEN[a].titel)}</button>`;
   const d=document.createElement("div");d.className="kpz-dlg";d.setAttribute("role","dialog");d.setAttribute("aria-label","Herausfordern");
   d.innerHTML=`<div class="kpz-box"><button class="kpz-x" type="button" aria-label="Schließen">✕</button>
@@ -15510,10 +15711,17 @@ async function versionPruefen(){if(!/github\.io$/.test(location.hostname))return
     /* höchstens ein Neuladen pro Version (sonst Schleife, solange GitHub noch die alte Seite ausliefert) */
     let schon=null;try{schon=sessionStorage.getItem("if7-neu")}catch(e){}
     if(schon===v)return;try{sessionStorage.setItem("if7-neu",v)}catch(e){}
-    await hochladen();location.replace(location.pathname+"?v="+v+location.hash)}catch(e){}}
+    neuBereit=v;if(!laufend||laufend.st.spiel)neuLaden()}catch(e){}}
+/* Seit 09.12.2026: Eine neue Version wirft niemanden mehr aus der Arbeit. Mitten in einem Teil wird nur vorgemerkt;
+   geladen wird erst beim nächsten Teil- oder Stationswechsel (bzw. sofort, wenn das Kind gerade in keiner Station ist).
+   Beim Neuladen wird das Tier NICHT freigegeben (kein db.pause), damit die neue Seite die Anmeldung nahtlos übernimmt. */
+var neuBereit=null,neuLaedt=false;
+async function neuLaden(){if(!neuBereit||neuLaedt||VS||location.hash.startsWith("#lehrer"))return false;
+  neuLaedt=true;try{if(laufend)speichern(true);clearTimeout(pushTimer);await hochladen()}catch(e){}
+  location.replace(location.pathname+"?v="+neuBereit+location.hash);return true}
 /* Tab wird unsichtbar (auch kurz vor dem Schließen): Tier schon jetzt freigeben. Das klappt zuverlässiger als beim Schließen selbst (Firefox).
    Bleibt der Tab nur im Hintergrund offen, holt das nächste Lebenszeichen (≤ 20 s) das Tier mit demselben Schlüssel zurück. */
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS&&!neuLaedt){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
 /* Tab oder Fenster zu (seit 27.11.2026): Tier sofort wieder frei. Beim nächsten Öffnen tippt das Kind einfach wieder auf sein Tier.
    Solange die Seite offen ist, meldet sie sich regelmäßig („lebt“), siehe unten. */
 /* Seit 07.12.2026: Lebenszeichen alle 20 Sekunden, auch wenn der Tab im Hintergrund ist (das Kind sitzt ja noch am PC).
@@ -15522,12 +15730,12 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPr
    Antwortet der Server „gibt es nicht mehr“ (Lehrkraft hat abgemeldet oder jemand anderes ist jetzt drin), wird das Kind hier abgemeldet. */
 function lebenszeichen(){if(!sitzung||VS)return;const t=sitzung.token;
   db.lebt(t).then(ok=>{if(ok===false&&sitzung&&sitzung.token===t)rauswurf("Du wurdest abgemeldet. Bitte melde dich neu an.")},()=>{})}
-addEventListener("pagehide",()=>{if(!sitzung)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
+addEventListener("pagehide",()=>{if(!sitzung||neuLaedt)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
 /* Zurück aus dem Seiten-Zwischenspeicher (Zurück-Knopf): Tier wieder belegen */
 addEventListener("pageshow",e=>{if(e.persisted)lebenszeichen()});
 setInterval(lebenszeichen,20000);
 lebenszeichen();
-versionPruefen();
+versionPruefen();setInterval(versionPruefen,120000);
 if("serviceWorker"in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 </script>

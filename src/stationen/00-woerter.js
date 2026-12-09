@@ -34,5 +34,6 @@ function wortMarken(html){if(!html)return html;const schon=new Set();let inCode=
 (()=>{let gesehen=[];try{gesehen=JSON.parse(localStorage.getItem("if7-woerter")||"[]")}catch(e){}
   const pruef=()=>{const w=[...document.querySelectorAll(".fw:not(.geprueft)")];w.forEach(x=>x.classList.add("geprueft"));
     const neu=w.find(x=>!gesehen.includes(x.dataset.w));if(!neu)return;gesehen.push(neu.dataset.w);try{localStorage.setItem("if7-woerter",JSON.stringify(gesehen))}catch(e){}
-    setTimeout(()=>{neu.classList.add("zeig");setTimeout(()=>neu.classList.remove("zeig"),4000)},700)};
+    /* erst nach einer Missions-Einblendung zeigen, sonst verdeckt die Wort-Karte die Mission (09.12.) */
+    const zeig=()=>{if(document.querySelector(".ws2-intro"))return setTimeout(zeig,400);neu.classList.add("zeig");setTimeout(()=>neu.classList.remove("zeig"),4000)};setTimeout(zeig,700)};
   new MutationObserver(()=>{clearTimeout(pruef.t);pruef.t=setTimeout(pruef,120)}).observe(document.documentElement,{childList:true,subtree:true})})();

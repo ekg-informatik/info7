@@ -131,6 +131,7 @@ function status(st){
     const frueh=schalter==="frueh"&&!!von&&von>h;
     if(!jetzt&&schalter!==true&&!frueh)return von&&von>h?"morgen":"vorbei";
     if(!jetzt&&von&&von>h&&i>0&&unfertig(vor))return"zu";   // früher geöffnet: erst die Station davor
+    if(schalter==="nach"&&i>0&&unfertig(vor))return p?"offen":"zu";   // Schalter „nach“ (Talib 09.12.2026): erst wenn die Station davor fertig ist
     return stoppZeit()?"schluss":"offen";
   }
   /* Regeln „frei“ und „tag“ (nur für neue Klassen denkbar): der Reihe nach */
@@ -350,6 +351,7 @@ if(LEHRER_SEITE&&!location.hash)history.replaceState(null,"",location.pathname+l
 function lehrerHash(){if(LEHRER_SEITE&&!/^#(lehrer|v)(\/|$)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#lehrer")}
 lehrerHash();
 function render(){
+  if(neuBereit&&!VS&&!location.hash.startsWith("#lehrer")){neuLaden();return}
   lehrerHash();
   aufraeumen();
   document.body.dataset.seite=location.hash.startsWith("#lehrer")?"lehrer":"kind";
@@ -551,6 +553,7 @@ function lernBinden(){
 }
 
 function seiteStation(st){
+  if(neuBereit&&!VS){neuLaden();return}
   aufraeumen();
   const stt=status(st);
   if(stt==="zu"||stt==="morgen"||stt==="schluss"||stt==="vorbei"){location.hash=home();return}
@@ -602,19 +605,23 @@ function seiteStation(st){
   /* Hilfe-Kasten: nach 3 Fehlversuchen ein Schubs, nach 6 (oder 6 Minuten am selben Teil) darf man überspringen */
   const hilfeBox=mitSkip=>{const h=$("#hilfe");if(!h||VS||erledigt(i))return;
     h.innerHTML=`<div class="hilfe-box"><b>Kurz durchatmen.</b> ${sch.tipp||"Lies die Aufgabe oben noch einmal langsam, Wort für Wort. Schau dir das Beispiel und den Merke-Kasten an."} Kommst du trotzdem nicht weiter? <b>Heb die Hand.</b> Fragen ist schlau, nicht peinlich.
-      ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. <button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen.</span></div>`:""}</div>`;
+      ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. ${ctx.loesung?`<button class="btn" id="hilfLsg">Lösung zeigen</button>`:""}<button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">${ctx.loesung?"Mit Lösung gibt es die halben Punkte, beim Überspringen keine.":"Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen."}</span></div>`:""}</div>`;
+    /* Kein Teil darf blockieren (Talib 09.12.2026): Lösung ansehen, halbe Punkte, weiter */
+    if(mitSkip&&ctx.loesung&&$("#hilfLsg"))$("#hilfLsg").onclick=()=>{if(erledigt(i))return;fk[i]=999;speichern();try{ctx.loesung()}catch(e){}
+      setTimeout(()=>{if(!erledigt(i)){try{if(ctx.pruefer&&ctx.pruefer())return}catch(e){}ctx.geschafft(Math.ceil((sch.punkte||10)/2))}},700)};
     if(mitSkip)$("#skip").onclick=()=>{if(erledigt(i))return;
       if(vb)vb.punkte[i]=0;else{prog.punkte[i]=0;prog.skip=prog.skip||{};prog.skip[i]=1}
       speichern(true);toast("Übersprungen. Weiter geht es mit dem nächsten Teil.");vor()};
     h.scrollIntoView({block:"nearest",behavior:"smooth"})};
-  if(!frei&&!geloest){const t=setTimeout(()=>hilfeBox(true),6*60000);aufraeumListe.push(()=>clearTimeout(t))}
+  if(!frei&&!geloest){const t=setTimeout(()=>hilfeBox(true),3*60000);   // 09.12.: 3 statt 6 Minuten
+   aufraeumListe.push(()=>clearTimeout(t))}
   const ctx={
     daten:prog.daten[i],
     geloest,
     speichern:()=>speichern(),
     /* Ein falscher Versuch kostet 1 Punkt, aber höchstens die Hälfte der Punkte dieses Teils (bis 18.11.2026: 2 Punkte) */
     fehler(){fk[i]=(fk[i]||0)+1;speichern();aufgabeZeigen();if(AG)agentFehler();
-      if(fk[i]>=6)hilfeBox(true);else if(fk[i]%3===0)hilfeBox(false);
+      if(fk[i]>=4)hilfeBox(true);else if(fk[i]%3===0)hilfeBox(false);
       /* Raten erkennen: zwei falsche Versuche innerhalb weniger Sekunden → kurze Lese-Pause statt weiterem Raten */
       const jetzt=Date.now();serie=jetzt-letzterFehler<7000?serie+1:1;letzterFehler=jetzt;
       if(serie>=2&&!frei){serie=0;lesePause(15)}},
@@ -657,13 +664,15 @@ function seiteStation(st){
   let sperre=false,pause=0,letzterFehler=0,serie=0,pauseTimer=null;
   /* Automatisch weiter (seit 26.11.2026): Ist ein Teil gelöst, zählt „Weiter“ 5 Sekunden herunter und geht dann von selbst weiter.
      Tippt oder klickt das Kind in der Aufgabe, stoppt der Countdown – der Knopf pulsiert aber weiter. */
-  function autoWeiter(){const w=$("#weiter");if(!w||sperre)return;const text=w.disabled?(w.dataset.text||"Weiter"):w.textContent;let n=5,t=null;
-    const stop=()=>{clearInterval(t);if(w.isConnected){w.textContent=text}};
+  /* Seit 09.12.2026 wie Info5: Klicken oder Tippen in der Aufgabe stoppt den Countdown NICHT mehr (Talib: Kinder mussten in Stunde 17
+     selbst „Weiter“ drücken, weil sie nach dem Lösen weitergeklickt oder -getippt hatten). Dazu die große „Geschafft!“-Karte mit Balken. */
+  function autoWeiter(){const w=$("#weiter");if(!w||sperre)return;const text=w.disabled?(w.dataset.text||"Weiter"):w.textContent;
+    let n=AG&&sch.auftrag&&sch.merke?7:5,t=null;
     w.classList.add("puls");if(!w.disabled)w.textContent=`${text} (${n})`;
-    t=setInterval(()=>{if(!w.isConnected)return clearInterval(t);if(w.disabled||(typeof kampfAktiv==="function"&&kampfAktiv()))return;   // Lese-Pause läuft: erst danach zählen
-      n--;if(n<=0){clearInterval(t);w.textContent=text;w.click()}else w.textContent=`${text} (${n})`},1000);
-    const b=$("#body");const halt=()=>{stop();b?.removeEventListener("pointerdown",halt);b?.removeEventListener("keydown",halt)};
-    b?.addEventListener("pointerdown",halt);b?.addEventListener("keydown",halt);aufraeumListe.push(()=>clearInterval(t))}
+    const k=weiterKarte(n,()=>{clearInterval(t);if(w.isConnected){w.textContent=text;w.click()}});aufraeumListe.push(()=>k.remove());
+    t=setInterval(()=>{if(!w.isConnected){k.remove();return clearInterval(t)}if(w.disabled||(typeof kampfAktiv==="function"&&kampfAktiv()))return;   // Lese-Pause oder Kampf läuft: erst danach zählen
+      n--;k.zahl(n);if(n<=0){clearInterval(t);w.textContent=text;w.click()}else w.textContent=`${text} (${n})`},1000);
+    aufraeumListe.push(()=>clearInterval(t))}
   function lesePause(sek){const w=$("#weiter");if(!w)return;pause=Date.now()+sek*1000;const text=w.textContent.replace(/ \(\d+\)$/,"");w.dataset.text=text;w.disabled=true;
     const tick=()=>{const r=Math.ceil((pause-Date.now())/1000);if(r<=0||!w.isConnected){clearInterval(pauseTimer);if(w.isConnected){w.disabled=false;w.textContent=text}return}
       w.textContent=`Erst lesen (${r})`};
@@ -674,6 +683,17 @@ function seiteStation(st){
     if(ctx.pruefer){if(ctx.pruefer()){sperre=true;setTimeout(vor,900)}else aufgabeZeigen();return}
     toast("Löse zuerst diesen Teil.");aufgabeZeigen()};
 }
+
+/* Große „Geschafft!“-Karte mit Weiter-Knopf und ablaufendem Balken (aus Info5, in Info7 seit 09.12.2026).
+   Bei Laptop-Teilen wird die vorhandene Erfolgs-Karte (agentRuf, mit Punkten und Merksatz) genommen und bleibt stehen. */
+function weiterKarte(sek,los){let k=document.querySelector(".ag-ruf");
+  if(!k){k=document.createElement("div");k.className="ag-ruf";k.innerHTML="<b>Geschafft!</b>";document.body.append(k)}
+  k.classList.add("bleibt");k.removeAttribute("aria-hidden");k.setAttribute("role","status");
+  k.insertAdjacentHTML("beforeend",`<button class="btn wk-los" type="button">Weiter <span aria-hidden="true">➜</span> <em>${sek}</em></button><i class="wk-balken" aria-hidden="true"><u style="animation-duration:${sek}s"></u></i>`);
+  k.querySelector(".wk-los").onclick=()=>{k.remove();los()};
+  k.zahl=n=>{const e=k.querySelector(".wk-los em");if(e)e.textContent=n>0?n:"";if(n<=0)k.remove()};
+  setTimeout(()=>k.querySelector(".wk-los")?.focus({preventScroll:true}),50);
+  return k}
 
 /* Runden-Wechsel deutlich machen (seit 26.11.2026): Viele Teile haben mehrere Runden („Auftrag 2 von 4“).
    Springt die Zahl hoch, erscheint kurz „✓ Geschafft – jetzt Auftrag 2 von 4“, die neue Aufgabe gleitet herein und leuchtet kurz blau.
@@ -988,10 +1008,17 @@ async function versionPruefen(){if(!/github\.io$/.test(location.hostname))return
     /* höchstens ein Neuladen pro Version (sonst Schleife, solange GitHub noch die alte Seite ausliefert) */
     let schon=null;try{schon=sessionStorage.getItem("if7-neu")}catch(e){}
     if(schon===v)return;try{sessionStorage.setItem("if7-neu",v)}catch(e){}
-    await hochladen();location.replace(location.pathname+"?v="+v+location.hash)}catch(e){}}
+    neuBereit=v;if(!laufend||laufend.st.spiel)neuLaden()}catch(e){}}
+/* Seit 09.12.2026: Eine neue Version wirft niemanden mehr aus der Arbeit. Mitten in einem Teil wird nur vorgemerkt;
+   geladen wird erst beim nächsten Teil- oder Stationswechsel (bzw. sofort, wenn das Kind gerade in keiner Station ist).
+   Beim Neuladen wird das Tier NICHT freigegeben (kein db.pause), damit die neue Seite die Anmeldung nahtlos übernimmt. */
+var neuBereit=null,neuLaedt=false;
+async function neuLaden(){if(!neuBereit||neuLaedt||VS||location.hash.startsWith("#lehrer"))return false;
+  neuLaedt=true;try{if(laufend)speichern(true);clearTimeout(pushTimer);await hochladen()}catch(e){}
+  location.replace(location.pathname+"?v="+neuBereit+location.hash);return true}
 /* Tab wird unsichtbar (auch kurz vor dem Schließen): Tier schon jetzt freigeben. Das klappt zuverlässiger als beim Schließen selbst (Firefox).
    Bleibt der Tab nur im Hintergrund offen, holt das nächste Lebenszeichen (≤ 20 s) das Tier mit demselben Schlüssel zurück. */
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPruefen();lebenszeichen()}else if(sitzung&&!VS&&!neuLaedt){clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)}});
 /* Tab oder Fenster zu (seit 27.11.2026): Tier sofort wieder frei. Beim nächsten Öffnen tippt das Kind einfach wieder auf sein Tier.
    Solange die Seite offen ist, meldet sie sich regelmäßig („lebt“), siehe unten. */
 /* Seit 07.12.2026: Lebenszeichen alle 20 Sekunden, auch wenn der Tab im Hintergrund ist (das Kind sitzt ja noch am PC).
@@ -1000,10 +1027,10 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){versionPr
    Antwortet der Server „gibt es nicht mehr“ (Lehrkraft hat abgemeldet oder jemand anderes ist jetzt drin), wird das Kind hier abgemeldet. */
 function lebenszeichen(){if(!sitzung||VS)return;const t=sitzung.token;
   db.lebt(t).then(ok=>{if(ok===false&&sitzung&&sitzung.token===t)rauswurf("Du wurdest abgemeldet. Bitte melde dich neu an.")},()=>{})}
-addEventListener("pagehide",()=>{if(!sitzung)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
+addEventListener("pagehide",()=>{if(!sitzung||neuLaedt)return;clearTimeout(pushTimer);hochladen();db.pause(sitzung.token)});
 /* Zurück aus dem Seiten-Zwischenspeicher (Zurück-Knopf): Tier wieder belegen */
 addEventListener("pageshow",e=>{if(e.persisted)lebenszeichen()});
 setInterval(lebenszeichen,20000);
 lebenszeichen();
-versionPruefen();
+versionPruefen();setInterval(versionPruefen,120000);
 if("serviceWorker"in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});

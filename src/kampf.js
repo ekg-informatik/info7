@@ -14,7 +14,7 @@ const KAMPF_ARTEN={
   raetsel:{titel:"RÄTSEL-RENNEN",ic:"🧩",regel:"Was kommt als Nächstes? Wer zuerst 6 schafft!",farbe:"#7a5af5",dauer:60},
   reaktion:{titel:"BLITZ-DUELL",ic:"⚡",regel:"Erst bei JETZT! tippen. Wer schneller ist, holt die Runde!",farbe:"#ffb020",dauer:32},
   lauf:{titel:"HÜPF-LAUF",ic:"🏃",regel:"Spring über Bugs und Lücken, sammle Code-Münzen!",farbe:"#35b6d6",dauer:45},
-  minischach:{titel:"MINI-SCHACH",ic:"♟",regel:"Kleines Brett, 8 Sekunden pro Zug. Setz matt oder schlag mehr!",farbe:"#e0569b",dauer:100},
+  minischach:{titel:"MINI-SCHACH",ic:"♟",regel:"Kleines Brett, 12 Sekunden pro Zug. Figur ziehen oder antippen. Setz matt oder schlag mehr!",farbe:"#e0569b",dauer:100},
   vierer:{titel:"VIERER-BLITZ",ic:"●",regel:"Vier in einer Reihe gewinnt. Nur 5 Sekunden pro Zug!",farbe:"#ff8a3c",dauer:60},
   prompt:{titel:"PROMPT-DUELL",ic:"✦",regel:"Bau aus Bausteinen den besseren Prompt für die KI!",farbe:"#13a3a0",dauer:80},
   schach:{titel:"SCHACH",ic:"♚",regel:"Echtes Schach. Jeder hat 4 Minuten Bedenkzeit.",farbe:"#6b4fd8",dauer:560,halle:true},
@@ -42,6 +42,8 @@ function kampfTeilGeschafft(){
     if(n>=2&&(Math.random()<p||n>=({selten:7,normal:4,viel:2}[r.takt]||4))){KAMPF.vsLetzt=KAMPF.vsTeile;setTimeout(()=>kampfCom(),1900)}
     return}
   if(!sitzung||!db.online)return;
+  /* Gesunde Mitte (Talib 09.12.2026): während der Stunde höchstens ein Zufallskampf alle 15 Minuten */
+  if(kampfInStunde()&&Date.now()-(lsGet("if7-kz")||0)<15*60000)return;
   KAMPF.bereitBis=Date.now()+170000;kampfPuls();
 }
 
@@ -64,7 +66,7 @@ async function kampfPuls(){
     KAMPF.an=!!data?.an;KAMPF.takt=data?.takt||"normal";
     if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Herr Gündoğdu hat die Kämpfe gestoppt.");
     const k=data?.kampf;
-    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;kampfStart({...k,online:true})}
+    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;lsSet("if7-kz",Date.now());kampfStart({...k,online:true})}
   }catch(e){KAMPF.fehlerBis=Date.now()+5*60000}   // Datenbank-Teil fehlt noch o. Ä.: 5 Minuten Ruhe
   finally{kampfPulsLaeuft=false}
 }
@@ -99,6 +101,9 @@ function kampfStart(info){
     abbruch(t){if(K.beendet)return;K.beendet=true;K.aufraeumen();toast(t);schliessen()}};
   KAMPF.aktiv=K;
   let kanal=null,sendeTimer=null,letzterSend=-1;
+  /* Endstand jedes Spielers, so wie ER ihn selbst meldet (seit 09.12.2026: vorher entschied jedes Gerät mit seinem eigenen,
+     evtl. veralteten Bild vom Gegner → beide sahen „Sieg“). Beide Geräte vergleichen jetzt dieselben zwei gemeldeten Zahlen. */
+  const endWert={};
   K.aufraeumen=()=>{K.timer.forEach(clearTimeout);clearInterval(sendeTimer);K.spielStopp?.();if(kanal){try{sb.removeChannel(kanal)}catch(e){}kanal=null}};
   const senden=(extra={})=>{if(!kanal)return;try{kanal.send({type:"broadcast",event:"z",payload:{s:info.ich,v:Math.round(W[info.ich]),...extra}})}catch(e){}};
   if(K.online&&sb){
@@ -107,7 +112,7 @@ function kampfStart(info){
       if(p.n){weg[p.s]=true;if(!team&&!K.laeuft)K.abbruch(kampfName(gegner[0].tier)+" hat gerade keine Zeit. Weiter geht's!");return}   // „Nicht jetzt“: kein COM, Duell fällt aus
       if(p.r!=null){K.empfang?.(p);zuletzt[p.s]=Date.now();return}   // Runden-Spiele: Zug eines Mitspielers
       if(!com[p.s]&&!K.spiel?.eigeneWerte){W[p.s]=Math.max(W[p.s],Math.min(+p.v||0,99999));zuletzt[p.s]=Date.now()}
-      if(p.f)K.gegnerFertig?.(p.s)});
+      if(p.f){if(!(p.s in endWert))endWert[p.s]=Math.min(+p.v||0,99999);K.gegnerFertig?.(p.s);K.endWarte?.()}});
     kanal.subscribe();
     sendeTimer=setInterval(()=>{const v=Math.round(W[info.ich]);if(v!==letzterSend){letzterSend=v;senden()}},250);
   }
@@ -189,7 +194,7 @@ function kampfStart(info){
     el.querySelector(".kf-ansage").classList.add("weg");
     const sp=el.querySelector(".kf-spiel");sp.hidden=false;sp.classList.add("art-"+info.art);if(A.halle)sp.classList.add("halle");sp.addEventListener("scroll",()=>{sp.scrollTop=0},{passive:true});
     K.startZeit=Date.now();K.laeuft=true;
-    const dauer=A.dauer*1000;
+    const dauer=A.dauer*1000;K.dauer=dauer;
     sp.innerHTML=`<div class="kf-hud">${team
       ?`<div class="kf-bosshp"><i></i><span></span></div>`
       :`<div class="kf-spieler ich"><div class="kf-port lebt">${kampfFigur(ich.tier)}</div><div class="kf-wert">0</div></div>
@@ -230,7 +235,20 @@ function kampfStart(info){
 
   /* 3. Ende: Sieg oder Niederlage */
   function ende(){if(K.beendet)return;K.beendet=true;K.laeuft=false;
-    senden({f:1});setTimeout(()=>K.aufraeumen(),600);
+    clearInterval(sendeTimer);const st=K.spielStopp;K.spielStopp=null;try{st?.()}catch(e){}
+    const gs=team?null:gegner[0].slot;
+    if(!K.online||team||!kanal||(gs in endWert)){senden({f:1});setTimeout(()=>K.aufraeumen(),2500);return auswerten()}
+    /* Online-Duell: auf den gemeldeten Endstand des Gegners warten (er spielt evtl. noch), solange immer wieder den eigenen schicken */
+    const e0=el.querySelector(".kf-ende");e0.hidden=false;el.querySelector(".kf-spiel")?.classList.add("aus");
+    e0.innerHTML=`<div class="kf-erg remis"><div class="kf-erg-titel" style="font-size:clamp(22px,3.4vw,34px)">Gleich kommt das Ergebnis …</div><div class="kf-erg-zeile">${esc(tierInfo(gegner[0].tier).name)} spielt noch fertig.</div></div>`;
+    senden({f:1});const wieder=setInterval(()=>senden({f:1}),700);
+    const rest=Math.max(0,(K.dauer||60000)-(Date.now()-(K.startZeit||Date.now())));
+    let fertig=false;const los=()=>{if(fertig)return;fertig=true;clearTimeout(t);K.endWarte=null;
+      setTimeout(()=>{clearInterval(wieder);K.aufraeumen()},2500);auswerten()};
+    const t=setTimeout(los,Math.min(rest,90000)+5000);K.endWarte=()=>{if(gs in endWert)los()};
+  }
+  function auswerten(){
+    if(!team&&K.online){W[info.ich]=Math.round(W[info.ich]);if(gegner[0].slot in endWert)W[gegner[0].slot]=endWert[gegner[0].slot]}
     let sieg,knapp=false,remis=false;
     if(team)sieg=!!K.spiel?.vorbei?.();
     else{const a=W[info.ich],b=W[gegner[0].slot];sieg=a>b;remis=a===b;knapp=!A.halle&&Math.abs(a-b)<=Math.max(3,Math.max(a,b)*.12)}
@@ -1045,10 +1063,10 @@ function brettTakt(api,o){
   T.tick=()=>{if(T.zu)return;const now=performance.now(),wer=T.amZug(),zeit=o.zugZeit(wer);
     if(wer!==ich&&T.post[T.n]!=null){const m=T.post[T.n];delete T.post[T.n];if(o.erlaubt(m))T.ausfuehren(m,false)}
     if(T.zu)return;
-    if(T.letzt&&now-T.wdh>1800&&T.amZug()!==ich){T.wdh=now;api.sende(T.letzt)}
+    if(T.letzt&&now-T.wdh>900&&T.amZug()!==ich){T.wdh=now;api.sende(T.letzt)}
     if(zeit!=null){const ueber=now-T.seit-zeit;
       if(wer===ich&&ueber>=0)T.ausfuehren(o.notZug(T.n),true);
-      else if(wer!==ich&&ueber>=3500)T.ausfuehren(o.notZug(T.n),false)}};
+      else if(wer!==ich&&ueber>=12000)T.ausfuehren(o.notZug(T.n),false)}};   // 09.12.: 3,5 s war im Schul-WLAN zu knapp → Bretter liefen auseinander
   T.com=(w)=>{if(T.zu||T.amZug()!==w.slot||!api.istCom(w.slot))return;
     if(!T.comBis)T.comBis=performance.now()+(o.comDenk?.()??(900+Math.random()*1600));
     if(performance.now()>=T.comBis){T.comBis=0;T.ausfuehren(o.comZug(),false)}};
@@ -1111,7 +1129,7 @@ const SCH_NAME={B:"Bauer",S:"Springer",L:"Läufer",T:"Turm",D:"Dame",K:"König"}
 /* Schach-Spiel für beide Größen. Mini: 8 s pro Zug, 100 s, Matt oder mehr Punkte gewinnt. Groß: 4 Minuten Bedenkzeit pro Person. */
 function schachSpiel(api,gross){
   const ich=api.ich,geg=api.info.wer.find(w=>w.slot!==ich),meins=api.info.wer.find(w=>w.slot===ich);
-  const farbe=s=>s===0?"w":"s",meineF=farbe(ich),N=gross?8:5,ZUG=8000;
+  const farbe=s=>s===0?"w":"s",meineF=farbe(ich),N=gross?8:5,ZUG=12000;
   let st=schachNeu(gross),wahl=-1,ziele=[],letzt=null,fertig=false,uhr={0:240000,1:240000},geschl={0:[],1:[]},ergebnis=null;
   const W=api.W;W[ich]=0;W[geg.slot]=0;
   api.feld.classList.add("bs",gross?"bs-gross":"bs-mini");
@@ -1141,7 +1159,7 @@ function schachSpiel(api,gross){
       box.querySelector(".bs-weg").innerHTML=geschl[s].map(p=>`<span class="bs-mini-fig">${schachFigur(p)}</span>`).join("");
       box.classList.toggle("dran",!fertig&&T.amZug()===s);if(gross)box.querySelector(".bs-uhr").textContent=brettRest(uhr[s])})};
   const status=()=>{if(fertig)return;const dran=T.amZug(),t=$f(".bs-txt");
-    t.textContent=dran===ich?(schachImSchach(st,st.am)?"Schach! Rette deinen König!":"Du bist dran!"):`${tierInfo(geg.tier).name} überlegt …`;
+    t.textContent=dran===ich?(schachImSchach(st,st.am)?"Schach! Rette deinen König!":"Du bist dran! Zieh eine Figur."):`${tierInfo(geg.tier).name} überlegt …`;
     $f(".bs-status").classList.toggle("dran",dran===ich)};
   const schluss=(sieger,grund)=>{if(fertig)return;fertig=true;T.zu=true;ergebnis={sieger,grund};
     if(sieger==null){const m=Math.max(W[ich],W[geg.slot]);W[ich]=W[geg.slot]=m}
@@ -1169,7 +1187,30 @@ function schachSpiel(api,gross){
       if(!fertig&&st.b.filter(Boolean).length===2)schluss(null,"Nur noch die Könige: Unentschieden.");
       status()}});
   let zugStart=performance.now();
-  brett.addEventListener("click",e=>{const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+  /* Ziehen mit Maus oder Finger (09.12.2026: Kinder wollten die Figuren ziehen, Antippen allein hat bei manchen „nicht funktioniert“).
+     Antippen + Zielfeld antippen geht weiter. touch-action:none, damit das iPad beim Ziehen nicht scrollt. */
+  let zug=null;
+  const unter=(e,von)=>{for(const f of brett.children){if(+f.dataset.i===von)continue;const r=f.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom)return f}return null};   // nach Lage, nicht elementFromPoint (die gezogene Figur liegt darüber)
+  const warteHinweis=()=>{if(fertig)return;const sx=$f(".bs-status");sx.classList.remove("wackel");void sx.offsetWidth;sx.classList.add("wackel")};
+  brett.addEventListener("pointerdown",e=>{const f=e.target.closest(".bs-f");if(!f)return;if(!T.meinZug())return warteHinweis();const i=+f.dataset.i,p=st.b[i];
+    if(!p||p[0]!==meineF)return;
+    wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);malen();
+    if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein");return}
+    const fig=f.querySelector(".bs-fig");fig?.classList.remove("zieht");zug={i,x:e.clientX,y:e.clientY,fig,weit:false,id:e.pointerId};try{brett.setPointerCapture(e.pointerId)}catch(_){}
+    zug.ohneKlick=true});
+  brett.addEventListener("pointermove",e=>{if(!zug||e.pointerId!==zug.id)return;const dx=e.clientX-zug.x,dy=e.clientY-zug.y;
+    if(!zug.weit&&Math.hypot(dx,dy)<8)return;zug.weit=true;if(zug.fig){zug.fig.classList.add("haengt");zug.fig.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`}
+    brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));const u=unter(e,zug.i);if(u&&ziele.includes(+u.dataset.i))u.classList.add("ueber")});
+  const loslassen=e=>{if(!zug||e.pointerId!==zug.id)return;const z=zug;zug=null;brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));
+    if(z.fig){z.fig.classList.remove("haengt");z.fig.style.transform=""}
+    if(!z.weit)return;   // nur angetippt: Auswahl bleibt, das Zielfeld wird danach angetippt
+    brett._kein=Date.now();
+    const u=e.type==="pointerup"?unter(e,z.i):null;if(!u||!T.meinZug())return malen();const i=+u.dataset.i;
+    if(ziele.includes(i)&&schachLegal(st).includes(z.i*100+i)){T.ausfuehren(z.i*100+i,true);return}
+    malen()};
+  brett.addEventListener("pointerup",loslassen);brett.addEventListener("pointercancel",loslassen);
+  brett.addEventListener("click",e=>{if(Date.now()-(brett._kein||0)<350)return;const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+    if(p&&p[0]===meineF&&wahl===i&&ziele.length)return;   // gerade per pointerdown gewählt
     if(ziele.includes(i)){const code=wahl*100+i;if(schachLegal(st).includes(code))T.ausfuehren(code,true);return}
     if(p&&p[0]===meineF){wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein")}}
     else{wahl=-1;ziele=[]}
@@ -1444,6 +1485,8 @@ async function kampfPlatzPuls(da){
 }
 function kampfPlatzZu(){PLATZ.dlg?.remove();PLATZ.dlg=null;PLATZ.warteBis=0}
 function kampfPlatzDialog(){
+  /* Herausfordern erst nach der Stunde (Talib 09.12.2026: in Stunde 17 gab es 59 Herausforderungen in 30 Minuten) */
+  if(kampfInStunde()){toast("Herausfordern geht nach der Stunde wieder. Jetzt zählt deine Station!");return}
   kampfPlatzZu();const halleZu=kampfInStunde(),chip=(a,aus)=>`<button class="kpz-chip" data-art="${a}" type="button" ${aus?"disabled":""}>${kampfIc(a,22)}${kampfNm(KAMPF_ARTEN[a].titel)}</button>`;
   const d=document.createElement("div");d.className="kpz-dlg";d.setAttribute("role","dialog");d.setAttribute("aria-label","Herausfordern");
   d.innerHTML=`<div class="kpz-box"><button class="kpz-x" type="button" aria-label="Schließen">✕</button>
