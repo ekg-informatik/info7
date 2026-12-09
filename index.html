@@ -4421,6 +4421,11 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 #lbbody.lb-zoom #lbpre,#lbbody.lb-zoom .lb-zeilen{-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.32) calc(var(--mt) - 4px),#000 var(--mt),#000 var(--mb),rgba(0,0,0,.32) calc(var(--mb) + 4px));mask-image:linear-gradient(to bottom,rgba(0,0,0,.32) calc(var(--mt) - 4px),#000 var(--mt),#000 var(--mb),rgba(0,0,0,.32) calc(var(--mb) + 4px))}
 #lbbody.lb-zoom .lb-marke>span{opacity:0}
 .kb-feld.ws>#wsm{min-height:0;height:100%}
+/* Auftragsleiste deutlicher (Talib 09.12.2026 abends: „entgeht einem Träumer“): aktiver Schritt als kräftige Missionskarte, Tipp-Wort als großer gelber Chip, Pfeil nach unten zum Code. Ruhig, kein Pulsieren. */
+.lb-schritte li.jetzt,body.lb-weit .lb-schritte li.jetzt{position:relative;flex:1 1 auto;background:linear-gradient(180deg,#8a6cff,var(--i7-lila));color:#fff;border-color:var(--i7-lila-dunkel,#5a3fd6);font:700 1.02rem/1.3 var(--sans);padding:8px 16px 8px 8px;box-shadow:0 4px 0 var(--i7-lila-dunkel,#5a3fd6),0 10px 20px -10px rgba(90,63,214,.8);transform:none}
+.lb-schritte li.jetzt .lb-sn{background:#fff;color:var(--i7-lila);animation:none;width:28px;height:28px;font-size:.95rem}
+.lb-schritte li.jetzt code,body.lb-weit .lb-schritte li.jetzt code{background:var(--i7-sonne);color:var(--i7-tinte);border-radius:8px;padding:2px 8px;font:700 1.02em "Hyperlegible Mono",monospace;box-shadow:0 2px 0 #c99a00}
+.lb-schritte li.jetzt::after{content:"";position:absolute;left:22px;bottom:-11px;border:8px solid transparent;border-bottom:0;border-top-color:var(--i7-lila-dunkel,#5a3fd6)}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -6138,7 +6143,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="844db1883e";
+const VERSION="6cd6e11609";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
