@@ -163,7 +163,10 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
     const zl=zu&&o.zeile-1>zu.a?o.zeile-zu.h.length:o.zeile;
     const top=hoehen.length>=zl?hoehen.slice(0,zl-1).reduce((x,y)=>x+y,0):(zl-1)*lh,hz=hoehen[zl-1]||lh;
-    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><span>✍️ Hier schreiben</span></div>`)};
+    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
+    /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
+    if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(o.zeile-1-(zu&&o.zeile-1>zu.a?zu.h.length:0),roh.length-1);
+      if(zi>=0){const pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+roh[zi].length;try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}
