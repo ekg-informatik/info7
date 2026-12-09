@@ -19,6 +19,8 @@ const WP7_WOERTER=[
   [["CSS"],"🎨","Die Sprache für das Aussehen: Farben, Größen, Abstände."],
   [["Sprungmarke","Sprungmarken"],"📍","Ein Ziel auf derselben Seite. Man setzt es mit id und springt mit href=\"#…\" dorthin."],
   [["404"],"🤖","Fehler 404 heißt: Diese Seite wurde nicht gefunden."],
+  [["Prompt","Prompts"],"","Dein Auftrag an eine KI, zum Beispiel: „Mal mir einen roten Drachen.“ Je genauer der Prompt, desto besser das Ergebnis."],
+  [["KI"],"","Künstliche Intelligenz: ein Programm, das aus riesig vielen Texten und Bildern gelernt hat. Es ist schnell, kann sich aber irren."],
   [["Vorlese-Programm"],"🔊","Ein Programm, das blinden Menschen vorliest, was auf dem Bildschirm steht."]];
 const WP7_W={};WP7_WOERTER.forEach(([f,ico,t])=>f.forEach(x=>WP7_W[x]={ico,t,haupt:f[0]}));
 const WP7_W_RE=new RegExp("(^|[^\\wÄÖÜäöüß-])("+Object.keys(WP7_W).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[-.]/g,"\\$&")).join("|")+")(?![\\wÄÖÜäöüß])","g");
@@ -27,7 +29,7 @@ function wortMarken(html){if(!html)return html;const schon=new Set();let inCode=
   return String(html).split(/(<[^>]+>)/).map(t=>{if(t.startsWith("<")){if(/^<code\b/i.test(t))inCode++;else if(/^<\/code/i.test(t))inCode=Math.max(0,inCode-1);return t}
     if(inCode)return t;
     return t.replace(WP7_W_RE,(alles,vor,m)=>{const w=WP7_W[m];if(!w||schon.has(w.haupt))return alles;schon.add(w.haupt);
-      return vor+`<span class="fw" tabindex="0" data-w="${w.haupt}">${m}<span class="fw-def" role="tooltip"><b>${w.ico} ${w.haupt}</b>${w.t}</span></span>`})}).join("")}
+      return vor+`<span class="fw" tabindex="0" data-w="${w.haupt}">${m}<span class="fw-def" role="tooltip"><b>${w.ico?w.ico+" ":""}${w.haupt}</b>${w.t}</span></span>`})}).join("")}
 /* Neue Wörter beim ersten Mal von selbst erklären (pro Gerät einmal) */
 (()=>{let gesehen=[];try{gesehen=JSON.parse(localStorage.getItem("if7-woerter")||"[]")}catch(e){}
   const pruef=()=>{const w=[...document.querySelectorAll(".fw:not(.geprueft)")];w.forEach(x=>x.classList.add("geprueft"));
