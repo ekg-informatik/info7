@@ -4382,6 +4382,15 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .wwo-d.treffer{border:2px dashed var(--i7-minze);box-shadow:0 0 0 4px rgba(25,180,143,.18)}
 .wwo{gap:5px}.wwo-such{font-size:.85rem}.wwo-such code{font-size:.92rem}
 .wwo-d{padding:4px 8px 3px;min-width:76px}.wwo-d .i7-ico{font-size:1.15rem}
+.pe-check{font-size:clamp(1.05rem,1.6vw,1.3rem);min-height:34px}.pe-check .pm-m{font-size:inherit}
+/* „Errungen“: der gerade geschaffte Schritt springt grün auf, dann erst die Karte für den nächsten Schritt */
+.lb-schritte li.lb-okneu{animation:lbOkNeu .9s cubic-bezier(.2,1.5,.4,1)}
+.lb-schritte li.lb-okneu .lb-sn{animation:lbOkHaken .9s cubic-bezier(.2,1.5,.4,1)}
+@keyframes lbOkNeu{0%{transform:scale(1)}35%{transform:scale(1.35);box-shadow:0 0 0 10px rgba(25,180,143,.35)}100%{transform:scale(1)}}
+@keyframes lbOkHaken{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.6) rotate(8deg)}100%{transform:none}}
+.lb-next{animation-delay:.35s;opacity:0;animation:lbNextAus 2.9s ease .35s forwards}
+@keyframes lbNextAus{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lb-schritte li.lb-okneu,.lb-schritte li.lb-okneu .lb-sn{animation:none}.lb-next{opacity:1}}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -6099,7 +6108,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="c1789cace3";
+const VERSION="77ec7dfc75";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8247,14 +8256,15 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     o.schritte.forEach(([t,f],k)=>{if(!d.sOk.includes(k)&&(fertig()||f(F,st)))d.sOk.push(k)});
     const jetzt=fertig()?-1:o.schritte.findIndex((_,k)=>!d.sOk.includes(k));
     /* Seit 09.12.2026 (Talib): Schrittwechsel deutlich zeigen – große Karte „Geschafft! Jetzt Schritt 2“ in der Mitte, dann leuchtet der neue Schritt */
-    const neuJetzt=jetzt>0&&schrittAlt!=null&&jetzt!==schrittAlt;schrittAlt=jetzt;
-    e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok":k===jetzt?"jetzt"+(neuJetzt?" lb-neu":""):""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
+    const neuJetzt=jetzt>0&&schrittAlt!=null&&jetzt!==schrittAlt;const okNeu=neuJetzt?jetzt-1:-1;schrittAlt=jetzt;
+    if(neuJetzt&&typeof agentKonfetti==="function")agentKonfetti(50);
+    e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok"+(k===okNeu?" lb-okneu":""):k===jetzt?"jetzt"+(neuJetzt?" lb-neu":""):""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
     const datei=jetzt>=0?o.schritte[jetzt][2]:null;el.querySelectorAll(".lb-tab").forEach(x=>x.classList.toggle("ruf",!!datei&&x.dataset.d===datei&&x.dataset.d!==offen));
     /* Knopf, den der aktuelle Schritt braucht (Handy/PC, Bilder-Ordner), leuchtet; Klick auf den Schritt zeigt ihn */
     el.querySelectorAll(".lb-ruf").forEach(x=>x.classList.remove("lb-ruf"));const zk=jetzt>=0?lbZiel(o.schritte[jetzt][0]):null;if(zk)zk.classList.add("lb-ruf");
     if(neuJetzt){el.querySelector(".lb-next")?.remove();const c=document.createElement("div");c.className="lb-next";c.setAttribute("role","status");
       c.innerHTML=`<div><small>Geschafft! Jetzt Schritt ${jetzt+1}</small><b>${lbCode(o.schritte[jetzt][0])}</b></div>`;c.onclick=()=>c.remove();
-      (el.querySelector(".lb-editor")||el).append(c);setTimeout(()=>c.remove(),2600)}
+      (el.querySelector(".lb-editor")||el).append(c);setTimeout(()=>c.remove(),3300)}
     const li=e.querySelector("li.jetzt");if(li&&zk){li.classList.add("zeigbar");li.onclick=()=>lbSpot(zk,lbZielText(zk))}};
   const lbZiel=t=>{t=String(t);
     if(o.geraet&&/Handy/.test(t)&&geraet!=="handy")return el.querySelector('.lb-geraet button[data-g="handy"]');
@@ -8538,7 +8548,7 @@ function peBild(z={},cls=""){return`<svg class="pe-bild${z.rot?" rot":""}${z.bur
     <path d="M60 23 Q64 25 68 22" fill="none" stroke="#1f2340" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
   </g></svg>`}
 const PE_BS=[["rot","farbe","rot"],["auf einer Burg","ort","burg"],["bitte bitte!!!","schlecht",null],["in der Nacht","detail","nacht"]];
-const PE_AUF=["Schau zu: So gibst du einer KI einen Auftrag.","Die KI kann keine Gedanken lesen. Tipp Wörter an, bis ihr Bild zu deinem passt!","Ein guter Prompt beantwortet der KI vier Fragen."];
+const PE_AUF=["Schau zu: So gibst du einer KI einen Auftrag.","Die KI kann keine Gedanken lesen. Tipp Wörter an, bis ihr Bild zu deinem passt!","Ein guter Prompt sagt der KI vier Dinge. Schau zu, eins nach dem anderen."];
 function promptErklaer(el,{fertig,beimVerlassen,wieder=false}={}){
   let s=0;const tims=[];if(beimVerlassen)beimVerlassen(()=>tims.forEach(clearTimeout));
   const t=(f,ms)=>tims.push(setTimeout(()=>{if(el.isConnected)f()},ms));
@@ -8591,20 +8601,23 @@ function promptErklaer(el,{fertig,beimVerlassen,wieder=false}={}){
         else fx.jubel(svg,"Besser!")},750)})};
 
   /* 3 · Die vier Fragen */
-  const F=[["ziel","Was?","Was soll die KI tun?","Erstelle eine Website"],["thema","Worüber?","Welches Thema?","über unseren Basketball-Club"],
-    ["wer","Für wen?","Wer soll es lesen?","für Kinder aus Klasse 5"],["farbe","Wie?","Wie soll es aussehen?","in Orange und Schwarz"]];
+  /* 09.12.2026 (Talib: noch nicht verständlich für 13-Jährige): einfachere Wörter, Teile langsam nacheinander mit Erklärsatz */
+  const F=[["ziel","Was?","Was soll die KI machen?","Mach eine Website"],["thema","Worüber?","Welches Thema?","über Fußball"],
+    ["wer","Für wen?","Wer schaut sie an?","für meine Klasse"],["farbe","Wie?","Welche Farben?","in Blau und Weiß"]];
+  const ERKL=["sagt der KI, <b>was</b> sie machen soll.","sagt das <b>Thema</b>.","sagt, <b>für wen</b> die Seite ist.","sagt, <b>wie</b> sie aussehen soll."];
   const mk=k=>`<mark class="pm-m m-${F[k][0]}" data-k="${k}">${F[k][3]}</mark>`;
   const s3=()=>{const fx=rahmen(`<div class="pe-drei">
       <div class="pm2-msg mein pe-bsp" id="pebsp">${mk(0)} ${mk(1)} ${mk(2)}, ${mk(3)}.</div>
       <div class="pe-fragen">${F.map(([m,f,u],k)=>`<div class="pe-frage m-${m}" data-k="${k}"><b>${f}</b><small>${u}</small></div>`).join("")}</div>
-      <div class="pe-check" id="peck" aria-live="polite"></div></div>
+      <div class="pe-check" id="peck" aria-live="polite">So wie du einem Freund sagst, was er malen soll.</div></div>
       ${fuss(`Je genauer der Prompt, desto besser das Ergebnis.<small>Prompt = dein Auftrag an die KI.</small>`,wieder?"Zurück zum Duell":"Los: Prompt-Duell",false)}`);
     knoepfe();
-    F.forEach((_,k)=>t(()=>{el.querySelector(`.pe-frage[data-k="${k}"]`).classList.add("an");el.querySelector(`#pebsp .pm-m[data-k="${k}"]`).classList.add("an")},600+k*900));
+    F.forEach((_,k)=>t(()=>{el.querySelector(`.pe-frage[data-k="${k}"]`).classList.add("an");el.querySelector(`#pebsp .pm-m[data-k="${k}"]`).classList.add("an");
+      const ck=el.querySelector("#peck");if(ck)ck.innerHTML=`<mark class="pm-m m-${F[k][0]} an">${F[k][3]}</mark> ${ERKL[k]}`},900+k*2200));
     t(()=>{const ck=el.querySelector("#peck"),b=el.querySelector("#pebsp");b.classList.add("frag");ck.innerHTML=`Kurzer Check: Tipp im Prompt auf den Teil, der sagt <b class="pe-fr">Für wen?</b>`;
       b.querySelectorAll(".pm-m").forEach(m=>m.onclick=()=>{if(!b.classList.contains("frag"))return;
-        if(m.dataset.k!=="2"){fx.nein(m,"Nein");agentSag("Such den Teil, der sagt, wer die Seite lesen soll.","oops");return}
-        b.classList.remove("frag");m.classList.add("pe-ok");fx.jubel(m,"Genau!");ck.innerHTML=`Richtig: <b>für Kinder aus Klasse 5</b> sagt der KI, für wen.`;t(fussAn,500)})},600+4*900+300)};
+        if(m.dataset.k!=="2"){fx.nein(m,"Nein");agentSag("Such den Teil, der sagt, wer die Seite anschaut.","oops");return}
+        b.classList.remove("frag");m.classList.add("pe-ok");fx.jubel(m,"Genau!");ck.innerHTML=`Richtig: <b>für meine Klasse</b> sagt der KI, für wen die Seite ist.`;t(fussAn,500)})},900+4*2200+600)};
   const szene=()=>[s1,s2,s3][s]();
   szene()}
 

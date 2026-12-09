@@ -1382,3 +1382,12 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .wwo-d.treffer{border:2px dashed var(--i7-minze);box-shadow:0 0 0 4px rgba(25,180,143,.18)}
 .wwo{gap:5px}.wwo-such{font-size:.85rem}.wwo-such code{font-size:.92rem}
 .wwo-d{padding:4px 8px 3px;min-width:76px}.wwo-d .i7-ico{font-size:1.15rem}
+.pe-check{font-size:clamp(1.05rem,1.6vw,1.3rem);min-height:34px}.pe-check .pm-m{font-size:inherit}
+/* „Errungen“: der gerade geschaffte Schritt springt grün auf, dann erst die Karte für den nächsten Schritt */
+.lb-schritte li.lb-okneu{animation:lbOkNeu .9s cubic-bezier(.2,1.5,.4,1)}
+.lb-schritte li.lb-okneu .lb-sn{animation:lbOkHaken .9s cubic-bezier(.2,1.5,.4,1)}
+@keyframes lbOkNeu{0%{transform:scale(1)}35%{transform:scale(1.35);box-shadow:0 0 0 10px rgba(25,180,143,.35)}100%{transform:scale(1)}}
+@keyframes lbOkHaken{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.6) rotate(8deg)}100%{transform:none}}
+.lb-next{animation-delay:.35s;opacity:0;animation:lbNextAus 2.9s ease .35s forwards}
+@keyframes lbNextAus{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lb-schritte li.lb-okneu,.lb-schritte li.lb-okneu .lb-sn{animation:none}.lb-next{opacity:1}}
