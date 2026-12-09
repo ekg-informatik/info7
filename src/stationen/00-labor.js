@@ -102,13 +102,19 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   if(o.schritte)el.querySelector(".lb-auftrag").insertAdjacentHTML("afterend",`<ol class="lb-schritte" id="lbs"></ol>`);
   const geklickt=[];d.sOk=d.sOk||[];
   /* Schritt-Begleiter: jeder Schritt hakt sich von selbst ab. schritte:[[text, (F,{ansicht,geklickt,geraet})=>bool, datei?]] */
+  let schrittAlt=null;
   const schritteZeigen=()=>{const e=el.querySelector("#lbs");if(!e)return;const st={ansicht,geklickt,geraet,mass,offen};
     o.schritte.forEach(([t,f],k)=>{if(!d.sOk.includes(k)&&(fertig()||f(F,st)))d.sOk.push(k)});
     const jetzt=fertig()?-1:o.schritte.findIndex((_,k)=>!d.sOk.includes(k));
-    e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok":k===jetzt?"jetzt":""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
+    /* Seit 09.12.2026 (Talib): Schrittwechsel deutlich zeigen – große Karte „Geschafft! Jetzt Schritt 2“ in der Mitte, dann leuchtet der neue Schritt */
+    const neuJetzt=jetzt>0&&schrittAlt!=null&&jetzt!==schrittAlt;schrittAlt=jetzt;
+    e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok":k===jetzt?"jetzt"+(neuJetzt?" lb-neu":""):""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
     const datei=jetzt>=0?o.schritte[jetzt][2]:null;el.querySelectorAll(".lb-tab").forEach(x=>x.classList.toggle("ruf",!!datei&&x.dataset.d===datei&&x.dataset.d!==offen));
     /* Knopf, den der aktuelle Schritt braucht (Handy/PC, Bilder-Ordner), leuchtet; Klick auf den Schritt zeigt ihn */
     el.querySelectorAll(".lb-ruf").forEach(x=>x.classList.remove("lb-ruf"));const zk=jetzt>=0?lbZiel(o.schritte[jetzt][0]):null;if(zk)zk.classList.add("lb-ruf");
+    if(neuJetzt){el.querySelector(".lb-next")?.remove();const c=document.createElement("div");c.className="lb-next";c.setAttribute("role","status");
+      c.innerHTML=`<div><small>Geschafft! Jetzt Schritt ${jetzt+1}</small><b>${lbCode(o.schritte[jetzt][0])}</b></div>`;c.onclick=()=>c.remove();
+      (el.querySelector(".lb-editor")||el).append(c);setTimeout(()=>c.remove(),2600)}
     const li=e.querySelector("li.jetzt");if(li&&zk){li.classList.add("zeigbar");li.onclick=()=>lbSpot(zk,lbZielText(zk))}};
   const lbZiel=t=>{t=String(t);
     if(o.geraet&&/Handy/.test(t)&&geraet!=="handy")return el.querySelector('.lb-geraet button[data-g="handy"]');

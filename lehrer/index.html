@@ -4299,6 +4299,23 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 @keyframes ms-wackel{20%{transform:translateX(-7px) rotate(-1.5deg)}40%{transform:translateX(7px) rotate(1.5deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
 .ws2-mis.ok{animation:none;outline:none}
 @media (prefers-reduced-motion:reduce){.ws2-mis.ms-wach,.ws2-mis.ms-blitz,.ws2-mis.ms-wackel{animation:none;outline:3px solid var(--i7-sonne)}}
+/* Schrittwechsel im Labor (09.12.2026): große Karte in der Mitte, neuer Schritt springt auf */
+.lb-editor{position:relative}
+.lb-next{position:absolute;inset:0;display:grid;place-items:center;z-index:30;background:rgba(20,18,40,.45);animation:lbNextAus 2.6s ease forwards;cursor:pointer}
+.lb-next>div{background:#fff;color:var(--i7-tinte,#221d3a);border:4px solid var(--i7-lila,#7a5af5);border-radius:22px;padding:18px 26px;max-width:min(560px,88%);text-align:center;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);animation:lbNextRein .5s cubic-bezier(.2,1.4,.4,1)}
+.lb-next small{display:block;font:800 15px/1.2 inherit;color:#1f9e6e;letter-spacing:.02em;margin-bottom:8px;text-transform:uppercase}
+.lb-next b{display:block;font-size:clamp(18px,2.1vw,24px);line-height:1.35}
+@keyframes lbNextRein{from{transform:scale(.6) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes lbNextAus{0%,80%{opacity:1}100%{opacity:0}}
+.lb-schritte li.lb-neu{animation:lbNeu 1s ease 2.2s 2}
+@keyframes lbNeu{0%,100%{transform:scale(1.03)}40%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(122,90,245,.35)}}
+@media (prefers-reduced-motion:reduce){.lb-next,.lb-next>div,.lb-schritte li.lb-neu{animation:none}}
+/* Code-Check (09.12.2026, Talib: zu unübersichtlich): gesuchte Datei groß zeigen, passende Datei schon vorher markieren */
+.wwo-such{font:600 .95rem/1.35 var(--sans);color:var(--i7-tinte);text-align:center;max-width:420px}
+.wwo-such code{font:700 1.05rem "Hyperlegible Mono",monospace;background:#fff4c2;border:2px solid #f2c200;border-radius:8px;padding:1px 7px}
+.wwo-d.treffer{border:2px dashed var(--i7-minze);box-shadow:0 0 0 4px rgba(25,180,143,.18)}
+.wwo{gap:5px}.wwo-such{font-size:.85rem}.wwo-such code{font-size:.92rem}
+.wwo-d{padding:4px 8px 3px;min-width:76px}.wwo-d .i7-ico{font-size:1.15rem}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -6016,7 +6033,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="df59d2d474";
+const VERSION="453ea16d37";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6898,7 +6915,7 @@ function seiteStation(st){
         if(AG)agentGeschafft(p,sch.auftrag?sch.merke:"");else if(p>0)toast(`Geschafft, +${p} Punkte`);
         $(".pts").textContent=`${summe(prog)} Punkte`;
         $(".steps").children[i].className="ok";
-        if(!frei)setTimeout(()=>{if(!sperre)autoWeiter()},0);
+        if(!st.spiel)setTimeout(()=>{if(!sperre)autoWeiter()},0);   // seit 09.12.2026 auch in der Vorschau, damit die Lehrkraft dasselbe sieht wie die Kinder
         if(typeof kampfTeilGeschafft==="function")kampfTeilGeschafft()}   // Zufallskampf möglich (kampf.js)   // Teil von selbst gelöst (nicht über „Weiter“): gleich automatisch weiter
       ctx.geloest=true},
     pruefer:null,   // Teil setzt hier eine Prüf-Funktion (true = richtig); „Weiter“ ruft sie auf
@@ -8159,13 +8176,19 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   if(o.schritte)el.querySelector(".lb-auftrag").insertAdjacentHTML("afterend",`<ol class="lb-schritte" id="lbs"></ol>`);
   const geklickt=[];d.sOk=d.sOk||[];
   /* Schritt-Begleiter: jeder Schritt hakt sich von selbst ab. schritte:[[text, (F,{ansicht,geklickt,geraet})=>bool, datei?]] */
+  let schrittAlt=null;
   const schritteZeigen=()=>{const e=el.querySelector("#lbs");if(!e)return;const st={ansicht,geklickt,geraet,mass,offen};
     o.schritte.forEach(([t,f],k)=>{if(!d.sOk.includes(k)&&(fertig()||f(F,st)))d.sOk.push(k)});
     const jetzt=fertig()?-1:o.schritte.findIndex((_,k)=>!d.sOk.includes(k));
-    e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok":k===jetzt?"jetzt":""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
+    /* Seit 09.12.2026 (Talib): Schrittwechsel deutlich zeigen – große Karte „Geschafft! Jetzt Schritt 2“ in der Mitte, dann leuchtet der neue Schritt */
+    const neuJetzt=jetzt>0&&schrittAlt!=null&&jetzt!==schrittAlt;schrittAlt=jetzt;
+    e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok":k===jetzt?"jetzt"+(neuJetzt?" lb-neu":""):""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
     const datei=jetzt>=0?o.schritte[jetzt][2]:null;el.querySelectorAll(".lb-tab").forEach(x=>x.classList.toggle("ruf",!!datei&&x.dataset.d===datei&&x.dataset.d!==offen));
     /* Knopf, den der aktuelle Schritt braucht (Handy/PC, Bilder-Ordner), leuchtet; Klick auf den Schritt zeigt ihn */
     el.querySelectorAll(".lb-ruf").forEach(x=>x.classList.remove("lb-ruf"));const zk=jetzt>=0?lbZiel(o.schritte[jetzt][0]):null;if(zk)zk.classList.add("lb-ruf");
+    if(neuJetzt){el.querySelector(".lb-next")?.remove();const c=document.createElement("div");c.className="lb-next";c.setAttribute("role","status");
+      c.innerHTML=`<div><small>Geschafft! Jetzt Schritt ${jetzt+1}</small><b>${lbCode(o.schritte[jetzt][0])}</b></div>`;c.onclick=()=>c.remove();
+      (el.querySelector(".lb-editor")||el).append(c);setTimeout(()=>c.remove(),2600)}
     const li=e.querySelector("li.jetzt");if(li&&zk){li.classList.add("zeigbar");li.onclick=()=>lbSpot(zk,lbZielText(zk))}};
   const lbZiel=t=>{t=String(t);
     if(o.geraet&&/Handy/.test(t)&&geraet!=="handy")return el.querySelector('.lb-geraet button[data-g="handy"]');
@@ -11487,7 +11510,7 @@ function wwHandy(code){const t=wwText(code),m=t.match(/width\s*[=:]\s*"?(\d+)/i)
       <div class="wwh2-home"></div></div><span class="wwh2-frage">?</span></div>
     <div class="wwh2-urteil ${zu?"zu":"ok"}">${zu?`↔ ragt ${raus} px heraus`:txt?"Text bricht um ✓":"passt ✓"}</div></div>`}
 function wwOrdner(dateien,code){const z=(wwText(code).match(/href="([^"]*)"/)||[])[1]||"",da=dateien.includes(z);
-  return`<div class="wwo"><div class="wwo-kopf">${i7Ico("ordner")}<b>meine-seite</b></div><div class="wwo-dateien">${dateien.map(n=>`<span class="wwo-d${n===z?" treffer":""}">${i7Ico("datei")}<i>${n}</i></span>`).join("")}${da?"":`<span class="wwo-d fehlt">${i7Ico("kaputt")}<i>${wsEsc(z)}</i></span>`}</div></div>`}
+  return`<div class="wwo"><div class="wwo-kopf">${i7Ico("ordner")}<b>meine-seite</b></div><div class="wwo-such">Link sucht: <code>${wsEsc(z)}</code></div><div class="wwo-dateien">${dateien.map(n=>`<span class="wwo-d${n===z?" treffer":""}">${i7Ico("datei")}<i>${n}</i></span>`).join("")}${da?"":`<span class="wwo-d fehlt">${i7Ico("kaputt")}<i>${wsEsc(z)}</i></span>`}</div></div>`}
 
 /* ===== 5. Code-Invasion: UFOs tragen Code-Stücke. Abtippen = Laser. Übt die Sonderzeichen < > / = " ===== */
 /* Tasten-Tipp: nur die nächste schwierige Taste, als kleine Tasten-Bilder (PC). Auf dem iPad gibt es stattdessen eine Code-Tastatur. */
