@@ -6016,7 +6016,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="2ed84c4a6c";
+const VERSION="ad7f9c3d41";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8097,6 +8097,13 @@ function lbFarbe(src){
 }
 const lbDoc=html=>new DOMParser().parseFromString(html||"","text/html");
 /* Hat datei einen Link nach ziel (mit sichtbarem Text)? */
+/* Lücken-Zeilen (seit 09.12.2026, Talib: Konzepte verstehen statt frei tippen). Fügt einmal pro Teil eine Zeile mit Lücke ein.
+   lbLuecke(F,datei,zeile,{vor:/<\/body>/ oder nach:/<\/title>/},fertig(F)) – halbe Zeilen mit demselben Tag-Anfang werden vorher entfernt. */
+function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)))return;const tag=(zeile.trim().match(/^<\w+/)||[""])[0];
+  let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
+  if(z.some(x=>x.trim()===zeile.trim()))return;
+  const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
+const lbLueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>/=""|: ;/.test(x));return k>=0?k+1:null};
 function lbLink(files,datei,ziel){if(files[datei]==null)return false;return[...lbDoc(files[datei]).querySelectorAll("a")].some(a=>(a.getAttribute("href")||"").trim()===ziel&&a.textContent.trim().length>0)}
 
 const LB_SEITE404=n=>`<!DOCTYPE html><html><body style="margin:0;font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh;background:#fafafa;color:#333;text-align:center"><div><div style="font-size:60px">🔍</div><h1 style="font-size:46px;margin:6px 0">404</h1><p style="font-size:19px;margin:6px 16px">Die Datei <b>${n}</b> wurde nicht gefunden.</p><p style="color:#888;margin:6px 16px">Gibt es sie wirklich im Ordner <i>meine-seite</i>?</p></div></body></html>`;
@@ -8128,7 +8135,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   if(!d.init){d.init=1;if(o.vorher)o.vorher(F);ctx.speichern()}
   /* Lücken-Vorlage (09.12.2026, Talib: Kinder schaffen es nicht, einen Link frei zu tippen): einmal pro Teil, auch wenn der Teil schon offen war */
   if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2;ctx.speichern()}
-  if(o.zeileF)o.zeile=o.zeileF(F);
+  if(o.zeileF)o.zeile=o.zeileF(F)||o.zeile;
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
   const fertig=()=>ctx.geloest;
@@ -8194,7 +8201,8 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   const zeigText=v=>{if(!zu)return v;const z=v.split("\n");return z.slice(0,zu.a+1).concat(z.slice(zu.a+1+zu.h.length)).join("\n")};
   const vollText=v=>{if(!zu)return v;const z=v.split("\n");let a=z.findIndex(x=>/<head[\s>]/i.test(x));if(a<0)a=Math.min(zu.a,z.length-1);zu.a=a;z.splice(a+1,0,...zu.h);return z.join("\n")};
   const einklappen=()=>{zu=null;if(kopfThema)return false;const z=(F[offen]||"").split("\n"),a=z.findIndex(x=>/<head[\s>]/i.test(x)),b=z.findIndex(x=>/<\/head>/i.test(x));
-    if(a<0||b-a<2)return false;zu={a,h:z.slice(a+1,b)};return true};
+    if(a<0||b-a<2)return false;if(z.slice(a+1,b).some(x=>/=""|: ;/.test(x)))return false;   // Lücke im head: nicht einklappen
+    zu={a,h:z.slice(a+1,b)};return true};
   const zeilenNr=k=>zu&&k>zu.a?k+1+zu.h.length:k+1;
   const zeichne=()=>{const v=zeigText(F[offen]||"");el.querySelector("#lbpre").innerHTML=lbFarbe(v).split("\n").map((x,k)=>zu&&k===zu.a?x+`<span class="lb-zu">▸ ${zu.h.length} ${zu.h.length===1?"Zeile":"Zeilen"} versteckt</span>`:x).join("\n");/* Zeilen brechen um (kein Seitwärts-Scrollen): Höhe jeder Zeile messen, Zeilennummern passend setzen */
     const ms=el.querySelector("#lbmess");ms.innerHTML=v.split("\n").map(z=>`<div>${lbEsc(z)||"\u200b"}</div>`).join("");hoehen=[...ms.children].map(x=>x.getBoundingClientRect().height);
@@ -8219,7 +8227,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
     /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
     if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(o.zeile-1-(zu&&o.zeile-1>zu.a?zu.h.length:0),roh.length-1);
-      if(zi>=0){const lk=roh[zi].indexOf('href=""'),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lk>=0?lk+6:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
+      if(zi>=0){const lm=roh[zi].match(/=""|: ;/),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lm?lm.index+2:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}
@@ -12407,8 +12415,9 @@ station({
         {ziel:[["📁","Datei","gitarre.png"],["💬","alt-Text","Meine Gitarre"],["↔️","Breite","200"]],teile:["<img",'src="gitarre.png"','alt="Meine Gitarre"','width="200"',">"],extra:['href="gitarre.png"','width="200px"'],warum:"href ist für Links. Bei width steht nur die Zahl.",vorschau:'<img class="cp2-bild" src="'+LB_ASSETS["gitarre.png"]+'" alt="">'},
         {ziel:[["📁","Bild","erde.png"],["💬","alt-Text","Die Erde"],["🚪","Link zu","planeten.html"]],teile:["<a",'href="planeten.html"',">","<img",'src="erde.png"','alt="Die Erde"',">","</a>"],extra:["</img>"],warum:"Ein Bild hat kein End-Tag.",vorschau:'<img class="cp2-bild link" src="'+LB_ASSETS["erde.png"]+'" alt=""><div class="cp2-hin">🚪 Klick aufs Bild öffnet <b>planeten.html</b></div>'}]}),
     labor({titel:"Ein Bild für deine Seite",punkte:10,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",assets:true,
+      luecke:F=>lbLuecke(F,"index.html",'    <img src="" alt="" width="">',{vor:/<\/body>/},F=>!!bild(F["index.html"])),zeileF:F=>lbLueckeZeile(F,"index.html"),
       auftrag:"Deine Startseite bekommt ein Bild. Es liegt schon im Ordner.",
-      schritte:[["Schreib in `index.html` unten in den body: `<img src=\"bild.png\" alt=\"...\">`",F=>!!bild(F["index.html"])],["Schreib bei alt, was man auf dem Bild sieht",F=>!!(bild(F["index.html"])?.getAttribute("alt")||"").trim()],["Gib dem Bild `width=\"600\"`",F=>(bild(F["index.html"])?.getAttribute("width")||"").trim()==="600"]],
+      schritte:[["In der gelben Zeile: Tipp bei src den Dateinamen `bild.png`",F=>!!bild(F["index.html"])],["Tipp bei alt, was man auf dem Bild sieht",F=>!!(bild(F["index.html"])?.getAttribute("alt")||"").trim()],["Tipp bei width die Breite `600`",F=>(bild(F["index.html"])?.getAttribute("width")||"").trim()==="600"]],
       tipp:'So geht es: <code>&lt;img src="bild.png" alt="Landschaft" width="600"&gt;</code>',
       merke:"In <b>src</b> steht der Dateiname, in <b>alt</b> steht, was man auf dem Bild sieht.",
       pruef:F=>{const i=bild(F["index.html"]);return!!i&&(i.getAttribute("alt")||"").trim().length>0&&(i.getAttribute("width")||"").trim()==="600"},
@@ -12428,8 +12437,9 @@ station({
       frage:{q:"Was ist das Problem auf dem Handy?",a:["Alles ist winzig klein","Die Seite ist verschwunden","Die Farben sind falsch"],r:0,
         danach:"Genau. Das Handy tut so, als wäre es ein breiter PC-Bildschirm, und verkleinert alles."}}),
     labor({titel:"Die Zauber-Zeile",punkte:10,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",geraet:true,assets:true,
+      luecke:F=>lbLuecke(F,"index.html",'    <meta name="viewport" content="">',{nach:/<\/title>/},F=>vp(F["index.html"])),zeileF:F=>lbLueckeZeile(F,"index.html"),
       auftrag:"Eine einzige Zeile repariert das winzige Handy-Bild.",
-      schritte:[[`Schreib in \`index.html\` direkt unter den title: \`${VP}\``,F=>vp(F["index.html"])],["Schalte auf 📱 Handy und schau hin",(F,s)=>vp(F["index.html"])&&s.geraet==="handy"]],
+      schritte:[["Tipp in die Lücke der gelben Zeile: `width=device-width`",F=>vp(F["index.html"])],["Schalte auf 📱 Handy und schau hin",(F,s)=>vp(F["index.html"])&&s.geraet==="handy"]],
       tipp:`Kopiere genau: <code>${lbEsc(VP)}</code> – direkt unter den <code>title</code>.`,
       merke:"Die viewport-Zeile sagt dem Handy: Nimm deine echte Breite.",
       pruef:(F,x)=>vp(F["index.html"])&&x.geraet==="handy",
@@ -12446,8 +12456,9 @@ station({
         ['&lt;div style="width:1200px"&gt;',false,"1200 Pixel – zu breit für jedes Handy."],['&lt;img src="auto.png" width="600"&gt;',false,"600 Pixel – breiter als 400."]],
       merke:"Feste Breiten über 400 Pixel sprengen das Handy. <b>max-width: 100%</b> passt immer."}),
     labor({titel:"Das Bild passt sich an",punkte:15,files:START,erbe:"seiten",offen:"index.html",ansicht:"index.html",geraet:true,assets:true,handyPruef:true,
+      luecke:F=>lbLuecke(F,"index.html","    <style> img { max-width: ; } </style>",{vor:/<\/head>/},F=>/max-width\s*:\s*100%/.test(css(F["index.html"]))),zeileF:F=>lbLueckeZeile(F,"index.html"),
       auftrag:"Das Bild ist breiter als das Handy. Mach es flexibel!",
-      schritte:[['Lösch im img das `width="600"`',F=>!/width\s*=\s*"600"/.test(F["index.html"])],["Schreib in den head: `<style> img { max-width: 100%; } </style>`",F=>/max-width\s*:\s*100%/.test(css(F["index.html"]))],["Prüf auf dem 📱 Handy: nichts ist zu breit",(F,s)=>s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2&&/max-width\s*:\s*100%/.test(css(F["index.html"]))]],
+      schritte:[['Lösch im img das `width="600"`',F=>!/width\s*=\s*"600"/.test(F["index.html"])],["Tipp in der gelben Zeile hinter max-width: `100%`",F=>/max-width\s*:\s*100%/.test(css(F["index.html"]))],["Prüf auf dem 📱 Handy: nichts ist zu breit",(F,s)=>s.geraet==="handy"&&!!s.mass&&s.mass.breit<=s.mass.sicht+2&&/max-width\s*:\s*100%/.test(css(F["index.html"]))]],
       tipp:"So sieht der style-Bereich aus: <code>&lt;style&gt; img { max-width: 100%; } &lt;/style&gt;</code>",
       merke:"Feste Breiten in Pixeln sind auf dem Handy der häufigste Fehler. <b>max-width: 100%</b> passt immer.",
       pruef:(F,x)=>x.geraet==="handy"&&!!x.mass&&x.mass.breit<=x.mass.sicht+2&&/max-width\s*:\s*100%/.test(css(F["index.html"]))&&vp(F["index.html"]),
@@ -12473,8 +12484,9 @@ station({
         ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Haustier",text:"Ein Haustier."}):pmSeite({farbe:s>=2?"#c3a6ff":"#9a98b0",emoji:"🐱",titel:s>=1?"Kater Mimi":"Mein Haustier",bild:s>=2?"🐱":"",text:s>=3?"Mimi schläft am liebsten auf dem Sofa.":"Das ist mein Haustier.",liste:s>=3?["Alter: 3 Jahre","Mag: Sofa","Mag nicht: Wasser"]:[]})},
       merke:"Eine KI kann nur so gut sein wie dein Prompt: Sag ihr <b>welches Bild</b>, <b>wo</b>, <b>wie groß</b> und <b>für welches Gerät</b>."}),
     labor({titel:"Alle Seiten handytauglich",punkte:10,files:START,erbe:"seiten",offen:"hobbys.html",ansicht:"hobbys.html",geraet:true,assets:true,
+      luecke:F=>Object.keys(F).forEach(n=>lbLuecke(F,n,'    <meta name="viewport" content="">',{nach:/<\/title>/},G=>vp(G[n]))),zeileF:F=>lbLueckeZeile(F,"hobbys.html"),
       auftrag:"Deine anderen Seiten sind auf dem Handy noch winzig.",
-      schritte:[["Bau die Zauber-Zeile in den head von jeder Datei ein – klick dich oben durch alle Tabs",F=>Object.values(F).every(vp)],["Prüf jede Seite auf dem 📱 Handy",(F,s)=>Object.values(F).every(vp)&&s.geraet==="handy"]],
+      schritte:[["Füll in jedem Tab oben die Lücke mit `width=device-width`",F=>Object.values(F).every(vp)],["Prüf jede Seite auf dem 📱 Handy",(F,s)=>Object.values(F).every(vp)&&s.geraet==="handy"]],
       tipp:`Strg + C bei der Zeile in index.html, dann in jeder Datei Strg + V unter den <code>title</code>.`,
       pruef:F=>Object.values(F).every(vp),
       teil:F=>{const f=Object.keys(F).filter(n=>!vp(F[n]));return f.length&&f.length<Object.keys(F).length?`Noch ohne Zauber-Zeile: <code>${f.join("</code>, <code>")}</code>`:""},
