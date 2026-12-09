@@ -6016,7 +6016,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="5214eea2e4";
+const VERSION="24d93ab4a3";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6396,6 +6396,7 @@ function status(st){
     const frueh=schalter==="frueh"&&!!von&&von>h;
     if(!jetzt&&schalter!==true&&!frueh)return von&&von>h?"morgen":"vorbei";
     if(!jetzt&&von&&von>h&&i>0&&unfertig(vor))return"zu";   // früher geöffnet: erst die Station davor
+    if(schalter==="nach"&&i>0&&unfertig(vor))return p?"offen":"zu";   // Schalter „nach“ (Talib 09.12.2026): erst wenn die Station davor fertig ist
     return stoppZeit()?"schluss":"offen";
   }
   /* Regeln „frei“ und „tag“ (nur für neue Klassen denkbar): der Reihe nach */
