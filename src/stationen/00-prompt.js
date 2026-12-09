@@ -8,6 +8,7 @@
      ea/eb = Ergebnis-Seiten als pmSeite({...}). lehre = ein Satz zum Mitnehmen (optional).
    verbessern:{start, bausteine:[[text,ico,merkmal,gut,fehlText]], ergebnis:(stufe,schlecht)=>html} ===== */
 const PM_MERKMALE={ziel:["🎯","Ziel"],thema:["📌","Thema"],aufbau:["🧱","Aufbau"],farbe:["🎨","Aussehen"],wer:["👥","Für wen"],detail:["🔍","Details"],ort:["📍","Wo genau"]};
+const PE_WAS=`<button class="pe-was" type="button">Was ist ein Prompt?</button>`;
 const PM_TEAMS=[["Drache","Team Drache"],["Ninja","Team Ninja"]];
 /* 07.12.2026: keine Emojis mehr (Talib) – Team-Bilder gezeichnet, Bild-Platzhalter als kleine Zeichnung */
 const pmTeamBild=n=>(typeof figurBild==="function"&&figurBild(n,30))||"";
@@ -27,6 +28,8 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
   const stufe=k=>{const s=runden.length<2?0:Math.round(2*k/(runden.length-1));return[["Leicht",1],["Mittel",2],["Knifflig",3]][s]};
   const zeichne=()=>{
     if(fertig()){el.innerHTML=laptop(`<div class="kb-feld pm2"></div>`,{leiste:"Prompt-Duell",fort:[N,N]});tfFertig(el,"Prompt-Profi!");return}
+    /* 09.12.2026: vor dem allerersten Duell erst der Erklär-Film „Was ist ein Prompt?“ (00-prompt-erklaer.js) */
+    if(!d.pmi&&!peGesehen())return promptErklaer(el,{beimVerlassen:ctx.beimVerlassen,fertig:()=>{d.pmi=1;ctx.speichern();zeichne()}});
     if(d.r>=runden.length)return zeichneVerb();
     const r=runden[d.r],[sn,sp]=stufe(d.r);
     const chat=(w,k)=>`<div class="pm2-chat" data-w="${w}" role="button" tabindex="0" aria-label="Prompt ${w.toUpperCase()} ist besser">
@@ -34,8 +37,8 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
       <div class="pm2-verlauf"><div class="pm2-msg">${pmText(r[w],false)}</div><div class="pm2-antwort"><div class="pm2-platz" aria-hidden="true"><div class="pm2-pf"><span class="pm2-pf-leiste"><i></i><i></i><i></i></span><div class="pm2-pf-inhalt"><b></b><i></i><i></i><i class="kurz"></i></div></div><span class="pm2-pf-frage">Was baut die KI daraus?</span></div></div></div>
       <div class="pm2-wahl">Dieser Prompt ist besser</div></div>`;
     el.innerHTML=laptop(`<div class="kb-feld pm2"><div class="pm2-kopf"><span class="pm2-runde">Duell ${d.r+1} von ${N}</span><span class="pm2-stufe s${sp}">${"●".repeat(sp)}${"○".repeat(3-sp)} ${sn}</span></div>
-      <div class="pm2-buehne">${chat("a",0)}<div class="pm2-vs">VS</div>${chat("b",1)}</div><div class="pm2-fazit" id="pmf"></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
-    const fx=lpFx(el);
+      <div class="pm2-buehne">${chat("a",0)}<div class="pm2-vs">VS</div>${chat("b",1)}</div><div class="pm2-fazit" id="pmf"></div></div>`,{leiste:"Prompt-Duell"+PE_WAS,fort:[d.r,N]});
+    const fx=lpFx(el);peWasAn();
     const wahl=c=>{if(warte)return;const w=c.dataset.w,ok=w===r.besser;
       if(!ok){d.f++;ctx.speichern();fx.nein(c,"Schau genauer!");agentSag("Welcher Prompt sagt der KI genauer, was sie tun soll?","oops");return}
       warte=true;const buehne=el.querySelector(".pm2-buehne");buehne.classList.add("zeigt");
@@ -54,6 +57,8 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
     el.querySelectorAll(".pm2-chat").forEach(c=>{c.onclick=()=>wahl(c);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();wahl(c)}}})};
 
   /* Prompt-Werkstatt: Bausteine antippen, Prompt abschicken, Ergebnis wächst mit der Qualität */
+  /* „Was ist ein Prompt?“ – Erklär-Film jederzeit wieder ansehen */
+  const peWasAn=()=>{const b=el.querySelector(".pe-was");if(b)b.onclick=()=>promptErklaer(el,{wieder:true,beimVerlassen:ctx.beimVerlassen,fertig:()=>{d.pmi=1;ctx.speichern();zeichne()}})};
   let gesendet=null;
   const zeichneVerb=()=>{const V=verbessern;d.wahl=d.wahl.filter(i=>V.bausteine[i]);
     const gute=d.wahl.filter(i=>V.bausteine[i][3]).length,st=Math.min(3,gute),schlecht=d.wahl.some(i=>!V.bausteine[i][3]);
@@ -69,8 +74,8 @@ function promptDuell({titel="Guter Prompt?",punkte=10,merke,auftrag,runden,verbe
         <button class="btn pm2-senden" id="pmsend">Senden ➤</button></div>
       <div class="pm2-chat ki"><div class="pm2-ckopf"><span class="pm2-av bot">${PM_BOT}</span><b>KI</b><small class="pm-sterne">${[0,1,2].map(k=>`<i class="${k<sterne?"an":""}">★</i>`).join("")}</small></div>
         <div class="pm2-verlauf" id="pmki">${erg}</div>
-        ${ok?`<button class="btn pm-weiter" id="pmfertig">Fertig ✓</button>`:gesendet?`<p class="pm2-tipp">${gesendet.schlecht?"Nimm die grauen Bausteine wieder raus – sie helfen der KI nicht.":`Noch ${3-gesendet.st} guter Baustein${3-gesendet.st>1?"e":""} fehlt. Was soll die KI noch wissen?`}</p>`:""}</div></div></div>`,{leiste:"Prompt-Duell",fort:[d.r,N]});
-    const fx=lpFx(el);
+        ${ok?`<button class="btn pm-weiter" id="pmfertig">Fertig ✓</button>`:gesendet?`<p class="pm2-tipp">${gesendet.schlecht?"Nimm die grauen Bausteine wieder raus – sie helfen der KI nicht.":`Noch ${3-gesendet.st} guter Baustein${3-gesendet.st>1?"e":""} fehlt. Was soll die KI noch wissen?`}</p>`:""}</div></div></div>`,{leiste:"Prompt-Duell"+PE_WAS,fort:[d.r,N]});
+    const fx=lpFx(el);peWasAn();
     el.querySelectorAll(".pm-bs,.pm-raus").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,i=d.wahl.indexOf(k);if(i>=0)d.wahl.splice(i,1);else{d.wahl.push(k);if(!V.bausteine[k][3]){d.f++;agentSag(V.bausteine[k][4]||"Das hilft der KI nicht. Nimm es wieder raus.","oops")}}ctx.speichern();zeichneVerb()});
     el.querySelector("#pmsend").onclick=()=>{if(warte)return;warte=true;
       el.querySelector("#pmki").innerHTML=`<div class="pm2-bot"><span class="pm2-botav">${PM_BOT}</span><span class="pm2-denkt"><i></i><i></i><i></i><small>KI denkt nach …</small></span></div>`;
