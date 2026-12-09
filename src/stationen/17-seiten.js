@@ -20,6 +20,11 @@ const START=()=>({
       <li>Basketball</li>
     </ul>
 `)});
+/* Lücke einbauen: halbe/kaputte Link-Zeilen entfernen, dann vor </body> eine Zeile mit leerem href (09.12.2026) */
+const lueckeRein=(F,datei,zeile,fertig)=>{if(F[datei]==null||fertig(F))return;let z=F[datei].split("\n").filter(x=>!(/<a\b/i.test(x)&&!/<\/a>/i.test(x)));
+  const b=z.findIndex(x=>/<\/body>/i.test(x));if(b<0)return;while(b>0&&z[b-1].trim()===""){z.splice(b-1,1);break}
+  const k=z.findIndex(x=>/<\/body>/i.test(x));z.splice(k,0,zeile);F[datei]=z.join("\n")};
+const lueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>/href=""/.test(x));return k>=0?k+1:Math.max(1,z.findIndex(x=>/<\/body>/i.test(x)))};
 const MENUE='<p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a></p>';
 const alleVerlinkt=F=>{const n=Object.keys(F);return n.length>=3&&n.every(d=>n.every(z=>lbLink(F,d,z)))};
 const menueDa=(F,d)=>lbLink(F,d,"index.html")&&lbLink(F,d,"hobbys.html");
@@ -69,16 +74,16 @@ station({
       runden:[{ziel:[["🚪","führt zu","hobbys.html"],["👆","Text","Meine Hobbys"]],teile:["<a",'href="hobbys.html"',">","Meine Hobbys","</a>"],extra:["<p>"],vorschau:'<a class="ck2-link">Meine Hobbys</a><div class="cp2-hin">🚪 führt zu <b>hobbys.html</b></div>'},
         {ziel:[["🚪","führt zu","fotos.html"],["👆","Text","Fotos"]],teile:["<a",'href="fotos.html"',">","Fotos","</a>"],extra:['href="Fotos.html"',"</p>"],warum:"Dateinamen genau so schreiben, wie die Datei heißt – klein!",vorschau:'<a class="ck2-link">Fotos</a><div class="cp2-hin">🚪 führt zu <b>fotos.html</b></div>'},
         {ziel:[["🚪","führt zu","index.html"],["👆","Text","Start"]],teile:["<a",'href="index.html"',">","Start","</a>"],extra:["<a>",'href="start.html"'],warum:"Die Startseite heißt index.html.",vorschau:'<a class="ck2-link">Start</a><div class="cp2-hin">🚪 führt zu <b>index.html</b></div>'}]}),
-    labor({titel:"Dein erster Link",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:9,
+    labor({titel:"Dein erster Link",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:9,luecke:F=>lueckeRein(F,"index.html",'    <a href="">Meine Hobbys</a>',F=>lbLink(F,"index.html","hobbys.html")),zeileF:F=>lueckeZeile(F,"index.html"),
       auftrag:"Deine Seite bekommt eine Tür zur Hobby-Seite.",
-      schritte:[["Schreib in die gelbe Zeile: `<a href=\"hobbys.html\">Meine Hobbys</a>`",F=>lbLink(F,"index.html","hobbys.html")],["Klick rechts im Browser auf deinen Link",(F,s)=>s.geklickt.includes("hobbys.html")]],
+      schritte:[["Klick in der gelben Zeile zwischen die zwei Anführungszeichen \"\" und tipp: `hobbys.html`",F=>lbLink(F,"index.html","hobbys.html")],["Klick rechts im Browser auf deinen Link",(F,s)=>s.geklickt.includes("hobbys.html")]],
       tipp:"Achte auf die Anführungszeichen um <code>hobbys.html</code> und auf den Schrägstrich in <code>&lt;/a&gt;</code>.",
       merke:"Liegt die Datei im selben Ordner, reicht ihr Name im <b>href</b>.",
       pruef:F=>lbLink(F,"index.html","hobbys.html"),klick:"hobbys.html",ok:"Dein Link ist da. Jetzt klick ihn rechts an!",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="hobbys.html">Meine Hobbys</a></p>\n  </body>')}}),
-    labor({titel:"Der Weg zurück",punkte:15,files:START,offen:"hobbys.html",ansicht:"hobbys.html",zeile:13,
+    labor({titel:"Der Weg zurück",punkte:15,files:START,offen:"hobbys.html",ansicht:"hobbys.html",zeile:13,luecke:F=>lueckeRein(F,"hobbys.html",'    <a href="">Zurück</a>',F=>lbLink(F,"hobbys.html","index.html")),zeileF:F=>lueckeZeile(F,"hobbys.html"),
       auftrag:"Auf der Hobby-Seite steckst du fest. Bau eine Tür zurück!",
-      schritte:[["Schreib in die gelbe Zeile: `<a href=\"index.html\">Zurück</a>`",F=>lbLink(F,"hobbys.html","index.html")],["Klick im Browser auf deinen Link",(F,s)=>s.geklickt.includes("index.html")]],
+      schritte:[["Klick in der gelben Zeile zwischen die zwei Anführungszeichen \"\" und tipp: `index.html`",F=>lbLink(F,"hobbys.html","index.html")],["Klick im Browser auf deinen Link",(F,s)=>s.geklickt.includes("index.html")]],
       tipp:"Genau wie beim ersten Link, nur das Ziel ist jetzt <code>index.html</code>: <code>&lt;a href=\"index.html\"&gt;Zurück&lt;/a&gt;</code>",
       pruef:F=>lbLink(F,"hobbys.html","index.html"),klick:"index.html",ok:"Jetzt klick deinen Link im Browser an!",
       loesung:F=>{F["hobbys.html"]=F["hobbys.html"].replace("</ul>",'</ul>\n    <p><a href="index.html">Zurück</a></p>')}}),
