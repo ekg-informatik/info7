@@ -54,6 +54,19 @@ const extern=(F,mitTab)=>Object.values(F).some(h=>[...lbDoc(h).querySelectorAll(
 const sprung=h=>{const D=lbDoc(h||"");return[...D.querySelectorAll('a[href^="#"]')].some(a=>{const id=(a.getAttribute("href")||"").slice(1).trim();return id&&D.getElementById(id)})};
 const mitId=h=>[...lbDoc(h||"").querySelectorAll("[id]")].some(x=>x.id.trim());
 const leerZeile=(F,d)=>{const z=(F[d]||"").split("\n"),k=z.findIndex(x=>/=""/.test(x));return k>=0?k+1:null};
+/* 09.12.2026 abends (Talib-Fotos Teil 19/21): alte Stände aufräumen – bei jedem Öffnen eines Labors.
+   kaputten Link aus „Mach es kaputt“ (hobby.html) reparieren, doppelte Menüzeilen entfernen (die vollständigste bleibt) */
+const MZ=x=>/^\s*<p>\s*<a\b.*<\/a>\s*<\/p>\s*$/i.test(x)&&/>Start<\/a>/.test(x);
+const sauber17=F=>{Object.keys(F).forEach(d=>{let h=F[d];if(typeof h!=="string")return;
+  if(F["hobby.html"]==null)h=h.replace(/href="hobby\.html"/g,'href="hobbys.html"');
+  const z=h.split("\n"),m=z.map((x,i)=>MZ(x)?i:-1).filter(i=>i>=0);
+  if(m.length>1){const wert=x=>(x.match(/<a\b/g)||[]).length*10-(x.match(/href=""/g)||[]).length;let best=m[0];m.forEach(i=>{if(wert(z[i])>wert(z[best]))best=i});
+    h=z.filter((x,i)=>!m.includes(i)||i===best).join("\n")}
+  F[d]=h})};
+/* ab Teil 19: Fotos-Lücke im Menü ist längst dran → still füllen, damit nur die neue Lücke gelb ist */
+const sauberSpaet=F=>{sauber17(F);if(F["fotos.html"]!=null)Object.keys(F).forEach(d=>{F[d]=F[d].replace(/<a href="">Fotos<\/a>/g,'<a href="fotos.html">Fotos</a>')})};
+const MENUE4='    <p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a> | <a href="fotos.html">Fotos</a> | <a href="">Kontakt</a></p>';
+const P4=["index.html","hobbys.html","fotos.html","kontakt.html"];
 const eigeneSeiten=F=>Object.keys(F).filter(n=>/\.html$/.test(n));
 const seiteGefuellt=h=>{const D=lbDoc(h||""),t=D.querySelector("h1");return!!t&&t.textContent.trim().length>1&&(!!D.querySelector("ul,ol,img")||[...D.querySelectorAll("p")].some(p=>!p.querySelector("a")&&p.textContent.trim().length>2))};
 
@@ -75,14 +88,14 @@ station({
       runden:[{ziel:[["🚪","führt zu","hobbys.html"],["👆","Text","Meine Hobbys"]],teile:["<a",'href="hobbys.html"',">","Meine Hobbys","</a>"],extra:["<p>"],vorschau:'<a class="ck2-link">Meine Hobbys</a><div class="cp2-hin">🚪 führt zu <b>hobbys.html</b></div>'},
         {ziel:[["🚪","führt zu","fotos.html"],["👆","Text","Fotos"]],teile:["<a",'href="fotos.html"',">","Fotos","</a>"],extra:['href="Fotos.html"',"</p>"],warum:"Dateinamen genau so schreiben, wie die Datei heißt – klein!",vorschau:'<a class="ck2-link">Fotos</a><div class="cp2-hin">🚪 führt zu <b>fotos.html</b></div>'},
         {ziel:[["🚪","führt zu","index.html"],["👆","Text","Start"]],teile:["<a",'href="index.html"',">","Start","</a>"],extra:["<a>",'href="start.html"'],warum:"Die Startseite heißt index.html.",vorschau:'<a class="ck2-link">Start</a><div class="cp2-hin">🚪 führt zu <b>index.html</b></div>'}]}),
-    labor({titel:"Dein erster Link",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:9,luecke:F=>lueckeRein(F,"index.html",'    <a href="">Meine Hobbys</a>',F=>lbLink(F,"index.html","hobbys.html")),zeileF:F=>lueckeZeile(F,"index.html"),
+    labor({sauber:sauber17,titel:"Dein erster Link",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:9,luecke:F=>lueckeRein(F,"index.html",'    <a href="">Meine Hobbys</a>',F=>lbLink(F,"index.html","hobbys.html")),zeileF:F=>lueckeZeile(F,"index.html"),
       auftrag:"Deine Seite bekommt eine Tür zur Hobby-Seite.",
       schritte:[["Klick in der gelben Zeile zwischen die zwei Anführungszeichen \"\" und tipp: `hobbys.html`",F=>lbLink(F,"index.html","hobbys.html")],["Klick rechts im Browser auf deinen Link",(F,s)=>s.geklickt.includes("hobbys.html")]],
       tipp:"Achte auf die Anführungszeichen um <code>hobbys.html</code> und auf den Schrägstrich in <code>&lt;/a&gt;</code>.",
       merke:"Liegt die Datei im selben Ordner, reicht ihr Name im <b>href</b>.",
       pruef:F=>lbLink(F,"index.html","hobbys.html"),klick:"hobbys.html",ok:"Dein Link ist da. Jetzt klick ihn rechts an!",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="hobbys.html">Meine Hobbys</a></p>\n  </body>')}}),
-    labor({titel:"Der Weg zurück",punkte:15,files:START,offen:"hobbys.html",ansicht:"hobbys.html",zeile:13,luecke:F=>lueckeRein(F,"hobbys.html",'    <a href="">Zurück</a>',F=>lbLink(F,"hobbys.html","index.html")),zeileF:F=>lueckeZeile(F,"hobbys.html"),
+    labor({sauber:sauber17,titel:"Der Weg zurück",punkte:15,files:START,offen:"hobbys.html",ansicht:"hobbys.html",zeile:13,luecke:F=>lueckeRein(F,"hobbys.html",'    <a href="">Zurück</a>',F=>lbLink(F,"hobbys.html","index.html")),zeileF:F=>lueckeZeile(F,"hobbys.html"),
       auftrag:"Auf der Hobby-Seite steckst du fest. Bau eine Tür zurück!",
       schritte:[["Klick in der gelben Zeile zwischen die zwei Anführungszeichen \"\" und tipp: `index.html`",F=>lbLink(F,"hobbys.html","index.html")],["Klick im Browser auf deinen Link",(F,s)=>s.geklickt.includes("index.html")]],
       tipp:"Genau wie beim ersten Link, nur das Ziel ist jetzt <code>index.html</code>: <code>&lt;a href=\"index.html\"&gt;Zurück&lt;/a&gt;</code>",
@@ -99,7 +112,7 @@ station({
         ['&lt;a href="fotos"&gt;Fotos&lt;/a&gt;',false,"Da fehlt .html am Ende."],['&lt;a href="hobbys.html"&gt;Was ich mag&lt;/a&gt;',true,"Der Linktext ist egal – das Ziel stimmt."],
         ['&lt;a href="meine fotos.html"&gt;Fotos&lt;/a&gt;',false,"So eine Datei gibt es nicht – und Leerzeichen sind verboten."],['&lt;a href="index.html"&gt;Zurück&lt;/a&gt;',true,"Alles richtig."]],
       merke:"Der Dateiname im <b>href</b> muss <b>genau</b> stimmen: jeder Buchstabe, klein, mit <b>.html</b>."}),
-    labor({titel:"Ein Menü für beide Seiten",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:7,
+    labor({sauber:sauber17,titel:"Ein Menü für beide Seiten",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:7,
       /* Seit 09.12.2026 (Talib: Kinder wissen nicht, was ein Menü ist): Menü ist fertig eingebaut, die Kinder erleben es im Browser */
       luecke:F=>["index.html","hobbys.html"].forEach(d=>{if(F[d]==null||menueDa(F,d))return;
         if(/<p><a href="[^"]*">Start<\/a> \| <a href="[^"]*">Hobbys<\/a><\/p>/.test(F[d]))F[d]=F[d].replace(/<p><a href="[^"]*">Start<\/a> \| <a href="[^"]*">Hobbys<\/a><\/p>/,MENUE);
@@ -130,7 +143,7 @@ station({
       verbessern:{start:"Mach eine Website über Haustiere",bausteine:[["mit 3 Seiten: Hunde, Katzen und Hasen","🧱","aufbau",true],["und oben einem Menü zu allen Seiten","🧭","detail",true],["in warmen Orange-Tönen","🎨","farbe",true],["für Kinder aus der 5. Klasse","👥","wer",true],["aber schnell!!!","⚡","",false,"Ausrufezeichen und Druck machen das Ergebnis nicht besser."],["bitte bitte","🙏","",false,"Höflich ist nett, sagt der KI aber nicht, was sie bauen soll."]],
         ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Haustiere",text:"Haustiere sind toll."}):pmSeite({farbe:s>=2?"#f2643b":"#9a98b0",emoji:"🐾",titel:"Haustiere",menue:s>=2?["Hunde","Katzen","Hasen"]:[],bild:s>=3?"🐶 🐱 🐰":"",text:s>=2?"Für Kinder erklärt:":"Hier geht es um Haustiere.",liste:s>=3?["Hunde brauchen Auslauf","Katzen schlafen viel","Hasen mögen Gesellschaft"]:[],link:s>=3?"Zu den Katzen":""})},
       merke:"Je genauer der Prompt, desto besser das Ergebnis: Sag der KI <b>was</b>, <b>wie viele Seiten</b>, <b>welche Links</b> und <b>wie es aussehen</b> soll."}),
-    labor({titel:"Die dritte Seite",punkte:20,files:START,offen:"fotos.html",ansicht:"fotos.html",neueDatei:true,
+    labor({sauber:sauber17,titel:"Die dritte Seite",punkte:20,files:START,offen:"fotos.html",ansicht:"fotos.html",neueDatei:true,
       /* Seit 09.12.2026 (Talib: leichter machen): fotos.html liegt schon da, die Kinder füllen nur Lücken */
       luecke:F=>{if(F["fotos.html"]==null&&Object.keys(F).length<3)F["fotos.html"]=seite("Fotos",'    <p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a> | <a href="fotos.html">Fotos</a></p>\n    <h1></h1>\n');
         ["index.html","hobbys.html"].forEach(d=>{if(F[d]==null||lbLink(F,d,"fotos.html"))return;const z=F[d].split("\n"),k=menueDa(F,d)?z.findIndex(x=>/<p>.*<a\b.*<\/a>\s*<\/p>/i.test(x)):-1;
@@ -149,7 +162,7 @@ station({
     webSurfer({titel:"Menü-Profi",punkte:10,seiten:NEWS,auftrag:"Die Schülerzeitung hat oben ein Menü. Nutz es!",
       missionen:[{ziel:"witze.html",max:1},{ziel:"musik.html",max:1},{kaputt:true}],
       merke:"Mit einem Menü kommst du von <b>jeder</b> Seite mit einem Klick überall hin. Aber nur, wenn jeder Link stimmt!"}),
-    labor({titel:"Mach es kaputt",punkte:10,files:START,offen:"index.html",ansicht:"index.html",
+    labor({sauber:sauber17,titel:"Mach es kaputt",punkte:10,files:START,offen:"index.html",ansicht:"index.html",
       zeileF:F=>{const z=(F["index.html"]||"").split("\n"),k=z.findIndex(x=>/href\s*=\s*"hobbys?\.html"/.test(x));return k>=0?k+1:null},
       auftrag:"Profis testen, was passiert, wenn etwas schiefgeht.",
       schritte:[["In der gelben Zeile: Lösch bei `hobbys.html` das s – also `hobby.html`",F=>/href\s*=\s*"hobby\.html"/.test(F["index.html"]||"")],["Klick im Browser auf den kaputten Link",(F,s)=>s.geklickt.includes("hobby.html")]],
@@ -158,7 +171,7 @@ station({
       ok:"Klick den kaputten Link an!"}),
     bugJagd({titel:"Bug-Jagd",punkte:15,auftrag:"Im Menü stecken drei Bugs. Klick genau auf die falsche Stelle!",ordner:["index.html","hobbys.html","fotos.html"],
       code:['<p>','  <a href="index.html">Start</a> |','  <a href=[["hobby.html"|"hobbys.html"|Die Datei heißt hobbys.html – mit s.]]>Hobbys</a> |','  <a href=[[fotos.html"|"fotos.html"|Vor fotos.html fehlt ein Anführungszeichen.]]>Fotos</a>','[[</a>|</p>|Das Menü fängt mit <p> an – also endet es mit </p>.]]']}),
-    labor({titel:"Profi: Ein Link ins Internet",punkte:15,files:START,offen:"index.html",ansicht:"index.html",
+    labor({sauber:sauber17,titel:"Profi: Ein Link ins Internet",punkte:15,files:START,offen:"index.html",ansicht:"index.html",
       luecke:F=>lueckeRein(F,"index.html",'    <p><a href="">Wikipedia</a></p>',F=>[...lbDoc(F["index.html"]).querySelectorAll("a")].some(a=>/^https:\/\/(www\.)?wikipedia\.de\/?$/i.test((a.getAttribute("href")||"").trim())&&a.textContent.trim())),zeileF:F=>lueckeZeile(F,"index.html"),
       auftrag:"Links können auch zu fremden Websites führen. Dann brauchst du die ganze Adresse.",
       schritte:[["Tipp in die Lücke `\"\"` die ganze Adresse: `https://www.wikipedia.de`",F=>[...lbDoc(F["index.html"]).querySelectorAll("a")].some(a=>/^https:\/\/(www\.)?wikipedia\.de\/?$/i.test((a.getAttribute("href")||"").trim())&&a.textContent.trim())],["Klick ihn im Browser an",(F,s)=>s.geklickt.some(h=>/^https?:/i.test(h))]],
@@ -178,7 +191,7 @@ station({
       ["Was sieht man im Browser von <code>&lt;a href=\"team.html\"&gt;Unser Team&lt;/a&gt;</code>?",["Unser Team","team.html","href"],0]]}),
 
     /* ===== Profi-Zone: für alle, die schneller sind ===== */
-    labor({titel:"Profi: Neuer Tab",punkte:15,files:START,offen:"index.html",ansicht:"index.html",
+    labor({sauber:sauber17,titel:"Profi: Neuer Tab",punkte:15,files:START,offen:"index.html",ansicht:"index.html",
       luecke:F=>{if(extern(F,true))return;let h=F["index.html"]||"";if(/<a href="(https?:[^"]+)"(?! target)/.test(h))h=h.replace(/<a href="(https?:[^"]+)"(?! target)/,'<a href="$1" target=""');
         else h=h.replace("</body>",'  <p><a href="https://www.wikipedia.de" target="">Wikipedia</a></p>\n  </body>');F["index.html"]=h},zeileF:F=>leerZeile(F,"index.html"),
       auftrag:"Fremde Websites öffnet man in einem neuen Tab. Dann bleibt deine Seite offen.",
@@ -191,31 +204,40 @@ station({
       missionen:[{ziel:"schatz.html",max:3},{ziel:"turm.html",max:2},{ziel:"verlies.html",max:2},{kaputt:true}],
       merke:"Große Websites sind wie ein Labyrinth. Ein gutes Menü sorgt dafür, dass man nie lange suchen muss."}),
     labor({titel:"Profi: Sprung nach oben",punkte:20,files:START,offen:"hobbys.html",ansicht:"hobbys.html",
-      luecke:F=>{let h=F["hobbys.html"];if(h==null||sprung(h))return;if(!mitId(h))h=h.replace(/<h1>/,'<h1 id="">');if(!/href="#/.test(h))h=h.replace("</body>",'  <p><a href="">Nach oben</a></p>\n  </body>');F["hobbys.html"]=h},zeileF:F=>leerZeile(F,"hobbys.html"),
-      auftrag:"Lange Seiten brauchen einen Knopf „Nach oben“. Dafür gibt es Sprungmarken.",
-      schritte:[["Gib der Überschrift einen Namen: In die Lücke bei `id=` tippst du `oben`",F=>mitId(F["hobbys.html"]),"hobbys.html"],["Ganz unten im Link: In die Lücke bei `href=` tippst du `#oben`",F=>sprung(F["hobbys.html"])]],
-      tipp:'Erst <code>&lt;h1 id="oben"&gt;Meine Hobbys&lt;/h1&gt;</code>, dann unten <code>&lt;a href="#oben"&gt;Nach oben&lt;/a&gt;</code>. Das # bedeutet: auf dieser Seite.',
-      merke:"<code>id=\"name\"</code> setzt eine Marke. <code>href=\"#name\"</code> springt dorthin, ohne eine neue Datei zu laden.",
+      /* 09.12.2026 abends (Talib: „zu viel los“): Datei aufgeräumt, je Schritt genau eine gelbe Lücke, Marke wandert selbst weiter */
+      sauber:F=>{sauberSpaet(F);let h=F["hobbys.html"];if(h==null||sprung(h))return;if(!/<h1\b[^>]*\bid=/.test(h))h=h.replace(/<h1>/,'<h1 id="">');
+        if(!/Nach oben/.test(h))h=h.replace(/\n\s*<\/body>/,'\n    <p><a href="">Nach oben</a></p>\n  </body>');F["hobbys.html"]=h},
+      zeileF:F=>lbLueckeZeile(F,"hobbys.html"),
+      auftrag:"Ein Link kann auch nach oben springen – auf derselben Seite.",
+      schritte:[["Die Überschrift bekommt einen Namen. Tipp in die gelbe Lücke: `oben`",F=>mitId(F["hobbys.html"]),"hobbys.html"],["Jetzt unten der Link. Tipp in die gelbe Lücke: `#oben`",F=>sprung(F["hobbys.html"]),"hobbys.html"]],
+      tipp:'Oben: <code>&lt;h1 id="oben"&gt;</code>. Unten: <code>&lt;a href="#oben"&gt;</code>. Das # heißt: Such die Marke auf dieser Seite.',
+      merke:"<code>id=\"oben\"</code> ist ein Name für eine Stelle. <code>href=\"#oben\"</code> springt genau dorthin.",
       pruef:F=>sprung(F["hobbys.html"]),
-      teil:F=>mitId(F["hobbys.html"])?"Die Marke ist da. Jetzt fehlt der Link mit <code>#</code> und genau diesem Namen.":"",
       gut:"Sprungmarke gesetzt! So funktionieren die Inhaltsverzeichnisse bei Wikipedia.",
-      loesung:F=>{let h=F["hobbys.html"];if(!mitId(h))h=h.replace(/<h1>/,'<h1 id="oben">');if(!sprung(h))h=h.replace("</body>",'  <p><a href="#oben">Nach oben</a></p>\n  </body>');F["hobbys.html"]=h}}),
+      loesung:F=>{let h=F["hobbys.html"];h=h.replace(/<h1 id="">/,'<h1 id="oben">').replace(/<a href="">Nach oben/,'<a href="#oben">Nach oben');if(!mitId(h))h=h.replace(/<h1>/,'<h1 id="oben">');if(!sprung(h))h=h.replace("</body>",'  <p><a href="#oben">Nach oben</a></p>\n  </body>');F["hobbys.html"]=h}}),
     codeInvasion({titel:"Profi: Mutterschiff",punkte:15,auftrag:"Die schwerste Welle: ganze Links. Tipp genau!",
       wellen:[{s:"PROFI-WELLE!",sub:"Lange Wörter!",woerter:['href="index.html"','href="#oben"','target="_blank"',"https://","</a>",'id="oben"'],n:7},
         {s:"LETZTE WELLE!",sub:"Ganze Links!",woerter:['<a href="fotos.html">','<a href="#oben">','<h1 id="oben">','<a href="team.html">'],n:5}],
       boss:'<a href="https://www.wikipedia.de" target="_blank">Wiki</a>',
       merke:"Profis tippen Code blind. Je öfter du die Sonderzeichen tippst, desto schneller wirst du."}),
-    labor({titel:"Profi-Projekt: Deine Website",punkte:30,files:START,offen:"index.html",ansicht:"index.html",neueDatei:true,
-      auftrag:"Jetzt baust du eine richtige Website mit mindestens vier Seiten. Das Thema bestimmst du.",
-      schritte:[["Leg so viele neue Seiten an, dass es mindestens 4 sind (＋ oben)",F=>eigeneSeiten(F).length>=4],["Jede Seite hat eine eigene Überschrift und Text, eine Liste oder ein Bild",F=>eigeneSeiten(F).length>=4&&eigeneSeiten(F).every(n=>seiteGefuellt(F[n]))],["Auf jeder Seite ein Menü zu allen anderen Seiten",F=>eigeneSeiten(F).length>=4&&alleVerlinkt(F)],["Irgendwo ein Link ins Internet, der in einem neuen Tab aufgeht",F=>extern(F,true)],["Klick dich im Browser durch mindestens 4 Seiten",(F,s)=>new Set(s.geklickt).size>=4]],
-      tipp:"Ideen: Lieblingsspiel, Verein, Haustier, Lieblingsserie. Fertige Seiten haben ein Menü – kopier es mit Strg + C und Strg + V.",
-      merke:"Eine gute Website: klare Seiten, jede mit Überschrift, und ein Menü, das überall gleich ist.",
-      pruef:(F,s)=>eigeneSeiten(F).length>=4&&eigeneSeiten(F).every(n=>seiteGefuellt(F[n]))&&alleVerlinkt(F)&&extern(F,true),
-      teil:F=>{const n=eigeneSeiten(F);if(n.length<4)return`Du hast ${n.length} von 4 Seiten.`;const l=n.filter(x=>!seiteGefuellt(F[x]));if(l.length)return`Noch zu leer: <code>${l.join("</code>, <code>")}</code>`;const m=n.filter(d=>!n.every(z=>lbLink(F,d,z)));return m.length?`Das Menü ist noch nicht komplett in: <code>${m.join("</code>, <code>")}</code>`:extern(F,true)?"":"Es fehlt noch der Link ins Internet mit target=\"_blank\"."},
-      gut:"Das ist eine echte Website. In Stunde 18 machst du sie fit fürs Handy.",
-      loesung:F=>{["fotos.html","freunde.html"].forEach((n,i)=>{if(eigeneSeiten(F).length<4&&!F[n])F[n]=seite(n,`    <h1>${["Meine Fotos","Meine Freunde"][i]}</h1>\n    <p>Hier kommt bald mehr.</p>\n`)});
-        eigeneSeiten(F).forEach(d=>{if(!seiteGefuellt(F[d]))F[d]=F[d].replace("</body>","  <h1>"+d+"</h1>\n    <p>Text</p>\n  </body>")});
-        const n=eigeneSeiten(F),m="<p>"+n.map(z=>`<a href="${z}">${z.replace(".html","")}</a>`).join(" | ")+"</p>";n.forEach(d=>{if(!n.every(z=>lbLink(F,d,z)))F[d]=F[d].replace("<body>","<body>\n    "+m)});
-        if(!extern(F,true))F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="https://www.wikipedia.de" target="_blank">Wikipedia</a></p>\n  </body>')}}),
+    labor({titel:"Profi-Projekt: Deine Website",punkte:30,files:START,offen:"kontakt.html",ansicht:"kontakt.html",
+      /* 09.12.2026 abends (Talib: zu hart): festes Thema, Seite 4 „Kontakt“ liegt fertig da, Schritt für Schritt je eine Lücke, Tab wechselt selbst */
+      sauber:F=>{sauberSpaet(F);
+        if(F["fotos.html"]==null)F["fotos.html"]=seite("Fotos",'    <p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a> | <a href="fotos.html">Fotos</a></p>\n    <h1>Meine Fotos</h1>\n    <p>Hier kommen bald Fotos hin.</p>\n');
+        if(F["kontakt.html"]==null)F["kontakt.html"]=seite("Kontakt",MENUE4.replace('href="">Kontakt','href="kontakt.html">Kontakt')+'\n    <h1></h1>\n    <p>Du findest mich in der Klasse 7.</p>\n    <p><a href="https://www.wikipedia.de" target="">Wikipedia</a></p>\n');
+        ["index.html","hobbys.html","fotos.html"].forEach(d=>{if(F[d]==null||/>Kontakt<\/a>/.test(F[d]))return;const z=F[d].split("\n").filter(x=>!MZ(x)),b=z.findIndex(x=>/<body>/i.test(x));if(b<0)return;z.splice(b+1,0,MENUE4);F[d]=z.join("\n")})},
+      zeileF:F=>lbLueckeZeile(F,"kontakt.html"),
+      auftrag:"Deine Website bekommt Seite 4: Kontakt. Verbinde sie mit allen Seiten.",
+      schritte:[["Die neue Seite kontakt.html ist da. Tipp in die gelbe Lücke: `Kontakt`",F=>{const h=lbDoc(F["kontakt.html"]||"").querySelector("h1");return!!h&&h.textContent.trim().length>1},"kontakt.html"],
+        ["In index.html fehlt Kontakt im Menü. Tipp in die gelbe Lücke: `kontakt.html`",F=>lbLink(F,"index.html","kontakt.html"),"index.html"],
+        ["Jetzt in hobbys.html: wieder `kontakt.html`",F=>lbLink(F,"hobbys.html","kontakt.html"),"hobbys.html"],
+        ["Und in fotos.html: wieder `kontakt.html`",F=>lbLink(F,"fotos.html","kontakt.html"),"fotos.html"],
+        ["Zurück in kontakt.html: Der Wikipedia-Link soll in einem neuen Tab aufgehen. Tipp in die Lücke: `_blank`",F=>extern(F,true),"kontakt.html"],
+        ["Fertig! Klick dich rechts im Browser durchs Menü: Start, Hobbys, Fotos, Kontakt",(F,s)=>new Set(s.geklickt).size>=3]],
+      tipp:"Zwischen die Anführungszeichen kommt immer der Dateiname: <code>kontakt.html</code>. Beim Wikipedia-Link: <code>target=\"_blank\"</code>.",
+      merke:"Eine gute Website: jede Seite mit Überschrift, und ein Menü, das auf jeder Seite gleich ist.",
+      pruef:F=>P4.every(d=>F[d]!=null&&P4.every(z=>z===d||lbLink(F,d,z)))&&!!lbDoc(F["kontakt.html"]).querySelector("h1")?.textContent.trim()&&extern(F,true),
+      gut:"Vier Seiten, ein Menü, ein Link ins Internet: Das ist eine echte Website. In Stunde 18 machst du sie fit fürs Handy.",
+      loesung:F=>{Object.keys(F).forEach(d=>{F[d]=F[d].replace(/<a href="">Kontakt<\/a>/g,'<a href="kontakt.html">Kontakt</a>')});if(F["kontakt.html"])F["kontakt.html"]=F["kontakt.html"].replace("<h1></h1>","<h1>Kontakt</h1>").replace('target=""','target="_blank"')}}),
   ]});
 }

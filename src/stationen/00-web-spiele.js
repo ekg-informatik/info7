@@ -21,20 +21,20 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
   const mission=(ok=false)=>{const pkt=`<div class="ws2-pkt">${M.map((_,k)=>`<i class="${k<d.m||(ok&&k===d.m)?"da":k===d.m?"jetzt":""}"></i>`).join("")}</div>`;
     if(fertig())return`<div class="ws2-mis ok"><div class="ws2-kopf">${i7Ico("flagge","mini")}<span>Mission</span>${pkt}</div><div class="ws2-ziel">${i7Ico("haken","riesig")}<b>Alle Missionen geschafft!</b></div></div>`;
     const m=M[d.m],z=seiten[m.ziel]||{};
-    const bild=ok?i7Ico("haken","riesig"):m.kaputt?`<span class="ws2-kap">${i7Ico("kaputt","riesig")}</span>`:i7Medaille(z.emoji,z.farbe,"ws2-med");
+    const bild=ok?i7Ico("haken","riesig"):m.kaputt?`<span class="ws2-kap">${i7Ico("kaputt","riesig")}</span>`:i7Medaille(i7Ico("ziel"),z.farbe,"ws2-med");
     return`<div class="ws2-mis${m.kaputt?" kaputt":""}${ok?" ok":""}"><div class="ws2-kopf">${i7Ico(m.kaputt?"werkzeug":"ziel","mini")}<span>Mission ${d.m+1}</span>${pkt}</div>
       <div class="ws2-ziel">${bild}<small>${ok?"":m.kaputt?"Dein Auftrag":"Finde die Seite"}</small><b>${ok?"Geschafft!":m.kaputt?"Den kaputten Link":esc(z.titel)}</b>${!ok&&!m.kaputt?`<code>${wsEsc(m.ziel)}</code>`:""}</div>
-      ${m.max&&!ok?`<div class="ws2-klicks"><small>Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks</small><div class="ws-spuren">${Array.from({length:m.max},(_,k)=>`<i class="${k<klicks?"weg":""}">${i7Ico("fuss")}</i>`).join("")}</div></div>`:""}
+      ${m.max&&!ok?`<div class="ws2-klicks"><small>Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks</small><div class="ws-spuren">${Array.from({length:m.max},(_,k)=>`<i class="ws2-kp${k<klicks?" weg":""}"></i>`).join("")}</div></div>`:""}
       ${m.kaputt&&!ok?`<em>Ein Link führt zu einer Seite, die es nicht gibt.</em>`:""}</div>`};
   /* Spur: welche Seiten man schon besucht hat (wie ein Brotkrumen-Pfad) */
   const spur=()=>{const m=M[d.m]||{},L=verlauf.length,zeig=verlauf.slice(-4),falsch=!fertig()&&akt!==start&&!m.kaputt&&seiten[akt]&&akt!==m.ziel;
     return`<div class="ws2-spur${falsch?" falsch":""}"><small>Deine Spur</small>${L>4?`<span class="ws2-k">…</span><i class="ws2-pf">›</i>`:""}${zeig.map((n,k)=>{const h=seiten[n],letzt=k===zeig.length-1;
-      return`${k?`<i class="ws2-pf">›</i>`:""}<span class="ws2-k${letzt?" hier":""}${h?"":" tot"}">${letzt?i7Ico("pin","mini"):""}${h?h.emoji+" "+esc(h.titel):"404"}</span>`}).join("")}
+      return`${k?`<i class="ws2-pf">›</i>`:""}<span class="ws2-k${letzt?" hier":""}${h?"":" tot"}">${letzt?i7Ico("pin","mini"):""}${h?esc(h.titel):"404"}</span>`}).join("")}
       ${falsch?`<em>Nicht das Ziel – klick weiter oder ← zurück</em>`:""}</div>`};
   const seite=n=>{const s=seiten[n];
     if(!s)return`<div class="ws-404"><span class="ws2-robo">${I7_ICONS.robo404}</span><b>404</b><p>Seite nicht gefunden</p><small>Die Datei <code>${wsEsc(n)}</code> gibt es nicht.</small></div>`;
     return`<div class="ws-seite" style="--f:${s.farbe||"#7a5af5"}">${s.menue?`<nav class="ws-menue">${s.menue.map(([t,z])=>`<a data-z="${wsEsc(z)}"${z===n?' class="akt"':""}>${esc(t)}</a>`).join("")}</nav>`:""}
-      <div class="ws2-hero">${i7Medaille(s.emoji||"📄",s.farbe||"#7a5af5","ws2-hm")}<div><h3>${esc(s.titel)}</h3><p>${s.text||""}</p></div></div>
+      <div class="ws2-hero">${i7Medaille(`<b class="ws2-bst">${esc((s.titel||"?")[0])}</b>`,s.farbe||"#7a5af5","ws2-hm")}<div><h3>${esc(s.titel)}</h3><p>${s.text||""}</p></div></div>
       ${s.links?.length?`<div class="ws2-tueren">${s.links.map(([t,z])=>`<a data-z="${wsEsc(z)}" class="ws2-tuer">${i7Ico("tuer")}<span>${esc(t)}</span><i>›</i></a>`).join("")}</div>`:""}
       ${s.artikel?.length?`<div class="ws2-artikel">${s.artikel.map(([e,t,x])=>`<div class="ws2-art"><span>${e}</span><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("")}</div>`:""}</div>`};
   const zeichne=()=>{
