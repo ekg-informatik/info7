@@ -6016,7 +6016,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="caa28a6fef";
+const VERSION="48179c4982";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -13049,9 +13049,12 @@ const leeren=F=>{F["uebung.html"]=LEER};
 const cssU=F=>[...D(F).querySelectorAll("style")].map(x=>x.textContent).join("\n");
 const hat=(F,sel,eig,wert)=>[...cssU(F).matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].split(",").some(s=>s.trim().toLowerCase()===sel)&&new RegExp("(^|[;\\s])"+eig+"\\s*:\\s*"+(wert||"[^;}]+"),"i").test(m[2]));
 const ganzeSeite=F=>{const h=F["probe.html"]||"",d=lbDoc(h);return{geruest:/<!doctype html>/i.test(h)&&/<html/i.test(h)&&/<head/i.test(h)&&/<body/i.test(h),title:!!d.querySelector("title")?.textContent.trim(),
-  h1:!!d.querySelector("h1")?.textContent.trim(),p:[...d.querySelectorAll("p")].some(p=>p.textContent.trim().length>=10),ul:[...d.querySelectorAll("ul")].some(u=>u.querySelectorAll("li").length>=3),
+  h1:!!d.querySelector("h1")?.textContent.trim(),p:[...d.querySelectorAll("p")].some(p=>p.textContent.trim().length>=10),ul:[...d.querySelectorAll("ul")].some(u=>[...u.querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=3),
   a:[...d.querySelectorAll("a")].some(a=>/^https:\/\/\S+\.\S+/.test((a.getAttribute("href")||"").trim())&&a.textContent.trim()),
-  css:[...[...d.querySelectorAll("style")].map(x=>x.textContent).join("\n").matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].trim().toLowerCase()==="body"&&/background-color\s*:/i.test(m[2]))}};
+  css:[...[...d.querySelectorAll("style")].map(x=>x.textContent).join("\n").matchAll(/([^{}]+)\{([^}]*)\}/g)].some(m=>m[1].trim().toLowerCase()==="body"&&/background-color\s*:\s*[^;\s}]/i.test(m[2]))}};
+/* Seit 09.12.2026 (Talib: Code nur als Lücke, frei tippen nur Profi): Pflicht-Labore bekommen eine gelbe Lücken-Zeile */
+const UZ=F=>lbLueckeZeile(F,"uebung.html");
+const PROBE_L=`<!DOCTYPE html>\n<html>\n  <head>\n    <title></title>\n    <style>\n      body { background-color: ; }\n    </style>\n  </head>\n  <body>\n    <h1></h1>\n    <p></p>\n    <ul>\n      <li></li>\n      <li></li>\n      <li></li>\n    </ul>\n    <a href="">Mehr dazu</a>\n  </body>\n</html>`;
 const PROBE=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>Mein Lieblingsspiel</title>\n    <style>\n      body { background-color: lightyellow; }\n    </style>\n  </head>\n  <body>\n    <h1>Mein Lieblingsspiel</h1>\n    <p>Ich spiele es jeden Freitag.</p>\n    <ul>\n      <li>Level 1</li>\n      <li>Level 2</li>\n      <li>Level 3</li>\n    </ul>\n    <a href="https://www.wikipedia.de">Mehr dazu</a>\n  </body>\n</html>`;
 
 station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
@@ -13103,15 +13106,20 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
         ["einen Absatz schreiben","","h","einen Absatz schreiben"],["die Schrift größer machen","","c","die Schrift größer machen"],["den Seitentitel festlegen","","h","den Seitentitel festlegen"],["dem Bild runde Ecken geben","","c","dem Bild runde Ecken geben"]],
       merke:"<b>HTML</b> = was auf der Seite ist (Inhalt). <b>CSS</b> = wie es aussieht (Farben, Schrift, Größe)."}),
     labor({titel:"Eine Liste schreiben",punkte:10,...L,
-      auftrag:"Schreib in den body eine Liste mit Punkten und drei Einträgen deiner Wahl – ganz ohne Vorlage.",
-      tipp:"Eine Liste mit Punkten beginnt mit <code>&lt;ul&gt;</code>, jeder Eintrag steht in <code>&lt;li&gt;…&lt;/li&gt;</code>.",
+      auftrag:"Die Liste mit Punkten steht schon. Schreib in jede gelbe Zeile einen Eintrag deiner Wahl.",
+      luecke:F=>lbLuecke(F,"uebung.html","    <ul>\n      <li></li>\n      <li></li>\n      <li></li>\n    </ul>",{vor:/<\/body>/}),zeileF:UZ,
+      schritte:[["Zwischen jedes `<li>` und `</li>` ein Wort, zum Beispiel `Pizza`",F=>[...D(F).querySelectorAll("ul li")].filter(l=>l.textContent.trim()).length>=3]],
+      tipp:"Klick zwischen <code>&lt;li&gt;</code> und <code>&lt;/li&gt;</code> und tipp ein Wort. Das machst du dreimal.",
+      merke:"<code>&lt;ul&gt;</code> macht eine Liste mit Punkten. Jeder Eintrag steht in <code>&lt;li&gt;…&lt;/li&gt;</code>. Genau das wird in der Arbeit gefragt.",
       vorher:leeren,
       pruef:F=>[...D(F).querySelectorAll("ul")].some(u=>[...u.querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=3)&&/<\/ul>/i.test(F["uebung.html"]),
       teil:F=>/<ol/i.test(F["uebung.html"])?"Das ist eine Liste mit Zahlen. Gefragt ist eine mit Punkten.":(F["uebung.html"].match(/<li>/gi)||[]).length>0?"Prüf: drei Einträge, jeder mit <code>&lt;li&gt;</code> und <code>&lt;/li&gt;</code>, außen <code>&lt;ul&gt;</code>…<code>&lt;/ul&gt;</code>.":"",
       gut:"Genau so steht es in der Arbeit richtig.",
       loesung:F=>{F["uebung.html"]=LEER.replace("<body>\n","<body>\n    <ul>\n      <li>Pizza</li>\n      <li>Döner</li>\n      <li>Sushi</li>\n    </ul>\n")}}),
     labor({titel:"Eine Liste mit Zahlen",punkte:10,...L,
-      auftrag:"Jetzt eine Liste mit Zahlen: deine Top 4 (Spiele, Serien, Essen …). Lösch die alte Liste vorher.",
+      auftrag:"Mach aus deiner Punkte-Liste eine Zahlen-Liste mit 4 Einträgen.",
+      luecke:F=>{let h=F["uebung.html"]||LEER;if(!/<(ul|ol)/i.test(h))h=h.replace("</body>","  <ul>\n      <li>Pizza</li>\n      <li>Döner</li>\n      <li>Sushi</li>\n    </ul>\n  </body>");F["uebung.html"]=h.replace(/(\n[ \t]*)<\/(ul|ol)>/i,"$1  <li></li>$1</$2>")},zeileF:UZ,
+      schritte:[["Tausch oben `<ul>` gegen `<ol>` und unten `</ul>` gegen `</ol>`",F=>/<ol/i.test(F["uebung.html"])&&/<\/ol>/i.test(F["uebung.html"])],["Füll die neue gelbe Zeile mit deinem 4. Eintrag",F=>[...D(F).querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=4]],
       tipp:"Eine Liste mit Zahlen beginnt mit <code>&lt;ol&gt;</code> (ordered list) – die Einträge bleiben <code>&lt;li&gt;</code>.",
       pruef:F=>[...D(F).querySelectorAll("ol")].some(u=>[...u.querySelectorAll("li")].filter(l=>l.textContent.trim()).length>=4)&&/<\/ol>/i.test(F["uebung.html"]),
       teil:F=>/<ol/i.test(F["uebung.html"])?"Prüf: vier Einträge mit <code>&lt;li&gt;</code>, am Ende <code>&lt;/ol&gt;</code>.":/<ul/i.test(F["uebung.html"])?"Das ist noch die Liste mit Punkten. Für Zahlen brauchst du <code>&lt;ol&gt;</code>.":"",
@@ -13119,14 +13127,19 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
       gut:"Top 4 steht!",
       loesung:F=>{F["uebung.html"]=LEER.replace("<body>\n","<body>\n    <ol>\n      <li>Minecraft</li>\n      <li>Fortnite</li>\n      <li>FIFA</li>\n      <li>Mario Kart</li>\n    </ol>\n")}}),
     labor({titel:"Einen Link schreiben",punkte:10,...L,
-      auftrag:"Schreib einen Link, der auf die Datei videos.html im selben Ordner führt. Der Text soll „Meine Videos“ lauten.",
+      auftrag:"Der Link „Meine Videos“ soll die Datei videos.html öffnen. Füll das Ziel aus.",
+      luecke:F=>lbLuecke(F,"uebung.html",'    <a href="">Meine Videos</a>',{vor:/<\/body>/},F=>lbLink(F,"uebung.html","videos.html")),zeileF:UZ,
+      schritte:[["In der gelben Zeile zwischen die Anführungszeichen `\"\"` tippst du `videos.html`",F=>lbLink(F,"uebung.html","videos.html")]],
       tipp:"<code>&lt;a href=\"Datei\"&gt;Text&lt;/a&gt;</code> – bei einer Datei im selben Ordner reicht ihr Name.",
+      merke:"Im <b>href</b> steht, wohin der Link führt. Zwischen <code>&gt;</code> und <code>&lt;/a&gt;</code> steht der Text, den man sieht.",
       pruef:F=>lbLink(F,"uebung.html","videos.html")&&[...D(F).querySelectorAll("a")].some(a=>a.textContent.trim()==="Meine Videos"),
       teil:F=>/<a/i.test(F["uebung.html"])?"Prüf genau: <code>videos.html</code> im href (mit Anführungszeichen), „Meine Videos“ zwischen den Tags.":"",
       gut:"Perfekt – genau so geht es in der Arbeit.",
       loesung:F=>{F["uebung.html"]=F["uebung.html"].replace("</body>",'  <a href="videos.html">Meine Videos</a>\n  </body>')}}),
     labor({titel:"Eine CSS-Regel schreiben",punkte:10,...L,
-      auftrag:"Schreib eine CSS-Regel, die den Hintergrund der ganzen Seite lightgreen färbt. Der `<style>`-Bereich gehört in den head.",
+      auftrag:"Die ganze Seite soll einen hellgrünen Hintergrund bekommen. Füll die Lücke in der CSS-Regel.",
+      luecke:F=>{const h=F["uebung.html"]||LEER;if(!/<\/style>/i.test(h))F["uebung.html"]=h.replace("</head>","  <style>\n      body { background-color: ; }\n    </style>\n  </head>");else lbLuecke(F,"uebung.html","      body { background-color: ; }",{vor:/<\/style>/},F=>hat(F,"body","background-color","lightgreen"))},zeileF:UZ,
+      schritte:[["Nach `background-color:` tippst du `lightgreen`",F=>hat(F,"body","background-color","lightgreen")]],
       tipp:"<code>&lt;style&gt; body { background-color: lightgreen; } &lt;/style&gt;</code> – zwischen <code>&lt;head&gt;</code> und <code>&lt;/head&gt;</code>.",
       pruef:F=>hat(F,"body","background-color","lightgreen")&&/<head>[\s\S]*<style[\s\S]*<\/head>/i.test(F["uebung.html"]),
       teil:F=>/<style/i.test(F["uebung.html"])?"Prüf: <code>body { background-color: lightgreen; }</code> – mit Doppelpunkt, Semikolon und geschweiften Klammern, im head.":"",
@@ -13141,9 +13154,10 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
         ['&lt;a href="https://www.tagesschau.de"&gt;Nachrichten&lt;/a&gt;',true,"Die Tagesschau bringt Nachrichten – passt."],['&lt;a href="https://amaz0n-gewinn.de"&gt;Amazon&lt;/a&gt;',false,"amaz0n mit einer Null – eine Falle."]],
       merke:"Der Linktext kann lügen – das Ziel steht im <b>href</b>. Darum vor dem Klicken mit der Maus drauf zeigen und unten links die echte Adresse lesen."}),
     labor({titel:"Probe-Arbeit: Eine ganze Seite",punkte:25,files:{"probe.html":""},offen:"probe.html",ansicht:"probe.html",
-      auftrag:"Die Generalprobe: Schreib eine ganze Seite über dein Lieblingsspiel – ohne Vorlage. Die Liste oben hakt sich selbst ab.",
-      schritte:[["Grundgerüst mit `<title>`",F=>{const s=ganzeSeite(F);return s.geruest&&s.title}],["`<h1>` und ein Absatz `<p>`",F=>{const s=ganzeSeite(F);return s.h1&&s.p}],["Eine Liste mit 3 Punkten",F=>ganzeSeite(F).ul],["Ein Link zu einer Website mit `https://`",F=>ganzeSeite(F).a],["Im `<style>`: `body` mit `background-color`",F=>ganzeSeite(F).css]],
-      tipp:"Fang mit dem Grundgerüst an und arbeite dich von oben nach unten durch die Liste.",
+      auftrag:"Die Generalprobe: Das Gerüst steht. Füll alle Lücken für eine Seite über dein Lieblingsspiel.",
+      luecke:F=>{if(!/<body/i.test(F["probe.html"]||""))F["probe.html"]=PROBE_L},zeileF:F=>lbLueckeZeile(F,"probe.html"),
+      schritte:[["Bei `<title>`: der Name deines Spiels",F=>{const s=ganzeSeite(F);return s.geruest&&s.title}],["Eine Farbe nach `background-color:`, z. B. `lightyellow`",F=>ganzeSeite(F).css],["`<h1>` = Name des Spiels, `<p>` = ein Satz dazu",F=>{const s=ganzeSeite(F);return s.h1&&s.p}],["Drei Wörter in die Liste",F=>ganzeSeite(F).ul],["Link-Ziel mit `https://`, z. B. `https://www.wikipedia.de`",F=>ganzeSeite(F).a]],
+      tipp:"Arbeite von oben nach unten: jede gelbe Lücke einmal füllen.",
       merke:"Wenn du das kannst, kannst du die ganze Arbeit.",
       pruef:F=>Object.values(ganzeSeite(F)).every(Boolean),gut:"Generalprobe bestanden. Du bist bereit für die Arbeit!",
       loesung:F=>{F["probe.html"]=PROBE}}),
