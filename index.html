@@ -4969,6 +4969,12 @@ section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):active){transform:translateY(
 }
 
 .kf-feld.bs .bo-banner,.kf-feld.vg .bo-banner{font-size:clamp(30px,7vh,58px);top:6%}
+
+/* Schach: Figuren ziehen (09.12.2026) */
+.bs-brett{touch-action:none;-webkit-user-select:none;user-select:none}
+.bs-fig.haengt{z-index:5;transition:none;filter:drop-shadow(0 10px 6px rgba(31,35,64,.45));pointer-events:none}
+.bs-f.ueber{box-shadow:inset 0 0 0 5px #19b48f,inset 0 0 0 100px rgba(25,180,143,.3)}
+.bs-f.meins .bs-fig{cursor:grab}
 /* ===== Startseite im Laptop-Look (06.12.2026) – nur wenn body.sn gesetzt ist (seiteStart in app.js) =====
    Talib: Aufwärmen passte nicht zum Rest, Lernzeit-Eingabefeld verwirrte. Ziel: gleiche Welt wie die Stationen (Pastell-Wand mit Punkten,
    Fredoka, Koralle für die Handlung), alles auf einem Bildschirm, auch 1366×657. Darunter (schmal) darf gescrollt werden. */
@@ -6004,7 +6010,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="752c0f18dd";
+const VERSION="9aca7d8d7a";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8114,6 +8120,9 @@ function lbWeb(start){const p=laufend.prog;
 function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.tipp,art:o.art||"Code schreiben",auftrag:o.auftrag,labor:true,zeige(el,ctx){
   const web=lbWeb(o),F=web.files,d=ctx.daten;
   if(!d.init){d.init=1;if(o.vorher)o.vorher(F);ctx.speichern()}
+  /* Lücken-Vorlage (09.12.2026, Talib: Kinder schaffen es nicht, einen Link frei zu tippen): einmal pro Teil, auch wenn der Teil schon offen war */
+  if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2;ctx.speichern()}
+  if(o.zeileF)o.zeile=o.zeileF(F);
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
   const fertig=()=>ctx.geloest;
@@ -8204,7 +8213,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
     /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
     if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(o.zeile-1-(zu&&o.zeile-1>zu.a?zu.h.length:0),roh.length-1);
-      if(zi>=0){const pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+roh[zi].length;try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
+      if(zi>=0){const lk=roh[zi].indexOf('href=""'),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lk>=0?lk+6:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}
@@ -12159,6 +12168,11 @@ const START=()=>({
       <li>Basketball</li>
     </ul>
 `)});
+/* Lücke einbauen: halbe/kaputte Link-Zeilen entfernen, dann vor </body> eine Zeile mit leerem href (09.12.2026) */
+const lueckeRein=(F,datei,zeile,fertig)=>{if(F[datei]==null||fertig(F))return;let z=F[datei].split("\n").filter(x=>!(/<a\b/i.test(x)&&!/<\/a>/i.test(x)));
+  const b=z.findIndex(x=>/<\/body>/i.test(x));if(b<0)return;while(b>0&&z[b-1].trim()===""){z.splice(b-1,1);break}
+  const k=z.findIndex(x=>/<\/body>/i.test(x));z.splice(k,0,zeile);F[datei]=z.join("\n")};
+const lueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>/href=""/.test(x));return k>=0?k+1:Math.max(1,z.findIndex(x=>/<\/body>/i.test(x)))};
 const MENUE='<p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a></p>';
 const alleVerlinkt=F=>{const n=Object.keys(F);return n.length>=3&&n.every(d=>n.every(z=>lbLink(F,d,z)))};
 const menueDa=(F,d)=>lbLink(F,d,"index.html")&&lbLink(F,d,"hobbys.html");
@@ -12208,16 +12222,16 @@ station({
       runden:[{ziel:[["🚪","führt zu","hobbys.html"],["👆","Text","Meine Hobbys"]],teile:["<a",'href="hobbys.html"',">","Meine Hobbys","</a>"],extra:["<p>"],vorschau:'<a class="ck2-link">Meine Hobbys</a><div class="cp2-hin">🚪 führt zu <b>hobbys.html</b></div>'},
         {ziel:[["🚪","führt zu","fotos.html"],["👆","Text","Fotos"]],teile:["<a",'href="fotos.html"',">","Fotos","</a>"],extra:['href="Fotos.html"',"</p>"],warum:"Dateinamen genau so schreiben, wie die Datei heißt – klein!",vorschau:'<a class="ck2-link">Fotos</a><div class="cp2-hin">🚪 führt zu <b>fotos.html</b></div>'},
         {ziel:[["🚪","führt zu","index.html"],["👆","Text","Start"]],teile:["<a",'href="index.html"',">","Start","</a>"],extra:["<a>",'href="start.html"'],warum:"Die Startseite heißt index.html.",vorschau:'<a class="ck2-link">Start</a><div class="cp2-hin">🚪 führt zu <b>index.html</b></div>'}]}),
-    labor({titel:"Dein erster Link",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:9,
+    labor({titel:"Dein erster Link",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:9,luecke:F=>lueckeRein(F,"index.html",'    <a href="">Meine Hobbys</a>',F=>lbLink(F,"index.html","hobbys.html")),zeileF:F=>lueckeZeile(F,"index.html"),
       auftrag:"Deine Seite bekommt eine Tür zur Hobby-Seite.",
-      schritte:[["Schreib in die gelbe Zeile: `<a href=\"hobbys.html\">Meine Hobbys</a>`",F=>lbLink(F,"index.html","hobbys.html")],["Klick rechts im Browser auf deinen Link",(F,s)=>s.geklickt.includes("hobbys.html")]],
+      schritte:[["Klick in der gelben Zeile zwischen die zwei Anführungszeichen \"\" und tipp: `hobbys.html`",F=>lbLink(F,"index.html","hobbys.html")],["Klick rechts im Browser auf deinen Link",(F,s)=>s.geklickt.includes("hobbys.html")]],
       tipp:"Achte auf die Anführungszeichen um <code>hobbys.html</code> und auf den Schrägstrich in <code>&lt;/a&gt;</code>.",
       merke:"Liegt die Datei im selben Ordner, reicht ihr Name im <b>href</b>.",
       pruef:F=>lbLink(F,"index.html","hobbys.html"),klick:"hobbys.html",ok:"Dein Link ist da. Jetzt klick ihn rechts an!",
       loesung:F=>{F["index.html"]=F["index.html"].replace("</body>",'  <p><a href="hobbys.html">Meine Hobbys</a></p>\n  </body>')}}),
-    labor({titel:"Der Weg zurück",punkte:15,files:START,offen:"hobbys.html",ansicht:"hobbys.html",zeile:13,
+    labor({titel:"Der Weg zurück",punkte:15,files:START,offen:"hobbys.html",ansicht:"hobbys.html",zeile:13,luecke:F=>lueckeRein(F,"hobbys.html",'    <a href="">Zurück</a>',F=>lbLink(F,"hobbys.html","index.html")),zeileF:F=>lueckeZeile(F,"hobbys.html"),
       auftrag:"Auf der Hobby-Seite steckst du fest. Bau eine Tür zurück!",
-      schritte:[["Schreib in die gelbe Zeile: `<a href=\"index.html\">Zurück</a>`",F=>lbLink(F,"hobbys.html","index.html")],["Klick im Browser auf deinen Link",(F,s)=>s.geklickt.includes("index.html")]],
+      schritte:[["Klick in der gelben Zeile zwischen die zwei Anführungszeichen \"\" und tipp: `index.html`",F=>lbLink(F,"hobbys.html","index.html")],["Klick im Browser auf deinen Link",(F,s)=>s.geklickt.includes("index.html")]],
       tipp:"Genau wie beim ersten Link, nur das Ziel ist jetzt <code>index.html</code>: <code>&lt;a href=\"index.html\"&gt;Zurück&lt;/a&gt;</code>",
       pruef:F=>lbLink(F,"hobbys.html","index.html"),klick:"index.html",ok:"Jetzt klick deinen Link im Browser an!",
       loesung:F=>{F["hobbys.html"]=F["hobbys.html"].replace("</ul>",'</ul>\n    <p><a href="index.html">Zurück</a></p>')}}),
@@ -13250,7 +13264,7 @@ const KAMPF_ARTEN={
   raetsel:{titel:"RÄTSEL-RENNEN",ic:"🧩",regel:"Was kommt als Nächstes? Wer zuerst 6 schafft!",farbe:"#7a5af5",dauer:60},
   reaktion:{titel:"BLITZ-DUELL",ic:"⚡",regel:"Erst bei JETZT! tippen. Wer schneller ist, holt die Runde!",farbe:"#ffb020",dauer:32},
   lauf:{titel:"HÜPF-LAUF",ic:"🏃",regel:"Spring über Bugs und Lücken, sammle Code-Münzen!",farbe:"#35b6d6",dauer:45},
-  minischach:{titel:"MINI-SCHACH",ic:"♟",regel:"Kleines Brett, 8 Sekunden pro Zug. Setz matt oder schlag mehr!",farbe:"#e0569b",dauer:100},
+  minischach:{titel:"MINI-SCHACH",ic:"♟",regel:"Kleines Brett, 12 Sekunden pro Zug. Figur ziehen oder antippen. Setz matt oder schlag mehr!",farbe:"#e0569b",dauer:100},
   vierer:{titel:"VIERER-BLITZ",ic:"●",regel:"Vier in einer Reihe gewinnt. Nur 5 Sekunden pro Zug!",farbe:"#ff8a3c",dauer:60},
   prompt:{titel:"PROMPT-DUELL",ic:"✦",regel:"Bau aus Bausteinen den besseren Prompt für die KI!",farbe:"#13a3a0",dauer:80},
   schach:{titel:"SCHACH",ic:"♚",regel:"Echtes Schach. Jeder hat 4 Minuten Bedenkzeit.",farbe:"#6b4fd8",dauer:560,halle:true},
@@ -14281,10 +14295,10 @@ function brettTakt(api,o){
   T.tick=()=>{if(T.zu)return;const now=performance.now(),wer=T.amZug(),zeit=o.zugZeit(wer);
     if(wer!==ich&&T.post[T.n]!=null){const m=T.post[T.n];delete T.post[T.n];if(o.erlaubt(m))T.ausfuehren(m,false)}
     if(T.zu)return;
-    if(T.letzt&&now-T.wdh>1800&&T.amZug()!==ich){T.wdh=now;api.sende(T.letzt)}
+    if(T.letzt&&now-T.wdh>900&&T.amZug()!==ich){T.wdh=now;api.sende(T.letzt)}
     if(zeit!=null){const ueber=now-T.seit-zeit;
       if(wer===ich&&ueber>=0)T.ausfuehren(o.notZug(T.n),true);
-      else if(wer!==ich&&ueber>=3500)T.ausfuehren(o.notZug(T.n),false)}};
+      else if(wer!==ich&&ueber>=12000)T.ausfuehren(o.notZug(T.n),false)}};   // 09.12.: 3,5 s war im Schul-WLAN zu knapp → Bretter liefen auseinander
   T.com=(w)=>{if(T.zu||T.amZug()!==w.slot||!api.istCom(w.slot))return;
     if(!T.comBis)T.comBis=performance.now()+(o.comDenk?.()??(900+Math.random()*1600));
     if(performance.now()>=T.comBis){T.comBis=0;T.ausfuehren(o.comZug(),false)}};
@@ -14347,7 +14361,7 @@ const SCH_NAME={B:"Bauer",S:"Springer",L:"Läufer",T:"Turm",D:"Dame",K:"König"}
 /* Schach-Spiel für beide Größen. Mini: 8 s pro Zug, 100 s, Matt oder mehr Punkte gewinnt. Groß: 4 Minuten Bedenkzeit pro Person. */
 function schachSpiel(api,gross){
   const ich=api.ich,geg=api.info.wer.find(w=>w.slot!==ich),meins=api.info.wer.find(w=>w.slot===ich);
-  const farbe=s=>s===0?"w":"s",meineF=farbe(ich),N=gross?8:5,ZUG=8000;
+  const farbe=s=>s===0?"w":"s",meineF=farbe(ich),N=gross?8:5,ZUG=12000;
   let st=schachNeu(gross),wahl=-1,ziele=[],letzt=null,fertig=false,uhr={0:240000,1:240000},geschl={0:[],1:[]},ergebnis=null;
   const W=api.W;W[ich]=0;W[geg.slot]=0;
   api.feld.classList.add("bs",gross?"bs-gross":"bs-mini");
@@ -14405,7 +14419,29 @@ function schachSpiel(api,gross){
       if(!fertig&&st.b.filter(Boolean).length===2)schluss(null,"Nur noch die Könige: Unentschieden.");
       status()}});
   let zugStart=performance.now();
-  brett.addEventListener("click",e=>{const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+  /* Ziehen mit Maus oder Finger (09.12.2026: Kinder wollten die Figuren ziehen, Antippen allein hat bei manchen „nicht funktioniert“).
+     Antippen + Zielfeld antippen geht weiter. touch-action:none, damit das iPad beim Ziehen nicht scrollt. */
+  let zug=null;
+  const unter=e=>{const x=document.elementFromPoint(e.clientX,e.clientY);return x?.closest?.(".bs-f")};
+  brett.addEventListener("pointerdown",e=>{const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+    if(!p||p[0]!==meineF)return;
+    wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);malen();
+    if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein");return}
+    const fig=f.querySelector(".bs-fig");fig?.classList.remove("zieht");zug={i,x:e.clientX,y:e.clientY,fig,weit:false,id:e.pointerId};try{brett.setPointerCapture(e.pointerId)}catch(_){}
+    zug.ohneKlick=true});
+  brett.addEventListener("pointermove",e=>{if(!zug||e.pointerId!==zug.id)return;const dx=e.clientX-zug.x,dy=e.clientY-zug.y;
+    if(!zug.weit&&Math.hypot(dx,dy)<8)return;zug.weit=true;if(zug.fig){zug.fig.classList.add("haengt");zug.fig.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`}
+    brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));const u=unter(e);if(u&&ziele.includes(+u.dataset.i))u.classList.add("ueber")});
+  const loslassen=e=>{if(!zug||e.pointerId!==zug.id)return;const z=zug;zug=null;brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));
+    if(z.fig){z.fig.classList.remove("haengt");z.fig.style.transform=""}
+    if(!z.weit)return;   // nur angetippt: Auswahl bleibt, das Zielfeld wird danach angetippt
+    brett._kein=Date.now();
+    const u=e.type==="pointerup"?unter(e):null;if(!u||!T.meinZug())return malen();const i=+u.dataset.i;
+    if(ziele.includes(i)&&schachLegal(st).includes(z.i*100+i)){T.ausfuehren(z.i*100+i,true);return}
+    malen()};
+  brett.addEventListener("pointerup",loslassen);brett.addEventListener("pointercancel",loslassen);
+  brett.addEventListener("click",e=>{if(Date.now()-(brett._kein||0)<350)return;const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+    if(p&&p[0]===meineF&&wahl===i&&ziele.length)return;   // gerade per pointerdown gewählt
     if(ziele.includes(i)){const code=wahl*100+i;if(schachLegal(st).includes(code))T.ausfuehren(code,true);return}
     if(p&&p[0]===meineF){wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein")}}
     else{wahl=-1;ziele=[]}
