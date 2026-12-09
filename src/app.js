@@ -131,6 +131,7 @@ function status(st){
     const frueh=schalter==="frueh"&&!!von&&von>h;
     if(!jetzt&&schalter!==true&&!frueh)return von&&von>h?"morgen":"vorbei";
     if(!jetzt&&von&&von>h&&i>0&&unfertig(vor))return"zu";   // früher geöffnet: erst die Station davor
+    if(schalter==="nach"&&i>0&&unfertig(vor))return p?"offen":"zu";   // Schalter „nach“ (Talib 09.12.2026): erst wenn die Station davor fertig ist
     return stoppZeit()?"schluss":"offen";
   }
   /* Regeln „frei“ und „tag“ (nur für neue Klassen denkbar): der Reihe nach */
