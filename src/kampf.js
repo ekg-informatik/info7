@@ -1141,7 +1141,7 @@ function schachSpiel(api,gross){
       box.querySelector(".bs-weg").innerHTML=geschl[s].map(p=>`<span class="bs-mini-fig">${schachFigur(p)}</span>`).join("");
       box.classList.toggle("dran",!fertig&&T.amZug()===s);if(gross)box.querySelector(".bs-uhr").textContent=brettRest(uhr[s])})};
   const status=()=>{if(fertig)return;const dran=T.amZug(),t=$f(".bs-txt");
-    t.textContent=dran===ich?(schachImSchach(st,st.am)?"Schach! Rette deinen König!":"Du bist dran!"):`${tierInfo(geg.tier).name} überlegt …`;
+    t.textContent=dran===ich?(schachImSchach(st,st.am)?"Schach! Rette deinen König!":"Du bist dran! Zieh eine Figur."):`${tierInfo(geg.tier).name} überlegt …`;
     $f(".bs-status").classList.toggle("dran",dran===ich)};
   const schluss=(sieger,grund)=>{if(fertig)return;fertig=true;T.zu=true;ergebnis={sieger,grund};
     if(sieger==null){const m=Math.max(W[ich],W[geg.slot]);W[ich]=W[geg.slot]=m}
@@ -1172,8 +1172,9 @@ function schachSpiel(api,gross){
   /* Ziehen mit Maus oder Finger (09.12.2026: Kinder wollten die Figuren ziehen, Antippen allein hat bei manchen „nicht funktioniert“).
      Antippen + Zielfeld antippen geht weiter. touch-action:none, damit das iPad beim Ziehen nicht scrollt. */
   let zug=null;
-  const unter=e=>{const x=document.elementFromPoint(e.clientX,e.clientY);return x?.closest?.(".bs-f")};
-  brett.addEventListener("pointerdown",e=>{const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+  const unter=(e,von)=>{for(const f of brett.children){if(+f.dataset.i===von)continue;const r=f.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom)return f}return null};   // nach Lage, nicht elementFromPoint (die gezogene Figur liegt darüber)
+  const warteHinweis=()=>{if(fertig)return;const sx=$f(".bs-status");sx.classList.remove("wackel");void sx.offsetWidth;sx.classList.add("wackel")};
+  brett.addEventListener("pointerdown",e=>{const f=e.target.closest(".bs-f");if(!f)return;if(!T.meinZug())return warteHinweis();const i=+f.dataset.i,p=st.b[i];
     if(!p||p[0]!==meineF)return;
     wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);malen();
     if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein");return}
@@ -1181,12 +1182,12 @@ function schachSpiel(api,gross){
     zug.ohneKlick=true});
   brett.addEventListener("pointermove",e=>{if(!zug||e.pointerId!==zug.id)return;const dx=e.clientX-zug.x,dy=e.clientY-zug.y;
     if(!zug.weit&&Math.hypot(dx,dy)<8)return;zug.weit=true;if(zug.fig){zug.fig.classList.add("haengt");zug.fig.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`}
-    brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));const u=unter(e);if(u&&ziele.includes(+u.dataset.i))u.classList.add("ueber")});
+    brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));const u=unter(e,zug.i);if(u&&ziele.includes(+u.dataset.i))u.classList.add("ueber")});
   const loslassen=e=>{if(!zug||e.pointerId!==zug.id)return;const z=zug;zug=null;brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));
     if(z.fig){z.fig.classList.remove("haengt");z.fig.style.transform=""}
     if(!z.weit)return;   // nur angetippt: Auswahl bleibt, das Zielfeld wird danach angetippt
     brett._kein=Date.now();
-    const u=e.type==="pointerup"?unter(e):null;if(!u||!T.meinZug())return malen();const i=+u.dataset.i;
+    const u=e.type==="pointerup"?unter(e,z.i):null;if(!u||!T.meinZug())return malen();const i=+u.dataset.i;
     if(ziele.includes(i)&&schachLegal(st).includes(z.i*100+i)){T.ausfuehren(z.i*100+i,true);return}
     malen()};
   brett.addEventListener("pointerup",loslassen);brett.addEventListener("pointercancel",loslassen);

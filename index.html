@@ -3111,7 +3111,7 @@ body.agent.wp7-bunt{background:radial-gradient(900px 520px at 6% -6%,#cfeaff 0,t
 .lb-schritte code{font-size:.85em}
 @keyframes lb-puls{50%{box-shadow:0 0 0 6px rgba(122,90,245,.25)}}
 .lb-marke{position:absolute;left:0;right:0;background:rgba(255,210,63,.34);box-shadow:inset 0 0 0 2px var(--i7-sonne);border-left:6px solid var(--i7-sonne);border-radius:3px;pointer-events:none;animation:lb-marke 1.4s ease-in-out infinite}
-.lb-marke span{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;background:var(--i7-sonne);color:var(--i7-code);font:800 .8rem var(--sans);padding:3px 10px 3px 7px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.lb-marke span{position:absolute;right:8px;bottom:calc(100% + 2px);display:flex;align-items:center;gap:4px;background:var(--i7-sonne);color:var(--i7-code);font:800 .8rem var(--sans);padding:3px 10px 3px 7px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .lb-marke span svg{width:15px;height:15px}
 .lb-mpfeil{position:absolute;left:-30px;top:50%;width:22px;height:22px;margin-top:-11px;color:var(--i7-sonne);animation:lb-mpfeil .9s ease-in-out infinite}.lb-mpfeil svg{width:100%;height:100%;display:block}
 @keyframes lb-mpfeil{50%{transform:translateX(5px)}}
@@ -4972,9 +4972,14 @@ section.kpz.sn-karte:has(.kpz-knopf:not(:disabled):active){transform:translateY(
 
 /* Schach: Figuren ziehen (09.12.2026) */
 .bs-brett{touch-action:none;-webkit-user-select:none;user-select:none}
-.bs-fig.haengt{z-index:5;transition:none;filter:drop-shadow(0 10px 6px rgba(31,35,64,.45));pointer-events:none}
+.bs-fig.haengt{z-index:5;transition:none;animation:none!important;filter:drop-shadow(0 10px 6px rgba(31,35,64,.45));pointer-events:none}
 .bs-f.ueber{box-shadow:inset 0 0 0 5px #19b48f,inset 0 0 0 100px rgba(25,180,143,.3)}
 .bs-f.meins .bs-fig{cursor:grab}
+.bs-status.wackel{animation:kfWack .4s}
+.bs-status.dran~*{}
+.bs-brett .bs-f.meins:not(.wahl) .bs-fig:not(.haengt){animation:bsAtme 1.8s ease-in-out infinite}
+@keyframes bsAtme{50%{transform:translateY(-4%)}}
+@media (prefers-reduced-motion:reduce){.bs-brett .bs-f.meins .bs-fig{animation:none}}
 /* ===== Startseite im Laptop-Look (06.12.2026) – nur wenn body.sn gesetzt ist (seiteStart in app.js) =====
    Talib: Aufwärmen passte nicht zum Rest, Lernzeit-Eingabefeld verwirrte. Ziel: gleiche Welt wie die Stationen (Pastell-Wand mit Punkten,
    Fredoka, Koralle für die Handlung), alles auf einem Bildschirm, auch 1366×657. Darunter (schmal) darf gescrollt werden. */
@@ -6010,7 +6015,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="9aca7d8d7a";
+const VERSION="2ed84c4a6c";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -12246,9 +12251,11 @@ station({
         ['&lt;a href="fotos"&gt;Fotos&lt;/a&gt;',false,"Da fehlt .html am Ende."],['&lt;a href="hobbys.html"&gt;Was ich mag&lt;/a&gt;',true,"Der Linktext ist egal – das Ziel stimmt."],
         ['&lt;a href="meine fotos.html"&gt;Fotos&lt;/a&gt;',false,"So eine Datei gibt es nicht – und Leerzeichen sind verboten."],['&lt;a href="index.html"&gt;Zurück&lt;/a&gt;',true,"Alles richtig."]],
       merke:"Der Dateiname im <b>href</b> muss <b>genau</b> stimmen: jeder Buchstabe, klein, mit <b>.html</b>."}),
-    labor({titel:"Ein Menü für beide Seiten",punkte:15,files:()=>{const f=START();for(const k in f)f[k]=f[k].replace("<body>\n","<body>\n\n");return f},offen:"index.html",ansicht:"index.html",zeile:7,
+    labor({titel:"Ein Menü für beide Seiten",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:7,
+      luecke:F=>["index.html","hobbys.html"].forEach(d=>{if(F[d]==null||menueDa(F,d)||/href=""/.test(F[d]))return;F[d]=F[d].replace(/<body>[^\n]*\n/,m=>m+'    <p><a href="">Start</a> | <a href="">Hobbys</a></p>\n')}),
+      zeileF:F=>lueckeZeile(F,"index.html"),
       auftrag:"Echte Websites haben oben ein Menü – auf jeder Seite das gleiche.",
-      schritte:[["Schreib in die gelbe Zeile: `<p><a href=\"index.html\">Start</a> | <a href=\"hobbys.html\">Hobbys</a></p>`",F=>menueDa(F,"index.html"),"index.html"],["Klick oben auf den Tab `hobbys.html` und schreib das gleiche Menü unter `<body>`",F=>menueDa(F,"hobbys.html"),"hobbys.html"],["Klick im Browser: erst Hobbys, dann Start",(F,s)=>s.geklickt.join(">").includes("hobbys.html>index.html")]],
+      schritte:[["Füll die zwei Lücken \"\" in der gelben Zeile: erst `index.html`, dann `hobbys.html`",F=>menueDa(F,"index.html"),"index.html"],["Klick oben auf den Tab `hobbys.html` und füll dort die Lücken genauso",F=>menueDa(F,"hobbys.html"),"hobbys.html"],["Klick im Browser: erst Hobbys, dann Start",(F,s)=>s.geklickt.join(">").includes("hobbys.html>index.html")]],
       tipp:`Das Menü: <code>${lbEsc(MENUE)}</code><br>Profi-Trick: in index.html markieren, <b>Strg + C</b>, Tab wechseln, <b>Strg + V</b>.`,
       pruef:F=>["index.html","hobbys.html"].every(d=>menueDa(F,d)),
       teil:F=>{const f=["index.html","hobbys.html"].filter(d=>!menueDa(F,d));return f.length===1?`In <code>${f[0]}</code> fehlt noch das Menü. Klick oben auf den Tab.`:""},
@@ -14391,7 +14398,7 @@ function schachSpiel(api,gross){
       box.querySelector(".bs-weg").innerHTML=geschl[s].map(p=>`<span class="bs-mini-fig">${schachFigur(p)}</span>`).join("");
       box.classList.toggle("dran",!fertig&&T.amZug()===s);if(gross)box.querySelector(".bs-uhr").textContent=brettRest(uhr[s])})};
   const status=()=>{if(fertig)return;const dran=T.amZug(),t=$f(".bs-txt");
-    t.textContent=dran===ich?(schachImSchach(st,st.am)?"Schach! Rette deinen König!":"Du bist dran!"):`${tierInfo(geg.tier).name} überlegt …`;
+    t.textContent=dran===ich?(schachImSchach(st,st.am)?"Schach! Rette deinen König!":"Du bist dran! Zieh eine Figur."):`${tierInfo(geg.tier).name} überlegt …`;
     $f(".bs-status").classList.toggle("dran",dran===ich)};
   const schluss=(sieger,grund)=>{if(fertig)return;fertig=true;T.zu=true;ergebnis={sieger,grund};
     if(sieger==null){const m=Math.max(W[ich],W[geg.slot]);W[ich]=W[geg.slot]=m}
@@ -14422,8 +14429,9 @@ function schachSpiel(api,gross){
   /* Ziehen mit Maus oder Finger (09.12.2026: Kinder wollten die Figuren ziehen, Antippen allein hat bei manchen „nicht funktioniert“).
      Antippen + Zielfeld antippen geht weiter. touch-action:none, damit das iPad beim Ziehen nicht scrollt. */
   let zug=null;
-  const unter=e=>{const x=document.elementFromPoint(e.clientX,e.clientY);return x?.closest?.(".bs-f")};
-  brett.addEventListener("pointerdown",e=>{const f=e.target.closest(".bs-f");if(!f||!T.meinZug())return;const i=+f.dataset.i,p=st.b[i];
+  const unter=(e,von)=>{for(const f of brett.children){if(+f.dataset.i===von)continue;const r=f.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom)return f}return null};   // nach Lage, nicht elementFromPoint (die gezogene Figur liegt darüber)
+  const warteHinweis=()=>{if(fertig)return;const sx=$f(".bs-status");sx.classList.remove("wackel");void sx.offsetWidth;sx.classList.add("wackel")};
+  brett.addEventListener("pointerdown",e=>{const f=e.target.closest(".bs-f");if(!f)return;if(!T.meinZug())return warteHinweis();const i=+f.dataset.i,p=st.b[i];
     if(!p||p[0]!==meineF)return;
     wahl=i;ziele=schachLegal(st).filter(z=>Math.floor(z/100)===i).map(z=>z%100);malen();
     if(!ziele.length){f.classList.remove("nein");void f.offsetWidth;f.classList.add("nein");return}
@@ -14431,12 +14439,12 @@ function schachSpiel(api,gross){
     zug.ohneKlick=true});
   brett.addEventListener("pointermove",e=>{if(!zug||e.pointerId!==zug.id)return;const dx=e.clientX-zug.x,dy=e.clientY-zug.y;
     if(!zug.weit&&Math.hypot(dx,dy)<8)return;zug.weit=true;if(zug.fig){zug.fig.classList.add("haengt");zug.fig.style.transform=`translate(${dx}px,${dy}px) scale(1.15)`}
-    brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));const u=unter(e);if(u&&ziele.includes(+u.dataset.i))u.classList.add("ueber")});
+    brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));const u=unter(e,zug.i);if(u&&ziele.includes(+u.dataset.i))u.classList.add("ueber")});
   const loslassen=e=>{if(!zug||e.pointerId!==zug.id)return;const z=zug;zug=null;brett.querySelectorAll(".bs-f.ueber").forEach(x=>x.classList.remove("ueber"));
     if(z.fig){z.fig.classList.remove("haengt");z.fig.style.transform=""}
     if(!z.weit)return;   // nur angetippt: Auswahl bleibt, das Zielfeld wird danach angetippt
     brett._kein=Date.now();
-    const u=e.type==="pointerup"?unter(e):null;if(!u||!T.meinZug())return malen();const i=+u.dataset.i;
+    const u=e.type==="pointerup"?unter(e,z.i):null;if(!u||!T.meinZug())return malen();const i=+u.dataset.i;
     if(ziele.includes(i)&&schachLegal(st).includes(z.i*100+i)){T.ausfuehren(z.i*100+i,true);return}
     malen()};
   brett.addEventListener("pointerup",loslassen);brett.addEventListener("pointercancel",loslassen);
