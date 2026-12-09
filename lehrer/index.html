@@ -6016,7 +6016,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="24d93ab4a3";
+const VERSION="df59d2d474";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -12297,21 +12297,30 @@ station({
       verbessern:{start:"Mach eine Website über Haustiere",bausteine:[["mit 3 Seiten: Hunde, Katzen und Hasen","🧱","aufbau",true],["und oben einem Menü zu allen Seiten","🧭","detail",true],["in warmen Orange-Tönen","🎨","farbe",true],["für Kinder aus der 5. Klasse","👥","wer",true],["aber schnell!!!","⚡","",false,"Ausrufezeichen und Druck machen das Ergebnis nicht besser."],["bitte bitte","🙏","",false,"Höflich ist nett, sagt der KI aber nicht, was sie bauen soll."]],
         ergebnis:(s,x)=>s===0?pmSeite({schlicht:true,titel:"Haustiere",text:"Haustiere sind toll."}):pmSeite({farbe:s>=2?"#f2643b":"#9a98b0",emoji:"🐾",titel:"Haustiere",menue:s>=2?["Hunde","Katzen","Hasen"]:[],bild:s>=3?"🐶 🐱 🐰":"",text:s>=2?"Für Kinder erklärt:":"Hier geht es um Haustiere.",liste:s>=3?["Hunde brauchen Auslauf","Katzen schlafen viel","Hasen mögen Gesellschaft"]:[],link:s>=3?"Zu den Katzen":""})},
       merke:"Je genauer der Prompt, desto besser das Ergebnis: Sag der KI <b>was</b>, <b>wie viele Seiten</b>, <b>welche Links</b> und <b>wie es aussehen</b> soll."}),
-    labor({titel:"Die dritte Seite",punkte:20,files:START,offen:"index.html",ansicht:"index.html",neueDatei:true,
-      auftrag:"Aus zwei Seiten werden drei. Dafür brauchst du eine neue Datei.",
-      schritte:[["Klick oben auf ＋ und tipp `fotos.html` + Enter",F=>Object.keys(F).length>=3],["Schreib in der neuen Seite eine eigene Überschrift in `h1`",F=>{const n=Object.keys(F).filter(x=>x!=="index.html"&&x!=="hobbys.html")[0];if(!n)return false;const h=lbDoc(F[n]).querySelector("h1");return!!h&&!/Hallo, ich bin/.test(h.textContent)&&h.textContent.trim().length>1}],["Ergänze das Menü in allen drei Dateien um die neue Seite",alleVerlinkt]],
-      tipp:"Neue Datei: ＋ und ein Name mit <code>.html</code>. Ins Menü jeder Datei kommt dann noch: <code> | &lt;a href=\"fotos.html\"&gt;Fotos&lt;/a&gt;</code>",
-      merke:"Dateinamen: klein, ohne Leerzeichen, mit <b>.html</b> am Ende.",
-      pruef:F=>alleVerlinkt(F)&&Object.keys(F).filter(x=>x!=="index.html"&&x!=="hobbys.html").every(n=>{const h=lbDoc(F[n]).querySelector("h1");return!!h&&!/Hallo, ich bin/.test(h.textContent)}),
-      teil:F=>{const n=Object.keys(F);if(n.length<3)return"";const f=n.filter(d=>!n.every(z=>lbLink(F,d,z)));return f.length?`Das Menü fehlt noch in: <code>${f.join("</code>, <code>")}</code>.`:""},
+    labor({titel:"Die dritte Seite",punkte:20,files:START,offen:"fotos.html",ansicht:"fotos.html",neueDatei:true,
+      /* Seit 09.12.2026 (Talib: leichter machen): fotos.html liegt schon da, die Kinder füllen nur Lücken */
+      luecke:F=>{if(F["fotos.html"]==null&&Object.keys(F).length<3)F["fotos.html"]=seite("Fotos",'    <p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a> | <a href="fotos.html">Fotos</a></p>\n    <h1></h1>\n');
+        ["index.html","hobbys.html"].forEach(d=>{if(F[d]==null||lbLink(F,d,"fotos.html"))return;const z=F[d].split("\n"),k=menueDa(F,d)?z.findIndex(x=>/<p>.*<a\b.*<\/a>\s*<\/p>/i.test(x)):-1;
+          if(k>=0)z[k]=z[k].replace(/<\/p>\s*$/i,' | <a href="">Fotos</a></p>');else{const bb=z.findIndex(x=>/<body>/i.test(x));if(bb<0)return;z.splice(bb+1,0,'    <p><a href="index.html">Start</a> | <a href="hobbys.html">Hobbys</a> | <a href="">Fotos</a></p>')}F[d]=z.join("\n")})},
+      zeileF:F=>lbLueckeZeile(F,"fotos.html"),
+      auftrag:"Aus zwei Seiten werden drei: Die neue Datei fotos.html liegt schon da. Jetzt kommt sie ins Menü.",
+      schritte:[["Tipp in die gelbe Zeile zwischen `<h1>` und `</h1>` eine Überschrift, z. B. `Meine Fotos`",F=>{const n=Object.keys(F).filter(x=>x!=="index.html"&&x!=="hobbys.html")[0];if(!n)return false;const h=lbDoc(F[n]).querySelector("h1");return!!h&&!!h.textContent.trim()&&!/Hallo, ich bin/.test(h.textContent)}],
+        ["Klick oben auf den Tab index.html und tipp in die Lücke `\"\"` im Menü: `fotos.html`",F=>lbLink(F,"index.html","fotos.html")],
+        ["Dasselbe im Tab hobbys.html",F=>lbLink(F,"hobbys.html","fotos.html")]],
+      tipp:"In index.html und hobbys.html steht im Menü schon <code>&lt;a href=\"\"&gt;Fotos&lt;/a&gt;</code>. Zwischen die Anführungszeichen kommt <code>fotos.html</code>.",
+      merke:"Eine neue Seite ist eine neue Datei. Damit man hinkommt, braucht <b>jede</b> Seite im Menü einen Link darauf. Dateinamen: klein, ohne Leerzeichen, mit <b>.html</b> am Ende.",
+      pruef:F=>alleVerlinkt(F)&&Object.keys(F).filter(x=>x!=="index.html"&&x!=="hobbys.html").every(n=>{const h=lbDoc(F[n]).querySelector("h1");return!!h&&!!h.textContent.trim()&&!/Hallo, ich bin/.test(h.textContent)}),
+      teil:F=>{const n=Object.keys(F);if(n.length<3)return"";const f=n.filter(d=>!n.every(z=>lbLink(F,d,z)));return f.length?`Das Menü ist noch nicht fertig in: <code>${f.join("</code>, <code>")}</code>.`:""},
       gut:"Drei Seiten, ein Menü: Das ist eine echte kleine Website.",
-      loesung:F=>{if(Object.keys(F).length<3)F["fotos.html"]=seite("Fotos","    <h1>Meine Fotos</h1>\n");const n=Object.keys(F),m="<p>"+n.map(z=>`<a href="${z}">${z.replace(".html","")}</a>`).join(" | ")+"</p>";n.forEach(d=>F[d]=F[d].replace("<body>","<body>\n    "+m))}}),
+      loesung:F=>{if(Object.keys(F).length<3)F["fotos.html"]=seite("Fotos","    <h1>Meine Fotos</h1>\n");Object.keys(F).forEach(d=>{F[d]=F[d].replace('href=""','href="fotos.html"').replace(/<h1><\/h1>/,"<h1>Meine Fotos</h1>")});
+        const n=Object.keys(F);if(!alleVerlinkt(F)){const m="<p>"+n.map(z=>`<a href="${z}">${z.replace(".html","")}</a>`).join(" | ")+"</p>";n.forEach(d=>F[d]=F[d].replace("<body>","<body>\n    "+m))}}}),
     webSurfer({titel:"Menü-Profi",punkte:10,seiten:NEWS,auftrag:"Die Schülerzeitung hat oben ein Menü. Nutz es!",
       missionen:[{ziel:"witze.html",max:1},{ziel:"musik.html",max:1},{kaputt:true}],
       merke:"Mit einem Menü kommst du von <b>jeder</b> Seite mit einem Klick überall hin. Aber nur, wenn jeder Link stimmt!"}),
     labor({titel:"Mach es kaputt",punkte:10,files:START,offen:"index.html",ansicht:"index.html",
+      zeileF:F=>{const z=(F["index.html"]||"").split("\n"),k=z.findIndex(x=>/href\s*=\s*"hobbys?\.html"/.test(x));return k>=0?k+1:null},
       auftrag:"Profis testen, was passiert, wenn etwas schiefgeht.",
-      schritte:[["Lösch in `index.html` im Link zu hobbys.html das s – also `hobby.html`",F=>/href\s*=\s*"hobby\.html"/.test(F["index.html"]||"")],["Klick im Browser auf den kaputten Link",(F,s)=>s.geklickt.includes("hobby.html")]],
+      schritte:[["In der gelben Zeile: Lösch bei `hobbys.html` das s – also `hobby.html`",F=>/href\s*=\s*"hobby\.html"/.test(F["index.html"]||"")],["Klick im Browser auf den kaputten Link",(F,s)=>s.geklickt.includes("hobby.html")]],
       pruef:()=>true,frage:{q:"Was zeigt der Browser, wenn der Dateiname falsch ist?",a:["Die Seite wird leer, bleibt aber da","Eine Fehlerseite: „nicht gefunden“","Er findet die Datei trotzdem"],r:1,
         danach:"Genau: Der Browser sucht die Datei und findet sie nicht. Mach den Fehler jetzt wieder rückgängig."},
       ok:"Klick den kaputten Link an!"}),
