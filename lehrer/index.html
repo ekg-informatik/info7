@@ -1008,6 +1008,8 @@ button.nchip.lehrer{outline:2px solid var(--ink);outline-offset:1px}
 .st-zeile.jetzt .st-t b{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.gr-pille,.gr-pille i{transition:none}}
 .link.lm{opacity:.3;filter:grayscale(1)}.link.lm.an{opacity:1;filter:none}.nw{white-space:nowrap}
+.note-jetzt{margin-left:10px;white-space:nowrap;font:600 .9rem var(--sans);color:var(--ink);background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:3px 10px}
+.note-jetzt b{font-weight:800}
 /* ===== WP7-Farbpalette (siehe DESIGN-WP7.md) – nur hier Farben ändern ===== */
 :root{--i7-tinte:#1f2340;--i7-tinte2:#4a4f7a;--i7-grau:#6b6880;--i7-grau2:#9a98b0;--i7-linie:#d5d9e6;--i7-papier2:#f6f5fb;--i7-code:#1b1e33;--i7-sonne:#ffd23f;--i7-sonne-hell:#fff1c4;--i7-sonne-dunkel:#e0a500;--i7-koralle:#f2643b;--i7-koralle-hell:#ffe2d6;--i7-koralle-dunkel:#c94a24;--i7-minze:#19b48f;--i7-minze-hell:#e3f6ef;--i7-minze-dunkel:#0f7a5f;--i7-minze-code:#8fe0a8;--i7-rot:#ff5a4f;--i7-rot-hell:#ffe3e3;--i7-rot-dunkel:#c23b2e;--i7-lila:#7a5af5;--i7-lila-hell:#efeaff;--i7-lila-dunkel:#5a3fd6;--i7-lila-code:#c3a6ff;--i7-blau:#2f6fd6;--i7-blau-hell:#e6efff;--i7-blau-code:#8fb8ff;--i7-blau-mittel:#4a8fe6;--i7-rosa:#ff9fb8;--i7-orange-code:#ffbf7a;--i7-minze-neon:#19d4a0;--i7-sonne-weich:#ffe07a}
 /* Bausteine der Stationen */
@@ -6115,7 +6117,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="890d8544d7";
+const VERSION="4fe6719e2c";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6427,6 +6429,9 @@ const ZEICHEN_TEXT={"+":"Stark gearbeitet","o":"Ordentlich, da geht mehr","−":
 /* Schulnote mit Tendenz, passend zu den Zeichen: + = 1+ bis 2+, o = 2 bis 3−, − = 4+ und schlechter */
 const NOTEN=[[98,"1+"],[95,"1"],[92,"1−"],[90,"2+"],[86,"2"],[82,"2−"],[78,"3+"],[74,"3"],[70,"3−"],[66,"4+"],[62,"4"],[58,"4−"],[54,"5+"],[50,"5"],[45,"5−"],[0,"6"]];
 const noteAus=p=>NOTEN.find(([g])=>p>=g)[1];
+/* Note während der Station zeigen (Talib 09.12.2026: „damit klar ist, dass es ernst ist“). Schalter: klassen.stationen._noten = true */
+const notenSichtbar=()=>VS||!!(typeof regelVon==="function"&&regelVon(sitzung?.klasse)?.stationen?._noten);
+const noteJetztHTML=(st,prog)=>notenSichtbar()?`<span class="note-jetzt" title="So stünde deine Note, wenn du jetzt aufhörst">Note bisher: <b>${noteAus(mild(prozent(st,prog)))}</b></span>`:"";
 /* Mühe-Stern (vergibt nur die Lehrkraft): hebt die Note um eine Stufe, z. B. 3+ → 2− */
 const notenIndex=p=>NOTEN.findIndex(([g])=>p>=g);
 /* Lehrernote (p.lnote, z. B. "2−"): Die Lehrkraft legt die Note selbst fest. Sie ersetzt Note der App und Stern, bis sie wieder entfernt wird. */
@@ -6961,6 +6966,7 @@ function seiteStation(st){
     if(sch.auftrag){document.body.classList.add("ag-spiel");aufraeumListe.push(()=>document.body.classList.remove("ag-spiel"))}
     {const k=sch.labor?["lb-weit","lb-lab"]:["lb-weit"];document.body.classList.add(...k);aufraeumListe.push(()=>document.body.classList.remove(...k))}
     /* Eine Kopfzeile statt zwei: Teil-Punkte rücken in die Leiste – mehr Höhe fürs Aufgabenfeld */
+    {const p0=$(".leiste .pts");if(p0&&!st.spiel)p0.insertAdjacentHTML("afterend",noteJetztHTML(st,prog))}
     {const lst=$(".leiste"),stp=$(".steps");if(lst&&stp&&innerWidth>=1000){stp.classList.add("in-leiste");lst.insertBefore(stp,lst.querySelector(".pts"))}}
     agentEinbauen(st,sch.auftrag&&!geloest?sch.auftrag:geloest?"Das hast du schon geschafft. Tippe auf „Weiter“!":i===0&&!Object.keys(prog.punkte).length?`Hallo! Lies den Auftrag und leg los.`:agZufall(["Neuer Auftrag.","Lies erst, dann los.","Weiter geht's."]))}
   /* Übersicht: jederzeit zurück zum Lernpfad (z. B. für die Lernzeit-Wörter). Der Stand ist gespeichert; Fortsetzen über die Station. */
@@ -6995,7 +7001,7 @@ function seiteStation(st){
         else prog.punkte[i]=p;
         speichern(true);const h=$("#hilfe");if(h)h.innerHTML="";
         if(AG)agentGeschafft(p,sch.auftrag?sch.merke:"");else if(p>0)toast(`Geschafft, +${p} Punkte`);
-        $(".pts").textContent=`${summe(prog)} Punkte`;
+        $(".pts").textContent=`${summe(prog)} Punkte`;{const nj=$(".note-jetzt");if(nj)nj.outerHTML=noteJetztHTML(st,prog)}
         $(".steps").children[i].className="ok";
         if(!st.spiel)setTimeout(()=>{if(!sperre)autoWeiter()},0);   // seit 09.12.2026 auch in der Vorschau, damit die Lehrkraft dasselbe sieht wie die Kinder
         if(typeof kampfTeilGeschafft==="function")kampfTeilGeschafft()}   // Zufallskampf möglich (kampf.js)   // Teil von selbst gelöst (nicht über „Weiter“): gleich automatisch weiter

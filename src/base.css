@@ -987,3 +987,5 @@ button.nchip.lehrer{outline:2px solid var(--ink);outline-offset:1px}
 .st-zeile.jetzt .st-t b{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.gr-pille,.gr-pille i{transition:none}}
 .link.lm{opacity:.3;filter:grayscale(1)}.link.lm.an{opacity:1;filter:none}.nw{white-space:nowrap}
+.note-jetzt{margin-left:10px;white-space:nowrap;font:600 .9rem var(--sans);color:var(--ink);background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:3px 10px}
+.note-jetzt b{font-weight:800}
