@@ -30,7 +30,7 @@ function peBild(z={},cls=""){return`<svg class="pe-bild${z.rot?" rot":""}${z.bur
     <path d="M60 23 Q64 25 68 22" fill="none" stroke="#1f2340" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
   </g></svg>`}
 const PE_BS=[["rot","farbe","rot"],["auf einer Burg","ort","burg"],["bitte bitte!!!","schlecht",null],["in der Nacht","detail","nacht"]];
-const PE_AUF=["Schau zu: So gibst du einer KI einen Auftrag.","Die KI kann keine Gedanken lesen. Tipp Wörter an, bis ihr Bild zu deinem passt!","Ein guter Prompt beantwortet der KI vier Fragen."];
+const PE_AUF=["Schau zu: So gibst du einer KI einen Auftrag.","Die KI kann keine Gedanken lesen. Tipp Wörter an, bis ihr Bild zu deinem passt!","Ein guter Prompt sagt der KI vier Dinge. Schau zu, eins nach dem anderen."];
 function promptErklaer(el,{fertig,beimVerlassen,wieder=false}={}){
   let s=0;const tims=[];if(beimVerlassen)beimVerlassen(()=>tims.forEach(clearTimeout));
   const t=(f,ms)=>tims.push(setTimeout(()=>{if(el.isConnected)f()},ms));
@@ -83,19 +83,22 @@ function promptErklaer(el,{fertig,beimVerlassen,wieder=false}={}){
         else fx.jubel(svg,"Besser!")},750)})};
 
   /* 3 · Die vier Fragen */
-  const F=[["ziel","Was?","Was soll die KI tun?","Erstelle eine Website"],["thema","Worüber?","Welches Thema?","über unseren Basketball-Club"],
-    ["wer","Für wen?","Wer soll es lesen?","für Kinder aus Klasse 5"],["farbe","Wie?","Wie soll es aussehen?","in Orange und Schwarz"]];
+  /* 09.12.2026 (Talib: noch nicht verständlich für 13-Jährige): einfachere Wörter, Teile langsam nacheinander mit Erklärsatz */
+  const F=[["ziel","Was?","Was soll die KI machen?","Mach eine Website"],["thema","Worüber?","Welches Thema?","über Fußball"],
+    ["wer","Für wen?","Wer schaut sie an?","für meine Klasse"],["farbe","Wie?","Welche Farben?","in Blau und Weiß"]];
+  const ERKL=["sagt der KI, <b>was</b> sie machen soll.","sagt das <b>Thema</b>.","sagt, <b>für wen</b> die Seite ist.","sagt, <b>wie</b> sie aussehen soll."];
   const mk=k=>`<mark class="pm-m m-${F[k][0]}" data-k="${k}">${F[k][3]}</mark>`;
   const s3=()=>{const fx=rahmen(`<div class="pe-drei">
       <div class="pm2-msg mein pe-bsp" id="pebsp">${mk(0)} ${mk(1)} ${mk(2)}, ${mk(3)}.</div>
       <div class="pe-fragen">${F.map(([m,f,u],k)=>`<div class="pe-frage m-${m}" data-k="${k}"><b>${f}</b><small>${u}</small></div>`).join("")}</div>
-      <div class="pe-check" id="peck" aria-live="polite"></div></div>
+      <div class="pe-check" id="peck" aria-live="polite">So wie du einem Freund sagst, was er malen soll.</div></div>
       ${fuss(`Je genauer der Prompt, desto besser das Ergebnis.<small>Prompt = dein Auftrag an die KI.</small>`,wieder?"Zurück zum Duell":"Los: Prompt-Duell",false)}`);
     knoepfe();
-    F.forEach((_,k)=>t(()=>{el.querySelector(`.pe-frage[data-k="${k}"]`).classList.add("an");el.querySelector(`#pebsp .pm-m[data-k="${k}"]`).classList.add("an")},600+k*900));
+    F.forEach((_,k)=>t(()=>{el.querySelector(`.pe-frage[data-k="${k}"]`).classList.add("an");el.querySelector(`#pebsp .pm-m[data-k="${k}"]`).classList.add("an");
+      const ck=el.querySelector("#peck");if(ck)ck.innerHTML=`<mark class="pm-m m-${F[k][0]} an">${F[k][3]}</mark> ${ERKL[k]}`},900+k*2200));
     t(()=>{const ck=el.querySelector("#peck"),b=el.querySelector("#pebsp");b.classList.add("frag");ck.innerHTML=`Kurzer Check: Tipp im Prompt auf den Teil, der sagt <b class="pe-fr">Für wen?</b>`;
       b.querySelectorAll(".pm-m").forEach(m=>m.onclick=()=>{if(!b.classList.contains("frag"))return;
-        if(m.dataset.k!=="2"){fx.nein(m,"Nein");agentSag("Such den Teil, der sagt, wer die Seite lesen soll.","oops");return}
-        b.classList.remove("frag");m.classList.add("pe-ok");fx.jubel(m,"Genau!");ck.innerHTML=`Richtig: <b>für Kinder aus Klasse 5</b> sagt der KI, für wen.`;t(fussAn,500)})},600+4*900+300)};
+        if(m.dataset.k!=="2"){fx.nein(m,"Nein");agentSag("Such den Teil, der sagt, wer die Seite anschaut.","oops");return}
+        b.classList.remove("frag");m.classList.add("pe-ok");fx.jubel(m,"Genau!");ck.innerHTML=`Richtig: <b>für meine Klasse</b> sagt der KI, für wen die Seite ist.`;t(fussAn,500)})},900+4*2200+600)};
   const szene=()=>[s1,s2,s3][s]();
   szene()}
