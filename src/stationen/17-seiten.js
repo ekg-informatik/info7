@@ -56,7 +56,7 @@ station({
   kurz:"Links zwischen eigenen Seiten, ein Menü und kaputte Links finden",
   klp:"Informatiksysteme: Dokumente mit Hyperlinks strukturieren; relative und absolute Verweise unterscheiden",
   schritte:[
-    webSurfer({titel:"Surf-Training",punkte:10,seiten:GAMER,auftrag:"Klick auf die Links, bis du auf der Seite aus deiner Mission bist.",
+    webSurfer({titel:"Surf-Training",punkte:10,seiten:GAMER,auftrag:"Deine Mission steht links. Klick dich über die Links genau zu dieser Seite.",
       missionen:[{ziel:"spiele.html",max:1},{ziel:"highscores.html",max:2},{ziel:"geheim.html",max:2},{kaputt:true}],
       merke:"Ein <b>Link</b> ist eine Tür zu einer anderen Seite. Zeigst du mit der Maus darauf, verrät der Browser unten links das Ziel."}),
     codeKlick({titel:"Ein Link unter der Lupe",punkte:10,auftrag:"So sieht ein Link im Code aus. Klick auf das Stück, nach dem gefragt wird.",

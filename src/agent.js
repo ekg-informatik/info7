@@ -70,7 +70,7 @@ let agRuf=null;
 /* merke: Merksatz des Teils – erscheint im Erfolgs-Kärtchen als „Das hast du gelernt“, das Kärtchen bleibt dann länger */
 function agentRuf(gross,klein="",merke=""){if(agRuf)agRuf.remove();const el=document.createElement("div");el.className="ag-ruf"+(merke?" lang":"");el.setAttribute("aria-hidden","true");
   el.innerHTML=`<b>${gross}</b>${klein?`<span>${klein}</span>`:""}${merke?`<p class="ag-gelernt"><em>Das hast du gelernt</em>${merke}</p>`:""}`;document.body.append(el);agRuf=el;
-  setTimeout(()=>{el.remove();if(agRuf===el)agRuf=null},merke?3400:1500)}
+  setTimeout(()=>{if(el.classList.contains("bleibt"))return;el.remove();if(agRuf===el)agRuf=null},merke?3400:1500)}
 
 /* Konfetti als Papierschnipsel (Canvas), respektiert „weniger Bewegung“ */
 function agentKonfetti(n=120){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;

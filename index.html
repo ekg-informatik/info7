@@ -2851,6 +2851,17 @@ body.agent .stempel{border:3px solid var(--coral);color:var(--coral);border-radi
 body.agent .stempel .z{font-family:var(--serif);font-weight:400}
 
 @media (prefers-reduced-motion:reduce){body.agent *,.ag-ruf{animation:none!important;transition:none!important}}
+
+/* Geschafft-Karte bleibt stehen, bis es weitergeht (aus Info5, Info7 seit 09.12.2026): Knopf „Weiter“ + Balken, der abläuft */
+.ag-ruf.bleibt{pointer-events:auto;animation:ag-ruf-ein .35s cubic-bezier(.2,1.3,.5,1) forwards;z-index:60;border:3px solid var(--mint,#19b48f);min-width:min(90vw,320px)}
+@keyframes ag-ruf-ein{from{opacity:0;transform:translate(-50%,-44%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.wk-los{margin-top:14px;min-height:54px;padding:10px 34px;font-size:1.25rem;background:var(--mint,#19b48f);border-color:var(--mint,#19b48f);color:#fff;animation:wk-glow 1.6s ease-in-out infinite}
+@keyframes wk-glow{50%{box-shadow:0 0 0 8px rgba(25,180,143,.25)}}
+.wk-los em{font-style:normal;opacity:.75;font-size:1rem;margin-left:4px}
+.wk-balken{display:block;width:100%;height:6px;border-radius:3px;background:rgba(25,180,143,.18);overflow:hidden;margin-top:12px}
+.wk-balken u{display:block;height:100%;background:var(--mint,#19b48f);transform-origin:left;animation:wk-ab linear forwards}
+@keyframes wk-ab{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.ag-ruf.bleibt,.wk-los{animation:none!important}.wk-balken{display:none}}
 /* ---------- WP7 · Code-Labor (siehe src/stationen/00-labor.js) ---------- */
 body.lb-weit #app{max-width:1240px}
 body.lb-weit.agent .ag-helfer{position:static;width:auto;flex-direction:row;margin:0 0 10px;align-items:center}
@@ -3099,13 +3110,16 @@ body.agent.wp7-bunt{background:radial-gradient(900px 520px at 6% -6%,#cfeaff 0,t
 .lb-schritte li.ok .lb-sn{background:var(--i7-minze);color:#fff}
 .lb-schritte code{font-size:.85em}
 @keyframes lb-puls{50%{box-shadow:0 0 0 6px rgba(122,90,245,.25)}}
-.lb-marke{position:absolute;left:0;right:0;background:rgba(255,210,63,.16);border-left:3px solid var(--i7-sonne);pointer-events:none;animation:lb-marke 1.6s ease-in-out infinite}
-.lb-marke span{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--i7-sonne);color:var(--i7-code);font:800 .72rem var(--sans);padding:2px 8px;border-radius:999px}
-@keyframes lb-marke{50%{background:rgba(255,210,63,.3)}}
+.lb-marke{position:absolute;left:0;right:0;background:rgba(255,210,63,.34);box-shadow:inset 0 0 0 2px var(--i7-sonne);border-left:6px solid var(--i7-sonne);border-radius:3px;pointer-events:none;animation:lb-marke 1.4s ease-in-out infinite}
+.lb-marke span{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;background:var(--i7-sonne);color:var(--i7-code);font:800 .8rem var(--sans);padding:3px 10px 3px 7px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.lb-marke span svg{width:15px;height:15px}
+.lb-mpfeil{position:absolute;left:-30px;top:50%;width:22px;height:22px;margin-top:-11px;color:var(--i7-sonne);animation:lb-mpfeil .9s ease-in-out infinite}.lb-mpfeil svg{width:100%;height:100%;display:block}
+@keyframes lb-mpfeil{50%{transform:translateX(5px)}}
+@keyframes lb-marke{50%{background:rgba(255,210,63,.55)}}
 .lb-tab.ruf{animation:lb-ruf 1s ease-in-out infinite;color:#fff!important}
 .lb-tab.ruf::after{content:"👈 hier";margin-left:6px;font:800 .7rem var(--sans);color:var(--i7-sonne)}
 @keyframes lb-ruf{50%{background:rgba(255,210,63,.25)}}
-@media (prefers-reduced-motion:reduce){.lb-marke,.lb-tab.ruf,.lb-schritte li.jetzt .lb-sn,.cp-cursor{animation:none}}
+@media (prefers-reduced-motion:reduce){.lb-marke,.lb-mpfeil,.lb-tab.ruf,.lb-schritte li.jetzt .lb-sn,.cp-cursor{animation:none}}
 
 
 /* ===== Bühne für Code-Labor, Bug-Jagd, Blitzrunde: heller Himmel wie im Laptop, feste Farben (auch im Dunkelmodus lesbar) ===== */
@@ -4260,6 +4274,30 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .pm2-fl small b{color:var(--i7-tinte)}
 .pm2-erg::after{display:block!important;height:16px;background:linear-gradient(rgba(255,255,255,0),#fff)!important;border-radius:0 0 14px 14px}.pm2-chat.verlierer .pm2-erg::after{display:none!important}
 .pm2-bot.da{align-items:stretch}.pm2-bot.da .pm2-botav{align-self:flex-start}.pm-fuell.leer{flex:1;background:repeating-linear-gradient(rgba(0,0,0,0) 0 11px,#e9e9e9 11px 18px);background-clip:content-box;padding-bottom:8px}.pm-fuell.leer i{display:none}
+
+/* Missions-Einblendung und leuchtende Missions-Karte (09.12.2026, Talib: Kinder sehen die Mission links nicht) */
+.kb-feld.ws{position:relative}
+.ws2-intro{position:absolute;inset:-6px;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(31,35,64,.55);border-radius:18px;cursor:pointer;animation:ws2-iov .3s ease-out}
+.ws2-intro.geht{background:transparent;transition:background .5s}
+@keyframes ws2-iov{from{background:transparent}}
+.ws2-ik{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ws2-intro .ws2-mis{width:340px;height:min(330px,calc(100% - 60px));transform-origin:0 0;outline:6px solid var(--i7-sonne);outline-offset:0;animation:ws2-irein .55s cubic-bezier(.2,1.4,.4,1)}
+.ws2-intro .ws2-ik{max-height:100%}
+.ws2-intro .ws2-kopf{font-size:1.05rem;padding:10px 14px}
+.ws2-intro .ws2-ziel b{font-size:2.2rem}.ws2-intro .ws2-ziel small{font-size:.9rem}.ws2-intro .ws2-ziel code{font-size:1rem}
+.ws2-intro .i7-med.ws2-med{font-size:2.2rem}
+.ws2-intro .ws2-klicks{display:none}
+.ws2-los{font:700 .9rem var(--sans);color:#fff;background:rgba(31,35,64,.6);padding:5px 14px;border-radius:99px;animation:ws2-irein .4s .5s both}
+.ws2-intro.geht .ws2-los{opacity:0;transition:opacity .15s}
+@keyframes ws2-irein{from{opacity:0;transform:scale(.6)}}
+.ws2-mis.ms-wach{outline:3px solid transparent;outline-offset:3px;animation:ms-wach 2.2s ease-in-out infinite}
+@keyframes ms-wach{0%,100%{outline-color:rgba(255,210,63,0);outline-offset:2px}50%{outline-color:rgba(255,210,63,.95);outline-offset:5px}}
+.ws2-mis.ms-blitz{animation:ms-blitz .6s ease-out 2,ms-wach 2.2s 1.2s ease-in-out infinite}
+@keyframes ms-blitz{0%{transform:scale(1);outline:6px solid var(--i7-sonne);outline-offset:0}40%{transform:scale(1.05)}100%{transform:scale(1);outline:6px solid rgba(255,210,63,0);outline-offset:14px}}
+.ws2-mis.ms-wackel{animation:ms-wackel .5s ease-in-out,ms-wach 2.2s .5s ease-in-out infinite}
+@keyframes ms-wackel{20%{transform:translateX(-7px) rotate(-1.5deg)}40%{transform:translateX(7px) rotate(1.5deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.ws2-mis.ok{animation:none;outline:none}
+@media (prefers-reduced-motion:reduce){.ws2-mis.ms-wach,.ws2-mis.ms-blitz,.ws2-mis.ms-wackel{animation:none;outline:3px solid var(--i7-sonne)}}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -5966,7 +6004,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="a223712079";
+const VERSION="77303bfed8";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -6872,13 +6910,15 @@ function seiteStation(st){
   let sperre=false,pause=0,letzterFehler=0,serie=0,pauseTimer=null;
   /* Automatisch weiter (seit 26.11.2026): Ist ein Teil gelöst, zählt „Weiter“ 5 Sekunden herunter und geht dann von selbst weiter.
      Tippt oder klickt das Kind in der Aufgabe, stoppt der Countdown – der Knopf pulsiert aber weiter. */
-  function autoWeiter(){const w=$("#weiter");if(!w||sperre)return;const text=w.disabled?(w.dataset.text||"Weiter"):w.textContent;let n=5,t=null;
-    const stop=()=>{clearInterval(t);if(w.isConnected){w.textContent=text}};
+  /* Seit 09.12.2026 wie Info5: Klicken oder Tippen in der Aufgabe stoppt den Countdown NICHT mehr (Talib: Kinder mussten in Stunde 17
+     selbst „Weiter“ drücken, weil sie nach dem Lösen weitergeklickt oder -getippt hatten). Dazu die große „Geschafft!“-Karte mit Balken. */
+  function autoWeiter(){const w=$("#weiter");if(!w||sperre)return;const text=w.disabled?(w.dataset.text||"Weiter"):w.textContent;
+    let n=AG&&sch.auftrag&&sch.merke?7:5,t=null;
     w.classList.add("puls");if(!w.disabled)w.textContent=`${text} (${n})`;
-    t=setInterval(()=>{if(!w.isConnected)return clearInterval(t);if(w.disabled||(typeof kampfAktiv==="function"&&kampfAktiv()))return;   // Lese-Pause läuft: erst danach zählen
-      n--;if(n<=0){clearInterval(t);w.textContent=text;w.click()}else w.textContent=`${text} (${n})`},1000);
-    const b=$("#body");const halt=()=>{stop();b?.removeEventListener("pointerdown",halt);b?.removeEventListener("keydown",halt)};
-    b?.addEventListener("pointerdown",halt);b?.addEventListener("keydown",halt);aufraeumListe.push(()=>clearInterval(t))}
+    const k=weiterKarte(n,()=>{clearInterval(t);if(w.isConnected){w.textContent=text;w.click()}});aufraeumListe.push(()=>k.remove());
+    t=setInterval(()=>{if(!w.isConnected){k.remove();return clearInterval(t)}if(w.disabled||(typeof kampfAktiv==="function"&&kampfAktiv()))return;   // Lese-Pause oder Kampf läuft: erst danach zählen
+      n--;k.zahl(n);if(n<=0){clearInterval(t);w.textContent=text;w.click()}else w.textContent=`${text} (${n})`},1000);
+    aufraeumListe.push(()=>clearInterval(t))}
   function lesePause(sek){const w=$("#weiter");if(!w)return;pause=Date.now()+sek*1000;const text=w.textContent.replace(/ \(\d+\)$/,"");w.dataset.text=text;w.disabled=true;
     const tick=()=>{const r=Math.ceil((pause-Date.now())/1000);if(r<=0||!w.isConnected){clearInterval(pauseTimer);if(w.isConnected){w.disabled=false;w.textContent=text}return}
       w.textContent=`Erst lesen (${r})`};
@@ -6889,6 +6929,17 @@ function seiteStation(st){
     if(ctx.pruefer){if(ctx.pruefer()){sperre=true;setTimeout(vor,900)}else aufgabeZeigen();return}
     toast("Löse zuerst diesen Teil.");aufgabeZeigen()};
 }
+
+/* Große „Geschafft!“-Karte mit Weiter-Knopf und ablaufendem Balken (aus Info5, in Info7 seit 09.12.2026).
+   Bei Laptop-Teilen wird die vorhandene Erfolgs-Karte (agentRuf, mit Punkten und Merksatz) genommen und bleibt stehen. */
+function weiterKarte(sek,los){let k=document.querySelector(".ag-ruf");
+  if(!k){k=document.createElement("div");k.className="ag-ruf";k.innerHTML="<b>Geschafft!</b>";document.body.append(k)}
+  k.classList.add("bleibt");k.removeAttribute("aria-hidden");k.setAttribute("role","status");
+  k.insertAdjacentHTML("beforeend",`<button class="btn wk-los" type="button">Weiter <span aria-hidden="true">➜</span> <em>${sek}</em></button><i class="wk-balken" aria-hidden="true"><u style="animation-duration:${sek}s"></u></i>`);
+  k.querySelector(".wk-los").onclick=()=>{k.remove();los()};
+  k.zahl=n=>{const e=k.querySelector(".wk-los em");if(e)e.textContent=n>0?n:"";if(n<=0)k.remove()};
+  setTimeout(()=>k.querySelector(".wk-los")?.focus({preventScroll:true}),50);
+  return k}
 
 /* Runden-Wechsel deutlich machen (seit 26.11.2026): Viele Teile haben mehrere Runden („Auftrag 2 von 4“).
    Springt die Zahl hoch, erscheint kurz „✓ Geschafft – jetzt Auftrag 2 von 4“, die neue Aufgabe gleitet herein und leuchtet kurz blau.
@@ -8150,7 +8201,10 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
     const zl=zu&&o.zeile-1>zu.a?o.zeile-zu.h.length:o.zeile;
     const top=hoehen.length>=zl?hoehen.slice(0,zl-1).reduce((x,y)=>x+y,0):(zl-1)*lh,hz=hoehen[zl-1]||lh;
-    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><span>✍️ Hier schreiben</span></div>`)};
+    pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
+    /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
+    if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(o.zeile-1-(zu&&o.zeile-1>zu.a?zu.h.length:0),roh.length-1);
+      if(zi>=0){const pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+roh[zi].length;try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
     if(blitz){const a=el.querySelector("#lbadr");a.classList.add("blitz");setTimeout(()=>a.classList.remove("blitz"),400)}
@@ -11255,7 +11309,7 @@ function wsFarbe(t){const e=wsEsc(t);
 /* ===== 1. Website-Rallye: links die Mission (Bild + Ziel + Fußspuren), rechts ein großer Browser.
    Missionen: {ziel:"datei.html", max} oder {kaputt:true}. Zeigt man auf einen Link, sagt eine Sprechblase, wohin er führt. ===== */
 function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",missionen:M_,art="Surfen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
-  const M=M_,d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false;
+  const M=M_,d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false,intro=-1;
   const fertig=()=>d.m>=M.length;
   const mission=(ok=false)=>{const pkt=`<div class="ws2-pkt">${M.map((_,k)=>`<i class="${k<d.m||(ok&&k===d.m)?"da":k===d.m?"jetzt":""}"></i>`).join("")}</div>`;
     if(fertig())return`<div class="ws2-mis ok"><div class="ws2-kopf">${i7Ico("flagge","mini")}<span>Mission</span>${pkt}</div><div class="ws2-ziel">${i7Ico("haken","riesig")}<b>Alle Missionen geschafft!</b></div></div>`;
@@ -11281,7 +11335,7 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
       <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">${i7Ico("schloss","mini")} <b id="wsadr">${wsEsc(akt)}</b></div></div>
         <div id="wssp">${spur()}</div><div class="ws-inhalt" id="wsin">${seite(akt)}</div><div class="ws-tipp" id="wstipp"></div></div></div>`,{leiste:"Browser",fort:[d.m,M.length]});
     if(fertig()){tfFertig(el,"Alle Missionen geschafft! 🏁");return}
-    binde()};
+    binde();if(intro!==d.m){intro=d.m;wsIntro(el,d.m===0?2600:1900)}};
   const binde=()=>{const tp=el.querySelector("#wstipp"),br=el.querySelector(".ws-browser");
     el.querySelectorAll(".ws-inhalt a").forEach(a=>{
       a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`${i7Ico("tuer","mini")} führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=Math.min(r.bottom-b.top+6,b.height-46)+"px";tp.classList.add("an")};
@@ -11291,7 +11345,9 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
   const neu=()=>{const i=el.querySelector("#wsin");i.innerHTML=seite(akt);i.classList.remove("rein");void i.offsetWidth;i.classList.add("rein");
     el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;
     /* Nur die Klick-Spuren der Mission ändern, nicht die ganze Karte neu zeichnen (sonst springt die schwebende Medaille, Talib 05.12.) */
-    {const m=M[d.m]||{},k=el.querySelector(".ws2-klicks");if(k&&m.max){k.querySelector("small").textContent=`Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks`;k.querySelectorAll(".ws-spuren i").forEach((x,j)=>x.classList.toggle("weg",j<klicks))}}el.querySelector("#wssp").innerHTML=spur();binde();pruef()};
+    {const m=M[d.m]||{},k=el.querySelector(".ws2-klicks");if(k&&m.max){k.querySelector("small").textContent=`Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks`;k.querySelectorAll(".ws-spuren i").forEach((x,j)=>x.classList.toggle("weg",j<klicks))}}el.querySelector("#wssp").innerHTML=spur();binde();pruef();
+    /* falsche Seite: Missions-Karte wackelt kurz, damit der Blick dorthin geht */
+    {const m=M[d.m]||{},mk=el.querySelector(".ws2-mis");if(mk&&!warte&&!m.kaputt&&akt!==start&&seiten[akt]&&akt!==m.ziel){mk.classList.remove("ms-wackel");void mk.offsetWidth;mk.classList.add("ms-wackel")}}};
   const pruef=()=>{const m=M[d.m];
     if(m.kaputt?!seiten[akt]:akt===m.ziel){warte=true;if(m.max&&klicks>m.max){d.f++}
       el.querySelector("#wsm").innerHTML=mission(true);el.querySelector(".ws-browser").classList.add("treffer");lpSchrei(el,m.kaputt?"KAPUTTEN LINK GEFUNDEN!":"GEFUNDEN!",m.kaputt?"So sieht ein Fehler 404 aus.":"","#19b48f",true);
@@ -11303,6 +11359,24 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Schaff zuerst alle Missionen im Browser.");return false};
   ctx.loesung=()=>{d.m=M.length;ctx.speichern();zeichne()};
 }}}
+
+/* Missions-Einblendung (Talib 09.12.2026: Kinder haben die Missions-Karte links nicht wahrgenommen).
+   Die Mission erscheint erst groß mitten im Bildschirm, fliegt dann in ihre Karte links, die Karte blitzt auf und leuchtet danach weiter.
+   Antippen überspringt. Bei „weniger Bewegung“: nur kurz groß zeigen, ohne Flug. */
+function wsIntro(el,ms=2400){const feld=el.querySelector(".kb-feld.ws"),ziel=el.querySelector(".ws2-mis");if(!feld||!ziel)return;
+  el.querySelector(".ws2-intro")?.remove();
+  const ov=document.createElement("div");ov.className="ws2-intro";ov.innerHTML=`<div class="ws2-ik">${ziel.outerHTML}<span class="ws2-los">Antippen und los</span></div>`;
+  const karte=ov.querySelector(".ws2-mis");karte.removeAttribute("id");feld.append(ov);
+  const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;let weg=false,t=0;
+  const fertig=()=>{ov.remove();ziel.classList.remove("ms-blitz");void ziel.offsetWidth;ziel.classList.add("ms-blitz","ms-wach")};
+  const flieg=()=>{if(weg||!ov.isConnected)return;weg=true;clearTimeout(t);
+    if(ruhig||!karte.animate)return fertig();
+    const a=karte.getBoundingClientRect(),b=ziel.getBoundingClientRect();
+    ov.classList.add("geht");
+    const an=karte.animate([{transform:"none",opacity:1},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:650,easing:"cubic-bezier(.55,0,.3,1)",fill:"forwards"});
+    an.onfinish=fertig};
+  ov.addEventListener("pointerdown",e=>{e.preventDefault();flieg()});
+  t=setTimeout(flieg,ms)}
 
 /* ===== 2. Code-Röntgen: links der Code, rechts was der Browser daraus macht. Eine Frage → aufs richtige Code-Stück klicken.
    runden:[{teile:[[text,schlüssel]], vorschau:"HTML mit data-k=…", fragen:[[frage, schlüssel, etikett, tipp?]]}] ===== */
@@ -12059,7 +12133,8 @@ function wortMarken(html){if(!html)return html;const schon=new Set();let inCode=
 (()=>{let gesehen=[];try{gesehen=JSON.parse(localStorage.getItem("if7-woerter")||"[]")}catch(e){}
   const pruef=()=>{const w=[...document.querySelectorAll(".fw:not(.geprueft)")];w.forEach(x=>x.classList.add("geprueft"));
     const neu=w.find(x=>!gesehen.includes(x.dataset.w));if(!neu)return;gesehen.push(neu.dataset.w);try{localStorage.setItem("if7-woerter",JSON.stringify(gesehen))}catch(e){}
-    setTimeout(()=>{neu.classList.add("zeig");setTimeout(()=>neu.classList.remove("zeig"),4000)},700)};
+    /* erst nach einer Missions-Einblendung zeigen, sonst verdeckt die Wort-Karte die Mission (09.12.) */
+    const zeig=()=>{if(document.querySelector(".ws2-intro"))return setTimeout(zeig,400);neu.classList.add("zeig");setTimeout(()=>neu.classList.remove("zeig"),4000)};setTimeout(zeig,700)};
   new MutationObserver(()=>{clearTimeout(pruef.t);pruef.t=setTimeout(pruef,120)}).observe(document.documentElement,{childList:true,subtree:true})})();
 
 /* WP7 Stunde 17 · Seiten verbinden (Blatt 17, seit 04.12.2026 als Spiele + geführtes Code-Labor) */
@@ -12120,7 +12195,7 @@ station({
   kurz:"Links zwischen eigenen Seiten, ein Menü und kaputte Links finden",
   klp:"Informatiksysteme: Dokumente mit Hyperlinks strukturieren; relative und absolute Verweise unterscheiden",
   schritte:[
-    webSurfer({titel:"Surf-Training",punkte:10,seiten:GAMER,auftrag:"Klick auf die Links, bis du auf der Seite aus deiner Mission bist.",
+    webSurfer({titel:"Surf-Training",punkte:10,seiten:GAMER,auftrag:"Deine Mission steht links. Klick dich über die Links genau zu dieser Seite.",
       missionen:[{ziel:"spiele.html",max:1},{ziel:"highscores.html",max:2},{ziel:"geheim.html",max:2},{kaputt:true}],
       merke:"Ein <b>Link</b> ist eine Tür zu einer anderen Seite. Zeigst du mit der Maus darauf, verrät der Browser unten links das Ziel."}),
     codeKlick({titel:"Ein Link unter der Lupe",punkte:10,auftrag:"So sieht ein Link im Code aus. Klick auf das Stück, nach dem gefragt wird.",
@@ -13122,7 +13197,7 @@ let agRuf=null;
 /* merke: Merksatz des Teils – erscheint im Erfolgs-Kärtchen als „Das hast du gelernt“, das Kärtchen bleibt dann länger */
 function agentRuf(gross,klein="",merke=""){if(agRuf)agRuf.remove();const el=document.createElement("div");el.className="ag-ruf"+(merke?" lang":"");el.setAttribute("aria-hidden","true");
   el.innerHTML=`<b>${gross}</b>${klein?`<span>${klein}</span>`:""}${merke?`<p class="ag-gelernt"><em>Das hast du gelernt</em>${merke}</p>`:""}`;document.body.append(el);agRuf=el;
-  setTimeout(()=>{el.remove();if(agRuf===el)agRuf=null},merke?3400:1500)}
+  setTimeout(()=>{if(el.classList.contains("bleibt"))return;el.remove();if(agRuf===el)agRuf=null},merke?3400:1500)}
 
 /* Konfetti als Papierschnipsel (Canvas), respektiert „weniger Bewegung“ */
 function agentKonfetti(n=120){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;

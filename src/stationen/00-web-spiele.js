@@ -16,7 +16,7 @@ function wsFarbe(t){const e=wsEsc(t);
 /* ===== 1. Website-Rallye: links die Mission (Bild + Ziel + Fußspuren), rechts ein großer Browser.
    Missionen: {ziel:"datei.html", max} oder {kaputt:true}. Zeigt man auf einen Link, sagt eine Sprechblase, wohin er führt. ===== */
 function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",missionen:M_,art="Surfen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
-  const M=M_,d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false;
+  const M=M_,d=ctx.daten.lp||(ctx.daten.lp={});d.m=d.m||0;d.f=d.f||0;let aus=false,akt=start,klicks=0,verlauf=[start],warte=false,intro=-1;
   const fertig=()=>d.m>=M.length;
   const mission=(ok=false)=>{const pkt=`<div class="ws2-pkt">${M.map((_,k)=>`<i class="${k<d.m||(ok&&k===d.m)?"da":k===d.m?"jetzt":""}"></i>`).join("")}</div>`;
     if(fertig())return`<div class="ws2-mis ok"><div class="ws2-kopf">${i7Ico("flagge","mini")}<span>Mission</span>${pkt}</div><div class="ws2-ziel">${i7Ico("haken","riesig")}<b>Alle Missionen geschafft!</b></div></div>`;
@@ -42,7 +42,7 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
       <div class="ws-browser"><div class="ws-leiste"><button class="ws-zur" id="wszur" aria-label="Zurück" ${verlauf.length>1?"":"disabled"}>←</button><div class="ws-adr">${i7Ico("schloss","mini")} <b id="wsadr">${wsEsc(akt)}</b></div></div>
         <div id="wssp">${spur()}</div><div class="ws-inhalt" id="wsin">${seite(akt)}</div><div class="ws-tipp" id="wstipp"></div></div></div>`,{leiste:"Browser",fort:[d.m,M.length]});
     if(fertig()){tfFertig(el,"Alle Missionen geschafft! 🏁");return}
-    binde()};
+    binde();if(intro!==d.m){intro=d.m;wsIntro(el,d.m===0?2600:1900)}};
   const binde=()=>{const tp=el.querySelector("#wstipp"),br=el.querySelector(".ws-browser");
     el.querySelectorAll(".ws-inhalt a").forEach(a=>{
       a.onmouseenter=()=>{const r=a.getBoundingClientRect(),b=br.getBoundingClientRect();tp.innerHTML=`${i7Ico("tuer","mini")} führt zu <b>${wsEsc(a.dataset.z)}</b>`;tp.style.left=Math.min(r.left-b.left,b.width-230)+"px";tp.style.top=Math.min(r.bottom-b.top+6,b.height-46)+"px";tp.classList.add("an")};
@@ -52,7 +52,9 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
   const neu=()=>{const i=el.querySelector("#wsin");i.innerHTML=seite(akt);i.classList.remove("rein");void i.offsetWidth;i.classList.add("rein");
     el.querySelector("#wsadr").textContent=akt;el.querySelector("#wszur").disabled=verlauf.length<2;
     /* Nur die Klick-Spuren der Mission ändern, nicht die ganze Karte neu zeichnen (sonst springt die schwebende Medaille, Talib 05.12.) */
-    {const m=M[d.m]||{},k=el.querySelector(".ws2-klicks");if(k&&m.max){k.querySelector("small").textContent=`Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks`;k.querySelectorAll(".ws-spuren i").forEach((x,j)=>x.classList.toggle("weg",j<klicks))}}el.querySelector("#wssp").innerHTML=spur();binde();pruef()};
+    {const m=M[d.m]||{},k=el.querySelector(".ws2-klicks");if(k&&m.max){k.querySelector("small").textContent=`Noch ${Math.max(0,m.max-klicks)} von ${m.max} Klicks`;k.querySelectorAll(".ws-spuren i").forEach((x,j)=>x.classList.toggle("weg",j<klicks))}}el.querySelector("#wssp").innerHTML=spur();binde();pruef();
+    /* falsche Seite: Missions-Karte wackelt kurz, damit der Blick dorthin geht */
+    {const m=M[d.m]||{},mk=el.querySelector(".ws2-mis");if(mk&&!warte&&!m.kaputt&&akt!==start&&seiten[akt]&&akt!==m.ziel){mk.classList.remove("ms-wackel");void mk.offsetWidth;mk.classList.add("ms-wackel")}}};
   const pruef=()=>{const m=M[d.m];
     if(m.kaputt?!seiten[akt]:akt===m.ziel){warte=true;if(m.max&&klicks>m.max){d.f++}
       el.querySelector("#wsm").innerHTML=mission(true);el.querySelector(".ws-browser").classList.add("treffer");lpSchrei(el,m.kaputt?"KAPUTTEN LINK GEFUNDEN!":"GEFUNDEN!",m.kaputt?"So sieht ein Fehler 404 aus.":"","#19b48f",true);
@@ -64,6 +66,24 @@ function webSurfer({titel,punkte=10,merke,auftrag,seiten,start="index.html",miss
   ctx.pruefer=()=>{if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,"Schaff zuerst alle Missionen im Browser.");return false};
   ctx.loesung=()=>{d.m=M.length;ctx.speichern();zeichne()};
 }}}
+
+/* Missions-Einblendung (Talib 09.12.2026: Kinder haben die Missions-Karte links nicht wahrgenommen).
+   Die Mission erscheint erst groß mitten im Bildschirm, fliegt dann in ihre Karte links, die Karte blitzt auf und leuchtet danach weiter.
+   Antippen überspringt. Bei „weniger Bewegung“: nur kurz groß zeigen, ohne Flug. */
+function wsIntro(el,ms=2400){const feld=el.querySelector(".kb-feld.ws"),ziel=el.querySelector(".ws2-mis");if(!feld||!ziel)return;
+  el.querySelector(".ws2-intro")?.remove();
+  const ov=document.createElement("div");ov.className="ws2-intro";ov.innerHTML=`<div class="ws2-ik">${ziel.outerHTML}<span class="ws2-los">Antippen und los</span></div>`;
+  const karte=ov.querySelector(".ws2-mis");karte.removeAttribute("id");feld.append(ov);
+  const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;let weg=false,t=0;
+  const fertig=()=>{ov.remove();ziel.classList.remove("ms-blitz");void ziel.offsetWidth;ziel.classList.add("ms-blitz","ms-wach")};
+  const flieg=()=>{if(weg||!ov.isConnected)return;weg=true;clearTimeout(t);
+    if(ruhig||!karte.animate)return fertig();
+    const a=karte.getBoundingClientRect(),b=ziel.getBoundingClientRect();
+    ov.classList.add("geht");
+    const an=karte.animate([{transform:"none",opacity:1},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:650,easing:"cubic-bezier(.55,0,.3,1)",fill:"forwards"});
+    an.onfinish=fertig};
+  ov.addEventListener("pointerdown",e=>{e.preventDefault();flieg()});
+  t=setTimeout(flieg,ms)}
 
 /* ===== 2. Code-Röntgen: links der Code, rechts was der Browser daraus macht. Eine Frage → aufs richtige Code-Stück klicken.
    runden:[{teile:[[text,schlüssel]], vorschau:"HTML mit data-k=…", fragen:[[frage, schlüssel, etikett, tipp?]]}] ===== */
