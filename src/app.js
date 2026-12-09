@@ -63,6 +63,9 @@ const ZEICHEN_TEXT={"+":"Stark gearbeitet","o":"Ordentlich, da geht mehr","−":
 /* Schulnote mit Tendenz, passend zu den Zeichen: + = 1+ bis 2+, o = 2 bis 3−, − = 4+ und schlechter */
 const NOTEN=[[98,"1+"],[95,"1"],[92,"1−"],[90,"2+"],[86,"2"],[82,"2−"],[78,"3+"],[74,"3"],[70,"3−"],[66,"4+"],[62,"4"],[58,"4−"],[54,"5+"],[50,"5"],[45,"5−"],[0,"6"]];
 const noteAus=p=>NOTEN.find(([g])=>p>=g)[1];
+/* Note während der Station zeigen (Talib 09.12.2026: „damit klar ist, dass es ernst ist“). Schalter: klassen.stationen._noten = true */
+const notenSichtbar=()=>VS||!!(typeof regelVon==="function"&&regelVon(sitzung?.klasse)?.stationen?._noten);
+const noteJetztHTML=(st,prog)=>notenSichtbar()?`<span class="note-jetzt" title="So stünde deine Note, wenn du jetzt aufhörst">Note bisher: <b>${noteAus(mild(prozent(st,prog)))}</b></span>`:"";
 /* Mühe-Stern (vergibt nur die Lehrkraft): hebt die Note um eine Stufe, z. B. 3+ → 2− */
 const notenIndex=p=>NOTEN.findIndex(([g])=>p>=g);
 /* Lehrernote (p.lnote, z. B. "2−"): Die Lehrkraft legt die Note selbst fest. Sie ersetzt Note der App und Stern, bis sie wieder entfernt wird. */
@@ -597,6 +600,7 @@ function seiteStation(st){
     if(sch.auftrag){document.body.classList.add("ag-spiel");aufraeumListe.push(()=>document.body.classList.remove("ag-spiel"))}
     {const k=sch.labor?["lb-weit","lb-lab"]:["lb-weit"];document.body.classList.add(...k);aufraeumListe.push(()=>document.body.classList.remove(...k))}
     /* Eine Kopfzeile statt zwei: Teil-Punkte rücken in die Leiste – mehr Höhe fürs Aufgabenfeld */
+    {const p0=$(".leiste .pts");if(p0&&!st.spiel)p0.insertAdjacentHTML("afterend",noteJetztHTML(st,prog))}
     {const lst=$(".leiste"),stp=$(".steps");if(lst&&stp&&innerWidth>=1000){stp.classList.add("in-leiste");lst.insertBefore(stp,lst.querySelector(".pts"))}}
     agentEinbauen(st,sch.auftrag&&!geloest?sch.auftrag:geloest?"Das hast du schon geschafft. Tippe auf „Weiter“!":i===0&&!Object.keys(prog.punkte).length?`Hallo! Lies den Auftrag und leg los.`:agZufall(["Neuer Auftrag.","Lies erst, dann los.","Weiter geht's."]))}
   /* Übersicht: jederzeit zurück zum Lernpfad (z. B. für die Lernzeit-Wörter). Der Stand ist gespeichert; Fortsetzen über die Station. */
@@ -631,7 +635,7 @@ function seiteStation(st){
         else prog.punkte[i]=p;
         speichern(true);const h=$("#hilfe");if(h)h.innerHTML="";
         if(AG)agentGeschafft(p,sch.auftrag?sch.merke:"");else if(p>0)toast(`Geschafft, +${p} Punkte`);
-        $(".pts").textContent=`${summe(prog)} Punkte`;
+        $(".pts").textContent=`${summe(prog)} Punkte`;{const nj=$(".note-jetzt");if(nj)nj.outerHTML=noteJetztHTML(st,prog)}
         $(".steps").children[i].className="ok";
         if(!st.spiel)setTimeout(()=>{if(!sperre)autoWeiter()},0);   // seit 09.12.2026 auch in der Vorschau, damit die Lehrkraft dasselbe sieht wie die Kinder
         if(typeof kampfTeilGeschafft==="function")kampfTeilGeschafft()}   // Zufallskampf möglich (kampf.js)   // Teil von selbst gelöst (nicht über „Weiter“): gleich automatisch weiter
