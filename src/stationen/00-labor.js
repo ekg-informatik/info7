@@ -109,6 +109,9 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     /* Seit 09.12.2026 (Talib): Schrittwechsel deutlich zeigen – große Karte „Geschafft! Jetzt Schritt 2“ in der Mitte, dann leuchtet der neue Schritt */
     const neuJetzt=jetzt>0&&schrittAlt!=null&&jetzt!==schrittAlt;const okNeu=neuJetzt?jetzt-1:-1;schrittAlt=jetzt;
     if(neuJetzt&&typeof agentKonfetti==="function")agentKonfetti(50);
+    /* Neuer Schritt in einer anderen Datei (3. Eintrag im Schritt): Tab selbst öffnen und dort die Lücke gelb markieren */
+    const sDatei=neuJetzt?o.schritte[jetzt][2]:null;
+    if(sDatei&&F[sDatei]!=null&&sDatei!==offen)setTimeout(()=>{if(!el.isConnected)return;mOffen=sDatei;mZeile=lbLueckeZeile(F,sDatei)||mZeile;markeAus=!mZeile;marke.gesetzt=0;oeffne(sDatei)},1400);
     e.innerHTML=o.schritte.map(([t],k)=>`<li class="${d.sOk.includes(k)?"ok"+(k===okNeu?" lb-okneu":""):k===jetzt?"jetzt"+(neuJetzt?" lb-neu":""):""}" title="${lbEsc(t.replace(/`/g,""))}"><span class="lb-sn">${d.sOk.includes(k)?"✓":k+1}</span><span>${lbCode(t)}</span></li>`).join("");
     const datei=jetzt>=0?o.schritte[jetzt][2]:null;el.querySelectorAll(".lb-tab").forEach(x=>x.classList.toggle("ruf",!!datei&&x.dataset.d===datei&&x.dataset.d!==offen));
     /* Knopf, den der aktuelle Schritt braucht (Handy/PC, Bilder-Ordner), leuchtet; Klick auf den Schritt zeigt ihn */
@@ -178,14 +181,14 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
       if(zuviel()){lc.classList.add("eng");zeichne()}if(zuviel()){lc.classList.add("enger");zeichne()}}schritteZeigen();marke();requestAnimationFrame(hinScrollen)};
   {let bw=0;const lc=el.querySelector(".lb-code");if(lc&&window.ResizeObserver){const ro=new ResizeObserver(()=>{const w=lc.clientWidth;if(w===bw)return;bw=w;zeichne();marke()});ro.observe(lc);ctx.beimVerlassen(()=>ro.disconnect())}}
   /* Hier-schreiben-Marke: zeile:n (in der Datei o.offen), verschwindet beim ersten Tippen */
-  let markeAus=!o.zeile||!!d.init2;
-  const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(o.offen||offen))return;
+  let markeAus=!o.zeile||!!d.init2,mOffen=o.offen,mZeile=o.zeile;
+  const marke=()=>{el.querySelector(".lb-marke")?.remove();if(markeAus||fertig()||offen!==(mOffen||offen))return;
     const pre=el.querySelector("#lbpre"),cs=getComputedStyle(pre),lh=parseFloat(cs.lineHeight)||22,pt=parseFloat(cs.paddingTop)||0;
-    const zl=zu&&o.zeile-1>zu.a?o.zeile-zu.h.length:o.zeile;
+    const zl=zu&&mZeile-1>zu.a?mZeile-zu.h.length:mZeile;
     const top=hoehen.length>=zl?hoehen.slice(0,zl-1).reduce((x,y)=>x+y,0):(zl-1)*lh,hz=hoehen[zl-1]||lh;
     pre.parentNode.insertAdjacentHTML("beforeend",`<div class="lb-marke" style="top:${pt+top}px;height:${hz}px"><i class="lb-mpfeil" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 6l3 3" stroke="currentColor" stroke-width="1.8"/></svg>Hier schreiben</span></div>`);
     /* Schreibmarke gleich in die gelbe Zeile setzen (Talib 09.12.: Kinder finden die Zeile nicht). Am PC mit Fokus, am iPad ohne (sonst springt die Tastatur auf). */
-    if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(o.zeile-1-(zu&&o.zeile-1>zu.a?zu.h.length:0),roh.length-1);
+    if(!marke.gesetzt){marke.gesetzt=1;const roh=ta.value.split("\n"),zi=Math.min(mZeile-1-(zu&&mZeile-1>zu.a?zu.h.length:0),roh.length-1);
       if(zi>=0){const lp=lbLueckePos(roh[zi]),pos=roh.slice(0,zi).reduce((a,x)=>a+x.length+1,0)+(lp>=0?lp:roh[zi].length);try{ta.setSelectionRange(pos,pos);if(!(typeof CI_TOUCH!=="undefined"&&CI_TOUCH))ta.focus({preventScroll:true})}catch(e){}}}};
   const lade=blitz=>{const f=el.querySelector("#lbifr");f.srcdoc=lbVorschauHTML(F,ansicht);mass=null;
     el.querySelector("#lbadr").innerHTML=`📄 meine-seite/<b>${lbEsc(ansicht)}</b>`;el.querySelector("#lbzur").disabled=verlauf.length<2;
