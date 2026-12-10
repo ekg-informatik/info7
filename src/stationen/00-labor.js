@@ -102,8 +102,11 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   /* Lücken-Vorlage (09.12.2026, Talib: Kinder schaffen es nicht, einen Link frei zu tippen): einmal pro Teil, auch wenn der Teil schon offen war */
   /* sauber(F): läuft bei JEDEM Öffnen (09.12.2026 abends: alte Stände mit doppeltem Menü/kaputtem Link reparieren), muss idempotent sein */
   {const vor=JSON.stringify(F);lbMenueZu(F);if(o.sauber)o.sauber(F);
-    if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2}
-    if(o.sauber)o.sauber(F);lbMenueAuf(F);if(JSON.stringify(F)!==vor)ctx.speichern()}
+    let neuL=false;if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2;neuL=true}
+    if(o.sauber)o.sauber(F);lbMenueAuf(F);
+    /* 10.12.2026 (Kinder zerstören die Lückenzeile): Stand beim ersten Öffnen merken, für „Code von vorn“ */
+    if(neuL&&!d.startF)d.startF=JSON.parse(JSON.stringify(F));
+    if(JSON.stringify(F)!==vor)ctx.speichern()}
   if(o.zeileF)o.zeile=o.zeileF(F)||o.zeile;
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
@@ -112,7 +115,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     <div class="lb-fenster lb-editor"><div class="lb-tabs" id="lbtabs"></div>
       <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><div class="lb-mess" id="lbmess" aria-hidden="true"></div><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
       <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?(Array.isArray(o.assets)?`<button class="lb-bilder" id="lbbild">🖼️ ${o.assets.length} ${o.assets.length===1?"Bild":"Bilder"} im Ordner</button>`:`<span>🖼️ bild.png</span>`):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
-    <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button><div class="lb-adr" id="lbadr"></div>
+    <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button>${o.luecke?`<button class="lb-pf lb-vorn" id="lbvorn" title="Code dieser Datei auf den Anfang zurücksetzen">↺ Code von vorn</button>`:""}<div class="lb-adr" id="lbadr"></div>
       ${o.geraet?`<div class="lb-geraet"><button data-g="pc">💻 PC</button><button data-g="handy">📱 Handy</button></div>`:""}</div>
       <div class="lb-bbody" id="lbbb"><div class="lb-handy" id="lbhandy"><iframe id="lbifr" sandbox="allow-scripts" title="Vorschau"></iframe></div><div class="lb-warn" id="lbwarn"></div></div></div>
   </div>${o.pflicht?`<div class="lb-pflicht" id="lbpf"></div>`:""}<div class="lb-hinweis" id="lbh"></div>`);
@@ -254,6 +257,13 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}});
   el.querySelector("#lbzur").onclick=()=>{if(verlauf.length>1){verlauf.pop();ansicht=verlauf[verlauf.length-1];lade(true)}};
   el.querySelector("#lbneu").onclick=()=>lade(true);
+  /* 10.12.2026: Rettung, wenn die Lückenzeile kaputt getippt ist: offene Datei auf den Anfang dieses Teils (sonst Startdatei) zurück, Lücke neu */
+  const vorn=el.querySelector("#lbvorn");if(vorn)vorn.onclick=()=>{if(!confirmVorn())return;const sf=(typeof o.files==="function"?o.files():o.files)||{};
+    const basis=d.startF&&d.startF[offen]!=null?d.startF[offen]:sf[offen];if(basis==null)return toast("Diese Datei kann nicht zurückgesetzt werden.");
+    const ausStart=!(d.startF&&d.startF[offen]!=null);F[offen]=basis;lbMenueZu(F);if(o.sauber)o.sauber(F);if(o.luecke&&ausStart)o.luecke(F);if(o.sauber)o.sauber(F);lbMenueAuf(F);
+    if(o.zeileF){o.zeile=o.zeileF(F)||o.zeile;mZeile=o.zeile;mOffen=offen;markeAus=false;delete d.init2;marke.gesetzt=0}
+    oeffne(offen);lade(true);ctx.speichern();pruefen();toast("Code zurückgesetzt. Tipp nur in die gelbe Lücke.")};
+  const confirmVorn=()=>{if(vorn.dataset.sicher){delete vorn.dataset.sicher;vorn.textContent="↺ Code von vorn";return true}vorn.dataset.sicher=1;vorn.textContent="Wirklich? Nochmal klicken";setTimeout(()=>{if(vorn.isConnected){delete vorn.dataset.sicher;vorn.textContent="↺ Code von vorn"}},3000);return false};
   const bb=el.querySelector("#lbbild");if(bb)bb.onclick=()=>{if(!d.galerie){d.galerie=1;ctx.speichern();schritteZeigen()}if(el.querySelector(".lb-galerie"))return el.querySelector(".lb-galerie").remove();
     el.querySelector(".lb-editor").insertAdjacentHTML("beforeend",`<div class="lb-galerie"><div class="lb-gk"><b>Bilder im Ordner meine-seite</b><button class="lb-pf" id="lbgz">✕</button></div><div class="lb-gg">${o.assets.map(n=>`<figure><img src="${LB_ASSETS[n]}" alt=""><figcaption>${n}</figcaption></figure>`).join("")}</div></div>`);
     el.querySelector("#lbgz").onclick=()=>el.querySelector(".lb-galerie").remove()};
