@@ -274,7 +274,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   addEventListener("message",melde);ctx.beimVerlassen(()=>removeEventListener("message",melde));
   tabs();oeffne(offen);lade(false);
   if(fertig())hinweis("Schon geschafft. Du kannst weiter ausprobieren oder auf „Weiter“ tippen.","gut");else pruefen();
-  ctx.pruefer=()=>{if(fertig())return true;if(o.tour){pruefen();if(fertig())return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
+  ctx.pruefer=()=>{if(fertig())return true;if(o.tour){pruefen();if(fertig())return true}if(o.weiterFrei){ctx.geschafft(o.punkte||10);return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
   ctx.loesung=()=>{if(o.loesung){o.loesung(F);oeffne(offen);lade(true);ctx.speichern()}if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
 }}}
 
