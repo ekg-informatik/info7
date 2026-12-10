@@ -134,3 +134,4 @@ body.agent.wp7-bunt{background:radial-gradient(900px 520px at 6% -6%,#cfeaff 0,t
 .lb-gg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .lb-gg figure{margin:0;text-align:center}.lb-gg img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
 .lb-gg figcaption{font:600 .8rem "Hyperlegible Mono",monospace;margin-top:4px;user-select:all}
+.lb-pf.lb-vorn{width:auto;border-radius:14px;padding:0 10px;font-size:.78rem;white-space:nowrap;flex:none;background:var(--i7-linie);color:var(--i7-tinte)}
