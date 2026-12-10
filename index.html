@@ -6143,7 +6143,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="6cd6e11609";
+const VERSION="2e3cf1bf05";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8428,6 +8428,8 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     if(o.pruef(F,{geraet,mass,hatViewport})){
       if(o.frage&&o.frageSofort){setTimeout(frage,700);return}
       if(!o.klick&&!o.tour&&!o.frage){ctx.geschafft(o.punkte||10);hinweis(o.gut||"Stark. Genau so.","gut");tabs();schritteZeigen();return}
+      /* Seit 10.12.2026 (Teil 8 hing): Klick-Runde ist nicht gespeichert, die Schritt-Haken schon. Sind alle Haken grün, gilt der Teil als geschafft. */
+      if(o.tour&&o.schritte&&o.schritte.every((_,k)=>d.sOk.includes(k))){ctx.geschafft(o.punkte||10);hinweis(o.gut||"Von überall kommst du jetzt überall hin.","gut");setTimeout(schritteZeigen,60);return}
       hinweis(o.ok||"Der Code stimmt. Jetzt klick ihn im Browser an!","gut")}
     else hinweis(o.teil?o.teil(F,{geraet,mass,hatViewport})||"":"")};
   let sp=null;
@@ -8460,7 +8462,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   addEventListener("message",melde);ctx.beimVerlassen(()=>removeEventListener("message",melde));
   tabs();oeffne(offen);lade(false);
   if(fertig())hinweis("Schon geschafft. Du kannst weiter ausprobieren oder auf „Weiter“ tippen.","gut");else pruefen();
-  ctx.pruefer=()=>{if(fertig())return true;if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
+  ctx.pruefer=()=>{if(fertig())return true;if(o.tour){pruefen();if(fertig())return true}if(o.weiterFrei){ctx.geschafft(o.punkte||10);return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
   ctx.loesung=()=>{if(o.loesung){o.loesung(F);oeffne(offen);lade(true);ctx.speichern()}if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
 }}}
 
@@ -12576,7 +12578,7 @@ station({
       tipp:"Rechts im Browser stehen ganz oben die Links Start und Hobbys. Das ist das Menü. Klick erst auf Hobbys, dann auf Start.",
       merke:"Das Menü steht auf <b>jeder</b> Seite gleich, ganz oben: ein Link pro Zeile. So kommt man von überall überall hin.",
       pruef:F=>["index.html","hobbys.html"].every(d=>menueDa(F,d)),
-      tour:"hobbys.html>index.html",ok:"Klick dich einmal durch: erst Hobbys, dann Start.",tourText:"Gut! Jetzt im Menü auf Start.",
+      tour:"hobbys.html>index.html",weiterFrei:true/* 10.12.2026: Nur-Ausprobieren-Teil, „Weiter“ geht immer (auch wenn Code gelöscht) */,ok:"Klick dich einmal durch: erst Hobbys, dann Start.",tourText:"Gut! Jetzt im Menü auf Start.",
       loesung:F=>{["index.html","hobbys.html"].forEach(d=>{if(!menueDa(F,d))F[d]=F[d].replace("<body>","<body>\n    "+MENUE)})}}),
     memoryPaare({titel:"Link-Wörter",punkte:10,
       auftrag:"Dreh zwei Karten um: Finde zu jedem Begriff die passende Bedeutung.",paare:[["🔗 <a>","Anfang eines Links",'<a href="fotos.html">Fotos</a>'],["🎯 href","Ziel des Links",'href="hobbys.html"'],["👆 Linktext","das, worauf man klickt",'<a href="index.html">Start</a>'],["🏠 index.html","die Startseite",'<a href="index.html">Start</a>'],["🔍 404","Seite nicht gefunden",'<a href="Fotos.html">  ← Datei fehlt'],["🧭 Menü","Links auf jeder Seite",'<p><a href="index.html">Start</a> | <a href="fotos.html">Fotos</a></p>']]}),

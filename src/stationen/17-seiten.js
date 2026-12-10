@@ -123,7 +123,7 @@ station({
       tipp:"Rechts im Browser stehen ganz oben die Links Start und Hobbys. Das ist das Menü. Klick erst auf Hobbys, dann auf Start.",
       merke:"Das Menü steht auf <b>jeder</b> Seite gleich, ganz oben: ein Link pro Zeile. So kommt man von überall überall hin.",
       pruef:F=>["index.html","hobbys.html"].every(d=>menueDa(F,d)),
-      tour:"hobbys.html>index.html",ok:"Klick dich einmal durch: erst Hobbys, dann Start.",tourText:"Gut! Jetzt im Menü auf Start.",
+      tour:"hobbys.html>index.html",weiterFrei:true/* 10.12.2026: Nur-Ausprobieren-Teil, „Weiter“ geht immer (auch wenn Code gelöscht) */,ok:"Klick dich einmal durch: erst Hobbys, dann Start.",tourText:"Gut! Jetzt im Menü auf Start.",
       loesung:F=>{["index.html","hobbys.html"].forEach(d=>{if(!menueDa(F,d))F[d]=F[d].replace("<body>","<body>\n    "+MENUE)})}}),
     memoryPaare({titel:"Link-Wörter",punkte:10,
       auftrag:"Dreh zwei Karten um: Finde zu jedem Begriff die passende Bedeutung.",paare:[["🔗 <a>","Anfang eines Links",'<a href="fotos.html">Fotos</a>'],["🎯 href","Ziel des Links",'href="hobbys.html"'],["👆 Linktext","das, worauf man klickt",'<a href="index.html">Start</a>'],["🏠 index.html","die Startseite",'<a href="index.html">Start</a>'],["🔍 404","Seite nicht gefunden",'<a href="Fotos.html">  ← Datei fehlt'],["🧭 Menü","Links auf jeder Seite",'<p><a href="index.html">Start</a> | <a href="fotos.html">Fotos</a></p>']]}),
