@@ -240,6 +240,8 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     if(o.pruef(F,{geraet,mass,hatViewport})){
       if(o.frage&&o.frageSofort){setTimeout(frage,700);return}
       if(!o.klick&&!o.tour&&!o.frage){ctx.geschafft(o.punkte||10);hinweis(o.gut||"Stark. Genau so.","gut");tabs();schritteZeigen();return}
+      /* Seit 10.12.2026 (Teil 8 hing): Klick-Runde ist nicht gespeichert, die Schritt-Haken schon. Sind alle Haken grün, gilt der Teil als geschafft. */
+      if(o.tour&&o.schritte&&o.schritte.every((_,k)=>d.sOk.includes(k))){ctx.geschafft(o.punkte||10);hinweis(o.gut||"Von überall kommst du jetzt überall hin.","gut");setTimeout(schritteZeigen,60);return}
       hinweis(o.ok||"Der Code stimmt. Jetzt klick ihn im Browser an!","gut")}
     else hinweis(o.teil?o.teil(F,{geraet,mass,hatViewport})||"":"")};
   let sp=null;
@@ -272,7 +274,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   addEventListener("message",melde);ctx.beimVerlassen(()=>removeEventListener("message",melde));
   tabs();oeffne(offen);lade(false);
   if(fertig())hinweis("Schon geschafft. Du kannst weiter ausprobieren oder auf „Weiter“ tippen.","gut");else pruefen();
-  ctx.pruefer=()=>{if(fertig())return true;if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
+  ctx.pruefer=()=>{if(fertig())return true;if(o.tour){pruefen();if(fertig())return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
   ctx.loesung=()=>{if(o.loesung){o.loesung(F);oeffne(offen);lade(true);ctx.speichern()}if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
 }}}
 
