@@ -6144,7 +6144,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="ee19a8ff75";
+const VERSION="fdc7f30682";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8291,7 +8291,9 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   /* Lücken-Vorlage (09.12.2026, Talib: Kinder schaffen es nicht, einen Link frei zu tippen): einmal pro Teil, auch wenn der Teil schon offen war */
   /* sauber(F): läuft bei JEDEM Öffnen (09.12.2026 abends: alte Stände mit doppeltem Menü/kaputtem Link reparieren), muss idempotent sein */
   {const vor=JSON.stringify(F);lbMenueZu(F);if(o.sauber)o.sauber(F);
-    let neuL=false;if(o.luecke&&!d.luecke){d.luecke=1;o.luecke(F);delete d.init2;neuL=true}
+    /* 10.12.2026 (Kind hatte hobbys.html komplett gelöscht): leere Datei aus den Startdateien zurückholen, Lücke neu */
+    let leer=false;{const sf=(typeof o.files==="function"?o.files():o.files)||{};const n=o.offen;if(n&&typeof F[n]==="string"&&!F[n].trim()&&sf[n]){F[n]=sf[n];leer=true}}
+    let neuL=false;if(o.luecke&&(!d.luecke||leer)){if(!d.luecke)neuL=true;d.luecke=1;o.luecke(F);delete d.init2}
     if(o.sauber)o.sauber(F);lbMenueAuf(F);
     /* 10.12.2026 (Kinder zerstören die Lückenzeile): Stand beim ersten Öffnen merken, für „Code von vorn“ */
     if(neuL&&!d.startF)d.startF=JSON.parse(JSON.stringify(F));
