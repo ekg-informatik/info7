@@ -66,7 +66,7 @@ async function kampfPuls(){
     KAMPF.an=!!data?.an;KAMPF.takt=data?.takt||"normal";
     if(data?.stopp&&KAMPF.aktiv&&KAMPF.aktiv.online)KAMPF.aktiv.abbruch("Herr Gündoğdu hat die Kämpfe gestoppt.");
     const k=data?.kampf;
-    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;lsSet("if7-kz",Date.now());kampfStart({...k,online:true})}
+    if(k&&k.id&&!KAMPF.aktiv&&k.id!==KAMPF.letzte&&k.ich!=null){KAMPF.letzte=k.id;KAMPF.bereitBis=0;lsSet("if7-kz",Date.now());kampfStart({...k,online:true,einladung:true})}
   }catch(e){KAMPF.fehlerBis=Date.now()+5*60000}   // Datenbank-Teil fehlt noch o. Ä.: 5 Minuten Ruhe
   finally{kampfPulsLaeuft=false}
 }
@@ -109,7 +109,8 @@ function kampfStart(info){
   if(K.online&&sb){
     kanal=sb.channel("if7k-"+info.id,{config:{broadcast:{self:false}}});
     kanal.on("broadcast",{event:"z"},({payload:p})=>{if(!p||typeof p.s!=="number"||p.s===info.ich||!(p.s in W))return;
-      if(p.n){weg[p.s]=true;if(!team&&!K.laeuft)K.abbruch(kampfName(gegner[0].tier)+" hat gerade keine Zeit. Weiter geht's!");return}   // „Nicht jetzt“: kein COM, Duell fällt aus
+      if(p.n){weg[p.s]=true;K.pruefe?.();if(!team&&!K.laeuft)K.abbruch(kampfName(gegner[0].tier)+" hat gerade keine Zeit. Weiter geht's!");return}   // „Nicht jetzt“: kein COM, Duell fällt aus
+      if(p.j){K.bereitVon?.(p.s);return}   // Einladung: Mitspieler hat „Spielen“ gedrückt
       if(p.r!=null){K.empfang?.(p);zuletzt[p.s]=Date.now();return}   // Runden-Spiele: Zug eines Mitspielers
       if(!com[p.s]&&!K.spiel?.eigeneWerte){W[p.s]=Math.max(W[p.s],Math.min(+p.v||0,99999));zuletzt[p.s]=Date.now()}
       if(p.f){if(!(p.s in endWert))endWert[p.s]=Math.min(+p.v||0,99999);K.gegnerFertig?.(p.s);K.endWarte?.()}});
@@ -124,11 +125,14 @@ function kampfStart(info){
   /* 1. Ansage – vier Szenen nacheinander, nie übereinander:
      ① Herausforderung (Gegner/Boss groß, Titel Wort für Wort)  ② VS  ③ Spielkarte  ④ 3-2-1-LOS allein auf der Bühne */
   const bossNr=Math.floor(kampfZufall(info.seed)()*BOSSE.length);
+  /* Zufallskampf (Talib 16.12.2026: „Nicht jetzt“ war zu schnell weg): erst eine ruhige Einladung mit „Spielen“ / „Nicht jetzt“.
+     Los geht's, sobald alle „Spielen“ gedrückt haben, spätestens nach der Wartezeit (gleiche Frist auf allen Geräten). */
+  const einl=!!(K.online&&info.einladung),neinOk=!lsGet("if7-nein-"+heuteTag());
   const worte=t=>t.split(" ").map((w,k)=>`<span class="kf-wort" style="--w:${.55+k*.2}s">${w}</span>`).join(" ");
   const bonusChip=w=>w.bonus?`<span class="kf-chip gut">+${w.bonus} Sek. Vorsprung</span>`:w.hinten&&team?`<span class="kf-chip gut">Treffer ×2</span>`:"";
   const funken=n=>Array.from({length:n},(_,k)=>`<i style="--x:${(Math.sin(k*2.39)*50).toFixed(1)}vw;--y:${(Math.cos(k*1.7)*40).toFixed(1)}vh;--d:${(k%7)*.09}s;--s:${.5+(k%4)*.25}"></i>`).join("");
   el.innerHTML=`<div class="kf-blitz"></div><div class="kf-strahlen"></div><div class="kf-spot"></div>
-   <div class="kf-ansage ${team?"team":"duell"}" style="--kf-farbe:${A.farbe}">
+   <div class="kf-ansage ${team?"team":"duell"}${einl?" einl":""}" style="--kf-farbe:${A.farbe}">
     <div class="kf-sz kf-sz1">
       <div class="kf-band">${A.halle?"SPIELHALLE":"⚡ ZUFALLSKAMPF ⚡"}</div>
       ${team?`<canvas class="kf-bossbild"></canvas><div class="kf-titel"><span class="kf-wer kf-wort" style="--w:.35s">${BOSSE[bossNr].name}</span> ${worte("GREIFT AN!")}</div>`
@@ -152,7 +156,9 @@ function kampfStart(info){
       <div class="kf-zahlkopf">${kampfIc(info.art,26)} ${A.titel}</div>
       <div class="kf-zahlbuehne"><div class="kf-zring"></div><div class="kf-zahl" aria-live="polite"></div></div>
     </div>
-    ${K.online&&!lsGet("if7-nein-"+heuteTag())?`<button class="kf-nein" type="button">Nicht jetzt</button>`:""}
+    ${einl?`<div class="kf-einl"><div class="kf-einl-k"><button class="kf-ja" type="button">Spielen</button>${neinOk?`<button class="kf-nein" type="button">Nicht jetzt</button>`:""}</div>
+      <div class="kf-einl-zeit"><i></i></div><small class="kf-einl-t">${neinOk?"Spielst du mit?":"Spielst du mit? (Nicht jetzt hast du heute schon benutzt)"}</small></div>`
+     :K.online&&neinOk?`<button class="kf-nein" type="button">Nicht jetzt</button>`:""}
    </div>
    <div class="kf-spiel" hidden></div><div class="kf-ende" hidden></div>`;
   const ans=el.querySelector(".kf-ansage");
@@ -162,8 +168,8 @@ function kampfStart(info){
         gg.setTransform(d,0,0,d,0,0);gg.clearRect(0,0,w,h);const z=performance.now()-t0;bossMalen(gg,BOSSE[bossNr],w/2,h*.5+Math.sin(z/500)*6,Math.min(w,h)*.4,z,z%1400<180?.25:0,true)}
         requestAnimationFrame(malen)};requestAnimationFrame(malen)})}
   /* Online starten alle zur selben Zeit (info.in = ms bis zum Start); wer später dazukommt, sieht weniger Szenen */
-  const vorlauf=K.online?Math.max(3300,Math.min(14000,info.in??9000)):Math.max(6500,info.in||9000);
-  const vorZahl=vorlauf-3000;
+  let vorlauf=K.online?Math.max(3300,Math.min(14000,info.in??9000)):Math.max(6500,info.in||9000);
+  let vorZahl=vorlauf-3000;
   /* Szenenwechsel: alte Szene zoomt weg, kurzer Blitz, dann erst die neue */
   const szene=n=>{if(K.beendet)return;const alt=ans.querySelector(".kf-sz:not([hidden])"),neu=ans.querySelector(".kf-sz"+n);
     if(alt===neu)return;alt?.classList.add("raus");ans.dataset.s=n;
@@ -171,9 +177,13 @@ function kampfStart(info){
       if(n<4){const b=el.querySelector(".kf-blitz");b.classList.remove("an");void b.offsetWidth;b.classList.add("an")}
       if(n===2){el.classList.remove("bebt");void el.offsetWidth;el.classList.add("bebt")}},230))};
   ans.dataset.s=1;el.classList.add("bebt");
+  const ablauf=()=>{
   if(vorZahl>=3000){K.timer.push(setTimeout(()=>szene(2),vorZahl*.34));K.timer.push(setTimeout(()=>szene(3),vorZahl*.68))}
   else if(vorZahl>=1400)K.timer.push(setTimeout(()=>szene(3),vorZahl*.45));
   K.timer.push(setTimeout(()=>{szene(4);nein?.remove()},vorZahl-230));
+  [3,2,1].forEach(n=>K.timer.push(setTimeout(()=>{if(!K.beendet)zeigeZahl(n)},vorlauf-n*1000)));
+  K.timer.push(setTimeout(()=>{if(K.beendet)return;zeigeZahl("LOS!","los");
+    K.timer.push(setTimeout(()=>spielStart(),550))},vorlauf))};
   const nein=el.querySelector(".kf-nein");
   if(nein)nein.onclick=async()=>{lsSet("if7-nein-"+heuteTag(),1);senden({n:1});
     try{await sb.rpc("kampf_ende",{p_token:sitzung.token,p_kampf:info.id,p_nein:true,p_sieg:false,p_wert:0})}catch(e){}
@@ -184,10 +194,27 @@ function kampfStart(info){
   const zeigeZahl=(t,cls="")=>{zahl.textContent=t;zahl.className="kf-zahl "+cls;ans.style.setProperty("--zf",ZF[t]||"#7ee2b8");
     void zahl.offsetWidth;zahl.classList.add("pop");zring.classList.remove("pop");void zring.offsetWidth;zring.classList.add("pop");
     el.classList.remove("bebt");void el.offsetWidth;el.classList.add("bebt")};
-  [3,2,1].forEach(n=>K.timer.push(setTimeout(()=>{if(!K.beendet)zeigeZahl(n)},vorlauf-n*1000)));
   el.addEventListener("scroll",()=>{el.scrollTop=0;el.scrollLeft=0});   // Fokus im Tipp-Feld darf nichts verschieben
-  K.timer.push(setTimeout(()=>{if(K.beendet)return;zeigeZahl("LOS!","los");
-    K.timer.push(setTimeout(()=>spielStart(),550))},vorlauf));
+  if(!einl)ablauf();
+  else{
+    /* Frist: Serverstart + 16 s, für alle Geräte gleich (info.in kommt vom Server) */
+    const frist=Math.max(9000,Math.min(26000,(info.in??9000)+16000));
+    const bereit={},box=el.querySelector(".kf-einl"),ja=el.querySelector(".kf-ja"),bar=el.querySelector(".kf-einl-zeit i"),txt=el.querySelector(".kf-einl-t");
+    bar.style.animationDuration=frist+"ms";
+    let gestartet=false,wdh=0;
+    const andere=()=>info.wer.filter(w=>w.slot!==info.ich&&!weg[w.slot]);
+    const los=()=>{if(gestartet||K.beendet)return;gestartet=true;K.timer.push(setTimeout(()=>clearInterval(wdh),3000));box.classList.add("weg");
+      vorlauf=6000;vorZahl=3000;K.timer.push(setTimeout(()=>{box.remove();ablauf()},250))};
+    const pruefen=()=>{if(bereit[info.ich]&&andere().every(w=>bereit[w.slot]))los()};
+    K.pruefe=pruefen;
+    K.bereitVon=s=>{bereit[s]=true;if(!team&&!bereit[info.ich])txt.textContent=kampfName(gegner[0].tier)+" ist bereit!";pruefen()};
+    ja.onclick=()=>{if(bereit[info.ich])return;bereit[info.ich]=true;ja.disabled=true;ja.textContent="Bereit!";nein?.remove();
+      if(!gestartet)txt.textContent=team?"Gleich geht's los …":"Warte auf "+kampfName(gegner[0].tier)+" …";
+      senden({j:1});wdh=setInterval(()=>senden({j:1}),1000);pruefen()};
+    K.timer.push(setTimeout(los,frist));
+    K.timer.push(setTimeout(()=>{try{ja.focus({preventScroll:true})}catch(e){}},400));
+    const altAuf=K.aufraeumen;K.aufraeumen=()=>{clearInterval(wdh);altAuf()};
+  }
 
   /* 2. Spiel */
   function spielStart(){if(K.beendet)return;
@@ -1451,6 +1478,11 @@ function abzAlbum(){const s=abzStand(),offen=new Set(abzOffen(s));
 /* ---------- Spielplatz: Mitschüler gezielt herausfordern ----------
    Nur wer seinen Spielplatz offen hat (Station geschafft), erscheint in der Liste. Nur Figuren, keine Namen. */
 const PLATZ={an:null,liste:[],frageId:null,warteBis:0,fehlt:false,laeuft:false,timer:0,offen:false,dlg:null};
+/* Herausfordern während der Stunde (nach geschaffter Station)? Info5: ja, mit Pause zwischen zwei Herausforderungen (Talib 16.12.2026).
+   WP7: erst nach der Stunde (Talib 09.12.2026: 59 Herausforderungen in 30 Minuten). */
+const PLATZ_IN_STUNDE=false,PLATZ_PAUSE=5*60000;
+const platzGesperrt=()=>kampfInStunde()&&!PLATZ_IN_STUNDE;
+const platzPauseRest=()=>kampfInStunde()?Math.max(0,PLATZ_PAUSE-(Date.now()-(lsGet("if7-fz")||0))):0;
 const kampfDuelle=()=>Object.keys(KAMPF_ARTEN).filter(a=>a!=="boss");
 const KPZ_SCHWERTER=(px=40)=>`<svg viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true"><g stroke="#1f2340" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M41 7l-1.6 6.4L19.5 33.3l-4.8-4.8L34.6 8.6z" fill="#eef2fb"/><path d="M37.5 10.5L17 31" stroke="#b9c4dc" stroke-width="1.4"/><path d="M7 7l6.4 1.6 19.9 19.9-4.8 4.8L8.6 13.4z" fill="#eef2fb"/><path d="M10.5 10.5L31 31" stroke="#b9c4dc" stroke-width="1.4"/><path d="M11.5 26.5l10 10" stroke-width="5.5"/><path d="M11.5 26.5l10 10" stroke="#ffc531" stroke-width="2.6"/><path d="M36.5 26.5l-10 10" stroke-width="5.5"/><path d="M36.5 26.5l-10 10" stroke="#ffc531" stroke-width="2.6"/><path d="M15.5 34.5l-6 6M32.5 34.5l6 6" stroke-width="5"/><path d="M15.5 34.5l-6 6M32.5 34.5l6 6" stroke="#9a5b34" stroke-width="2.4"/><circle cx="8" cy="42" r="2.8" fill="#ffc531"/><circle cx="40" cy="42" r="2.8" fill="#ffc531"/></g></svg>`;
 function kampfPlatzKarte(offen,mini){
@@ -1471,8 +1503,8 @@ async function kampfPlatzPuls(da){
     if(error){PLATZ.fehlt=true;const k=$("#kpz");if(k)k.hidden=true;return}
     PLATZ.an=!!data?.an;PLATZ.liste=data?.liste||[];
     const info=$("#kpz-info"),figs=$("#kpz-figs"),knopf=$("#kpz-auf");
-    if(info){knopf.disabled=!PLATZ.an||!PLATZ.offen;
-      info.textContent=!PLATZ.an?"Gerade aus":!PLATZ.offen?"Erst nach deiner Station":PLATZ.liste.length?`${PLATZ.liste.length} ${PLATZ.liste.length===1?"ist":"sind"} da`:"Noch keiner da";
+    if(info){knopf.disabled=!PLATZ.an||!PLATZ.offen||platzGesperrt();
+      info.textContent=!PLATZ.an?"Gerade aus":!PLATZ.offen?"Erst nach deiner Station":platzGesperrt()?"Nach der Stunde":PLATZ.liste.length?`${PLATZ.liste.length} ${PLATZ.liste.length===1?"ist":"sind"} da`:"Noch keiner da";
       figs.innerHTML=PLATZ.an&&PLATZ.offen?PLATZ.liste.slice(0,4).map(x=>`<span class="kf-port">${kampfFigur(x.tier)}</span>`).join(""):""}
     if(PLATZ.dlg&&!PLATZ.warteBis)kampfPlatzListe();
     const k=data?.kampf;
@@ -1486,7 +1518,7 @@ async function kampfPlatzPuls(da){
 function kampfPlatzZu(){PLATZ.dlg?.remove();PLATZ.dlg=null;PLATZ.warteBis=0}
 function kampfPlatzDialog(){
   /* Herausfordern erst nach der Stunde (Talib 09.12.2026: in Stunde 17 gab es 59 Herausforderungen in 30 Minuten) */
-  if(kampfInStunde()){toast("Herausfordern geht nach der Stunde wieder. Jetzt zählt deine Station!");return}
+  if(platzGesperrt()){toast("Herausfordern geht nach der Stunde wieder. Jetzt zählt deine Station!");return}
   kampfPlatzZu();const halleZu=kampfInStunde(),chip=(a,aus)=>`<button class="kpz-chip" data-art="${a}" type="button" ${aus?"disabled":""}>${kampfIc(a,22)}${kampfNm(KAMPF_ARTEN[a].titel)}</button>`;
   const d=document.createElement("div");d.className="kpz-dlg";d.setAttribute("role","dialog");d.setAttribute("aria-label","Herausfordern");
   d.innerHTML=`<div class="kpz-box"><button class="kpz-x" type="button" aria-label="Schließen">✕</button>
@@ -1506,10 +1538,11 @@ function kampfPlatzListe(){const d=PLATZ.dlg;if(!d)return;const l=d.querySelecto
     :`<div class="kpz-leer">Gerade ist sonst niemand auf dem Spielplatz.<br>Schau gleich nochmal!</div>`;
   l.querySelectorAll(".kpz-wer").forEach(b=>b.onclick=async()=>{
     if(VS){kampfPlatzZu();kampfCom(PLATZ.art||undefined,agentTier());return}
+    const rest=platzPauseRest();if(rest>0)return toast(`Kurze Pause: In ${Math.ceil(rest/60000)} ${Math.ceil(rest/60000)===1?"Minute":"Minuten"} kannst du wieder herausfordern.`);
     b.disabled=true;
     try{const {data,error}=await sb.rpc("kampf_fordern",{p_token:sitzung.token,p_h:b.dataset.h,p_art:PLATZ.art||kampfKurz()[Math.floor(Math.random()*kampfKurz().length)]});
       if(error||!data?.ok){b.disabled=false;return toast(data?.grund==="besetzt"?"Wird gerade schon herausgefordert. Versuch's gleich nochmal.":data?.grund==="warte"?"Warte kurz auf die Antwort.":data?.grund==="aus"?"Herausfordern ist gerade aus.":"Das hat nicht geklappt. Versuch's nochmal.")}
-      PLATZ.warteBis=Date.now()+16000;kampfPlatzWarte(null,b.dataset.tier,data.art)}catch(e){b.disabled=false}});
+      lsSet("if7-fz",Date.now());PLATZ.warteBis=Date.now()+16000;kampfPlatzWarte(null,b.dataset.tier,data.art)}catch(e){b.disabled=false}});
 }
 function kampfPlatzWarte(text,tier,art){const d=PLATZ.dlg;if(!d)return;const box=d.querySelector(".kpz-box");
   if(text){box.innerHTML=`<button class="kpz-x" type="button">✕</button><h2>Schade!</h2><p class="kpz-msg">${esc(text)}</p><button class="kpz-ok" type="button">Okay</button>`;
