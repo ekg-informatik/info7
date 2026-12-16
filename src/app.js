@@ -484,7 +484,7 @@ function seiteStart(){
     <ol class="sn-r2-leiter">${RAENGE.map((x,j)=>`<li class="${j<rIdx?"ok":j===rIdx?"jetzt":""}" title="${esc(x[2])} ab ${x[0]} Punkten">${j+1}</li>`).join("")}</ol></section>`;
   const platzFrei=VS||!akt||stAkt==="morgen"||stAkt==="schluss";
   const spiele=typeof kampfPlatzKarte==="function"?`<section class="sn-karte sn-spiele sn-platz2"><div class="sn-k-kopf"><h3 class="sn-kopf"><span class="sn-kopf-ic spiel">${W_IC.spiel}</span>Spielplatz</h3><span class="sn-ohne">ohne Note</span></div>
-    <p class="sn-platz-t">${VS?"Kinder fordern hier andere heraus, sobald ihre Station von heute geschafft ist.":platzFrei?"Station geschafft? Fordere jemanden zum Duell heraus.":"Schaff zuerst deine Station von heute. Dann kannst du andere herausfordern."}</p>
+    <p class="sn-platz-t">${VS?"Kinder fordern hier andere heraus, sobald ihre Station von heute geschafft ist.":platzFrei&&typeof platzGesperrt==="function"&&platzGesperrt()?"Station geschafft! Herausfordern geht nach der Stunde.":platzFrei?"Station geschafft? Fordere jemanden zum Duell heraus.":"Schaff zuerst deine Station von heute. Dann kannst du andere herausfordern."}</p>
     <div class="sn-platz-arten">${Object.values(KAMPF_ARTEN).slice(0,8).map(x=>`<span style="--f:${x.farbe||"#f2643b"}">${esc(x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))}</span>`).join("")}</div>
     ${kampfPlatzKarte(platzFrei)}</section>`:"";
   document.body.classList.add("agent","sn");aufraeumListe.push(()=>document.body.classList.remove("agent","sn"));
