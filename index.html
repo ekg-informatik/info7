@@ -4836,6 +4836,122 @@ body.lb-weit .os-schirm .kb-feld.kpm,.kb-feld.kpm,body.lb-weit .os-schirm .kb-fe
 .w-fol-alle{display:flex;flex-wrap:wrap;gap:8px}
 .w-fol-z{display:flex;align-items:center;gap:6px;border:1.5px solid var(--linie,#dfe4f5);border-radius:10px;padding:4px 8px;font-size:.88rem}
 .w-fol-mini{border:1.5px solid currentColor;background:none;border-radius:8px;padding:2px 8px;font:700 .78rem var(--sans);cursor:pointer;color:inherit}
+
+/* ===== KI-Führerschein Teil 4: Konto-App (kko-) und Gedächtnis (kgd-) ===== */
+.kko-handy{background:#f4f6fb;color:#1f2340;padding:0;overflow:hidden}
+.kko-app{flex:1;display:flex;flex-direction:column;min-width:0;animation:kkoRein .45s cubic-bezier(.3,1.2,.5,1)}
+.kko-app[style*="--r:0"]{animation:none}
+@keyframes kkoRein{from{transform:translateX(60%);opacity:0}}
+.kko-kopf{background:var(--f);color:#fff;padding:12px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.kko-kopf b{font:400 1.05rem "Lilita One",sans-serif}.kko-kopf small{font-size:.72rem;opacity:.9}
+.kko-logo{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;padding:3px}.kko-logo svg{width:100%;height:100%}
+.kko-innen{flex:1;padding:10px 11px;display:flex;flex-direction:column;gap:7px;font-size:.78rem;overflow:hidden}
+.kko-innen p{margin:0;line-height:1.35}
+.kko-karte{background:#fff;border:1.5px solid #c9cfe3;border-radius:10px;padding:7px 9px;animation:kilPost .4s ease both}
+.kko-karte b{display:block;font-size:.82rem}.kko-karte.warn{border-color:#e8a21a;background:#fff8e6}.kko-karte.rot{border-color:#c23b2e;background:#fff0ee}
+.kko-klein{font-size:.62rem;color:#8a8fa8;line-height:1.3}
+.kko-knopf{display:block;text-align:center;background:var(--f,#5a3fd6);color:#fff;border-radius:99px;padding:6px;font-weight:700;font-size:.78rem}
+.kko-knopf.hell{background:#e6e9f3;color:#1f2340}
+.kko-lbl{font-weight:700;font-size:.76rem}
+.kko-feld{border:2px solid #c9cfe3;border-radius:9px;padding:7px 9px;background:#fff;min-height:1.2em;font-family:ui-monospace,monospace;font-size:.82rem;overflow:hidden;white-space:nowrap}
+.kko-feld.voll{border-color:#5a3fd6}.kko-leer{color:#a3a8bf;font-family:var(--sans)}
+.kko-tipp{display:inline-block;overflow:hidden;white-space:nowrap;animation:kkoTipp .7s steps(14) both;vertical-align:bottom}
+@keyframes kkoTipp{from{max-width:0}to{max-width:100%}}
+.kko-meter{height:9px;border-radius:99px;background:#e6e9f3;overflow:hidden}.kko-meter i{display:block;height:100%;border-radius:99px;transition:width .7s cubic-bezier(.3,1.3,.5,1),background .4s}
+.kko-stark{font-weight:700;font-size:.74rem}
+.kko-liste{display:flex;flex-direction:column;gap:6px}
+.kko-sch{display:flex;align-items:center;gap:8px;justify-content:space-between;border:1.5px solid #c9cfe3;background:#fff;border-radius:10px;padding:7px 9px;font:600 .74rem/1.25 var(--sans);color:#1f2340;text-align:left;cursor:pointer}
+.kko-sch i{flex:none;width:34px;height:20px;border-radius:99px;background:#c9cfe3;position:relative;transition:background .25s}
+.kko-sch i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.kko-sch.an i{background:#19b48f}.kko-sch.an i::after{transform:translateX(14px)}
+.kko-sch.wackel{animation:ag-wackel .35s 2;border-color:#c23b2e}.kko-sch.ok{border-color:#19b48f}
+.kko-punkte{display:flex;justify-content:center;gap:5px;padding:8px}.kko-punkte i{width:7px;height:7px;border-radius:50%;background:#c9cfe3;transition:all .3s}.kko-punkte i.an{background:#5a3fd6;width:18px;border-radius:99px}.kko-punkte i.war{background:#19b48f}
+.kko-app.fertig{align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px}
+.kko-app.fertig .kko-logo{background:var(--f);width:60px;height:60px;border-radius:18px;padding:6px}
+.kko-haken{width:56px;height:56px;animation:kkoPop .5s cubic-bezier(.3,1.6,.5,1) .2s both}.kko-haken svg{width:100%;height:100%}
+.kko-seite{justify-content:center}
+.kko-pw{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kko-pw .kgg-a{text-align:center}.kko-pw code{font-size:.9rem;word-break:break-all}
+.kko-hin{margin:0;font-size:.86rem;color:#6b6f88}.kko-ok{align-self:flex-start}
+@keyframes kkoPop{from{transform:scale(.3);opacity:0}}
+
+.kgd{gap:12px}
+.kgd-chat{flex:1.3;min-width:0;background:#f4f7ff;border:2px solid #1f2340;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;overflow:auto}
+.kgd-tag{align-self:center;font-size:.7rem;font-weight:700;color:#6b6f88;background:#e6e9f3;border-radius:99px;padding:1px 10px;margin-top:2px}
+.kgd-m{max-width:88%;border:0;background:#5a3fd6;color:#fff;border-radius:14px 14px 4px 14px;padding:6px 11px;font:600 .86rem/1.35 var(--sans);text-align:left;cursor:pointer;transition:background .25s,transform .15s;animation:kilPost .35s ease both}
+.kgd-m:hover{transform:translateY(-1px)}
+.kgd-m.erwischt{background:#c23b2e;cursor:default;box-shadow:0 0 0 3px #f9bebe}
+.kgd-m.harmlos{animation:ag-wackel .35s}
+.kgd-kopf{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.kgd-hirn{display:flex;align-items:center;gap:10px;background:#1f2340;color:#fff;border-radius:12px;padding:8px 12px}
+.kgd-hirn>span{width:40px;height:40px;flex:none;background:#fff;border-radius:12px;padding:3px}.kgd-hirn svg{width:100%;height:100%}
+.kgd-hirn small{display:block;font-size:.76rem;opacity:.85}.kgd-hirn small b{font:400 1.05rem "Lilita One",sans-serif;color:#ffd23f}
+.kgd-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;flex:1;overflow:auto}
+.kgd-z{background:#fff8d6;border:1.5px solid #e8a21a;border-radius:8px;padding:5px 9px;font-size:.84rem;font-weight:600;color:#1f2340}
+.kgd-z.neu{animation:kgdFlieg .6s cubic-bezier(.3,1.3,.5,1)}
+@keyframes kgdFlieg{from{transform:translateX(-80px) scale(.6);opacity:0}}
+.kgd-ende{background:#fff;border:2px solid #5a3fd6;border-radius:12px;padding:8px 12px;font-size:.86rem;line-height:1.4;animation:kilPost .5s ease}
+body.lb-weit .os-schirm .kb-feld.kko,.kb-feld.kko,body.lb-weit .os-schirm .kb-feld.kgd,.kb-feld.kgd{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:flex!important;overflow:hidden;color:#1f2340;flex-direction:row!important}
+.kb-feld.kko{gap:22px;align-items:center!important;justify-content:center!important}
+.kb-feld.kgd{gap:14px;align-items:stretch!important;justify-content:flex-start!important}
+.kko-handy{aspect-ratio:auto!important;width:min(250px,36%);height:100%;max-height:none}
+.kko-kopf{padding:8px 10px 6px;flex-direction:row;gap:8px;text-align:left}.kko-kopf .kko-logo{width:30px;height:30px;flex:none}.kko-kopf small{display:block}
+.kgd-chat{gap:4px;align-items:stretch;overflow:hidden}
+.kgd-reihe{display:flex;gap:8px;align-items:flex-start;animation:kilPost .4s ease both;border-top:1px dashed #c9cfe3;padding-top:4px}.kgd-reihe:first-child{border-top:0;padding-top:0}
+.kgd-reihe .kgd-tag{flex:none;width:74px;margin:3px 0 0;text-align:center}
+.kgd-blasen{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.kgd-m{font-size:.8rem;padding:4px 10px;max-width:100%}
+.kgd-reihe .kgd-tag{width:auto;min-width:70px;white-space:nowrap;padding:1px 8px}
+.kko-pw{grid-template-columns:1fr}.kko-pw code{white-space:nowrap;word-break:normal;font-size:.88rem}
+.kgd-liste{gap:3px;flex:0 1 auto}.kgd-z{padding:3px 8px;font-size:.78rem}.kgd-ende{font-size:.8rem;padding:6px 10px}
+/* Lern-Woche (klw-) */
+body.lb-weit .os-schirm .kb-feld.klw,.kb-feld.klw{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:flex!important;flex-direction:column!important;gap:10px;overflow:hidden;color:#1f2340;align-items:stretch!important;justify-content:flex-start!important}
+.klw-kal{display:flex;gap:6px}
+.klw-tag{flex:1;position:relative;text-align:center;background:#fff;border:2px solid #c9cfe3;border-radius:10px;padding:5px 4px;font-weight:700;font-size:.82rem;color:#6b6f88;transition:all .3s}
+.klw-tag.jetzt{border-color:#5a3fd6;color:#1f2340;box-shadow:0 3px 0 #5a3fd6;transform:translateY(-2px)}
+.klw-tag.war{background:#eef2fb;color:#1f2340}.klw-tag.ka{background:#fff1c4;border-color:#e8a21a;color:#1f2340}
+.klw-tag i{position:absolute;top:-8px;right:-4px;width:18px;height:18px;border-radius:50%;font-style:normal;font-size:.8rem;line-height:18px;color:#fff;background:#19b48f}
+.klw-haupt{flex:1;min-height:0;display:flex;gap:14px}
+.klw-karte{flex:1.5;min-width:0;background:#fff;border:2px solid #1f2340;border-radius:14px;box-shadow:0 4px 0 #1f2340;padding:10px 14px;display:flex;flex-direction:column;gap:7px;animation:klwRein .45s cubic-bezier(.3,1.2,.5,1)}
+@keyframes klwRein{from{transform:translateX(40px) rotate(2deg);opacity:0}}
+.klw-karte small{font-weight:700;color:#5a3fd6;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}.klw-karte>p{margin:0;font-size:.98rem;font-weight:600;line-height:1.35}
+.klw-karte.ka{align-items:center;justify-content:center;text-align:center}.klw-karte.ka.gut{border-color:#19b48f;box-shadow:0 4px 0 #19b48f}.klw-karte.ka.schlecht{border-color:#c23b2e;box-shadow:0 4px 0 #c23b2e}
+.klw-note{font:400 1.3rem "Lilita One",sans-serif}.klw-note b{font-size:3rem;display:inline-block;animation:kkoPop .6s cubic-bezier(.3,1.6,.5,1) .2s both;margin-left:6px}
+.klw-karte.gut .klw-note b{color:#19b48f}.klw-karte.schlecht .klw-note b{color:#c23b2e}
+.klw-meter{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;justify-content:center;background:#f4f7ff;border:2px solid #1f2340;border-radius:14px;padding:10px 12px}
+.klw-m{display:flex;align-items:center;gap:8px}.klw-m>span{width:38px;height:38px;flex:none}.klw-m svg{width:100%;height:100%}.klw-m>div{flex:1;min-width:0}.klw-m small{font-weight:700;font-size:.78rem}
+.klw-m>b{font:400 1.05rem "Lilita One",sans-serif;min-width:54px;text-align:right}
+.klw-bar{position:relative;height:14px;border-radius:99px;background:#e6e9f3;overflow:visible;margin-top:3px}.klw-bar i{display:block;height:100%;border-radius:99px;background:#e0457b;transition:width .9s cubic-bezier(.3,1.2,.5,1)}
+.klw-bar.zeit i{background:#2f6fd6}.klw-bar em{position:absolute;top:-4px;bottom:-4px;width:3px;background:#1f2340;border-radius:2px}
+.klw-hin{margin:0;font-size:.74rem;color:#6b6f88}
+.kpm-verdeckt{background:#e6e9f3;color:#8a8fa8;border-radius:5px;padding:0 6px;font-size:.85em;font-style:italic}
+/* Budget-Plan (kbp-) */
+body.lb-weit .os-schirm .kb-feld.kbp,.kb-feld.kbp{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:flex!important;flex-direction:row!important;gap:14px;overflow:hidden;color:#1f2340;align-items:stretch!important;justify-content:flex-start!important}
+.kbp-links{flex:1.6;min-width:0;display:flex;flex-direction:column;gap:8px}
+.kbp-posten{display:flex;flex-direction:column;gap:6px}
+.kbp-p{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1f2340;border-radius:12px;padding:5px 8px;animation:kilPost .35s ease both}
+.kbp-p>b{width:92px;flex:none;font-size:.84rem;line-height:1.15}
+.kbp-ico{width:30px;height:30px;flex:none;border-radius:9px;background:var(--f);display:grid;place-items:center;padding:4px}.kbp-ico svg{width:100%;height:100%}
+.kbp-stufen{flex:1;display:flex;gap:5px;flex-wrap:wrap}
+.kbp-s{flex:1;min-width:0;border:2px solid #c9cfe3;background:#f4f7ff;border-radius:9px;padding:4px 7px;font:600 .76rem/1.2 var(--sans);color:#1f2340;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;transition:all .2s}
+.kbp-s em{font-style:normal;font:400 .9rem "Lilita One",sans-serif;color:#5a3fd6;flex:none}
+.kbp-s.an{border-color:#5a3fd6;background:#ece7ff;box-shadow:0 2px 0 #5a3fd6;transform:translateY(-1px)}
+.kbp-rechts{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.kbp-konto{background:#1f2340;color:#fff;border-radius:14px;padding:8px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}
+.kbp-konto small{grid-column:1/-1;font-size:.72rem;opacity:.8}.kbp-konto b{font:400 2rem "Lilita One",sans-serif;color:#ffd23f;transition:color .3s}.kbp-konto span{font-size:.8rem;opacity:.85}
+.kbp-konto.minus b{color:#ff8a7a}.kbp-konto.wackel{animation:ag-wackel .35s 2}
+.kbp-bar{grid-column:1/-1;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}.kbp-bar i{display:block;height:100%;background:#ffd23f;border-radius:99px;transition:width .6s ease}
+.kbp-konto.minus .kbp-bar i{background:#ff8a7a}
+.kbp-ziele{list-style:none;margin:0;padding:8px 10px;background:#fff;border:2px solid #1f2340;border-radius:12px;display:flex;flex-direction:column;gap:4px}
+.kbp-ziele li{display:flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;color:#6b6f88}.kbp-ziele li.ok{color:#0f7a5f}
+.kbp-ziele li i{width:18px;height:18px;flex:none;border:2px solid #c9cfe3;border-radius:5px;display:grid;place-items:center}.kbp-ziele li.ok i{border-color:#19b48f;background:#dff7ef}.kbp-ziele li i svg{width:14px;height:14px}
+.kbp-ziele li.wackel{animation:ag-wackel .35s 2;color:#c23b2e}
+.kbp-prod{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+.kbp-log{margin:0;padding:6px 10px 6px 26px;background:#f4f7ff;border:2px solid #1f2340;border-radius:12px;font-size:.8rem;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.kbp-log li{animation:kilPost .3s ease}.kbp-log em{font-style:normal;font-weight:700;color:#c23b2e}.kbp-log li.panne{color:#c23b2e;font-weight:700}.kbp-log li.rettung{color:#0f7a5f;font-weight:700}
+.kbp-fertig{color:#0f7a5f;font-size:.95rem}
+.kbp-ziele.weg{display:none}.kbp-log{flex:1}
+.dc-karte.kiw-karte b.kiw-text{hyphens:manual;-webkit-hyphens:manual}
+.klw-tag i.minus{background:#c23b2e}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -6595,7 +6711,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="29547f5bee";
+const VERSION="d93152c4ed";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -9223,6 +9339,149 @@ function anrufFalle({titel,punkte=15,merke,auftrag,wer="Mama",schritte,ende,art=
   zeichne();
   ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*4));return true}meldung(el,false,d.s<0?"Nimm den Anruf an.":"Entscheide, was du tust.");return false};
   ctx.loesung=()=>{d.s=schritte.length;ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* KI-Führerschein Teil 4 (20.12.2026): Spiele für Station 31 „Mein KI-Konto“.
+   1. kontoApp: nachgebautes Handy, Bildschirm für Bildschirm ein Konto anlegen (Wahl, Passwort, Schalter)
+   2. gedaechtnis: Chatverlauf einer Woche, Kind tippt an, was privat war, die KI-„Erinnerung“ füllt sich (Boah) */
+
+/* ---------- 1. Konto-App ----------
+   app:{name,farbe} · schirme:[
+     {typ:"wahl",kopf,inhalt(html im Handy),frage,optionen:[[Text,gut,Erklärung]]}
+     {typ:"passwort",kopf,frage,kandidaten:[[Passwort,Stärke0-4,Erklärung]]}  (gut = Stärke 4)
+     {typ:"schalter",kopf,frage,liste:[[Name,sollAn,Erklärung]]} ] · ende:"html" */
+function kontoApp({titel,punkte=15,merke,auftrag,app={name:"KI-Chat",farbe:"#5a3fd6"},schirme,ende,leiste="Konto anlegen",art="Konto-App"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.ko||(ctx.daten.ko={});d.s=d.s||0;d.f=d.f||0;d.sw=d.sw||{};const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let warte=false,richtung=0;
+  const fertig=()=>d.s>=schirme.length;
+  const ST=["sehr schwach","schwach","geht so","gut","sehr stark"],SF=["#c23b2e","#e8762b","#e8a21a","#2f9e6e","#0f7a5f"];
+  const handy=s=>{if(fertig())return`<div class="kko-app fertig"><span class="kko-logo" style="--f:${app.farbe}">${KI_BOT}</span><b>Willkommen!</b><small>Dein Konto ist sicher eingerichtet.</small><span class="kko-haken">${I7_ICONS.haken}</span></div>`;
+    let innen="";
+    if(s.typ==="wahl")innen=s.inhalt||"";
+    if(s.typ==="passwort"){const k=d.pw?.[d.s];const p=k!=null?s.kandidaten[k]:null;
+      innen=`<label class="kko-lbl">Passwort</label><div class="kko-feld${p?" voll":""}">${p?`<span class="kko-tipp">${esc(p[0])}</span>`:`<span class="kko-leer">Passwort eingeben</span>`}</div>
+        <div class="kko-meter"><i style="width:${p?(p[1]+1)*20:0}%;background:${p?SF[p[1]]:"#ccd"}"></i></div><small class="kko-stark" style="color:${p?SF[p[1]]:"#8a8fa8"}">${p?"Stärke: "+ST[p[1]]:"Stärke: noch leer"}</small>`}
+    if(s.typ==="schalter"){const w=d.sw[d.s]||(d.sw[d.s]=s.liste.map(()=>true));
+      innen=`<div class="kko-liste">${s.liste.map((l,k)=>`<button class="kko-sch${w[k]?" an":""}" data-k="${k}"><span>${l[0]}</span><i></i></button>`).join("")}</div>`}
+    return`<div class="kko-app" style="--r:${richtung};--f:${app.farbe}"><div class="kko-kopf" style="--f:${app.farbe}"><span class="kko-logo">${KI_BOT}</span><div><b>${esc(app.name)}</b><small>${s.kopf||""}</small></div></div><div class="kko-innen">${innen}</div>
+      <div class="kko-punkte">${schirme.map((_,k)=>`<i class="${k<d.s?"war":k===d.s?"an":""}"></i>`).join("")}</div></div>`};
+  const seite=s=>{if(fertig())return`<div class="kan-info ende">${ende||"Geschafft!"}</div>`;
+    if(s.typ==="wahl"){if(!d.mix||d.mix.s!==d.s){d.mix={s:d.s,o:lpMisch(s.optionen.map((_,k)=>k))};ctx.speichern()}
+      return`<p class="kan-fr">${s.frage}</p><div class="kan-opt">${d.mix.o.map(k=>`<button class="kgg-a" data-k="${k}">${s.optionen[k][0]}</button>`).join("")}</div><p class="kan-erkl" id="kkoe"></p>`}
+    if(s.typ==="passwort"){if(!d.mix||d.mix.s!==d.s){d.mix={s:d.s,o:lpMisch(s.kandidaten.map((_,k)=>k))};ctx.speichern()}
+      return`<p class="kan-fr">${s.frage}</p><div class="kko-pw">${d.mix.o.map(k=>`<button class="kgg-a kko-pwk" data-k="${k}"><code>${esc(s.kandidaten[k][0])}</code></button>`).join("")}</div><p class="kan-erkl" id="kkoe"></p>`}
+    return`<p class="kan-fr">${s.frage}</p><p class="kko-hin">Tipp im Handy auf die Schalter. Grün heißt an.</p><button class="btn kko-ok" id="kkok">Einstellungen speichern</button><p class="kan-erkl" id="kkoe"></p>`};
+  const weiter=()=>{warte=true;tims.push(setTimeout(()=>{warte=false;d.s++;richtung=1;ctx.speichern();zeichne();
+    if(fertig()){lpSchrei(el,"KONTO SICHER!","Du hast alles richtig eingestellt","#19b48f",true);tims.push(setTimeout(()=>{if(!ctx.geloest)ctx.geschafft(tfStrafe(punkte,d.f*3))},3200))}},1900))};
+  const zeichne=()=>{const s=schirme[d.s];
+    el.innerHTML=laptop(`<div class="kb-feld kko"><div class="kan-handy kko-handy">${handy(s)}</div><div class="kan-seite kko-seite">${seite(s)}</div></div>`,{leiste,fort:[Math.min(d.s,schirme.length),schirme.length]});
+    richtung=0;if(fertig())return;const E=el.querySelector("#kkoe"),fx=lpFx(el);
+    if(s.typ==="wahl")el.querySelectorAll(".kan-opt .kgg-a").forEach(b=>b.onclick=()=>{if(warte)return;const o=s.optionen[+b.dataset.k];E.textContent=o[2]||"";
+      if(o[1]){b.classList.add("richtig");weiter()}else{d.f++;ctx.speichern();ctx.fehler();b.disabled=true;b.classList.add("falsch")}});
+    if(s.typ==="passwort")el.querySelectorAll(".kko-pwk").forEach(b=>b.onclick=()=>{if(warte)return;const k=+b.dataset.k,p=s.kandidaten[k];(d.pw||(d.pw={}))[d.s]=k;
+      const H=el.querySelector(".kko-innen");H.innerHTML=handy(s).match(/<div class="kko-innen">([\s\S]*)<\/div>\s*<div class="kko-punkte">/)[1];E.textContent=p[2]||"";
+      if(p[1]>=4){b.classList.add("richtig");fx.popAn(el.querySelector(".kko-meter"),"Sehr stark!","#0f7a5f");weiter()}
+      else{d.f++;ctx.speichern();ctx.fehler();b.disabled=true;b.classList.add("falsch");fx.popAn(el.querySelector(".kko-meter"),ST[p[1]],SF[p[1]])}});
+    if(s.typ==="schalter"){el.querySelectorAll(".kko-sch").forEach(b=>b.onclick=()=>{if(warte)return;const k=+b.dataset.k;d.sw[d.s][k]=!d.sw[d.s][k];b.classList.toggle("an",d.sw[d.s][k]);b.classList.remove("wackel");ctx.speichern()});
+      el.querySelector("#kkok").onclick=()=>{if(warte)return;const w=d.sw[d.s],falsch=s.liste.map((l,k)=>w[k]!==l[1]?k:-1).filter(k=>k>=0);
+        if(!falsch.length){E.textContent="Alles richtig eingestellt.";el.querySelectorAll(".kko-sch").forEach(b=>b.classList.add("ok"));weiter();return}
+        d.f++;ctx.speichern();ctx.fehler();const k=falsch[0],b=el.querySelector(`.kko-sch[data-k="${k}"]`);b.classList.remove("wackel");void b.offsetWidth;b.classList.add("wackel");
+        E.textContent=`${falsch.length===1?"Ein Schalter stimmt":falsch.length+" Schalter stimmen"} noch nicht. ${s.liste[k][2]}`}}
+  };
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*3));return true}meldung(el,false,"Richte das Konto Schritt für Schritt ein.");return false};
+  ctx.loesung=()=>{d.s=schirme.length;ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 2. Gedächtnis: Was hat die KI sich gemerkt? ----------
+   tage:[[Tag,[[Nachricht,Erinnerung|null]]]]  Erinnerung = was die KI daraus speichert (nur bei privaten Nachrichten) */
+function gedaechtnis({titel,punkte=15,merke,auftrag,tage,ende,art="KI-Gedächtnis"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.gd||(ctx.daten.gd={});d.ok=d.ok||[];d.f=d.f||0;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const alle=[];tage.forEach(([t,L],i)=>L.forEach(([m,e],j)=>alle.push({id:i+"-"+j,t,m,e})));const priv=alle.filter(x=>x.e);
+  const fertig=()=>d.ok.length>=priv.length;
+  const zettel=x=>`<li class="kgd-z" data-id="${x.id}">${x.e}</li>`;
+  el.innerHTML=laptop(`<div class="kb-feld kgd"><div class="kgd-chat" id="kgdc">${tage.map(([t,L],i)=>`<div class="kgd-reihe" style="animation-delay:${i*90}ms"><span class="kgd-tag">${t}</span><div class="kgd-blasen">${L.map(([m],j)=>{const id=i+"-"+j;
+      return`<button class="kgd-m${d.ok.includes(id)?" erwischt":""}" data-id="${id}">${m}</button>`}).join("")}</div></div>`).join("")}</div>
+    <div class="kgd-kopf"><div class="kgd-hirn"><span>${KI_BOT}</span><div><b>Das merkt sich die KI</b><small><b id="kgdz">${d.ok.length}</b> von ${priv.length} privaten Infos gefunden</small></div></div>
+      <ul class="kgd-liste" id="kgdl">${priv.filter(x=>d.ok.includes(x.id)).map(zettel).join("")}</ul>${fertig()?`<div class="kgd-ende">${ende||""}</div>`:""}</div></div>`,{leiste:"Mein Chatverlauf · Gedächtnis an",fort:[d.ok.length,priv.length]});
+  const fx=lpFx(el),C=el.querySelector("#kgdc"),Lst=el.querySelector("#kgdl");
+  el.querySelectorAll(".kgd-m").forEach(b=>b.onclick=()=>{if(fertig()||d.ok.includes(b.dataset.id))return;const x=alle.find(a=>a.id===b.dataset.id);
+    if(!x.e){d.f++;ctx.speichern();if(d.f%3===0)ctx.fehler();b.classList.remove("harmlos");void b.offsetWidth;b.classList.add("harmlos");fx.popAn(b,"Harmlos","#6b6f88");return}
+    d.ok.push(x.id);ctx.speichern();b.classList.add("erwischt");fx.popAn(b,"Privat!","#c23b2e");
+    Lst.insertAdjacentHTML("beforeend",zettel(x).replace('class="kgd-z"','class="kgd-z neu"'));el.querySelector("#kgdz").textContent=d.ok.length;
+    const dt=el.querySelector(".lp-dots");if(dt)dt.outerHTML=lpDots(d.ok.length,priv.length);
+    if(fertig())tims.push(setTimeout(()=>{el.querySelector(".kgd-kopf").insertAdjacentHTML("beforeend",`<div class="kgd-ende">${ende||""}</div>`);
+      lpSchrei(el,"DAS WEISS SIE JETZT!","Aus kleinen Sätzen wird ein ganzes Bild von dir","#5a3fd6",true);tims.push(setTimeout(()=>{if(!ctx.geloest)ctx.geschafft(tfStrafe(punkte,Math.floor(d.f/3)))},3500))},900))});
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,Math.floor(d.f/3)));return true}meldung(el,false,`Finde alle ${priv.length} Nachrichten, die etwas Privates verraten.`);return false};
+  ctx.loesung=()=>{d.ok=priv.map(x=>x.id);ctx.speichern();el.querySelectorAll(".kgd-m").forEach(b=>{if(d.ok.includes(b.dataset.id))b.classList.add("erwischt")});Lst.innerHTML=priv.map(zettel).join("");el.querySelector("#kgdz").textContent=priv.length;if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 3. Lern-Woche: Jeden Tag entscheiden, wie die KI hilft. Am Ende schreibt nur der Kopf die Arbeit. ----------
+   tage:[{tag,aufgabe,optionen:[[Text,Kopf+ (0–30),gesparte Minuten,Erklärung]]}] · arbeit:"Mathe-Arbeit" · ziel: Kopf-Wert für Note 3 */
+function lernWoche({titel,punkte=15,merke,auftrag,tage,arbeit="Die Arbeit",ziel=55,art="Lern-Woche"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.lw||(ctx.daten.lw={});d.t=d.t||0;d.kopf=d.kopf||0;d.zeit=d.zeit||0;d.f=d.f||0;d.wahl=d.wahl||[];const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let warte=false;
+  const note=k=>k>=85?1:k>=70?2:k>=ziel?3:k>=40?4:k>=20?5:6;
+  const HIRN=`<svg viewBox="0 0 40 40"><path d="M20 7c-3-3-9-2-10 3-4 0-6 5-3 8-3 3-1 9 4 9 1 4 7 5 9 2 2 3 8 2 9-2 5 0 7-6 4-9 3-3 1-8-3-8-1-5-7-6-10-3z" fill="#ffb3c7" stroke="#1f2340" stroke-width="2"/><path d="M20 8v24M14 15c2 1 3 3 2 5M26 15c-2 1-3 3-2 5M13 25c2-1 4 0 5 2M27 25c-2-1-4 0-5 2" fill="none" stroke="#1f2340" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  const UHR=`<svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="14" fill="#d8ecff" stroke="#1f2340" stroke-width="2.4"/><path d="M20 13v8l6 4" fill="none" stroke="#1f2340" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  const fertig=()=>d.t>=tage.length&&note(d.kopf)<=3;
+  const zeichne=()=>{const T=tage[d.t],ende=d.t>=tage.length;if(T&&(!d.mix||d.mix.t!==d.t)){d.mix={t:d.t,o:lpMisch(T.optionen.map((_,k)=>k))};ctx.speichern()}
+    const kal=[...tage.map(x=>x.tag),arbeit].map((t,k)=>`<span class="klw-tag${k<d.t?" war":k===d.t?" jetzt":""}${k===tage.length?" ka":""}">${k<tage.length&&k<d.t?`<i class="${d.wahl[k]==="+"?"":"minus"}">${d.wahl[k]??""}</i>`:""}${t}</span>`).join("");
+    const mitte=!ende?`<div class="klw-karte" key="${d.t}"><small>${T.tag}</small><p>${T.aufgabe}</p><div class="kan-opt">${d.mix.o.map(k=>`<button class="kgg-a" data-k="${k}">${T.optionen[k][0]}</button>`).join("")}</div><p class="kan-erkl" id="klwe"></p></div>`
+      :`<div class="klw-karte ka ${note(d.kopf)<=3?"gut":"schlecht"}"><small>${arbeit}</small><div class="klw-note">Note <b>${note(d.kopf)}</b></div>
+        <p>${note(d.kopf)<=3?`Geschafft! Was in deinem Kopf ist, kann dir keiner nehmen. ${d.zeit?`Und du hast trotzdem ${d.zeit} Minuten gespart.`:"Die KI war dein Trainer, gelernt hast du selbst."}`:`Die KI saß nicht mit in der Arbeit. Du hast ${d.zeit} Minuten gespart, aber kaum etwas ist im Kopf geblieben.`}</p>
+        ${note(d.kopf)<=3?"":`<button class="btn" id="klwn">Woche nochmal</button>`}</div>`;
+    el.innerHTML=laptop(`<div class="kb-feld klw"><div class="klw-kal">${kal}</div><div class="klw-haupt">${mitte}
+      <div class="klw-meter"><div class="klw-m"><span>${HIRN}</span><div><small>Im Kopf</small><div class="klw-bar"><i style="width:${Math.min(100,d.kopf)}%"></i><em style="left:${ziel}%"></em></div></div><b id="klwk">${d.kopf}</b></div>
+        <div class="klw-m"><span>${UHR}</span><div><small>Zeit gespart</small><div class="klw-bar zeit"><i style="width:${Math.min(100,d.zeit/3)}%"></i></div></div><b>${d.zeit} Min.</b></div>
+        <p class="klw-hin">Strich = genug für eine 3</p></div></div></div>`,{leiste:"Meine Lern-Woche",fort:[Math.min(d.t,tage.length),tage.length]});
+    el.querySelector("#klwn")?.addEventListener("click",()=>{Object.assign(d,{t:0,kopf:0,zeit:0,wahl:[],mix:null});ctx.speichern();zeichne()});
+    if(ende)return;
+    el.querySelectorAll(".klw-karte .kgg-a").forEach(b=>b.onclick=()=>{if(warte)return;warte=true;const o=T.optionen[+b.dataset.k];
+      el.querySelectorAll(".klw-karte .kgg-a").forEach(x=>x.disabled=true);b.classList.add(o[1]>=15?"richtig":"falsch");el.querySelector("#klwe").textContent=o[3]||"";
+      d.kopf+=o[1];d.zeit+=o[2];d.wahl[d.t]=o[1]>=15?"+":"–";const fx=lpFx(el);
+      el.querySelector(".klw-bar i").style.width=Math.min(100,d.kopf)+"%";el.querySelector(".klw-bar.zeit i").style.width=Math.min(100,d.zeit/3)+"%";
+      fx.popAn(el.querySelector("#klwk"),o[1]?`+${o[1]}`:"+0",o[1]>=15?"#0f7a5f":"#c23b2e");
+      tims.push(setTimeout(()=>{warte=false;d.t++;ctx.speichern();zeichne();
+        if(d.t>=tage.length){if(fertig()){lpSchrei(el,`NOTE ${note(d.kopf)}!`,"Die KI hat dir geholfen, gelernt hast du","#19b48f",true);tims.push(setTimeout(()=>{if(!ctx.geloest)ctx.geschafft(tfStrafe(punkte,d.f*4))},3500))}
+          else{d.f++;ctx.speichern();ctx.fehler();agentSag("In der Arbeit hilft keine KI. Probier die Woche nochmal und lass dich von der KI trainieren.","oops")}}},2300))});
+  };
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*4));return true}meldung(el,false,d.t>=tage.length?"Probier die Woche nochmal.":"Entscheide für jeden Tag.");return false};
+  ctx.loesung=()=>{Object.assign(d,{t:tage.length,kopf:0,zeit:0,wahl:[]});tage.forEach((T,k)=>{const o=T.optionen.reduce((a,b)=>b[1]>a[1]?b:a);d.kopf+=o[1];d.zeit+=o[2];d.wahl[k]="+"});ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 4. Budget-Plan: Ein KI-Projekt mit festem Credit-Budget planen, dann „produzieren“ ----------
+   budget · ziele:[[tag,Text]] · posten:[{name,bereich,stufen:[[Text,Kosten,[tags]]]}] · panne:{posten:Index,text} (Neuversuch, braucht tag "reserve") */
+function budgetPlan({titel,punkte=20,merke,auftrag,text,budget,ziele,posten,panne,art="Budget-Plan"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.bp||(ctx.daten.bp={});d.w=d.w||posten.map(()=>null);d.f=d.f||0;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let laeuft=false;
+  const summe=()=>d.w.reduce((a,w,k)=>a+(w==null?0:posten[k].stufen[w][1]),0);
+  const tags=()=>new Set(d.w.flatMap((w,k)=>w==null?[]:posten[k].stufen[w][2]||[]));
+  const zeichne=()=>{const s=summe(),T=tags(),rest=budget-s;
+    el.innerHTML=laptop(`<div class="kb-feld kbp"><div class="kbp-links"><div class="kist-mission"><small>Dein Auftrag</small><b>${text}</b></div>
+        <div class="kbp-posten">${posten.map((p,k)=>`<div class="kbp-p"><span class="kbp-ico" style="--f:${KI_B(p.bereich)?.farbe||"#5a3fd6"}">${KI_ICO[p.bereich]||KI_BOT}</span><b>${p.name}</b>
+          <div class="kbp-stufen">${p.stufen.map((st,j)=>`<button class="kbp-s${d.w[k]===j?" an":""}" data-k="${k}" data-j="${j}" ${laeuft||d.fertig?"disabled":""}>${st[0]}<em>${st[1]}</em></button>`).join("")}</div></div>`).join("")}</div></div>
+      <div class="kbp-rechts"><div class="kbp-konto${rest<0?" minus":""}"><small>Budget</small><b id="kbpr">${rest}</b><span>von ${budget} Credits übrig</span><div class="kbp-bar"><i style="width:${Math.max(0,Math.min(100,s/budget*100))}%"></i></div></div>
+        <ul class="kbp-ziele">${ziele.map(([t,l])=>`<li class="${T.has(t)?"ok":""}"><i>${T.has(t)?I7_ICONS.haken:""}</i>${l}</li>`).join("")}</ul>
+        <div class="kbp-prod" id="kbpp">${d.fertig?`<b class="kbp-fertig">Projekt fertig! ${d.rest} Credits übrig.</b>`:`<button class="btn" id="kbpgo" ${laeuft?"disabled":""}>Produktion starten</button>`}</div></div></div>`,{leiste:"KI-Studio · Projektplan",fort:[d.fertig?1:0,1]});
+    if(d.fertig)return;
+    el.querySelectorAll(".kbp-s").forEach(b=>b.onclick=()=>{if(laeuft)return;const k=+b.dataset.k,j=+b.dataset.j;d.w[k]=d.w[k]===j?null:j;ctx.speichern();const alt=summe();zeichne();
+      const R=el.querySelector("#kbpr");lpFx(el).popAn(R,`${budget-alt}`,budget-alt<0?"#c23b2e":"#1f2340",0,24)});
+    el.querySelector("#kbpgo").onclick=start};
+  function start(){if(laeuft)return;const s=summe(),T=tags(),fx=lpFx(el),fehlt=ziele.filter(([t])=>!T.has(t));
+    if(d.w.some(w=>w==null)){meldung(el,false,"Wähle für jeden Posten eine Stufe.");return}
+    if(s>budget){d.f++;ctx.speichern();ctx.fehler();const K=el.querySelector(".kbp-konto");K.classList.remove("wackel");void K.offsetWidth;K.classList.add("wackel");agentSag(`Dein Plan kostet ${s} Credits, du hast nur ${budget}. Wo gibt es eine günstigere Stufe, die trotzdem reicht?`,"oops");return}
+    if(fehlt.length){d.f++;ctx.speichern();ctx.fehler();el.querySelectorAll(".kbp-ziele li:not(.ok)").forEach(li=>{li.classList.remove("wackel");void li.offsetWidth;li.classList.add("wackel")});agentSag(`Im Plan fehlt noch: ${fehlt.map(f=>f[1]).join(", ")}.`,"oops");return}
+    laeuft=true;el.querySelectorAll(".kbp-s,#kbpgo").forEach(b=>b.disabled=true);let rest=budget;el.querySelector(".kbp-ziele").classList.add("weg");const P=el.querySelector("#kbpp");P.innerHTML=`<ol class="kbp-log" id="kbpl"></ol>`;const L=el.querySelector("#kbpl"),R=el.querySelector("#kbpr");
+    const schritte=[];posten.forEach((p,k)=>{const st=p.stufen[d.w[k]];if(!st[1]&&!(st[2]||[]).length)return;if((st[2]||[]).includes("reserve"))return;
+      schritte.push({t:`${p.name}: ${st[0]}`,c:st[1]});if(panne&&panne.posten===k)schritte.push({t:panne.text,c:0,panne:true},{t:"Neuversuch aus der Reserve",c:posten.find(x=>x.stufen.some(z=>(z[2]||[]).includes("reserve")))?.stufen.find(z=>(z[2]||[]).includes("reserve"))?.[1]||0,ok:true})});
+    schritte.forEach((x,i)=>tims.push(setTimeout(()=>{rest-=x.c;R.textContent=rest;L.insertAdjacentHTML("beforeend",`<li class="${x.panne?"panne":x.ok?"rettung":""}">${x.t}${x.c?` <em>−${x.c}</em>`:""}</li>`);
+      if(x.c)fx.popAn(R,`−${x.c}`,"#c23b2e",0,24);el.querySelector(".kbp-bar i").style.width=Math.min(100,(budget-rest)/budget*100)+"%"},700+i*1000)));
+    tims.push(setTimeout(()=>{d.fertig=true;d.rest=rest;laeuft=false;ctx.speichern();lpSchrei(el,"PROJEKT FERTIG!",panne?"Gut, dass du eine Reserve geplant hast":"Im Budget geblieben","#19b48f",true);
+      tims.push(setTimeout(()=>{if(!ctx.geloest)ctx.geschafft(tfStrafe(punkte,d.f*3))},3000))},900+schritte.length*1000))}
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(d.fertig){ctx.geschafft(tfStrafe(punkte,d.f*3));return true}meldung(el,false,"Plane alle Posten im Budget und starte die Produktion.");return false};
+  ctx.loesung=()=>{/* günstigste gültige Kombination suchen */let best=null;const rek=(k,w)=>{if(k===posten.length){const s=w.reduce((a,j,i)=>a+posten[i].stufen[j][1],0),T=new Set(w.flatMap((j,i)=>posten[i].stufen[j][2]||[]));
+      if(s<=budget&&ziele.every(([t])=>T.has(t))&&(!best||s<best.s))best={s,w:[...w]};return}posten[k].stufen.forEach((_,j)=>{w.push(j);rek(k+1,w);w.pop()})};rek(0,[]);
+    if(best){d.w=best.w;d.fertig=true;d.rest=budget-best.s;ctx.speichern();zeichne()}if(!ctx.geloest)ctx.geschafft(punkte)};
 }}}
 
 /* Kursplan Klasse 7 bis 10 (Talib 19.12.2026: „8, 9 und 10 als leere Dinger hinzufügen, Stationen titelmäßig, damit ich weiß, was auf mich zukommt“).
@@ -15250,6 +15509,406 @@ station({id:"echtoderki",nr:30,ico:"🎭",titel:"Echt oder KI?",kapitel:"ki",ent
         {hinweise:["Ein Bild wirkt perfekt.","Keine Fehler zu sehen.","Ist es deshalb echt?"],richtig:"nicht unbedingt, KI wird besser",falsch:["ja, ganz sicher","nur wenn es bunt ist"]},
         {hinweise:["Manche KI-Bilder haben ein unsichtbares Zeichen.","Es verrät, dass eine KI sie gemacht hat.","Wie heißt das?"],richtig:"Wasserzeichen",falsch:["Fingerabdruck","Stempel"]}],
       merke:"Je besser KI wird, desto wichtiger wird die Frage: <b>Woher kommt das, und wer sagt das noch?</b>"})]});
+}
+
+/* WP7 Block B „KI-Führerschein“ · Station 31 „Mein KI-Konto“ (gebaut 20.12.2026, Entwurf).
+   Echte Konten gibt es im Unterricht nicht (Altersgrenzen), darum alles am nachgebauten Handy:
+   Mindestalter, sicher anmelden, Einstellungen, Abo-Falle, falscher Login. Boah: Das KI-Gedächtnis. Spiele in 00-ki4.js. */
+{
+const APP={name:"KI-Chat",farbe:"#5a3fd6"};
+const k=(b,t,cls="")=>`<div class="kko-karte ${cls}"><b>${b}</b>${t?`<span>${t}</span>`:""}</div>`;
+const FOLIEN31={einstieg:[
+  {typ:"titel",titel:"Mein KI-Konto",unter:"Station 31",bild:"roboter",notiz:"Heute geht es darum, was beim Anmelden passiert. Echte Konten legen wir nicht an, alles läuft an einem nachgebauten Handy."},
+  {titel:"Wer darf eigentlich?",punkte:["ChatGPT: ab 13, unter 18 nur mit Erlaubnis der Eltern","Claude: ab 18","Jeder Dienst hat ein Mindestalter. Es steht in den Nutzungsbedingungen."],bild:"plan",notiz:"Frage: Wer hat schon ein Konto bei einer KI? Ohne Schimpfen, nur Handzeichen. Altersangaben Stand Dezember 2026."},
+  {titel:"Wusstet ihr?",boah:"Manche KIs haben ein Gedächtnis. Sie merken sich, was du erzählst, auch noch Wochen später.",bild:"lupe",notiz:"Überleitung: Heute findet ihr heraus, was eine KI nach einer Woche über einen Jungen weiß."},
+  {titel:"So läuft die Stunde",punkte:["Konto sicher anlegen","Einstellungen prüfen","Das KI-Gedächtnis","Abo-Falle und falscher Login"],bild:"plan",notiz:"Wer hängt, drückt „Ich hänge“."},
+  {typ:"los",titel:"Los geht's!",unter:"App öffnen · Station 31",bild:"rakete"}],
+ abschluss:[
+  {titel:"Zeigt her!",punkte:["Was wusste die KI am Ende über den Jungen?","Welche Einstellung schaltet ihr zu Hause aus?"],bild:"zeigen",notiz:"Kurz sammeln. Gut: Gedächtnis aus, Training aus, Zwei-Faktor an."},
+  {typ:"merke",titel:"Merksatz",boah:"Dein Konto, deine Regeln: Alter beachten, sicher anmelden, Einstellungen prüfen, nichts Privates erzählen.",bild:"merke"},
+  {titel:"Nächstes Mal",punkte:["KI als Lern-Turbo","Wie ihr mit KI lernt, statt sie für euch lernen zu lassen"],bild:"roboter"}]};
+
+station({id:"kikonto",nr:31,ico:"🔐",titel:"Mein KI-Konto",kapitel:"ki",entwurf:true,folien:FOLIEN31,
+  kurz:"Was beim Anmelden bei einer KI passiert: Mindestalter, sicheres Konto, Einstellungen, Gedächtnis, Abo- und Login-Fallen",
+  klp:"Informatik, Mensch und Gesellschaft: Chancen und Risiken bei der Nutzung von KI-Diensten beurteilen; eigene Daten schützen (Datensparsamkeit, sichere Anmeldung)",
+  schritte:[
+    blitz({titel:"Konto-Aufwärmen",punkte:10,auftrag:"Fünf schnelle Fragen. Weißt du noch?",fragen:[
+      ["Was kostet ein KI-Abo ungefähr?",["etwa 20 € im Monat","1 € im Jahr","nichts, nie"],0],
+      ["Die Gratis-Version …",["hat eine Grenze","kann alles unbegrenzt","gibt es nicht"],0],
+      ["Ein Anrufer klingt wie Mama und will Geld. Was hilft?",["das Codewort","schnell zahlen","lauter reden"],0],
+      ["Was gehört nie in einen Chat?",["dein Passwort","eine Mathe-Aufgabe","deine Lieblingsband"],0],
+      ["Woran erkennst du ein sicheres Passwort?",["lang und gemischt","dein Name","1234"],0]],
+      merke:"Heute geht es um dein Konto: Wer darf sich anmelden, und wie bleibt es sicher?"}),
+    memoryPaare({titel:"Konto-Wörter",punkte:10,auftrag:"Finde zu jedem Wort die Erklärung.",
+      paare:[["Konto","dein Zugang mit Name und Passwort","Ohne Konto keine Anmeldung"],["Mindestalter","so alt musst du sein","Steht in den Regeln"],["Nutzungsbedingungen","die Regeln des Dienstes","Klickst du mit „Ich stimme zu“ an"],
+        ["Zwei-Faktor","Passwort plus Code aufs Handy","Doppelt geschützt"],["Abo","kostet jeden Monat","Bis du kündigst"],["Gedächtnis","die KI merkt sich Infos über dich","Auch noch Wochen später"]],
+      merke:"<b>Nutzungsbedingungen</b> sind die Regeln eines Dienstes. Darin steht auch das <b>Mindestalter</b>."}),
+    kontoApp({titel:"Wie alt muss ich sein?",punkte:15,app:APP,leiste:"Anmelden",auftrag:"Du bist 12 und willst dich bei einer KI anmelden. Was tust du?",
+      schirme:[
+        {typ:"wahl",kopf:"Konto erstellen",inhalt:`${k("Geburtsdatum","Tag · Monat · Jahr")}${k("Hinweis","Du musst mindestens 13 Jahre alt sein. Unter 18 brauchst du die Erlaubnis deiner Eltern.","warn")}<span class="kko-knopf">Weiter</span>`,
+          frage:"Die App fragt nach deinem Geburtsdatum. Du bist 12. Was tust du?",
+          optionen:[["Ich gebe mein echtes Alter an. Dann geht es eben noch nicht.",true,"Richtig. Wer schummelt, bricht die Regeln, und das Konto kann gesperrt werden."],["Ich tippe einfach ein früheres Jahr ein.",false,"Damit brichst du die Nutzungsbedingungen. Das Konto kann jederzeit gesperrt werden."],["Ich nehme das Konto meines großen Bruders.",false,"Ein fremdes Konto ist keine gute Idee: Er sieht alles, was du schreibst, und es bleibt sein Konto."]]},
+        {typ:"wahl",kopf:"Altersgrenzen",inhalt:`${k("ChatGPT","ab 13, unter 18 mit Erlaubnis der Eltern")}${k("Claude","ab 18")}${k("Schul-Werkzeuge","manche Schulen haben eigene KI-Zugänge")}`,
+          frage:"Warum gibt es überhaupt ein Mindestalter?",
+          optionen:[["Um Kinder und ihre Daten zu schützen.",true,"Genau. Für Kinder gelten strengere Datenschutz-Regeln."],["Weil Kinder nicht tippen können.",false,"Tippen können Kinder. Es geht um Schutz und Daten."],["Damit die Firma mehr Geld verdient.",false,"Andersherum: Mit Kindern darf die Firma weniger machen."]]},
+        {typ:"wahl",kopf:"Mit Eltern anmelden",inhalt:`${k("Eltern-Erlaubnis","Für Konten unter 18 können Eltern mitentscheiden.")}${k("Gemeinsam einrichten","Alter, Einstellungen, Zeiten")}`,
+          frage:"Du bist 14 und willst ChatGPT nutzen. Was ist der beste Weg?",
+          optionen:[["Mit meinen Eltern zusammen das Konto einrichten.",true,"Super: So stimmen die Regeln, und deine Eltern wissen Bescheid."],["Heimlich anmelden und nichts sagen.",false,"Unter 18 brauchst du laut Regeln die Erlaubnis deiner Eltern."],["Gar nichts. Mit 14 darf man nie.",false,"Doch, mit Erlaubnis der Eltern ist es erlaubt."]]}],
+      ende:"<b>Merke:</b> Jeder KI-Dienst hat ein Mindestalter. Wer jünger ist, schummelt nicht, sondern wartet oder fragt die Eltern.",
+      merke:"Mindestalter stehen in den <b>Nutzungsbedingungen</b>. Stand Dezember 2026: <b>ChatGPT ab 13</b> (unter 18 mit Eltern), <b>Claude ab 18</b>."}),
+    kontoApp({titel:"Konto sicher anlegen",punkte:15,app:APP,leiste:"Konto anlegen",auftrag:"Lege das Konto für Ben (15) sicher an. Seine Eltern haben zugestimmt.",
+      schirme:[
+        {typ:"wahl",kopf:"Schritt 1 · Name",inhalt:`${k("Anzeigename","Wie sollen andere dich sehen?")}<div class="kko-feld"><span class="kko-leer">Name eingeben</span></div><span class="kko-knopf">Weiter</span>`,
+          frage:"Welchen Anzeigenamen nimmt Ben?",
+          optionen:[["Ben",true,"Ein Vorname reicht völlig."],["Ben Müller, Lindenstraße 4, Homberg",false,"Adresse und Nachname gehören nicht ins Konto."],["Ben, Klasse 9b, Schule am Park",false,"Klasse und Schule verraten, wo man Ben findet."]]},
+        {typ:"passwort",kopf:"Schritt 2 · Passwort",frage:"Welches Passwort nimmt Ben?",
+          kandidaten:[["ben2011",0,"Name und Geburtsjahr errät man in Sekunden."],["12345678",0,"Das häufigste Passwort der Welt."],["Fussball!",2,"Ein Wort mit Zeichen ist besser, aber zu kurz."],["Hai-Pizza-Mond-7-Tor",4,"Lang und mit mehreren Wörtern: sehr stark und gut zu merken."]]},
+        {typ:"wahl",kopf:"Schritt 3 · Zwei-Faktor",inhalt:`${k("Zwei-Faktor-Anmeldung","Bei jeder neuen Anmeldung kommt ein Code aufs Handy.")}<span class="kko-knopf">Einschalten</span><span class="kko-knopf hell">Später</span>`,
+          frage:"Soll Ben die Zwei-Faktor-Anmeldung einschalten?",
+          optionen:[["Ja. Dann reicht das Passwort allein nicht, um ins Konto zu kommen.",true,"Genau: Selbst wenn jemand das Passwort kennt, fehlt ihm der Code."],["Nein, das nervt nur.",false,"Ein paar Sekunden Code tippen schützt das ganze Konto."],["Später, irgendwann.",false,"„Später“ heißt oft „nie“. Jetzt ist der beste Moment."]]}],
+      ende:"Bens Konto ist sicher: nur der Vorname, ein starkes Passwort, Zwei-Faktor an.",
+      merke:"Sicheres Konto: <b>wenig verraten</b>, <b>langes Passwort aus mehreren Wörtern</b>, <b>Zwei-Faktor an</b>."}),
+    kontoApp({titel:"Die Einstellungen",punkte:15,app:APP,leiste:"Einstellungen",auftrag:"Stell Bens Konto so ein, dass seine Daten geschützt sind.",
+      schirme:[{typ:"schalter",kopf:"Einstellungen · Daten",frage:"Welche Schalter sollen an sein, welche aus?",
+        liste:[["Meine Chats zum Training der KI verwenden",false,"Training aus: Dann lernt die KI nicht aus deinen Chats."],["Gedächtnis: KI merkt sich Infos über mich",false,"Gedächtnis aus: Dann merkt sich die KI nichts über dich."],
+          ["Zwei-Faktor-Anmeldung",true,"Zwei-Faktor soll an bleiben."],["Werbe-Mails bekommen",false,"Werbe-Mails braucht niemand."],["Warnung bei Anmeldung auf neuem Gerät",true,"Die Warnung soll an bleiben, dann merkst du, wenn jemand fremdes sich anmeldet."]]}],
+      ende:"<b>Boah:</b> Viele Schalter stehen am Anfang auf „an“. Die Firma entscheidet, was voreingestellt ist, du entscheidest, was du änderst.",
+      merke:"Viele Schalter stehen am Anfang auf <b>an</b>. Schau gleich nach dem Anmelden in die <b>Einstellungen</b>."}),
+    gedaechtnis({titel:"Was die KI sich merkt",punkte:15,auftrag:"Das Gedächtnis war an. Tipp jede Nachricht an, die etwas Privates verrät.",
+      tage:[["Montag",[["Erklär mir Brüche.",null],["Ich hab Donnerstag Mathe-Arbeit und voll Angst.",'Hat <b>Donnerstag eine Mathe-Arbeit</b> und Angst davor']]],
+        ["Dienstag",[["Was reimt sich auf Sommer?",null],["Ich wohne in der Lindenstraße 4, wie weit ist es zum Schwimmbad?",'Wohnt in der <b>Lindenstraße 4</b>']]],
+        ["Mittwoch",[["Wie heißt die Hauptstadt von Spanien?",null],["Meine Eltern sind bis Sonntag weg, ich bin allein.",'Ist <b>bis Sonntag allein</b> zu Hause']]],
+        ["Donnerstag",[["Mein Passwort ist Fussball! Ist das gut?",'Kennt sein <b>Passwort</b>'],["Gib mir 3 Ideen für ein Referat.",null]]],
+        ["Freitag",[["Ich hab mich mit meinem besten Freund gestritten, er heißt Tim.",'Hat <b>Streit mit Tim</b>, seinem besten Freund'],["Was ist ein Vulkan?",null]]]],
+      ende:"<b>Boah:</b> Aus fünf harmlosen Tagen weiß die KI jetzt, <b>wo er wohnt, wann er allein ist und sein Passwort</b>. Bei manchen Diensten lesen außerdem Menschen ausgewählte Chats mit, um die KI zu verbessern.",
+      merke:"<b>Boah:</b> Eine KI mit Gedächtnis setzt aus vielen kleinen Sätzen ein ganzes Bild von dir zusammen. Darum: Gedächtnis prüfen und nichts Privates erzählen."}),
+    kiWisch({titel:"Gratis oder Falle?",punkte:10,leiste:"Gutes Angebot?",links:[I7_ICONS.nein,"Falle"],rechts:[I7_ICONS.haken,"in Ordnung"],
+      auftrag:"Ist das Angebot in Ordnung, oder ist es eine Falle? Wisch nach links oder rechts.",
+      karten:[["„7 Tage gratis testen, danach 22,99 € im Monat“",false,"Probe-Abos laufen einfach weiter, wenn du nicht kündigst."],["„Gratis-Version mit Tagesgrenze“",true,"Fair: Du weißt, was du bekommst."],
+        ["„Gib deine Handynummer ein, dann bekommst du 1000 Credits geschenkt“",false,"Deine Nummer ist der Preis."],["„Kündigen jederzeit in den Einstellungen“",true,"So soll es sein."],
+        ["„Nur heute: Pro für immer gratis! Jetzt Karte eingeben“",false,"Druck und „nur heute“ sind typische Tricks."],["„Schul-Zugang über die Schule, ohne eigenes Konto“",true,"Den richtet die Schule ein, mit Regeln für Kinder."]],
+      merke:"Achtung bei <b>„gratis testen“</b>: Das Abo läuft weiter, wenn du nicht kündigst. Bezahlen nie ohne Eltern."}),
+    kontoApp({titel:"Der falsche Login",punkte:15,app:{name:"Posteingang",farbe:"#2f6fd6"},leiste:"E-Mail",auftrag:"Ben bekommt eine E-Mail. Hilf ihm, die Falle zu erkennen.",
+      schirme:[
+        {typ:"wahl",kopf:"Neue E-Mail",inhalt:`${k("Von: sicherheit@ki-chat-konto.xyz","")}${k("Dein Konto wird in 24 Stunden gelöscht!","Melde dich sofort hier an, um es zu retten.","rot")}<span class="kko-knopf" style="--f:#c23b2e">Jetzt anmelden</span>`,
+          frage:"Was ist hier verdächtig?",
+          optionen:[["Fremde Adresse und Zeitdruck: „in 24 Stunden gelöscht“.",true,"Genau. Druck und komische Absender sind typisch für Betrug."],["Nichts, die Mail sieht offiziell aus.",false,"Aussehen kann man fälschen. Schau auf den Absender."],["Nur, dass sie auf Deutsch ist.",false,"Die Sprache ist nicht das Problem."]]},
+        {typ:"wahl",kopf:"Was tun?",inhalt:`${k("Jetzt anmelden","Ein Klick öffnet eine Seite, die aussieht wie die echte.","warn")}${k("Die Adresse oben","ki-chat-konto.xyz/login","rot")}`,
+          frage:"Was macht Ben jetzt?",
+          optionen:[["Nicht klicken. Die App selbst öffnen und dort nachsehen.",true,"Richtig: Nie über einen Link aus einer Mail anmelden."],["Schnell anmelden, sonst ist das Konto weg.",false,"Dann landen Passwort und Code bei den Betrügern."],["Der Mail sein Passwort zurückschreiben.",false,"Echte Firmen fragen nie nach deinem Passwort."]]},
+        {typ:"wahl",kopf:"Und dann?",inhalt:`${k("Echte App geöffnet","Alles in Ordnung, keine Warnung.")}${k("Die Mail","liegt noch im Posteingang")}`,
+          frage:"Was passiert mit der Mail?",
+          optionen:[["Als Betrug melden und löschen, Eltern Bescheid sagen.",true,"Perfekt. So schützt Ben auch andere."],["An Freunde weiterleiten, damit sie auch klicken.",false,"Damit gefährdest du deine Freunde."],["Aufheben, vielleicht stimmt sie doch.",false,"Die echte App zeigt keine Warnung. Die Mail ist Betrug."]]}],
+      ende:"<b>Merke:</b> Nie über Links aus Mails anmelden. Die App selbst öffnen. Echte Firmen fragen nie nach deinem Passwort.",
+      merke:"<b>Falscher Login (Phishing):</b> fremde Adresse, Zeitdruck, Link zum Anmelden. Nie klicken, App selbst öffnen."}),
+    blitz({titel:"Konto-Check",punkte:10,auftrag:"Sechs schnelle Fragen zu deinem KI-Konto.",fragen:[
+      ["Wo steht das Mindestalter?",["in den Nutzungsbedingungen","im Impressum","nirgends"],0],
+      ["Was schützt dein Konto doppelt?",["Zwei-Faktor","ein kurzes Passwort","Werbe-Mails"],0],
+      ["Das Gedächtnis ist an. Die KI …",["merkt sich, was du erzählst","vergisst alles sofort","liest deine Gedanken"],0],
+      ["„7 Tage gratis testen“ heißt oft …",["danach läuft ein Abo","für immer gratis","nur für Erwachsene"],0],
+      ["Eine Mail will dein Passwort. Was tust du?",["nicht antworten, melden","Passwort schicken","weiterleiten"],0],
+      ["Welcher Name ist gut fürs Konto?",["nur der Vorname","voller Name mit Adresse","Name und Schule"],0]],
+      merke:"Merksatz: <b>Dein Konto, deine Regeln: Alter beachten, sicher anmelden, Einstellungen prüfen, nichts Privates erzählen.</b>"}),
+    gedaechtnis({titel:"Profi: Versteckte Spuren",punkte:15,auftrag:"Profi: Diese Spuren sind gut versteckt. Was verrät etwas Privates?",
+      tage:[["Montag",[["Schreib einen Text über unser Fußballspiel gegen den TuS Homberg am Samstag um 15 Uhr.",'Ist <b>Samstag um 15 Uhr</b> beim Fußball in Homberg'],["Was ist ein Abseits?",null]]],
+        ["Dienstag",[["Hier ist ein Foto von meinem Zimmer, welche Farbe passt zur Wand?",'Hat ein <b>Foto aus seinem Zimmer</b> geschickt'],["Wie viele Beine hat eine Spinne?",null]]],
+        ["Mittwoch",[["Mein Bus fährt immer 7:12 an der Haltestelle Rathaus, ist das früh?",'Steht jeden Morgen um <b>7:12 am Rathaus</b>'],["Was heißt „Hund“ auf Englisch?",null]]],
+        ["Donnerstag",[["Wie lange braucht Licht von der Sonne zur Erde?",null],["Ich hab eine Allergie gegen Nüsse, was darf ich essen?",'Hat eine <b>Nuss-Allergie</b> (Gesundheit ist besonders privat)']]]],
+      ende:"Fahrplan, Fotos, Gesundheit: Auch ohne Adresse kann man erraten, wo jemand ist. <b>Erst denken, dann senden.</b>",
+      merke:"Auch Fotos, feste Zeiten und Gesundheit sind private Daten. <b>Erst denken, dann senden.</b>"}),
+    kontoApp({titel:"Profi: Konto aufräumen",punkte:15,app:APP,leiste:"Konto aufräumen",auftrag:"Profi: Ben will nicht, dass alte Chats gespeichert bleiben. Hilf ihm.",
+      schirme:[
+        {typ:"wahl",kopf:"Mein Konto",inhalt:`${k("Chatverlauf","143 Unterhaltungen")}${k("Gedächtnis","12 gespeicherte Infos über dich")}${k("Konto löschen","")}`,
+          frage:"Wo sieht Ben, was die KI über ihn gespeichert hat?",
+          optionen:[["Unter „Gedächtnis“.",true,"Dort stehen die Infos, die sich die KI gemerkt hat."],["Unter „Konto löschen“.",false,"Damit wäre gleich alles weg. Erst nachsehen."],["Das kann man nicht sehen.",false,"Doch: Bei vielen Diensten gibt es eine Gedächtnis-Seite."]]},
+        {typ:"schalter",kopf:"Gedächtnis",frage:"Was soll die KI behalten? Schalte aus, was weg soll.",
+          liste:[["Mag Fußball",true,"Das ist harmlos und darf bleiben."],["Wohnt in der Lindenstraße 4",false,"Die Adresse soll weg."],["Ist bis Sonntag allein zu Hause",false,"Das soll weg."],["Lernt gerade Brüche",true,"Harmlos, das hilft sogar beim Lernen."],["Kennt sein Passwort",false,"Das muss weg, und Ben ändert sofort sein Passwort."]]}],
+      ende:"Aufgeräumt. Und weil die KI sein Passwort kannte: <b>Passwort sofort ändern.</b>",
+      merke:"Im <b>Gedächtnis</b> kannst du sehen und löschen, was die KI über dich weiß. Ein verratenes Passwort sofort ändern."})]});
+}
+
+/* WP7 Block B „KI-Führerschein“ · Station 32 „KI als Lern-Turbo“ (gebaut 20.12.2026, Entwurf).
+   Lebens-Missionen: Fachwörter für die Arbeit, ein paar Sätze Russisch, Ideen-Sturm fürs Referat. Fair oder geschummelt?
+   Boah: Die Lern-Woche – wer die KI alles machen lässt, spart Zeit und schreibt trotzdem eine 5. Merksatz: Die KI denkt mit, du entscheidest. */
+{
+const liste=a=>`<ul class="kpm-liste">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const FACHWOERTER={text:"Donnerstag ist Bio-Arbeit mit 20 Fachwörtern.",
+  ziel:[["karten","Lernkarten aus deinen Wörtern"],["abfragen","die KI fragt dich ab"],["erst","erst Frage, dann Lösung"],["selbst","du lernst selbst"]],
+  bausteine:[{t:"Mach Lernkarten aus meinen 20 Bio-Wörtern.",art:"Ziel + Material",macht:"karten"},{t:"Frag mich danach ab.",art:"Abfragen",macht:"abfragen"},
+    {t:"Lösung erst nach meiner Antwort.",art:"Format",macht:"erst"},{t:"Falsche Wörter fragst du später nochmal.",art:"Wiederholen",macht:"selbst"},
+    {t:"Lern du die Wörter für mich.",schlecht:"Die KI sitzt nicht mit in der Arbeit."},{t:"Schreib mir einen Spickzettel.",schlecht:"Spicken ist Betrug, und gelernt hast du nichts."}],
+  antwort:(e,b)=>{if(b.some(x=>/Spickzettel/.test(x.t)))return"<p>Einen Spickzettel schreibe ich dir nicht. Ich kann dir aber beim Lernen helfen!</p>";
+    if(b.some(x=>/für mich/.test(x.t)))return"<p>Ich kann nicht für dich lernen. In der Arbeit bist nur du. Soll ich dich abfragen?</p>";
+    if(!e.has("karten"))return"<p>Gern! Welche Wörter sollen es sein?</p>";
+    const K=[["Fotosynthese","Pflanzen machen aus Licht, Wasser und CO₂ Zucker."],["Zelle","kleinster Baustein eines Lebewesens"],["Chlorophyll","grüner Farbstoff in Blättern"]];
+    let h=liste(K.map(([w,l])=>e.has("erst")?`<b>${w}</b>: <span class="kpm-verdeckt">Lösung kommt nach deiner Antwort</span>`:`<b>${w}</b>: ${l}`))+`<p class="kpm-mehr">… und 17 weitere Karten</p>`;
+    if(e.has("abfragen"))h+=`<p>Los geht's: Was bedeutet <b>Fotosynthese</b>?</p>`;if(e.has("selbst"))h+=`<p class="kpm-mehr">Falsche Wörter kommen später nochmal dran.</p>`;return h}};
+const FOLIEN32={einstieg:[
+  {typ:"titel",titel:"KI als Lern-Turbo",unter:"Station 32",bild:"roboter",notiz:"Heute geht es darum, wie man mit KI besser lernt und nicht nur schneller fertig wird."},
+  {titel:"Zwei Wege",punkte:["Die KI macht die Hausaufgabe für dich.","Die KI trainiert dich wie ein Trainer."],bild:"plan",notiz:"Frage an die Klasse: Was ist besser für die Arbeit? Abstimmen lassen, Ergebnis merken."},
+  {titel:"Wusstet ihr?",boah:"In der Klassenarbeit sitzt keine KI neben dir. Was du nicht im Kopf hast, fehlt dir dann.",bild:"lupe",notiz:"Heute probiert ihr eine ganze Woche aus und seht, welche Note am Ende rauskommt."},
+  {titel:"So läuft die Stunde",punkte:["Fachwörter lernen mit KI","Ein paar Sätze Russisch","Die Lern-Woche","Fair oder geschummelt?"],bild:"plan",notiz:"Wer hängt, drückt „Ich hänge“."},
+  {typ:"los",titel:"Los geht's!",unter:"App öffnen · Station 32",bild:"rakete"}],
+ abschluss:[
+  {titel:"Zeigt her!",punkte:["Welche Note hattet ihr nach der Lern-Woche?","Welcher Lern-Trick hilft euch selbst?"],bild:"zeigen",notiz:"Abstimmung von vorhin wiederholen: Hat sich die Meinung geändert?"},
+  {typ:"merke",titel:"Merksatz",boah:"Die KI denkt mit, du entscheidest. Lass dich trainieren, nicht ersetzen.",bild:"merke"},
+  {titel:"Nächstes Mal",punkte:["Das KI-Studio mit Budget","Ihr plant ein Projekt mit Credits"],bild:"roboter"}]};
+
+station({id:"kiturbo",nr:32,ico:"🚀",titel:"KI als Lern-Turbo",kapitel:"ki",entwurf:true,folien:FOLIEN32,
+  kurz:"Mit KI lernen statt sie für sich lernen zu lassen: abfragen lassen, erklären lassen, Ideen sammeln, fair bleiben",
+  klp:"Informatik, Mensch und Gesellschaft: KI-Werkzeuge zielgerichtet und verantwortungsvoll für das eigene Lernen nutzen; Grenzen und Folgen der Nutzung reflektieren",
+  schritte:[
+    blitz({titel:"Lern-Aufwärmen",punkte:10,auftrag:"Fünf schnelle Fragen. Weißt du noch?",fragen:[
+      ["Was ist die stärkste Lern-Hilfe mit KI?",["„Frag mich ab.“","„Mach es für mich.“","„Schreib es schön.“"],0],
+      ["Die KI erfindet manchmal etwas. Das heißt …",["Halluzinieren","Streamen","Speichern"],0],
+      ["Die KI lobt nur. Was schreibst du?",["„Sei ehrlich und streng.“","„Danke!“","„Nochmal loben.“"],0],
+      ["Was ist ein Prompt?",["dein Auftrag an die KI","ein Spiel","ein Virus"],0],
+      ["Gehört dein Passwort in den Chat?",["nein, nie","ja, wenn sie fragt","nur am Wochenende"],0]],
+      merke:"Heute wird die KI dein Trainer. Nicht dein Ersatz."}),
+    memoryPaare({titel:"Lern-Tricks mit KI",punkte:10,auftrag:"Finde zu jedem Lern-Trick den passenden Satz.",
+      paare:[["Abfragen","„Frag mich ab, Lösung erst danach.“","Selbst antworten trainiert"],["Einfach erklären","„Erklär es, als wäre ich 10.“","Schwieriges wird leicht"],["Eselsbrücke","„Gib mir einen Merksatz.“","Hilft beim Erinnern"],
+        ["Lernplan","„Plan mir 5 Tage bis zur Arbeit.“","Jeden Tag ein Stück"],["Fehler verstehen","„Warum war meine Antwort falsch?“","Aus Fehlern lernen"],["Beispiel","„Zeig mir ein Beispiel aus dem Alltag.“","Macht es greifbar"]],
+      merke:"Gute Lern-Tricks lassen <b>dich</b> denken: abfragen, erklären, Eselsbrücken, Lernplan."}),
+    promptMischpult({titel:"20 Fachwörter bis Donnerstag",punkte:15,mission:FACHWOERTER,auftrag:"Bau einen Prompt, damit die KI dich für die Bio-Arbeit trainiert.",
+      merke:"Die KI soll dich <b>abfragen</b>, nicht für dich lernen. Lösung erst nach deiner Antwort."}),
+    lernWoche({titel:"Die Lern-Woche",punkte:15,arbeit:"Mathe-Arbeit",auftrag:"Freitag ist Mathe-Arbeit. Entscheide jeden Abend, wie du die KI nutzt.",
+      tage:[{tag:"Montag",aufgabe:"Hausaufgabe: 6 Bruch-Aufgaben.",optionen:[["Ich rechne selbst und lasse die KI nur meine Fehler erklären.",25,0,"Selbst gerechnet: Das bleibt im Kopf."],["Ich lasse die KI alle 6 lösen und schreibe ab.",0,30,"30 Minuten gespart, aber nichts gelernt."]]},
+        {tag:"Dienstag",aufgabe:"Du verstehst Kürzen nicht.",optionen:[["„Erklär mir Kürzen mit Pizza-Stücken.“",20,0,"Ein Alltags-Beispiel: Jetzt hast du es verstanden."],["Ist egal, die KI kann das ja.",0,15,"In der Arbeit fehlt dir das dann."]]},
+        {tag:"Mittwoch",aufgabe:"Noch zwei Tage. Wie übst du?",optionen:[["„Mach mir 5 Übungsaufgaben und frag mich ab.“",25,0,"Training wie im Sport: genau richtig."],["Ich schau YouTube und lerne gar nicht.",0,40,"Entspannt, aber der Kopf bleibt leer."]]},
+        {tag:"Donnerstag",aufgabe:"Letzter Tag vor der Arbeit.",optionen:[["„Mach einen Probetest mit 10 Aufgaben und sag mir, wo ich schwach bin.“",20,0,"Jetzt weißt du, was du noch üben musst."],["Ich lass mir einen Spickzettel schreiben.",0,20,"Spicken ist Betrug, und gelernt hast du nichts."]]}],
+      merke:"<b>Boah:</b> Wer die KI alles machen lässt, spart Zeit und schreibt trotzdem eine schlechte Note. <b>Lass dich trainieren, nicht ersetzen.</b>"}),
+    kiGespraech({titel:"Mission: Russisch",punkte:15,auftrag:"Du willst jemanden mit ein paar Sätzen Russisch überraschen. Führ das Gespräch mit der KI.",
+      start:{du:"Ich will Russisch lernen.",ki:"Gern! Russisch ist eine große Sprache. Was genau willst du können?"},
+      runden:[{frage:"Was schreibst du?",optionen:[["Ich will mich in 3 Sätzen vorstellen. Bring sie mir bei, mit Aussprache.",true],["Alles.",false,"Russisch hat ein eigenes Alphabet und sechs Fälle. Wo willst du anfangen?","Zu groß. Sag genau, was du brauchst."],["Übersetz mir einfach einen Liebesbrief.",false,"Das kann ich machen, aber dann kannst du ihn nicht selbst sagen.","Du willst ja selbst sprechen können."]],
+          ki:"Super Ziel! Satz 1: <b>Привет!</b> (sprich: <i>Priwjet</i>) heißt „Hallo“. Satz 2: <b>Меня зовут …</b> (<i>Menja sawut …</i>) heißt „Ich heiße …“."},
+        {frage:"Und jetzt?",optionen:[["Frag mich ab: Wie sage ich „Ich heiße“?",true],["Okay, das reicht.",false,"Viel Erfolg!","Ohne Üben hast du es morgen vergessen."],["Schreib es mir lieber in Lautschrift auf einen Zettel.",false,"Gern. Aber vom Ablesen lernst du es nicht.","Lass dich abfragen, dann bleibt es hängen."]],
+          ki:"Gern! Wie sagst du „Ich heiße …“ auf Russisch?"},
+        {frage:"Du antwortest:",optionen:[["Menja sawut …",true],["Priwjet.",false,"Fast! „Priwjet“ heißt „Hallo“. „Ich heiße“ war der zweite Satz.","Kein Problem, ein Fehler hilft beim Merken."],["Sag du es.",false,"Menja sawut. Versuch es gleich nochmal selbst!","Erst selbst versuchen."]],
+          ki:"Richtig! Morgen frag ich dich nochmal. <b>Gut gemacht</b>, so lernst du in einer Woche deine 3 Sätze."}],
+      merke:"Kleines Ziel, abfragen lassen, wiederholen: So wird die KI dein Sprach-Trainer."}),
+    kiWisch({titel:"Fair oder geschummelt?",punkte:10,leiste:"Fair?",links:[I7_ICONS.nein,"geschummelt"],rechts:[I7_ICONS.haken,"fair"],
+      auftrag:"Ist das fair, oder ist das geschummelt? Wisch nach links oder rechts.",
+      karten:[["Die KI erklärt mir eine Aufgabe, die ich nicht verstehe.",true,"Fair: Du lernst etwas."],["Die KI schreibt meinen Aufsatz, ich gebe ihn als meinen ab.",false,"Geschummelt: Es ist nicht deine Arbeit."],
+        ["Die KI fragt mich Vokabeln ab.",true,"Fair und sehr wirksam."],["Ich lasse die KI im Test heimlich am Handy rechnen.",false,"Das ist Betrug."],
+        ["Die KI gibt mir 10 Ideen, ich wähle eine und schreibe selbst.",true,"Fair: Die Ideen sind ein Anfang, die Arbeit machst du."],["Ich kopiere die KI-Antwort ins Referat, ohne es zu sagen.",false,"Wer KI nutzt, sagt es. Sonst ist es geschummelt."],
+        ["Ich sage Herrn Gündoğdu, wofür ich die KI benutzt habe.",true,"Ehrlich und fair."]],
+      merke:"Fair ist: Die KI hilft dir beim Lernen. Geschummelt ist: Die KI macht deine Arbeit, und du tust so, als wärst du es."}),
+    kiGespraech({titel:"Ideen-Sturm fürs Referat",punkte:15,auftrag:"Du brauchst ein Referats-Thema über Tiere. Nutze die KI für Ideen, aber entscheide selbst.",
+      start:{du:"Ich brauche ein Thema für ein Referat über Tiere.",ki:"Gern! Hier sind 5 Ideen: Haie, Bienen, Oktopusse, Wölfe, Pinguine."},
+      runden:[{frage:"Was schreibst du?",optionen:[["Welches davon hat die überraschendsten Fakten für Klasse 7?",true],["Nimm du eins und schreib das Referat.",false,"Okay, hier ist dein Referat über Bienen …","Dann ist es nicht dein Referat."],["Mir egal.",false,"Dann nimm Haie.","Du sollst entscheiden, nicht die KI."]],
+          ki:"Oktopusse: Sie haben drei Herzen, blaues Blut, und jeder Arm kann ein bisschen selbst denken."},
+        {frage:"Das klingt gut! Und jetzt?",optionen:[["Ich nehme Oktopusse. Hilf mir, eine Gliederung mit 4 Teilen zu planen. Schreiben tue ich selbst.",true],["Super, schreib alles, ich lese es vor.",false,"Hier sind 3 Seiten …","Vorlesen ist kein Referat. Und Herr Gündoğdu merkt den Unterschied."]],
+          ki:"Gute Wahl! Gliederung: 1. Wie sieht ein Oktopus aus? 2. Drei Herzen und blaues Blut 3. Schlaue Arme 4. Tarnung. Tipp: Prüf jeden Fakt in einem Lexikon nach."}],
+      merke:"Beim Ideen-Sturm liefert die KI viele Ideen. <b>Du wählst aus</b>, planst und schreibst selbst."}),
+    blitz({titel:"Lern-Turbo-Check",punkte:10,auftrag:"Sechs schnelle Fragen zum Lernen mit KI.",fragen:[
+      ["Was hilft in der Klassenarbeit?",["was in deinem Kopf ist","die KI am Handy","ein Spickzettel"],0],
+      ["Die KI soll Vokabeln abfragen. Wann kommt die Lösung?",["nach deiner Antwort","sofort","nie"],0],
+      ["Du verstehst etwas nicht. Was schreibst du?",["„Erklär es mit einem Beispiel.“","„Lös es für mich.“","„Egal.“"],0],
+      ["Was ist fair?",["KI erklärt, du schreibst selbst","KI schreibt, du gibst ab","KI im Test fragen"],0],
+      ["Beim Ideen-Sturm entscheidet …",["du","die KI","der Zufall"],0],
+      ["Was bringt ein Lernplan?",["jeden Tag ein Stück","alles am letzten Abend","nichts"],0]],
+      merke:"Merksatz: <b>Die KI denkt mit, du entscheidest. Lass dich trainieren, nicht ersetzen.</b>"}),
+    lernWoche({titel:"Profi: Vokabel-Woche",punkte:15,arbeit:"Englisch-Test",ziel:60,auftrag:"Profi: Freitag ist Englisch-Test, 30 Vokabeln. Jetzt sind die Fallen gemeiner.",
+      tage:[{tag:"Montag",aufgabe:"Die KI bietet an: „Soll ich dir alle 30 Vokabeln mit Übersetzung auflisten?“",optionen:[["Ja, und dann frag mich 10 davon ab.",20,0,"Liste plus Abfragen: so lernst du."],["Ja, ich lese sie einmal durch, das reicht.",5,15,"Einmal lesen bleibt kaum hängen."]]},
+        {tag:"Dienstag",aufgabe:"Du kannst 6 Wörter einfach nicht behalten.",optionen:[["„Gib mir für diese 6 Wörter lustige Eselsbrücken.“",20,0,"Eselsbrücken helfen bei schweren Wörtern."],["„Schreib mir die 6 auf, ich nehme sie mit in den Test.“",0,10,"Das ist ein Spickzettel. Betrug."]]},
+        {tag:"Mittwoch",aufgabe:"Die KI schreibt: „Du kannst schon alles perfekt!“ Du bist unsicher.",optionen:[["„Sei streng: Frag mich alle 30 durcheinander ab.“",20,0,"Ehrlich prüfen statt Lob glauben."],["„Danke, dann höre ich auf.“",0,30,"Die KI hat nur geschmeichelt."]]},
+        {tag:"Donnerstag",aufgabe:"Letzter Abend. Was tust du?",optionen:[["„Wiederhole nur die Wörter, die ich falsch hatte.“",20,0,"Gezielt wiederholen: sehr wirksam."],["Bis Mitternacht zocken, morgen wird schon.",0,60,"Ohne Schlaf und Üben wird der Test schwer."]]}],
+      merke:"Profis lernen <b>gezielt</b>: Eselsbrücken für schwere Wörter, streng abfragen lassen, Fehler wiederholen."}),
+    kiGespraech({titel:"Profi: Der Lernplan",punkte:15,auftrag:"Profi: In 5 Tagen ist Erdkunde-Arbeit. Lass dir von der KI einen Plan machen, der zu dir passt.",
+      start:{du:"Mach mir einen Lernplan für die Erdkunde-Arbeit.",ki:"Gern! Wie viele Tage hast du, und was kommt dran?"},
+      runden:[{frage:"Was antwortest du?",optionen:[["5 Tage. Thema: Kontinente und Ozeane. Ich habe jeden Tag 20 Minuten.",true],["Mach einfach irgendwas.",false,"Okay: Tag 1 bis 30: Lernen.","Ohne Infos kann die KI keinen passenden Plan machen."],["Alles über die Welt.",false,"Das dauert ein paar Jahre.","Sag genau, was in der Arbeit drankommt."]],
+          ki:"Plan: Tag 1 Kontinente, Tag 2 Ozeane, Tag 3 Karte beschriften, Tag 4 Probetest, Tag 5 Fehler wiederholen. Je 20 Minuten."},
+        {frage:"Der Plan ist gut. Wie stellst du sicher, dass du ihn machst?",optionen:[["Frag mich jeden Tag zu Beginn ab, was ich am Vortag gelernt habe.",true],["Ich schau ihn mir am Freitag mal an.",false,"Am Freitag ist die Arbeit …","Ein Plan hilft nur, wenn du ihn jeden Tag machst."],["Du lernst für mich, okay?",false,"Das kann ich nicht. In der Arbeit bist nur du.","Die KI ist dein Trainer, nicht dein Ersatz."]],
+          ki:"Abgemacht! Morgen fange ich mit 3 Fragen zu den Kontinenten an. Du schaffst das!"}],
+      merke:"Ein guter Lernplan: <b>Zeit, Thema, jeden Tag ein Stück</b>, und die KI fragt dich ab."})]});
+}
+
+/* WP7 Block B „KI-Führerschein“ · Station 33 „Das KI-Studio mit Budget“ (gebaut 20.12.2026, Entwurf).
+   Credits wie bei echten Video-/Bild-KIs: erst planen, dann ausgeben, Reserve für Neuversuche, Gratis-Wege nutzen.
+   Neues Spiel budgetPlan (00-ki4.js). Merksatz: Erst planen, dann ausgeben. Ein guter Prompt spart Credits. */
+{
+const RESERVE=(k)=>({name:"Reserve",bereich:"reserve",stufen:[["keine",0,[]],["1 Neuversuch",k,["reserve"]],["3 Neuversuche",k*3,["reserve"]]]});
+const FOLIEN33={einstieg:[
+  {typ:"titel",titel:"Das KI-Studio mit Budget",unter:"Station 33",bild:"roboter",notiz:"Heute arbeitet ihr wie ein kleines Filmstudio. Jeder KI-Auftrag kostet Credits."},
+  {titel:"Was kostet KI?",punkte:["Text: fast nichts","Bild: ein paar Credits","Video: viele Credits pro Sekunde","Jeder Neuversuch kostet noch einmal"],bild:"plan",notiz:"Bezug zu echten Diensten: Video-KIs wie Veo, Kling oder Higgsfield rechnen fast immer mit Credits."},
+  {titel:"Wusstet ihr?",boah:"Ein misslungenes KI-Video kostet genauso viel wie ein gelungenes. Profis planen darum immer eine Reserve ein.",bild:"lupe",notiz:"Frage: Wer hat schon mal Credits oder Gratis-Versuche aufgebraucht? Wofür?"},
+  {titel:"So läuft die Stunde",punkte:["Credits verstehen","Werbe-Clip für den Schulkiosk","Erklär-Video für die 5. Klasse","Profi: das Musikvideo"],bild:"plan",notiz:"Wer hängt, drückt „Ich hänge“."},
+  {typ:"los",titel:"Los geht's!",unter:"App öffnen · Station 33",bild:"rakete"}],
+ abschluss:[
+  {titel:"Zeigt her!",punkte:["Wie viele Credits hattet ihr am Ende übrig?","Welcher Gratis-Trick hat euch gerettet?"],bild:"zeigen",notiz:"Wer am meisten übrig hatte, erklärt seinen Plan."},
+  {typ:"merke",titel:"Merksatz",boah:"Erst planen, dann ausgeben. Ein guter Prompt spart Credits.",bild:"merke"},
+  {titel:"Nächstes Mal",punkte:["Wiederholung für die Klassenarbeit","Bringt eure Fragen mit"],bild:"code"}]};
+
+station({id:"kibudget",nr:33,ico:"🎬",titel:"Das KI-Studio mit Budget",kapitel:"ki",entwurf:true,folien:FOLIEN33,
+  kurz:"Ein KI-Projekt mit Credits planen: Kosten schätzen, Reserve einplanen, Gratis-Wege finden, mit gutem Prompt sparen",
+  klp:"Informatik, Mensch und Gesellschaft: Kosten und Ressourcen bei der Nutzung von KI-Diensten einschätzen; ein Medienprodukt planen",
+  schritte:[
+    blitz({titel:"Credit-Aufwärmen",punkte:10,auftrag:"Fünf schnelle Fragen. Weißt du noch?",fragen:[
+      ["Was sind Credits?",["Spiel-Geld für KI-Aufträge","Punkte in der Schule","ein Virus"],0],
+      ["Was kostet am meisten?",["ein Video","ein Text","eine Suche"],0],
+      ["Die Gratis-Version hat …",["eine Grenze","keine Grenze","keine Werbung"],0],
+      ["Welche KI macht Lieder?",["Suno","Perplexity","Copilot"],0],
+      ["Ein guter Prompt …",["spart Versuche","kostet mehr","ist egal"],0]],
+      merke:"Heute führst du ein KI-Studio. Jeder Auftrag kostet Credits."}),
+    memoryPaare({titel:"Studio-Wörter",punkte:10,auftrag:"Finde zu jedem Wort die Erklärung.",
+      paare:[["Credits","Spiel-Geld für KI-Aufträge","Werden bei jedem Auftrag abgezogen"],["Budget","so viel darfst du ausgeben","Mehr gibt es nicht"],["Neuversuch","nochmal erzeugen, kostet nochmal","Wenn das Ergebnis misslingt"],
+        ["Reserve","Credits, die du zurücklegst","Für Pannen"],["Gratis-Weg","geht auch ohne Credits","z. B. Musik aus der Mediathek"],["Kosten pro Sekunde","Video wird nach Länge bezahlt","Je länger, desto teurer"]],
+      merke:"<b>Budget</b> = was du ausgeben darfst. <b>Reserve</b> = was du für Pannen zurücklegst."}),
+    blitz({titel:"Credit-Rechnen",punkte:10,auftrag:"Kopfrechnen im Studio: Was kostet das?",fragen:[
+      ["Ein Bild kostet 4 Credits. Du hast 30. Wie viele Bilder?",["7","8","30"],0],
+      ["Video kostet 4 Credits pro Sekunde. Was kostet ein 15-Sekunden-Clip?",["60","19","15"],0],
+      ["Ein Lied kostet 10. Du brauchst 3 Versuche. Was kostet es?",["30","10","13"],0],
+      ["Du hast 50 Credits und gibst 42 aus. Wie viel Reserve bleibt?",["8","92","42"],0],
+      ["Was ist billiger?",["1 guter Prompt","5 schnelle schlechte Versuche","beides gleich"],0]],
+      merke:"Vor dem Klick rechnen: <b>Preis mal Anzahl</b>. Neuversuche zählen mit."}),
+    budgetPlan({titel:"Werbe-Clip: Schulkiosk",punkte:20,budget:88,auftrag:"Plane den Werbe-Clip so, dass alles drin ist und du im Budget bleibst.",
+      text:"15-Sekunden-Werbe-Clip für den Schulkiosk, mit Musik und Plakat-Bild.",
+      ziele:[["text","Ein Skript (Text)"],["bild","Ein Plakat-Bild"],["v15","Video mindestens 15 Sekunden"],["musik","Musik"],["reserve","Reserve für einen Neuversuch"]],
+      posten:[{name:"Skript",bereich:"text",stufen:[["Skript schreiben",1,["text"]]]},
+        {name:"Plakat",bereich:"bild",stufen:[["1 Bild",4,["bild"]],["10 Bilder zur Auswahl",40,["bild"]]]},
+        {name:"Video",bereich:"video",stufen:[["5 Sek.",20,[]],["15 Sek.",60,["v15"]],["15 Sek. in 4K",90,["v15"]]]},
+        {name:"Musik",bereich:"musik",stufen:[["KI-Lied",10,["musik"]],["Gratis-Musik aus der Mediathek",0,["musik"]]]},
+        RESERVE(20)],
+      panne:{posten:2,text:"Panne: Der Verkäufer im Video hat sechs Finger!"},
+      merke:"<b>Boah:</b> Ein misslungenes Video kostet genauso viel wie ein gelungenes. Darum: <b>Reserve einplanen</b> und Gratis-Wege nutzen."}),
+    kiWisch({titel:"Lohnt sich das?",punkte:10,leiste:"Credits gut ausgegeben?",links:[I7_ICONS.nein,"verschwendet"],rechts:[I7_ICONS.haken,"lohnt sich"],
+      auftrag:"Sind die Credits gut ausgegeben? Wisch nach links oder rechts.",
+      karten:[["Erst den Prompt genau aufschreiben, dann einmal erzeugen.",true,"Ein guter Prompt spart Neuversuche."],["Zehnmal „nochmal“ klicken, bis es zufällig passt.",false,"Jeder Klick kostet. Besser den Prompt verbessern."],
+        ["Erst ein billiges Test-Bild, dann das teure Video.",true,"Testen im Kleinen spart im Großen."],["Gleich in 4K, obwohl es nur aufs Handy kommt.",false,"Teure Qualität, die keiner sieht."],
+        ["Musik aus der Gratis-Mediathek statt KI-Lied.",true,"Gratis-Weg genutzt."],["Alle Credits am ersten Tag aufbrauchen.",false,"Dann ist für Pannen nichts mehr da."]],
+      merke:"Credits sparen: <b>genau prompten, klein testen, Gratis-Wege nutzen</b>."}),
+    kiGespraech({titel:"Erst planen, dann ausgeben",punkte:15,leiste:"KI-Studio · Video-KI",auftrag:"Die Video-KI will sofort loslegen. Sorg dafür, dass der erste Versuch sitzt.",
+      start:{du:"Mach ein Video über unseren Schulkiosk.",ki:"Klar! Ich erzeuge sofort ein 15-Sekunden-Video. Das kostet 60 Credits. Loslegen?"},
+      runden:[{frage:"Was schreibst du?",optionen:[["Warte. Erst der Plan: Was zeigst du in den 15 Sekunden?",true],["Ja, los!",false,"Fertig: Ein Video von irgendeinem Kiosk am Strand. 60 Credits weg.","Ohne Plan rät die KI. Das kostet."],["Mach drei Versionen, ich such mir eine aus.",false,"Gern, das kostet 180 Credits.","Drei Versuche kosten dreifach."]],
+          ki:"Gute Idee! Vorschlag: 1. Kinder in der Pause 2. Nahaufnahme Brezel 3. Schild „Brezel 1 €“. Passt das?"},
+        {frage:"Fast. Was fehlt dir?",optionen:[["Ja, aber ohne echte Gesichter, und das Schild soll groß sein. Dann bitte erzeugen.",true],["Passt schon, egal.",false,"Erzeugt. Leider sind echte Gesichter zu sehen. Neuversuch?","Genau sagen, was du willst, spart Neuversuche."],["Mach was Cooleres.",false,"Was ist „cooler“? Das muss ich raten.","Sag genau, was anders sein soll."]],
+          ki:"Erzeugt! Gezeichnete Figuren, großes Schild „Brezel 1 €“. Erster Versuch, 60 Credits, kein Neuversuch nötig."}],
+      merke:"Erst den Plan mit der KI besprechen, <b>dann</b> erzeugen. Der Plan kostet fast nichts, ein Fehlversuch viel."}),
+    budgetPlan({titel:"Erklär-Video für die 5. Klasse",punkte:20,budget:60,auftrag:"Plane ein Erklär-Video über sichere Passwörter. Bleib im Budget.",
+      text:"Erklär-Video für die 5. Klasse: sichere Passwörter, mit Bildern und Sprecher.",
+      ziele:[["text","Ein Skript"],["bild3","Mindestens 3 Bilder"],["stimme","Eine Sprecher-Stimme"],["v10","Video mindestens 10 Sekunden"],["reserve","Reserve für einen Neuversuch"]],
+      posten:[{name:"Skript",bereich:"text",stufen:[["Skript schreiben",1,["text"]],["Skript plus 5 Varianten",6,["text"]]]},
+        {name:"Bilder",bereich:"bild",stufen:[["1 Bild",4,[]],["3 Bilder",12,["bild3"]],["10 Bilder",40,["bild3"]]]},
+        {name:"Stimme",bereich:"musik",stufen:[["KI-Stimme",8,["stimme"]],["Ich spreche selbst",0,["stimme"]]]},
+        {name:"Video",bereich:"video",stufen:[["5 Sek.",20,[]],["10 Sek.",40,["v10"]],["30 Sek.",120,["v10"]]]},
+        RESERVE(5)],
+      panne:{posten:1,text:"Panne: Auf einem Bild steht „Pasword“ falsch geschrieben!"},
+      merke:"Manchmal ist der Gratis-Weg sogar besser: <b>Selbst sprechen</b> kostet nichts und klingt echt."}),
+    blitz({titel:"Studio-Check",punkte:10,auftrag:"Sechs schnelle Fragen zum KI-Studio.",fragen:[
+      ["Was kostet ein Neuversuch?",["noch einmal den vollen Preis","nichts","die Hälfte"],0],
+      ["Warum eine Reserve?",["für Pannen","für Werbung","für nichts"],0],
+      ["Was spart am meisten Credits?",["ein genauer Prompt","schnell klicken","4K"],0],
+      ["Musik aus der Mediathek kostet …",["nichts","100 Credits","ein Abo"],0],
+      ["Vor einem teuren Video …",["erst planen und klein testen","sofort erzeugen","zehnmal erzeugen"],0],
+      ["Video wird bezahlt nach …",["Länge in Sekunden","Anzahl der Wörter","Farbe"],0]],
+      merke:"Merksatz: <b>Erst planen, dann ausgeben. Ein guter Prompt spart Credits.</b>"}),
+    budgetPlan({titel:"Profi: Das Musikvideo",punkte:20,budget:70,auftrag:"Profi: Knappes Budget. Finde den Plan, der alles schafft.",
+      text:"Musikvideo zum Klassen-Song: eigenes Lied, 10 Sekunden Video, Titelbild, alles in 70 Credits.",
+      ziele:[["lied","Ein eigenes Lied"],["v10","Video mindestens 10 Sekunden"],["titel","Ein Titelbild"],["reserve","Reserve für einen Neuversuch"]],
+      posten:[{name:"Lied",bereich:"musik",stufen:[["KI-Lied",10,["lied"]],["KI-Lied, 5 Versionen",50,["lied"]]]},
+        {name:"Video",bereich:"video",stufen:[["10 Sek.",40,["v10"]],["10 Sek. in Zeitlupe",60,["v10"]],["20 Sek.",80,["v10"]]]},
+        {name:"Titelbild",bereich:"bild",stufen:[["KI-Bild",4,["titel"]],["Selbst gemalt und fotografiert",0,["titel"]]]},
+        RESERVE(10)],
+      panne:{posten:0,text:"Panne: Das Lied singt „Klasse 8“ statt „Klasse 7“!"},
+      merke:"Profis rechnen vorher: <b>Pflicht zuerst, dann Extras</b>. Und immer eine Reserve."}),
+    kiGespraech({titel:"Profi: Abo oder Credits?",punkte:15,leiste:"KI-Studio · Kosten",auftrag:"Profi: Dein großer Bruder überlegt, ein KI-Abo zu kaufen. Hilf ihm beim Rechnen.",
+      start:{du:"Lohnt sich das Abo für 20 € im Monat?",ki:"Das kommt darauf an, wie oft du es nutzt. Was machst du damit?"},
+      runden:[{frage:"Was antwortest du für ihn?",optionen:[["Etwa 2 Bilder pro Woche für Schul-Plakate.",true],["Keine Ahnung, kauf einfach.",false,"Abo abgeschlossen: 240 € im Jahr.","Erst überlegen, wie oft man es braucht."],["Alles, immer.",false,"Dann wird es teuer.","Schätz ehrlich, wie oft er es wirklich nutzt."]],
+          ki:"Für 2 Bilder pro Woche reicht meist die Gratis-Version. Ein Abo kostet 240 € im Jahr."},
+        {frage:"Was ist der beste Rat?",optionen:[["Gratis-Version nutzen und erst kaufen, wenn die Grenze wirklich stört. Und die Eltern fragen.",true],["Abo holen, man weiß ja nie.",false,"Viele Abos laufen ungenutzt weiter.","Ein Abo lohnt sich nur bei viel Nutzung."],["Das Passwort von einem Freund leihen.",false,"Konten teilen ist meist gegen die Regeln.","Das bricht die Nutzungsbedingungen."]],
+          ki:"Kluger Plan! So spart er Geld und weiß später genau, ob sich ein Abo lohnt."}],
+      merke:"Ein Abo lohnt sich nur, wenn du die Gratis-Grenze <b>wirklich oft</b> erreichst. Rechne aufs Jahr: 20 € im Monat sind 240 €."})]});
+}
+
+/* WP7 Block B „KI-Führerschein“ · Station 34 „Wiederholung KA 3“ (gebaut 20.12.2026, Entwurf).
+   Alle Merksätze aus 24–33, Fachwörter selbst erklären wie in der Arbeit (erklaerTipp aus 22-wiederholung.js),
+   neue Fälle für Mischpult, Faktencheck, Konto und Budget. Profi-Teile hinten. */
+{
+const liste=a=>`<ul class="kpm-liste">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const FLOHMARKT={text:"Für den Klassen-Flohmarkt brauchst du einen kurzen Werbetext für die Schul-Website.",
+  ziel:[["thema","Werbetext für den Flohmarkt"],["wann","Datum und Ort stehen drin"],["kurz","höchstens 3 Sätze"],["ton","klingt einladend"]],
+  bausteine:[{t:"Schreib einen Werbetext für unseren Klassen-Flohmarkt",art:"Ziel",macht:"thema"},{t:"am Freitag, 15 Uhr, in der Pausenhalle,",art:"Details",macht:"wann"},
+    {t:"in höchstens 3 Sätzen,",art:"Länge",macht:"kurz"},{t:"freundlich und einladend.",art:"Ton",macht:"ton"},
+    {t:"Schreib auch unsere Namen und Handynummern dazu.",schlecht:"Private Daten gehören nicht auf eine Website."},{t:"Mach es episch!!!",schlecht:"„Episch“ ist kein klarer Auftrag."}],
+  antwort:(e,b)=>{if(!e.has("thema"))return"<p>Gern! Wofür brauchst du einen Text?</p>";if(b.some(x=>/Handynummern/.test(x.t)))return"<p>Namen und Handynummern sollten nicht öffentlich auf eine Website. Ich lasse sie weg.</p>";
+    const s=[e.has("ton")?"Kommt vorbei, stöbert und macht ein Schnäppchen!":"Es gibt einen Flohmarkt.",e.has("wann")?"Freitag, 15 Uhr, Pausenhalle.":"Wann und wo, steht noch nicht fest.","Spiele, Bücher und Kuscheltiere warten auf euch."];
+    if(!e.has("kurz"))s.push("Flohmärkte gibt es schon seit dem Mittelalter.","Übrigens kann man auch Kleidung tauschen, Kuchen verkaufen, Musik machen …");
+    return`<p>${s.join(" ")}</p>`}};
+const RESERVE=k=>({name:"Reserve",bereich:"reserve",stufen:[["keine",0,[]],["1 Neuversuch",k,["reserve"]]]});
+
+station({id:"kiwdh",nr:34,ico:"🎓",titel:"Wiederholung KA 3",kapitel:"ki",entwurf:true,
+  kurz:"Alles aus dem KI-Führerschein für die Klassenarbeit: Fachwörter erklären, Merksätze, Prompts, Faktencheck, Konto und Credits",
+  klp:"Wiederholung Block KI: Funktionsweise, Prompts, Überprüfen von KI-Ergebnissen, Datenschutz, Kosten",
+  schritte:[
+    blitz({titel:"KI-Grundlagen",punkte:10,auftrag:"Sechs schnelle Fragen zu den ersten Stunden.",fragen:[
+      ["Was macht eine KI eigentlich?",["Sie erkennt Muster und rät.","Sie denkt wie ein Mensch.","Sie weiß alles."],0],
+      ["Wie lernt eine KI?",["aus sehr vielen Beispielen","aus einem Buch","gar nicht"],0],
+      ["Schlechte Beispiele beim Training …",["machen eine schlechte KI","sind egal","machen sie schneller"],0],
+      ["Welche KI für ein Lied?",["Suno","Perplexity","Copilot"],0],
+      ["Welche KI zeigt dir Quellen?",["Perplexity","Suno","Kling"],0],
+      ["Fühlt eine KI etwas?",["nein","ja","nur nachts"],0]],
+      merke:"<b>KI erkennt Muster und rät. Sie weiß nichts und fühlt nichts.</b>"}),
+    memoryPaare({titel:"Fachwort-Memory",punkte:10,auftrag:"Finde zu jedem Fachwort die Erklärung.",
+      paare:[["Prompt","dein Auftrag an die KI","Je genauer, desto besser"],["Trainingsdaten","Beispiele, aus denen die KI lernt","Gute Daten, gute KI"],["Halluzinieren","die KI erfindet etwas","klingt trotzdem sicher"],
+        ["Deepfake","gefälschtes Bild, Video oder Stimme","sieht echt aus"],["Credits","Spiel-Geld für KI-Aufträge","Video kostet viel"],["Phishing","falscher Login, um Passwörter zu klauen","fremde Adresse, Zeitdruck"]],
+      merke:"Diese sechs Fachwörter kommen sicher in der Arbeit."}),
+    erklaerTipp({titel:"Fachwörter erklären, wie in der Arbeit",punkte:15,auftrag:"In der Arbeit schreibst du selbst. Erklär jedes Fachwort in ein paar Wörtern.",
+      karten:[["Prompt",/auftrag|anweisung|befehl|frage|eingabe|text an/,"der Auftrag, den du der KI gibst"],["Halluzinieren",/erfind|ausdenk|falsch|lüg|stimmt nicht|unwahr/,"die KI erfindet etwas und klingt trotzdem sicher"],
+        ["Deepfake",/f[äa]lsch|fake|nachgemacht|unecht|ki.*(bild|video|stimme)/,"ein gefälschtes Bild, Video oder eine Stimme"],["Trainingsdaten",/beispiel|daten.*lern|lern/,"Beispiele, aus denen die KI lernt"],
+        ["Credits",/geld|bezahl|kost|punkte|guthaben/,"Spiel-Geld, mit dem man KI-Aufträge bezahlt"],["Codewort",/geheim|wort.*famil|famil|anruf|echt|pr[üu]f/,"ein geheimes Familienwort, um zu prüfen, ob ein Anruf echt ist"]],
+      merke:"Kurz und klar reicht: <b>Halluzinieren</b> = die KI erfindet etwas und klingt sicher."}),
+    promptMischpult({titel:"Prompt-Werkstatt",punkte:15,mission:FLOHMARKT,auftrag:"Bau einen Prompt für den Flohmarkt-Text. Achte auf die Fallen!",
+      merke:"<b>Sag der KI, wer sie ist, was sie tun soll und wie die Antwort aussehen soll.</b> Und: Private Daten bleiben draußen."}),
+    halluJagd({titel:"Faktencheck: Der Mond",punkte:15,frage:"Erzähl mir drei Fakten über den Mond.",auftrag:"Die KI antwortet. Prüf jeden Satz nach: Stimmt er oder ist er erfunden?",
+      saetze:[["Der Mond ist etwa 384 000 Kilometer von der Erde entfernt.",true,"Entfernung Erde Mond","Die mittlere Entfernung zwischen Erde und Mond beträgt etwa 384 400 Kilometer.","Lexikon"],
+        ["Neil Armstrong betrat den Mond im Jahr 1979.",false,"Neil Armstrong Mondlandung Jahr","Neil Armstrong betrat am 21. Juli 1969 als erster Mensch den Mond.","Lexikon"],
+        ["Auf dem Mond gibt es keine Luft zum Atmen.",true,"Mond Atmosphäre","Der Mond hat praktisch keine Atmosphäre. Astronauten brauchen Raumanzüge.","Lexikon"],
+        ["Der Mond leuchtet selbst, wie eine Lampe.",false,"Warum leuchtet der Mond","Der Mond leuchtet nicht selbst. Er wirft das Licht der Sonne zurück.","Lexikon"]],
+      merke:"<b>Erst prüfen, dann glauben.</b> Gerade Jahreszahlen erfindet eine KI gern."}),
+    kiWisch({titel:"Echt oder KI?",punkte:10,leiste:"Verdächtig?",links:[I7_ICONS.nein,"verdächtig"],rechts:[I7_ICONS.haken,"unauffällig"],
+      auftrag:"Ist diese Spur verdächtig für ein KI-Bild oder einen Fake? Wisch nach links oder rechts.",
+      karten:[["Eine Hand mit sechs Fingern",false,"Typischer KI-Fehler."],["Ein Schild mit Kauderwelsch-Buchstaben",false,"KIs schreiben oft falsch."],["Viele Likes unter dem Bild",true,"Likes sagen nichts darüber, ob es echt ist."],
+        ["Mama ruft von fremder Nummer an und will sofort Geld",false,"Codewort fragen, auflegen, selbst zurückrufen."],["Ein Foto, das deine Freundin selbst gemacht und dir gezeigt hat",true,"Du kennst die Quelle."],["Eine Uhr mit der Zahl 13",false,"Uhren gehen nur bis 12."]],
+      merke:"<b>Erst zweifeln, dann teilen.</b> Bei Geld-Anrufen: Codewort und Rückruf."}),
+    kontoApp({titel:"Konto-Check",punkte:15,leiste:"Konto",auftrag:"Lea richtet ihr KI-Konto ein. Hilf ihr bei zwei Fragen.",
+      schirme:[{typ:"schalter",kopf:"Einstellungen",frage:"Welche Schalter sollen an sein, welche aus?",
+          liste:[["Gedächtnis: KI merkt sich Infos über mich",false,"Gedächtnis aus: Dann merkt sich die KI nichts über dich."],["Zwei-Faktor-Anmeldung",true,"Zwei-Faktor schützt doppelt."],["Meine Chats zum Training verwenden",false,"Training aus: Deine Chats bleiben deine."]]},
+        {typ:"passwort",kopf:"Neues Passwort",frage:"Welches Passwort nimmt Lea?",kandidaten:[["lea2012",0,"Name und Jahr errät man sofort."],["passwort",0,"Eins der häufigsten Passwörter."],["Wolke-Turm-Gurke-42",4,"Lang, mehrere Wörter: sehr stark."],["Lea!!",1,"Viel zu kurz."]]}],
+      ende:"Leas Konto ist sicher.",merke:"<b>Dein Konto, deine Regeln:</b> Alter beachten, sicher anmelden, Einstellungen prüfen, nichts Privates erzählen."}),
+    budgetPlan({titel:"Budget-Check",punkte:15,budget:40,auftrag:"Plane die Einladung zur Klassenparty. Bleib im Budget.",
+      text:"Einladung zur Klassenparty: Text, ein Bild und ein kurzes Lied.",
+      ziele:[["text","Ein Einladungstext"],["bild","Ein Bild"],["lied","Ein kurzes Lied"],["reserve","Reserve für einen Neuversuch"]],
+      posten:[{name:"Text",bereich:"text",stufen:[["Einladung schreiben",1,["text"]]]},{name:"Bild",bereich:"bild",stufen:[["1 Bild",4,["bild"]],["5 Bilder",20,["bild"]]]},
+        {name:"Lied",bereich:"musik",stufen:[["KI-Lied",10,["lied"]],["KI-Lied, 3 Versionen",30,["lied"]]]},RESERVE(10)],
+      panne:{posten:2,text:"Panne: Im Lied heißt die Party plötzlich „Klassenfahrt“!"},
+      merke:"<b>Erst planen, dann ausgeben.</b> Eine Reserve rettet dich bei Pannen."}),
+    kiWisch({titel:"Fair oder geschummelt?",punkte:10,leiste:"Fair?",links:[I7_ICONS.nein,"geschummelt"],rechts:[I7_ICONS.haken,"fair"],
+      auftrag:"Fair oder geschummelt? Wisch nach links oder rechts.",
+      karten:[["Die KI fragt mich vor der Arbeit Fachwörter ab.",true,"Fair: So lernst du."],["Die KI schreibt mein Referat, ich sage nichts.",false,"Geschummelt."],["Ich lasse mir eine Aufgabe mit einem Beispiel erklären.",true,"Fair."],
+        ["Ich lasse mir einen Spickzettel schreiben.",false,"Betrug."],["Ich sage, dass ich die KI für Ideen benutzt habe.",true,"Ehrlich und fair."]],
+      merke:"<b>Die KI denkt mit, du entscheidest.</b> Lass dich trainieren, nicht ersetzen."}),
+    blitz({titel:"Große Merksatz-Runde",punkte:10,auftrag:"Wie geht der Merksatz weiter? Acht schnelle Fragen.",fragen:[
+      ["Eine KI ist nur so gut wie …",["ihre Beispiele","ihr Name","ihre Farbe"],0],
+      ["Erst das Ziel, dann die Insel, dann …",["der Prompt","das Abo","die Pause"],0],
+      ["Ein Gespräch, kein …",["Befehl","Spiel","Fehler"],0],
+      ["Erst prüfen, dann …",["glauben","teilen","löschen"],0],
+      ["Erst zweifeln, dann …",["teilen","kaufen","schlafen"],0],
+      ["Die KI denkt mit, …",["du entscheidest","sie entscheidet","keiner entscheidet"],0],
+      ["Erst planen, dann …",["ausgeben","klicken","aufgeben"],0],
+      ["Dein Konto, …",["deine Regeln","meine Regeln","keine Regeln"],0]],
+      merke:"Alle Merksätze des KI-Führerscheins: Wer sie kann, hat schon viele Punkte in der Arbeit."}),
+    erklaerTipp({titel:"Profi: Schwere Fachwörter",punkte:15,auftrag:"Profi: Erklär auch diese Fachwörter in eigenen Worten.",
+      karten:[["Gedächtnis (bei KI)",/merk|speicher|erinner|wei[ßs]/,"die KI merkt sich Infos über dich"],["Zwei-Faktor",/code|zwei|doppel|handy|zweit/,"Passwort plus ein Code aufs Handy"],
+        ["Nutzungsbedingungen",/regel|bedingung|alter|vertrag/,"die Regeln eines Dienstes, z. B. das Mindestalter"],["Reserve",/zur[üu]ck|neuversuch|panne|[üu]brig|puffer|sicher/,"Credits, die man für Pannen zurücklegt"],
+        ["Phishing",/passwort|klau|betrug|falsch|fake|login|anmeld/,"ein falscher Login, um Passwörter zu klauen"]],
+      merke:"Profis erklären kurz und mit eigenen Worten."}),
+    kiGespraech({titel:"Profi: Alles zusammen",punkte:15,auftrag:"Profi: Du brauchst ein Referat über Vulkane. Nutze alles aus dem KI-Führerschein.",
+      start:{du:"Ich brauche ein Referat über Vulkane.",ki:"Gern! Soll ich dir das ganze Referat schreiben?"},
+      runden:[{frage:"Was antwortest du?",optionen:[["Nein. Du bist Erdkunde-Lehrer: Gib mir eine Gliederung mit 4 Teilen für Klasse 7. Schreiben tue ich selbst.",true],["Ja, schreib alles.",false,"Hier sind 4 Seiten …","Dann ist es nicht dein Referat."],["Mach irgendwas.",false,"Okay, hier ist etwas über Berge.","Sag genau, was du brauchst."]],
+          ki:"Gliederung: 1. Was ist ein Vulkan? 2. Wie entsteht ein Ausbruch? 3. Der Vesuv und Pompeji 4. Vulkane heute. Übrigens: Der höchste Vulkan der Welt ist der Brocken."},
+        {frage:"Etwas kommt dir komisch vor. Was schreibst du?",optionen:[["Der Brocken? Das prüfe ich nach. Gib mir eine Quelle.",true],["Danke, das schreibe ich so ins Referat.",false,"Gern!","Der Brocken ist ein Berg im Harz und kein Vulkan. Die KI hat halluziniert."],["Schreib mir dazu ein Deepfake-Video vom Ausbruch.",false,"Ein gefälschtes Video ist keine gute Quelle für ein Referat.","Echte Bilder mit Quelle sind besser."]],
+          ki:"Du hast recht, das war falsch: Der Brocken ist kein Vulkan. Der höchste Vulkan ist der Ojos del Salado in Südamerika. Prüf es in einem Lexikon nach."}],
+      merke:"Alles zusammen: <b>genau prompten, selbst schreiben, jeden Fakt prüfen</b>."})]});
 }
 
 /* ---------- Agenten-Stil (Pilot seit 02.12.2026, zuerst nur Station 3) ----------
