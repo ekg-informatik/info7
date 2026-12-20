@@ -53,7 +53,7 @@ function wischSpiel(o){const {titel,punkte=10,merke,auftrag,art}=o;return{titel,
     <button class="dc-knopf schwach atmet" data-w="0"><span>${o.links[0]}</span>${o.links[1]}</button>
     <div class="dc-stapel ${o.stapelCls||""}">${karte(d.i+1,"hinten")}${karte(d.i,"vorn")}</div>
     <button class="dc-knopf stark atmet" data-w="1"><span>${o.rechts[0]}</span>${o.rechts[1]}</button></div>
-    <div class="dc-tipp">👆 Karte zur Seite ziehen – oder Knopf drücken</div></div>`,{leiste:o.leiste,fort:[Math.min(d.i,karten.length),karten.length]});
+    <div class="dc-tipp">Karte zur Seite ziehen – oder Knopf drücken</div></div>`,{leiste:o.leiste,fort:[Math.min(d.i,karten.length),karten.length]});
   if(fertig()){tfFertig(el,o.fertigText);return}
   const fx=lpFx(el),stapel=el.querySelector(".dc-stapel"),kn=[...el.querySelectorAll(".dc-knopf")];
   const vorn=()=>stapel.querySelector(".dc-karte.vorn");

@@ -48,7 +48,7 @@ const STATIONEN=[];
 function station(s){STATIONEN.push(s)}
 
 /* Kapitel des Lernpfads (Reihenfolge = Reihenfolge im Schuljahr) */
-const KAPITEL_NAME={web:"Webseiten mit HTML und CSS",projekt:"Projekt: deine eigene Website",wdh:"Wiederholung"};
+const KAPITEL_NAME={web:"Webseiten mit HTML und CSS",projekt:"Projekt: deine eigene Website",wdh:"Wiederholung",ki:"KI-Führerschein"};
 const KAPITEL={web:"🌐 Webseiten",projekt:"🚀 Projekt",wdh:"🔁 Wiederholung"};
 /* Ränge nach gesammelten Sternen (= Punkte aller Stationen) */
 const RAENGE=[[0,"🌱","Neuling"],[150,"🖱️","Klick-Kenner"],[400,"💾","Daten-Detektiv"],[750,"🔐","Code-Knacker"],[1100,"🤖","Robo-Meister"],[1500,"🧠","Informatik-Ass"],[1900,"🏆","Informatik-Legende"]];
@@ -104,7 +104,8 @@ const wertMax=(st,prog)=>{const m=prog?.fertig&&prog.erg?.max?prog.erg.max:maxPu
 const prozent=(st,prog)=>{const m=wertMax(st,prog);return m?Math.min(100,Math.round(summe(prog)/m*100)):100};
 const ABZEICHEN={"+":"🥇","o":"🥈","−":"🥉"};
 const heuteTag=()=>new Date().toDateString(),tagVon=ms=>new Date(ms).toDateString();
-const PFAD=()=>STATIONEN.filter(s=>!s.spiel),SPIELE=()=>STATIONEN.filter(s=>s.spiel&&!s.warm);
+/* entwurf:true (19.12.2026) = Station im Bau: nur die Lehrer-Vorschau zeigt sie */
+const PFAD=()=>STATIONEN.filter(s=>!s.spiel&&(!s.entwurf||VS)),SPIELE=()=>STATIONEN.filter(s=>s.spiel&&!s.warm);
 const sterne=()=>PFAD().reduce((a,s)=>a+summe(meineStaende()[s.id]),0);
 const rang=n=>{let r=RAENGE[0];for(const x of RAENGE)if(n>=x[0])r=x;return r};
 const naechsterRang=n=>RAENGE.find(x=>x[0]>n);
@@ -127,6 +128,7 @@ function status(st){
   const s=meineStaende(),p=s[st.id];
   if(p?.fertig&&!p.gestoppt)return"fertig";   // per Zeitstopp beendet (bis 23.11.2026) = nicht fertig
   if(VS||st.spiel)return"offen";
+  if(st.entwurf)return"zu";
   const pfad=PFAD(),i=pfad.indexOf(st),rg=regelVon(sitzung?.klasse),schalter=schalterFuer(rg.stationen,st.id,aktuelleGruppe(sitzung?.klasse)),vor=i>0?s[pfad[i-1].id]:null;
   if(schalter===false)return p?"vorbei":"morgen";
   if(rg.modus==="woche"){
@@ -263,6 +265,10 @@ function planAnwenden(p){if(!p||!Array.isArray(p.klassen)||!Array.isArray(p.plan
   REGELN={};p.klassen.forEach(k=>REGELN[k.klasse]={modus:k.modus,start:k.start||null,stationen:k.stationen||{}});
   return JSON.stringify([KLASSEN,STUNDENPLAN,REGELN])!==alt}
 planAnwenden(lsGet("if7-plan"));
+/* Lehrer-Knopf „Teil für alle freigeben“ (19.12.2026): klassen.stationen._frei = {"stationsid":[Teil-Index, …]} */
+const teilFrei=(sid,i)=>{const f=regelVon(sitzung?.klasse)?.stationen?._frei;return!!(f&&Array.isArray(f[sid])&&f[sid].includes(i))};
+setInterval(async()=>{if(!laufend||VS||document.hidden||!sitzung)return;await planLaden();
+  const c=window._ctx;if(c&&!c.geloest&&c.freigeben&&laufend&&teilFrei(laufend.st.id,laufend.prog.schritt))c.freigeben()},45000);
 async function planLaden(){
   let p;try{p=await db.plan()}catch(e){return}   // keine Verbindung: zuletzt bekannter Plan bleibt
   if(!p||!Array.isArray(p.klassen))return;lsSet("if7-plan",p);
@@ -468,7 +474,7 @@ function seiteStart(){
       ${pAkt&&!VS?`<span class="sn-teile"><i style="width:${Math.round(gemacht/teile*100)}%"></i></span><span class="sn-teile-t">${gemacht} von ${teile} Teilen</span>`:""}</div>`}
       ${nachholen.length?`<div class="sn-nach"><b>Wieder offen:</b> ${nachholen.map(x=>`<button class="sn-chip" data-id="${x.id}">${pix(x.id,16)}${x.nr||pfad.indexOf(x)+1}. ${esc(x.titel)}</button>`).join("")}</div>`:""}
     </div></section>`;
-  const KF={web:"#2f9bd6",projekt:"#f2643b",wdh:"#8a5bd6"};
+  const KF={web:"#2f9bd6",projekt:"#f2643b",wdh:"#8a5bd6",ki:"#19b48f"};
   const weg=`<section class="sn-weg sn-weg-gross"><div class="sn-weg-kopf"><h2 class="sn-kopf"><span class="sn-kopf-ic weg">${W_IC.pfad}</span>${VS?"Lernpfad":"Dein Weg"}</h2><span class="sn-fort"><i><u style="width:${Math.round(fertig/pfad.length*100)}%"></u></i><b>${fertig}</b>&nbsp;von ${pfad.length} geschafft</span></div>
     <ol class="sn-knoten" style="grid-template-columns:repeat(${Math.min(pfad.length,9)},minmax(0,1fr))">${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null;
       const hier=x===akt&&!heroText;
@@ -496,7 +502,7 @@ function seiteStart(){
       :`<span class="sn-pill" title="Deine Punkte">${W_IC.stern}<b>${n}</b> Punkte</span>
       <span class="sn-pill sn-ich"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(t.name)}</b> · ${esc(sitzung.klasse)}</span><button class="sn-pill knopf" id="raus">Abmelden</button>`}${meisterPill}</div></header>
   <div class="sn-raster">
-    <div class="sn-links">${hero}${weg}</div>
+    <div class="sn-links">${hero}${weg}${VS?kursplanKarte():""}</div>
     <div class="sn-rechts zwei">${rangKarte}${spiele}</div>
   </div>
   `;
@@ -597,6 +603,7 @@ function seiteStation(st){
   <div id="hilfe"></div>
   <div class="nav noprint">
     <button class="btn ghost pfeil" id="zur">${vb?"Zum Ergebnis":i===0?"Zum Lernpfad":"Zurück"}</button>
+    ${!VS&&!st.spiel&&!geloest?`<button class="btn ghost haenge${prog.hand&&prog.hand.teil===i?" an":""}" id="haenge" type="button">${prog.hand&&prog.hand.teil===i?"Hilfe kommt":"Ich hänge"}</button>`:""}
     <button class="btn pfeil" id="weiter">${(VS||st.spiel?i===st.schritte.length-1:rest===0)?"Fertig":"Weiter"}</button>
   </div>`;
   if(!vb)prog.weitester=Math.max(prog.weitester||0,i);
@@ -613,14 +620,17 @@ function seiteStation(st){
   $("#haus").onclick=()=>{if(Object.keys(prog.punkte||{}).length||vb)speichern(true);location.hash=home()};
   prog.daten[i]=prog.daten[i]||{};
   /* Hilfe-Kasten: nach 3 Fehlversuchen ein Schubs, nach 6 (oder 6 Minuten am selben Teil) darf man überspringen */
+  /* Joker (19.12.2026): Überspringen oder „Lösung zeigen“ höchstens 3-mal pro Station, danach hilft Herr Gündoğdu oder er gibt den Teil frei */
+  const JOKER_MAX=3,jokerZahl=()=>Object.keys(prog.joker||{}).filter(k=>+k!==i).length;
   const hilfeBox=mitSkip=>{const h=$("#hilfe");if(!h||VS||erledigt(i))return;
+    if(mitSkip&&jokerZahl()>=JOKER_MAX){h.innerHTML=`<div class="hilfe-box"><b>Kurz durchatmen.</b> Du hast deine 3 Joker für diese Station schon benutzt. Tipp auf „Ich hänge“, dann kommt Herr Gündoğdu zu dir.</div>`;return}
     h.innerHTML=`<div class="hilfe-box"><b>Kurz durchatmen.</b> ${sch.tipp||"Lies die Aufgabe oben noch einmal langsam, Wort für Wort. Schau dir das Beispiel und den Merke-Kasten an."} Kommst du trotzdem nicht weiter? <b>Heb die Hand.</b> Fragen ist schlau, nicht peinlich.
-      ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. ${ctx.loesung?`<button class="btn" id="hilfLsg">Lösung zeigen</button>`:""}<button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">${ctx.loesung?"Mit Lösung gibt es die halben Punkte, beim Überspringen keine.":"Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen."}</span></div>`:""}</div>`;
+      ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. Du hast noch ${JOKER_MAX-jokerZahl()} ${JOKER_MAX-jokerZahl()===1?"Joker":"Joker"} für diese Station. ${ctx.loesung?`<button class="btn" id="hilfLsg">Lösung zeigen</button>`:""}<button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">${ctx.loesung?"Mit Lösung gibt es die halben Punkte, beim Überspringen keine.":"Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen."}</span></div>`:""}</div>`;
     /* Kein Teil darf blockieren (Talib 09.12.2026): Lösung ansehen, halbe Punkte, weiter */
-    if(mitSkip&&ctx.loesung&&$("#hilfLsg"))$("#hilfLsg").onclick=()=>{if(erledigt(i))return;fk[i]=999;speichern();try{ctx.loesung()}catch(e){}
+    if(mitSkip&&ctx.loesung&&$("#hilfLsg"))$("#hilfLsg").onclick=()=>{if(erledigt(i))return;fk[i]=999;(prog.joker=prog.joker||{})[i]=1;speichern();try{ctx.loesung()}catch(e){}
       setTimeout(()=>{if(!erledigt(i)){try{if(ctx.pruefer&&ctx.pruefer())return}catch(e){}ctx.geschafft(Math.ceil((sch.punkte||10)/2))}},700)};
     if(mitSkip)$("#skip").onclick=()=>{if(erledigt(i))return;
-      if(vb)vb.punkte[i]=0;else{prog.punkte[i]=0;prog.skip=prog.skip||{};prog.skip[i]=1}
+      if(vb)vb.punkte[i]=0;else{prog.punkte[i]=0;prog.skip=prog.skip||{};prog.skip[i]=1}(prog.joker=prog.joker||{})[i]=1;
       speichern(true);toast("Übersprungen. Weiter geht es mit dem nächsten Teil.");vor()};
     h.scrollIntoView({block:"nearest",behavior:"smooth"})};
   if(!frei&&!geloest){const t=setTimeout(()=>hilfeBox(true),3*60000);   // 09.12.: 3 statt 6 Minuten
@@ -631,7 +641,7 @@ function seiteStation(st){
     speichern:()=>speichern(),
     /* Ein falscher Versuch kostet 1 Punkt, aber höchstens die Hälfte der Punkte dieses Teils (bis 18.11.2026: 2 Punkte) */
     fehler(){fk[i]=(fk[i]||0)+1;speichern();aufgabeZeigen();if(AG)agentFehler();
-      if(fk[i]>=4)hilfeBox(true);else if(fk[i]%3===0)hilfeBox(false);
+      if(fk[i]>=3)hilfeBox(true);
       /* Raten erkennen: zwei falsche Versuche innerhalb weniger Sekunden → kurze Lese-Pause statt weiterem Raten */
       const jetzt=Date.now();serie=jetzt-letzterFehler<7000?serie+1:1;letzterFehler=jetzt;
       if(serie>=2&&!frei){serie=0;lesePause(15)}},
@@ -639,6 +649,7 @@ function seiteStation(st){
         if(vb){vb.punkte[i]=p;if(p>(prog.punkte[i]||0)){prog.punkte[i]=p;if(prog.skip)delete prog.skip[i]}
           prog.erg={...prog.erg,p:summe(prog),z:zeichenAus(prozent(st,prog))}}
         else prog.punkte[i]=p;
+        if(prog.hand&&prog.hand.teil===i)delete prog.hand;$("#haenge")?.remove();
         speichern(true);const h=$("#hilfe");if(h)h.innerHTML="";
         if(AG)agentGeschafft(p,sch.auftrag?sch.merke:"");else if(p>0)toast(`Geschafft, +${p} Punkte`);
         $(".pts").textContent=`${summe(prog)} Punkte`;{const nj=$(".note-jetzt");if(nj)nj.outerHTML=noteJetztHTML(st,prog)}
@@ -651,9 +662,15 @@ function seiteStation(st){
     beimVerlassen:f=>aufraeumListe.push(f),
   };
   window._ctx=ctx;   // für automatische Tests
+  /* „Ich hänge“ (19.12.2026): Herr Gündoğdu sieht es sofort auf seiner Hänge-Karte */
+  if($("#haenge"))$("#haenge").onclick=()=>{const b=$("#haenge");if(prog.hand&&prog.hand.teil===i){delete prog.hand;b.classList.remove("an");b.textContent="Ich hänge";speichern(true);return}
+    prog.hand={teil:i,t:Date.now()};speichern(true);b.classList.add("an");b.textContent="Hilfe kommt";toast("Herr Gündoğdu sieht jetzt, dass du Hilfe brauchst.")};
+  /* Teil für alle freigegeben (Lehrer-Knopf, klassen.stationen._frei): volle Punkte, weiter */
+  ctx.freigeben=()=>{if(erledigt(i))return;fk[i]=0;delete prog.hand;toast("Herr Gündoğdu hat diesen Teil für alle freigegeben.");ctx.geschafft(sch.punkte||10)};
   /* Auftrag steht bei Laptop-Spielen IM Bildschirm (Talib: das Tier links und die Überschrift gehen unter) */
   window.LP_AUFTRAG=AG&&sch.auftrag?{text:sch.auftrag,tier:tierInfo(agentTier()).bild}:null;
   sch.zeige($("#body"),ctx);
+  if(!VS&&!geloest&&teilFrei(st.id,i))setTimeout(()=>ctx.freigeben(),400);
   rundenBeobachten($("#body"));
   if(VS&&ctx.loesung){{const pts=document.querySelector(".leiste .pts");if(pts)pts.insertAdjacentHTML("beforebegin",`<button class="btn ghost noprint lsg-klein" id="loesung">Lösung zeigen</button>`);else $("#body").insertAdjacentHTML("beforebegin",`<button class="btn ghost noprint" id="loesung" style="margin:0 0 14px;min-height:40px;padding:6px 14px">Lösung zeigen (nur Vorschau)</button>`)}
     $("#loesung").onclick=()=>{ctx.loesung();$("#loesung").remove()}}
