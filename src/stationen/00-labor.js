@@ -260,10 +260,14 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   el.querySelector("#lbzur").onclick=()=>{if(verlauf.length>1){verlauf.pop();ansicht=verlauf[verlauf.length-1];lade(true)}};
   el.querySelector("#lbneu").onclick=()=>lade(true);
   /* 10.12.2026: Rettung, wenn die Lückenzeile kaputt getippt ist: offene Datei auf den Anfang dieses Teils (sonst Startdatei) zurück, Lücke neu */
-  const vorn=el.querySelector("#lbvorn");if(vorn)vorn.onclick=()=>{if(!confirmVorn())return;const sf=(typeof o.files==="function"?o.files():o.files)||{};
-    const basis=d.startF&&d.startF[offen]!=null?d.startF[offen]:sf[offen];if(basis==null)return toast("Diese Datei kann nicht zurückgesetzt werden.");
+  /* Datei auf den Anfang dieses Teils zurück (Knopf „Code von vorn“ und Lösung zeigen nach zerstörtem Code) */
+  const vonVorn=()=>{const sf=(typeof o.files==="function"?o.files():o.files)||{};
+    const basis=d.startF&&d.startF[offen]!=null?d.startF[offen]:sf[offen];if(basis==null)return false;
     const ausStart=!(d.startF&&d.startF[offen]!=null);F[offen]=basis;lbMenueZu(F);if(o.sauber)o.sauber(F);if(o.luecke&&ausStart)o.luecke(F);if(o.sauber)o.sauber(F);lbMenueAuf(F);
     if(o.zeileF){o.zeile=o.zeileF(F)||o.zeile;mZeile=o.zeile;mOffen=offen;markeAus=false;delete d.init2;marke.gesetzt=0}
+    return true};
+  const vorn=el.querySelector("#lbvorn");if(vorn)vorn.onclick=()=>{if(!confirmVorn())return;
+    if(!vonVorn())return toast("Diese Datei kann nicht zurückgesetzt werden.");
     oeffne(offen);lade(true);ctx.speichern();pruefen();toast("Code zurückgesetzt. Tipp nur in die gelbe Lücke.")};
   const confirmVorn=()=>{if(vorn.dataset.sicher){delete vorn.dataset.sicher;vorn.textContent="↺ Code von vorn";return true}vorn.dataset.sicher=1;vorn.textContent="Wirklich? Nochmal klicken";setTimeout(()=>{if(vorn.isConnected){delete vorn.dataset.sicher;vorn.textContent="↺ Code von vorn"}},3000);return false};
   const bb=el.querySelector("#lbbild");if(bb)bb.onclick=()=>{if(!d.galerie){d.galerie=1;ctx.speichern();schritteZeigen()}if(el.querySelector(".lb-galerie"))return el.querySelector(".lb-galerie").remove();
@@ -287,7 +291,8 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   tabs();oeffne(offen);lade(false);
   if(fertig())hinweis("Schon geschafft. Du kannst weiter ausprobieren oder auf „Weiter“ tippen.","gut");else pruefen();
   ctx.pruefer=()=>{if(fertig())return true;if(o.tour){pruefen();if(fertig())return true}if(o.weiterFrei){ctx.geschafft(o.punkte||10);return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
-  ctx.loesung=()=>{if(o.loesung){o.loesung(F);oeffne(offen);lade(true);ctx.speichern()}if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
+  /* 19.12.2026 (Testbot „Problem-Kind“): Hat das Kind den Code zerstört, findet die Lösung keine Lücke mehr → erst zurücksetzen, dann lösen */
+  ctx.loesung=()=>{if(o.loesung){o.loesung(F);if(!o.pruef(F,{geraet,mass,hatViewport})&&vonVorn())o.loesung(F);oeffne(offen);lade(true);ctx.speichern()}if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
 }}}
 
 /* ---------- Bug-Jagd ----------
