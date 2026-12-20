@@ -192,7 +192,17 @@ const RK_LEER="<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  
 const wk20=o=>wkLabor({...o,luecke:o.luecke&&mitG20(o.luecke),loesung:o.loesung&&(F=>{g20(F);if(o.offen===RK&&!/<body/i.test(F[RK]||""))F[RK]=RK_LEER;o.loesung(F)})});
 const GERUEST20=n=>`<!DOCTYPE html>\n<html>\n  <head>\n    <title></title>\n  </head>\n  <body>\n  </body>\n</html>`;
 const seite20=(F,body)=>{F[IX]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>${W20().P.name}</title>\n  </head>\n  <body>\n${body}\n  </body>\n</html>`};
-station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",kapitel:"projekt",
+const FOLIEN20={einstieg:[
+  {typ:"titel",titel:"Selbst coden",unter:"Station 20",bild:"code",notiz:"Letztes Mal habt ihr eure Seite geplant. Heute schreibt ihr sie selbst, Zeile für Zeile."},
+  {titel:"Jede Seite hat ein Gerüst",unter:"Wie ein Haus",punkte:["<code>&lt;head&gt;</code>: der Kopf, unsichtbar (Titel im Tab)","<code>&lt;body&gt;</code>: der Körper, alles was man sieht","Ohne Gerüst weiß der Browser nicht, was er zeigen soll"],bild:"geruest",notiz:"Vergleich Haus: Fundament und Wände zuerst, dann Möbel. Fragt: Was gehört in den Kopf, was in den Körper?"},
+  {titel:"Wusstet ihr?",boah:"Die allererste Website der Welt ist von 1991 und nur Text. Sie ist bis heute online, unter info.cern.ch.",bild:"browser",notiz:"Wenn Zeit ist: info.cern.ch kurz am Beamer zeigen. Genau dieselben Bausteine wie heute."},
+  {titel:"So läuft die Stunde",punkte:["Gerüst bauen","Überschrift, Bild, Absätze","Steckbrief-Liste","Design mit CSS"],bild:"plan",notiz:"Fehler sind normal. Wer hängt, drückt „Ich hänge“. Nach 3 Fehlversuchen gibt es einen Joker."},
+  {typ:"los",titel:"Los geht's!",unter:"App öffnen · Station 20",bild:"rakete"}],
+ abschluss:[
+  {titel:"Zeigt her!",punkte:["Zwei Kinder zeigen ihren Code.","Welcher Fehler kam am häufigsten?"],bild:"zeigen",notiz:"Häufig: fehlendes Anführungszeichen, fehlender Schrägstrich beim Schließen."},
+  {typ:"merke",titel:"Merksatz",boah:"Erst das Gerüst, dann der Inhalt. Was man sehen soll, kommt in den body.",bild:"merke"},
+  {titel:"Nächstes Mal",punkte:["Do 14.01.: Ihr arbeitet mit einer KI.","Wer schreibt den besseren Prompt?"],bild:"roboter"}]};
+station({id:"projekt2",nr:20,ico:"👨‍💻",titel:"Projekt II: Selbst coden",kapitel:"projekt",folien:FOLIEN20,
   kurz:"Die Planetenseite aus dem Baukasten jetzt selbst in HTML und CSS schreiben",
   klp:"Informatiksysteme: eine geplante Website mit HTML umsetzen und mit CSS gestalten",
   schritte:[
