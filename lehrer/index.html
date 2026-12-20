@@ -4555,6 +4555,161 @@ body.lb-weit .os-schirm .kb-feld.kil,.kb-feld.kil,body.lb-weit .os-schirm .kb-fe
 .kb-feld.kgg.mit-frage{flex-direction:row!important;gap:12px!important}
 .kgg.mit-frage .kgg-app{flex:1.2}.kgg.mit-frage .kgg-frage{flex:1;justify-content:center}
 .kgg.mit-frage .kgg-frage b{font:400 1.25rem "Lilita One",sans-serif;margin-bottom:4px}
+/* ===== KI-Führerschein Teil 2 (00-ki2.js, 20.12.2026): Safari, Wort-Orakel, Entscheidungsbaum, Training, Schnee-Falle ===== */
+body.lb-weit .os-schirm .kb-feld.ksa,.kb-feld.ksa,body.lb-weit .os-schirm .kb-feld.kwo,.kb-feld.kwo,body.lb-weit .os-schirm .kb-feld.kbm,.kb-feld.kbm,body.lb-weit .os-schirm .kb-feld.ktr,.kb-feld.ktr,body.lb-weit .os-schirm .kb-feld.ksn,.kb-feld.ksn{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:flex!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden;color:#1f2340}
+.kmo{display:block;width:100%;height:100%}
+@keyframes kiWackel{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+@keyframes kiPlopp{from{scale:.3;opacity:0}}
+/* KI-Safari */
+.kb-feld.ksa{flex-direction:row!important;gap:26px;justify-content:center!important;align-items:center!important}
+.ksa-handy{position:relative;height:100%;max-height:440px;aspect-ratio:9/16;background:linear-gradient(160deg,#4b3fa8,#2a86c2);border:4px solid #1f2340;border-radius:28px;padding:34px 12px 12px;box-shadow:0 6px 0 #1f2340;flex:none}
+.ksa-kerbe{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:32%;height:9px;background:#1f2340;border-radius:99px}
+.ksa-uhr{position:absolute;top:5px;left:16px;color:#fff;font:700 .7rem var(--sans)}
+.ksa-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px;align-content:start}
+.ksa-app{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:#fff;font:600 .68rem var(--sans);white-space:nowrap}
+.ksa-ico{position:relative;width:clamp(36px,6.4vh,48px);aspect-ratio:1;border-radius:13px;background:var(--af);display:grid;place-items:center;border:2px solid rgba(255,255,255,.55);box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.ksa-ico svg{width:70%;height:70%}
+.ksa-app:hover .ksa-ico{transform:translateY(-2px) scale(1.06)}
+.ksa-marke{position:absolute;top:-7px;right:-10px;background:#ffd23f;color:#1f2340;border:2px solid #1f2340;border-radius:99px;font:800 .6rem var(--sans);padding:0 5px;font-style:normal;scale:0;transition:scale .4s cubic-bezier(.3,1.6,.5,1)}
+.ksa-app.ki .ksa-marke{scale:1}
+.ksa-app.ki .ksa-ico{box-shadow:0 0 0 3px #ffd23f,0 3px 0 rgba(0,0,0,.25)}
+.ksa-app.nein .ksa-ico{animation:kiWackel .45s}
+.ksa-seite{width:min(360px,44%);display:flex;flex-direction:column;gap:14px}
+.ksa-zahl{background:#fff;border:2.5px solid #1f2340;border-radius:14px;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;box-shadow:0 4px 0 #1f2340}
+.ksa-zahl small{flex-basis:100%;color:#6b6f88;font-size:.8rem}.ksa-zahl b{font:400 2.1rem "Lilita One",sans-serif;color:#19b48f;line-height:1}
+.ksa-erkl{background:#fff;border:2.5px solid #1f2340;border-radius:14px;padding:12px 14px;min-height:118px;font-size:.95rem;line-height:1.4;box-shadow:0 4px 0 #1f2340}
+.ksa-erkl p{margin:0 0 4px}
+.ksa-erkl.neu{animation:kilPost .4s cubic-bezier(.3,1.4,.5,1)}
+.ksa-tt{display:flex;align-items:center;gap:8px;margin:0 0 6px!important}.ksa-tt span{width:30px;height:30px;border-radius:9px;background:var(--af);display:grid;place-items:center;flex:none}.ksa-tt span svg{width:70%}
+.ksa-tt.ja b{color:#0f7a5f}.ksa-tt.nein b{color:#c23b2e}
+/* Wort-Orakel */
+.kb-feld.kwo{flex-direction:column!important;gap:16px;justify-content:center!important;padding:0 5%!important}
+.kwo-chat{display:flex;gap:12px;align-items:flex-start}
+.kwo-av{width:50px;flex:none}
+.kwo-satz{flex:1;background:#fff;border:2.5px solid #1f2340;border-radius:4px 18px 18px 18px;padding:10px 18px 12px;box-shadow:0 4px 0 #1f2340}
+.kwo-satz small{color:#6b6f88}
+.kwo-satz p{margin:4px 0 0;font:600 clamp(1.15rem,2.6vw,1.5rem)/1.3 var(--sans)}
+.kwo-wort{display:inline-block;min-width:4ch;border-bottom:3px dashed #b9bdd3;color:#7a5af5}
+.kwo-wort.da{border-color:transparent;animation:kwoRein .6s cubic-bezier(.3,1.5,.5,1) .9s both}
+@keyframes kwoRein{from{transform:translateY(-16px) scale(.6);opacity:0}}
+.kwo-cursor{display:inline-block;width:3px;height:1.05em;background:#7a5af5;vertical-align:-3px;margin-left:3px;animation:kwoBlink 1.1s steps(1) infinite}
+@keyframes kwoBlink{50%{opacity:0}}
+.kwo-frage{margin:0;text-align:center;font-weight:700;font-size:1.02rem}
+.kwo-woerter{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kwo-w{position:relative;border:2.5px solid #1f2340;background:#fff;border-radius:14px;padding:12px 10px 8px;display:flex;flex-direction:column;gap:7px;align-items:stretch;cursor:pointer;box-shadow:0 4px 0 #1f2340;color:#1f2340;transition:transform .2s}
+.kwo-w b{font-size:1.12rem;text-align:center;white-space:nowrap}
+.kwo-w:hover:not(:disabled){transform:translateY(-3px)}
+.kwo-w:disabled{cursor:default;opacity:1}
+.kwo-balken{height:10px;background:#eef2fb;border-radius:99px;overflow:hidden}
+.kwo-balken i{display:block;height:100%;width:var(--p);background:#b9bdd3;border-radius:99px;animation:kwoBar .9s cubic-bezier(.3,.9,.4,1) both}
+@keyframes kwoBar{from{width:0}}
+.kwo-w.top .kwo-balken i{background:#19b48f}
+.kwo-w em{font-style:normal;font-weight:800;font-size:.85rem;text-align:center;min-height:1.1em;color:#6b6f88}
+.kwo-w.top{border-color:#0f7a5f;box-shadow:0 4px 0 #0f7a5f}.kwo-w.top em{color:#0f7a5f}
+.kwo-w.gewaehlt{outline:3px solid #7a5af5;outline-offset:3px}
+.kwo-boah{align-self:center;max-width:640px;background:#fff1c4;border:2.5px solid #1f2340;border-radius:14px;padding:10px 16px;font-size:1rem;line-height:1.4;box-shadow:0 4px 0 #1f2340;animation:kilPost .5s cubic-bezier(.3,1.4,.5,1) 1.3s both}
+/* Entscheidungsbaum */
+.kb-feld.kbm{flex-direction:column!important;gap:8px}
+.kbm-flaeche{position:relative;flex:1;min-height:0;background:#f4f7ff;border:2.5px solid #1f2340;border-radius:14px;overflow:hidden}
+.kbm-linien{position:absolute;inset:0;width:100%;height:100%}
+.kbm-linien line{stroke:#b9bdd3;stroke-width:3;vector-effect:non-scaling-stroke}
+.kbm-linien line.weg{stroke:#7a5af5;stroke-width:5}
+.kbm-jn-s{position:absolute;transform:translate(-50%,-50%);font:800 .68rem var(--sans);padding:1px 7px;border-radius:99px;background:#19b48f;color:#fff;z-index:1}
+.kbm-jn-s.nein{background:#c23b2e}
+.kbm-k{position:absolute;transform:translate(-50%,-50%);border:2.5px solid #1f2340;border-radius:12px;background:#fff;color:#1f2340;font:700 .9rem/1.2 var(--sans);padding:7px 12px;text-align:center;max-width:31%;box-shadow:0 3px 0 #1f2340;z-index:2}
+.kbm-k.frage.jetzt{background:#ffd23f;animation:kiPlopp .45s cubic-bezier(.3,1.5,.5,1)}
+.kbm-k.blatt{background:var(--bf);color:#fff;min-width:19%;padding:4px 8px 5px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.kbm-k.blatt b{font-size:.8rem;white-space:nowrap}
+.kbm-drin{display:flex;gap:2px;min-height:26px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 4px;min-width:60%}
+.kbm-drin .kmo.mini{width:26px;height:26px;animation:kiPlopp .4s cubic-bezier(.3,1.6,.5,1)}
+.kbm-k.blatt.gut{outline:4px solid #19b48f;outline-offset:2px}
+.kbm-k.blatt.voll{outline:4px solid #c23b2e;outline-offset:2px;animation:kiWackel .45s .1s}
+.kbm-k.slot{cursor:pointer;border-style:dashed;min-width:22%;background:#eef2fb}
+.kbm-k.slot.leer{color:#6b6f88;background:#fff}
+.kbm-k.slot.an{border-style:solid;border-color:#7a5af5;box-shadow:0 0 0 4px rgba(122,90,245,.3),0 3px 0 #1f2340}
+.kbm-token{position:absolute;width:38px;height:38px;transform:translate(-50%,-92%);transition:left .6s cubic-bezier(.45,.05,.3,1),top .6s cubic-bezier(.45,.05,.3,1),opacity .3s;z-index:3;filter:drop-shadow(0 3px 0 rgba(31,35,64,.3));pointer-events:none}
+.kbm-token.klein{width:30px;height:30px}
+.kbm-unten{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid #1f2340;border-radius:14px;padding:8px 14px;min-height:72px;animation:kilPost .35s ease}
+.kbm-gross{width:62px;height:62px;flex:none}
+.kbm-gross.bild{width:auto;height:auto;flex:0 1 auto}
+.kbm-frage{flex:1;min-width:0}.kbm-frage small{display:block;color:#6b6f88}.kbm-frage b{font-size:1.2rem}
+.kbm-knopf{border:2.5px solid #1f2340;border-radius:12px;font:800 1.1rem var(--sans);padding:10px 24px;cursor:pointer;box-shadow:0 4px 0 #1f2340;color:#fff;flex:none}
+.kbm-knopf.ja{background:#19b48f}.kbm-knopf.nein{background:#c23b2e}
+.kbm-knopf:active{translate:0 3px;box-shadow:0 1px 0 #1f2340}
+.kbm-knopf.nein-w{animation:kiWackel .45s}
+.kbm-fertig{margin:auto;font-size:1.1rem}
+.kbm-mail{display:flex;flex-direction:column;background:#fff;border:2px solid #1f2340;border-left:7px solid var(--mf);border-radius:10px;padding:5px 10px;max-width:280px;line-height:1.25}
+.kbm-mail small{color:#6b6f88;font-size:.75rem}.kbm-mail b{font-size:.9rem}
+.kbm-oben{display:flex;align-items:center;gap:6px;justify-content:center}.kbm-oben small{font-weight:700;font-size:.9rem;margin-right:6px}
+.kbm-gast{width:40px;height:40px}
+.kbm-karten{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.kbm-karte{border:2px solid #1f2340;background:#eef2fb;border-radius:10px;padding:6px 10px;font:700 .86rem var(--sans);cursor:pointer;color:#1f2340;box-shadow:0 2px 0 #1f2340;transition:transform .15s}
+.kbm-karte:hover:not(:disabled){transform:translateY(-2px)}
+.kbm-karte.benutzt{background:#ddd6ff}
+.kbm-test{flex:none}
+/* KI trainieren */
+.kb-feld.ktr{flex-direction:row!important;gap:16px}
+.ktr-links{flex:1.3;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ktr-rechts{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ktr-k{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ktr-k small{color:#6b6f88;font-size:.78rem}
+.ktr-bsp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ktr-karte{border:2.5px solid #1f2340;border-bottom:7px solid var(--kf);background:#fff;border-radius:12px;padding:4px 3px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:#1f2340;box-shadow:0 3px 0 #1f2340;transition:transform .2s}
+.ktr-karte:hover:not(:disabled){transform:translateY(-2px)}
+.ktr-karte .kmo{width:clamp(40px,8vh,60px);height:clamp(40px,8vh,60px)}
+.ktr-lab{font:800 .74rem var(--sans);color:#fff;background:var(--kf);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.ktr-karte.dreht{animation:ktrDreh .45s ease}
+@keyframes ktrDreh{40%{transform:rotateY(80deg)}}
+.ktr-regel{margin:4px 0 0;background:#fff1c4;border:2px solid #1f2340;border-radius:10px;padding:6px 10px;font-size:.88rem}
+.ktr-tests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ktr-test{position:relative;background:#fff;border:2.5px solid #1f2340;border-radius:12px;padding:4px 6px 5px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.8rem;box-shadow:0 3px 0 #1f2340}
+.ktr-test .kmo{width:clamp(36px,7vh,52px);height:clamp(36px,7vh,52px)}
+.ktr-test.ok,.ktr-test.no{animation:ktrRein .5s cubic-bezier(.3,1.5,.5,1) var(--v) both}
+.ktr-test.ok{border-color:#0f7a5f;box-shadow:0 0 0 3px rgba(25,180,143,.3)}.ktr-test.no{border-color:#c23b2e;box-shadow:0 0 0 3px rgba(194,59,46,.3)}
+@keyframes ktrRein{from{transform:scale(.7);opacity:0}}
+.ktr-sagt b{color:var(--kf)}
+.ktr-weil{display:flex;align-items:center;gap:3px;color:#6b6f88;font-size:.72rem;white-space:nowrap}.ktr-weil .kmo{width:20px;height:20px}
+.ktr-mark{position:absolute;top:4px;right:6px;width:20px;height:20px}.ktr-mark svg{width:100%;height:100%}
+.ktr-los{align-self:center;margin-top:4px}
+.ktr-lernt{position:absolute;inset:0;background:rgba(244,247,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5;border-radius:12px;animation:kilPost .3s}
+.ktr-lernt>span{width:70px;animation:kilSchauk 1s ease-in-out infinite}
+.ktr-bar{display:block;width:240px;height:14px;background:#dfe4f5;border-radius:99px;overflow:hidden;border:2px solid #1f2340}
+.ktr-bar i{display:block;height:100%;background:#7a5af5;animation:ktrBar 1.4s ease-in-out forwards}
+@keyframes ktrBar{from{width:0}to{width:100%}}
+/* Schnee-Falle */
+.kb-feld.ksn{flex-direction:row!important;gap:16px}
+.ksn-album{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ksn-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ksn-fotos figure{margin:0;background:#fff;border:2px solid #1f2340;border-radius:8px;padding:3px;font:700 .72rem var(--sans);text-align:center}
+.ksn-fotos figure.neu{animation:ktrRein .5s cubic-bezier(.3,1.5,.5,1);outline:3px solid #19b48f}
+.ksn-foto{display:block;width:100%;height:auto;border-radius:5px}
+.ksn-rechts{flex:1.1;display:flex;min-width:0}
+.ksn-mitte{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;animation:kilPost .4s ease}
+.ksn-mitte>p{margin:0;font-weight:700}
+.ksn-foto.gross{width:min(220px,70%);border:2.5px solid #1f2340;border-radius:10px;box-shadow:0 4px 0 #1f2340}
+.ksn-sagt{display:flex;gap:8px;align-items:center;background:#fff;border:2.5px solid #1f2340;border-radius:14px;padding:6px 12px;text-align:left;box-shadow:0 3px 0 #1f2340;animation:kiPlopp .45s cubic-bezier(.3,1.5,.5,1)}
+.ksn-sagt span{width:34px;flex:none}.ksn-sagt p{margin:0}
+.ksn-sagt.falsch b{color:#c23b2e}.ksn-sagt.gut b{color:#0f7a5f}
+.ksn-frage{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left}
+.ksn-auf{font-weight:400!important}
+.ksn-neu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.ksn-nf{border:2.5px solid #1f2340;background:#fff;border-radius:10px;padding:4px;cursor:pointer;color:#1f2340;display:flex;flex-direction:column;gap:3px;font:700 .74rem var(--sans);box-shadow:0 3px 0 #1f2340;transition:transform .15s}
+.ksn-nf:hover:not(:disabled){transform:translateY(-2px)}
+.ksn-nf.drin{opacity:.5;outline:3px solid #19b48f}
+.ksn-nf.nein{animation:kiWackel .45s}
+.ksn-ende{color:#0f7a5f}
+/* Wisch-Karten ohne Code */
+.kiw-karte{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.kiw-text{font-size:1.15rem;line-height:1.35;color:#1f2340;padding:0 8px}
+.kiw-oben svg{width:34px}
+.dc-knopf span svg{width:26px;height:26px;vertical-align:middle}
+.dc-karte.kiw-karte{border:3px solid #1f2340;padding:14px 16px}
+.dc-karte.kiw-karte b.kiw-text{font:700 clamp(1rem,1.9vw,1.2rem)/1.35 var(--sans);word-break:normal;overflow-wrap:normal;hyphens:auto;color:#1f2340}
+.ksn-foto.gross{width:min(165px,50%)}
+.ksn-frage .kgg-a{padding:5px 10px;font-size:.86rem}
+.ksn-frage>b{font-size:.95rem}
+.ksn-zeile{display:flex;align-items:center;gap:10px;width:100%}.ksn-zeile .ksn-foto.gross{width:42%;flex:none}.ksn-zeile .ksn-sagt{flex:1}
+.dc-reihe:has(.kiw-stapel) .dc-knopf span svg{width:44px;height:44px}
+.dc-karte.kiw-karte b.kiw-text{font-size:clamp(1.15rem,2.2vw,1.45rem)}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -6308,7 +6463,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="2b7dc8b237";
+const VERSION="54b3f8c2a7";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -8524,6 +8679,244 @@ function kiPlakat(g){const T=["Plakat","Schulkiosk","Schulkiosk: Brezel 1 €"];
 function kiLied(g){const z=[["La la la, ein Lied, la la"],["Happy Birthday, liebe Oma,","heut ist dein Tag!"],["Siebzig Kerzen, Oma Gül,","du bist die Beste, das ist klar!","Wir tanzen in der Küche,","und der Kuchen schmeckt wie immer wunderbar."]][Math.min(g,2)];
   return`<div class="ki-lied g${g}"><span class="kli-wellen"><i></i><i></i><i></i><i></i><i></i></span><b>${g>=2?"Siebzig Kerzen (Pop, fröhlich)":g>=1?"Geburtstagslied":"Lied"}</b>${z.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`}
 
+/* ===== KI-Führerschein, Teil 2 (gebaut 20.12.2026): Spiele für Station 24 „Was ist eigentlich KI?“ und 25 „Wie lernt eine KI?“ =====
+   Alle Bilder selbst gezeichnet (keine Emojis). Klassen-Präfixe: ksa- (Safari), kwo- (Wort-Orakel), kbm- (Baum), ktr- (Training), ksn- (Schnee-Falle), kiw- (Wisch), kmo (Monster). */
+
+/* ---------- Gezeichnete Monster: m={k:Farbe,f:Flügel,h:Hörner,z:spitze Zähne,e:nur ein Auge,p:Punkte} ---------- */
+const kiMonster=(m,cls="")=>{const S=`stroke="#1f2340" stroke-width="2.2"`;
+  return`<svg class="kmo ${cls}" viewBox="0 0 64 64" aria-hidden="true">
+  ${m.f?`<path d="M14 32C1 22 0 42 13 42z" fill="#fff" ${S} stroke-linejoin="round"/><path d="M50 32c13-10 14 10 1 10z" fill="#fff" ${S} stroke-linejoin="round"/>`:""}
+  ${m.h?`<path d="M21 21l-4-13 10 9z" fill="#ffd23f" ${S} stroke-linejoin="round"/><path d="M43 21l4-13-10 9z" fill="#ffd23f" ${S} stroke-linejoin="round"/>`:""}
+  <path d="M12 41c0-16 9-25 20-25s20 9 20 25c0 9-8 14-20 14s-20-5-20-14z" fill="${m.k}" ${S}/>
+  ${m.p?`<circle cx="19" cy="44" r="2.6" fill="#fff" opacity=".75"/><circle cx="45" cy="42" r="3" fill="#fff" opacity=".75"/><circle cx="40" cy="50" r="2" fill="#fff" opacity=".75"/>`:""}
+  <path d="M22 55l-2 5M42 55l2 5" stroke="#1f2340" stroke-width="2.6" stroke-linecap="round"/>
+  ${m.e?`<circle cx="32" cy="32" r="7.5" fill="#fff" ${S}/><circle cx="33" cy="33" r="3.4" fill="#1f2340"/>`
+    :`<circle cx="25" cy="32" r="5" fill="#fff" ${S}/><circle cx="39" cy="32" r="5" fill="#fff" ${S}/><circle cx="26" cy="33" r="2.3" fill="#1f2340"/><circle cx="40" cy="33" r="2.3" fill="#1f2340"/>`}
+  ${m.z?`<path d="M23 43h18" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round"/><path d="M25 43l2.5 5 2.5-5 2.5 5 2.5-5 2.5 5 2.5-5" fill="#fff" stroke="#1f2340" stroke-width="1.8" stroke-linejoin="round"/>`
+    :`<path d="M26 43c4 3.5 8 3.5 12 0" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round"/>`}
+  </svg>`};
+const KI_MERKMAL={f:"Flügel",h:"Hörner",z:"spitze Zähne",e:"nur ein Auge",p:"Punkte"};
+
+/* ---------- 1. KI-Safari: Auf dem Handy die Apps finden, in denen KI steckt ---------- */
+const KSA_ICO={
+  gesicht:`<svg viewBox="0 0 32 32"><path d="M5 11V7a2 2 0 0 1 2-2h4M21 5h4a2 2 0 0 1 2 2v4M27 21v4a2 2 0 0 1-2 2h-4M11 27H7a2 2 0 0 1-2-2v-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12.5" cy="13.5" r="1.6" fill="#fff"/><circle cx="19.5" cy="13.5" r="1.6" fill="#fff"/><path d="M12 20c2.4 2 5.6 2 8 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  rechner:`<svg viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="3" fill="#fff"/><rect x="10" y="7" width="12" height="5" rx="1" fill="#1f2340"/><g fill="#1f2340"><rect x="10" y="15" width="3" height="3" rx=".8"/><rect x="14.5" y="15" width="3" height="3" rx=".8"/><rect x="19" y="15" width="3" height="3" rx=".8"/><rect x="10" y="20" width="3" height="3" rx=".8"/><rect x="14.5" y="20" width="3" height="3" rx=".8"/></g><rect x="19" y="20" width="3" height="5" rx=".8" fill="#f2643b"/></svg>`,
+  wecker:`<svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="10" fill="#fff"/><path d="M16 11v6l4 3" fill="none" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round"/><path d="M5 8l4-3M27 8l-4-3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  video:`<svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="5" fill="#fff"/><path d="M13 11.5v9l8-4.5z" fill="#e0457b"/></svg>`,
+  fotos:`<svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3" fill="#fff"/><circle cx="11" cy="13" r="2.4" fill="#ffd23f"/><path d="M5 24l7-7 4 4 4-5 7 8z" fill="#19b48f"/></svg>`,
+  lampe:`<svg viewBox="0 0 32 32"><path d="M11 4h10v6l-3 5v12h-4V15l-3-5z" fill="#fff"/><circle cx="16" cy="19" r="1.6" fill="#1f2340"/></svg>`,
+  uebersetzer:`<svg viewBox="0 0 32 32"><rect x="3" y="5" width="16" height="13" rx="3" fill="#fff"/><path d="M7 14l3-6 3 6M8.2 12h3.6" fill="none" stroke="#1f2340" stroke-width="1.8" stroke-linecap="round"/><rect x="13" y="14" width="16" height="13" rx="3" fill="#ffd23f" stroke="#fff" stroke-width="1.5"/><path d="M17 18h8M21 18v1.5c0 3-2 5-4 5.5M19.5 21c1 2 3 3.5 5 4" fill="none" stroke="#1f2340" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  tastatur:`<svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="15" rx="3" fill="#fff"/><g fill="#1f2340"><rect x="6" y="12" width="3" height="3" rx=".7"/><rect x="10.5" y="12" width="3" height="3" rx=".7"/><rect x="15" y="12" width="3" height="3" rx=".7"/><rect x="19.5" y="12" width="3" height="3" rx=".7"/><rect x="24" y="12" width="2.5" height="3" rx=".7"/><rect x="9" y="18" width="14" height="3" rx="1"/></g></svg>`,
+  stoppuhr:`<svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="10" fill="#fff"/><path d="M13 4h6M16 4v4M16 18l4-5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 18l4-5" stroke="#1f2340" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  mail:`<svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" rx="3" fill="#fff"/><path d="M5 10l11 8 11-8" fill="none" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/></svg>`};
+const KSA_APPS=[
+  ["Entsperren","gesicht","#2f6fd6",true,"Das Handy hat aus vielen Fotos <b>gelernt</b>, wie dein Gesicht aussieht, auch mit Mütze."],
+  ["Rechner","rechner","#6b6f88",false,"Der Rechner folgt festen Regeln: 2 + 2 ist immer 4. Dafür braucht es keine KI."],
+  ["Wecker","wecker","#e8a21a",false,"Der Wecker klingelt um 7:00, weil du es eingestellt hast. Eine feste Regel, keine KI."],
+  ["Videos","video","#e0457b",true,"Die App hat gelernt, was du lange anschaust, und <b>rät</b>, welches Video dich als Nächstes fesselt."],
+  ["Fotos","fotos","#19b48f",true,"Tipp „Hund“ ein und die App findet alle Hundefotos. Sie hat gelernt, wie Hunde aussehen."],
+  ["Lampe","lampe","#1f2340",false,"Knopf an, Licht an. Ein ganz normales Programm."],
+  ["Übersetzer","uebersetzer","#7a5af5",true,"Die KI hat Millionen Texte in vielen Sprachen gelesen und daraus gelernt."],
+  ["Tastatur","tastatur","#3aa7d8",true,"Die Wort-Vorschläge über der Tastatur raten, welches Wort du als Nächstes tippst."],
+  ["Stoppuhr","stoppuhr","#f2643b",false,"Die Stoppuhr zählt einfach die Zeit. Keine KI nötig."],
+  ["Mail","mail","#0f7a5f",true,"Der Spam-Filter hat an Millionen Mails gelernt, wie Werbung und Betrug aussehen."]];
+function kiSafari({titel,punkte=10,merke,auftrag,art="KI-Safari"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.sa||(ctx.daten.sa={});d.ok=d.ok||[];d.f=d.f||0;const ziel=KSA_APPS.filter(a=>a[3]).length;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const fertig=()=>d.ok.length>=ziel;
+  el.innerHTML=laptop(`<div class="kb-feld ksa"><div class="ksa-handy"><div class="ksa-kerbe"></div><div class="ksa-uhr">07:42</div>
+      <div class="ksa-apps">${KSA_APPS.map((a,k)=>`<button class="ksa-app${d.ok.includes(k)?" ki":""}" data-k="${k}"><span class="ksa-ico" style="--af:${a[2]}">${KSA_ICO[a[1]]}<i class="ksa-marke">KI</i></span><b>${a[0]}</b></button>`).join("")}</div></div>
+    <div class="ksa-seite"><div class="ksa-zahl"><small>KI gefunden</small><b id="ksaz">${d.ok.length}</b><span>von ${ziel}</span></div><div class="ksa-erkl" id="ksae"><p>Tipp die Apps an, in denen KI steckt. Nicht jede App ist KI!</p></div></div></div>`,{leiste:"KI-Safari · Handy",fort:[d.ok.length,ziel]});
+  const fx=lpFx(el),erkl=el.querySelector("#ksae");
+  const sag=(a,ja)=>{erkl.innerHTML=`<p class="ksa-tt ${ja?"ja":"nein"}"><span style="--af:${a[2]}">${KSA_ICO[a[1]]}</span><b>${a[0]}: ${ja?"Hier steckt KI":"Keine KI"}</b></p><p>${a[4]}</p>`;erkl.classList.remove("neu");void erkl.offsetWidth;erkl.classList.add("neu")};
+  el.querySelectorAll(".ksa-app").forEach(b=>b.onclick=()=>{if(fertig())return;const k=+b.dataset.k,a=KSA_APPS[k];
+    if(a[3]){sag(a,true);if(d.ok.includes(k))return;d.ok.push(k);ctx.speichern();b.classList.add("ki");fx.popAn(b,lpZuf(["Erwischt!","KI entdeckt!","Gefunden!"]),"#0f7a5f");
+      el.querySelector("#ksaz").textContent=d.ok.length;const dt=el.querySelector(".lp-dots");if(dt)dt.outerHTML=lpDots(d.ok.length,ziel);
+      if(fertig())tims.push(setTimeout(()=>{lpSchrei(el,"ALLE KIs GEFUNDEN!","KI steckt schon längst in deinem Handy","#19b48f",true);ctx.geschafft(tfStrafe(punkte,d.f))},1600))}
+    else{d.f++;ctx.speichern();ctx.fehler();sag(a,false);b.classList.remove("nein");void b.offsetWidth;b.classList.add("nein");fx.popAn(b,"Keine KI","#c23b2e")}});
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Finde zuerst alle Apps mit KI.");return false};
+  ctx.loesung=()=>{d.ok=KSA_APPS.map((a,k)=>a[3]?k:-1).filter(k=>k>=0);ctx.speichern();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 2. Wort-Orakel: Welches Wort rät die Text-KI als Nächstes? ----------
+   runden:[{start:"Ich putze mir die",wahl:[["Zähne",81],["Schuhe",9],…],egal:false,boah:"Text nach dem Aufdecken"}]
+   egal:true = es gibt kein Richtig (die KI weiß es nicht und rät trotzdem). */
+function wortOrakel({titel,punkte=10,merke,auftrag,runden:R_,art="Wort-Orakel"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const runden=R_.length>4?weniger(R_,.8,4):R_;const d=ctx.daten.wo||(ctx.daten.wo={});d.r=d.r||0;d.f=d.f||0;let warte=false;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const fertig=()=>d.r>=runden.length;
+  const zeichne=(auf=null)=>{const r=runden[Math.min(d.r,runden.length-1)];if(!d.mix||d.mix.r!==d.r){d.mix={r:d.r,o:lpMisch(r.wahl.map((_,k)=>k))};ctx.speichern()}
+    const top=r.wahl.reduce((a,w,k)=>w[1]>r.wahl[a][1]?k:a,0);
+    el.innerHTML=laptop(`<div class="kb-feld kwo"><div class="kwo-chat"><span class="kwo-av">${KI_BOT}</span><div class="kwo-satz"><small>Die Text-KI schreibt …</small><p>${esc(r.start)} <span class="kwo-wort${auf!=null?" da":""}" id="kwow">${auf!=null?esc(r.wahl[top][0]):""}</span><i class="kwo-cursor"></i></p></div></div>
+      <p class="kwo-frage">${auf!=null?(r.egal?"Die KI weiß es nicht. Sie rät trotzdem.":"So sicher war sich die KI:"):"Welches Wort rät die KI als Nächstes? Tipp es an!"}</p>
+      <div class="kwo-woerter">${d.mix.o.map(k=>{const w=r.wahl[k];return`<button class="kwo-w${auf===k?" gewaehlt":""}${auf!=null&&k===top?" top":""}" data-k="${k}" ${auf!=null?"disabled":""}><b>${esc(w[0])}</b><span class="kwo-balken"><i style="--p:${auf!=null?w[1]:0}%"></i></span><em>${auf!=null?w[1]+" %":""}</em></button>`}).join("")}</div>
+      ${auf!=null&&r.boah?`<div class="kwo-boah">${r.boah}</div>`:""}</div>`,{leiste:"Text-KI · Wort für Wort",fort:[Math.min(d.r,runden.length),runden.length]});
+    if(fertig()&&auf==null){tfFertig(el,"Du denkst schon wie eine Text-KI!");return}
+    if(auf!=null)return;
+    el.querySelectorAll(".kwo-w").forEach(b=>b.onclick=()=>{if(warte)return;warte=true;const k=+b.dataset.k,ok=r.egal||k===top;
+      zeichne(k);const fx=lpFx(el),w=el.querySelector(`.kwo-w[data-k="${k}"]`);
+      if(ok)fx.popAn(w,r.egal?"Geraten!":lpZuf(["Wie die KI!","Genau!","Treffer!"]),"#0f7a5f");else{d.f++;ctx.fehler();fx.popAn(w,"Die KI nimmt was anderes","#c23b2e")}
+      d.r++;ctx.speichern();
+      tims.push(setTimeout(()=>{warte=false;if(fertig()){zeichne();lpSchrei(el,"ORAKEL GEKNACKT!","Text-KIs raten Wort für Wort","#19b48f",true);ctx.geschafft(tfStrafe(punkte,d.f))}else zeichne()},r.boah?5200:2600))});
+  };
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Rate zuerst alle Wörter.");return false};
+  ctx.loesung=()=>{d.r=runden.length;ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 3. Entscheidungsbaum (laptop): Monster rutschen durch den Baum ins richtige Gehege ----------
+   baum:{t:"Frage?",f:"merkmal",ja:{…},nein:{…}} · Blatt:{blatt:"Name",farbe}. Ja = links, Nein = rechts. */
+const kbmPos=p=>{let x=50,w=50;for(const c of p){w/=2;x+=c==="j"?-w:w}return[x,22+p.length*31]};
+const kbmAlle=b=>{const o=[];const geh=(k,p)=>{o.push({p,k});if(!k.blatt){geh(k.ja,p+"j");geh(k.nein,p+"n")}};geh(b,"");return o};
+const kbmBaumHTML=(baum,{aktiv=null,drin={},dinge=[],slot=null,gut={}})=>{const K=kbmAlle(baum);
+  const linien=K.filter(x=>x.p).map(x=>{const [x1,y1]=kbmPos(x.p.slice(0,-1)),[x2,y2]=kbmPos(x.p);return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${aktiv!=null&&aktiv.startsWith(x.p)?"weg":""}"/>`}).join("");
+  const schild=K.filter(x=>x.p).map(x=>{const [x1,y1]=kbmPos(x.p.slice(0,-1)),[x2,y2]=kbmPos(x.p);return`<span class="kbm-jn-s ${x.p.slice(-1)==="j"?"ja":"nein"}" style="left:${(x1+x2)/2}%;top:${(y1+y2)/2}%">${x.p.slice(-1)==="j"?"ja":"nein"}</span>`}).join("");
+  return`<svg class="kbm-linien" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${linien}</svg>${schild}
+    ${K.map(({p,k})=>{const [x,y]=kbmPos(p);
+      if(k.blatt)return`<div class="kbm-k blatt${gut[p]===1?" gut":gut[p]>1?" voll":""}" data-p="${p}" style="left:${x}%;top:${y}%;--bf:${k.farbe||"#19b48f"}"><b>${k.blatt}</b><span class="kbm-drin">${(drin[p]||[]).map(i=>dinge[i].mini||kiMonster(dinge[i].m,"mini")).join("")}</span></div>`;
+      return k.slot?`<button class="kbm-k frage slot${slot===k.slot?" an":""}${k.leer?" leer":""}" data-slot="${k.slot}" style="left:${x}%;top:${y}%">${k.t}</button>`
+        :`<div class="kbm-k frage${aktiv===p?" jetzt":""}" data-p="${p}" style="left:${x}%;top:${y}%">${k.t}</div>`}).join("")}`};
+const kbmHat=(m,f)=>!!m[f];
+function entscheidBaum({titel,punkte=15,merke,auftrag,baum,dinge:D_,leiste="Zoo-Roboter · Entscheidungsbaum",fertigText="Alle Monster sind im richtigen Gehege!",art="Entscheidungsbaum"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const dinge=D_.length>5?weniger(D_,.75,5):D_;const d=ctx.daten.eb||(ctx.daten.eb={});d.i=d.i||0;d.p=d.p||"";d.f=d.f||0;d.drin=d.drin||{};
+  const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let warte=false;
+  const knoten=p=>[...p].reduce((k,c)=>c==="j"?k.ja:k.nein,baum);const fertig=()=>d.i>=dinge.length;
+  const zeichne=()=>{const ding=dinge[d.i],k=fertig()?null:knoten(d.p),[tx,ty]=kbmPos(d.p);
+    el.innerHTML=laptop(`<div class="kb-feld kbm"><div class="kbm-flaeche">${kbmBaumHTML(baum,{aktiv:fertig()?null:d.p,drin:d.drin,dinge})}
+      ${fertig()?"":`<span class="kbm-token${ding.bild?" bild":""}" id="kbt" style="left:${tx}%;top:${ty}%">${ding.mini||kiMonster(ding.m)}</span>`}</div>
+      <div class="kbm-unten">${fertig()?`<b class="kbm-fertig">${fertigText}</b>`
+        :`<span class="kbm-gross${ding.bild?" bild":""}">${ding.bild||kiMonster(ding.m)}</span><div class="kbm-frage"><small>${ding.bild?"Nachricht":"Monster"} ${d.i+1} von ${dinge.length}${ding.bild?"":": "+esc(ding.name)}</small><b>${k.t}</b></div><button class="kbm-knopf ja" data-a="j">Ja</button><button class="kbm-knopf nein" data-a="n">Nein</button>`}</div></div>`,
+      {leiste,fort:[Math.min(d.i,dinge.length),dinge.length]});
+    if(fertig()){tfFertig(el,fertigText);return}
+    const fx=lpFx(el);
+    el.querySelectorAll(".kbm-knopf").forEach(b=>b.onclick=()=>{if(warte)return;const a=b.dataset.a,ja=kbmHat(ding.m,k.f);
+      if((a==="j")!==ja){d.f++;ctx.speichern();ctx.fehler();b.classList.remove("nein-w");void b.offsetWidth;b.classList.add("nein-w");
+        agentSag(ding.warum?.[k.f]||`Schau genau hin: ${k.t} Vergleich mit dem großen Bild.`,"oops");return}
+      warte=true;d.p+=a;const [x,y]=kbmPos(d.p),t=el.querySelector("#kbt");t.style.left=x+"%";t.style.top=y+"%";
+      el.querySelectorAll(".kbm-k.jetzt").forEach(n=>n.classList.remove("jetzt"));
+      const nk=knoten(d.p);
+      tims.push(setTimeout(()=>{if(nk.blatt){(d.drin[d.p]=d.drin[d.p]||[]).push(d.i);fx.popAn(el.querySelector(`.kbm-k.blatt[data-p="${d.p}"]`),lpZuf(["Im Gehege!","Passt!","Richtig sortiert!"]),"#0f7a5f");
+          d.i++;d.p="";ctx.speichern();tims.push(setTimeout(()=>{warte=false;zeichne();if(fertig()){lpSchrei(el,"ALLES SORTIERT!","Der Baum hat jedes Mal richtig entschieden","#19b48f",true);ctx.geschafft(tfStrafe(punkte,d.f))}},900))}
+        else{ctx.speichern();warte=false;zeichne()}},650))});
+  };
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f));return true}meldung(el,false,"Bring zuerst alle Monster durch den Baum.");return false};
+  ctx.loesung=()=>{d.drin={};dinge.forEach((x,i)=>{let p="",k=baum;while(!k.blatt){const j=kbmHat(x.m,k.f);p+=j?"j":"n";k=j?k.ja:k.nein}(d.drin[p]=d.drin[p]||[]).push(i)});d.i=dinge.length;d.p="";ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+/* Baum selbst bauen: drei Fragefelder (oben, ja-Seite, nein-Seite), am Ende soll jedes Gehege genau ein Monster haben. */
+function baumWerkstatt({titel,punkte=20,merke,auftrag,fragen,dinge,art="Baum bauen"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.bw||(ctx.daten.bw={});d.w=d.w??null;d.j=d.j??null;d.n=d.n??null;d.f=d.f||0;let wahl=d.w==null?"w":d.j==null?"j":d.n==null?"n":"w",laeuft=false;
+  const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const leer=s=>d[s]==null;const ft=s=>leer(s)?"Frage wählen":fragen[d[s]].t;
+  const baum=()=>{const L=n=>({blatt:"Gehege "+n,farbe:["#2f6fd6","#19b48f","#e8a21a","#e0457b"][n-1]});
+    return{t:ft("w"),slot:"w",leer:leer("w"),f:leer("w")?null:fragen[d.w].f,ja:{t:ft("j"),slot:"j",leer:leer("j"),f:leer("j")?null:fragen[d.j].f,ja:L(1),nein:L(2)},nein:{t:ft("n"),slot:"n",leer:leer("n"),f:leer("n")?null:fragen[d.n].f,ja:L(3),nein:L(4)}}};
+  const weg=m=>{const b=baum();let p="",k=b;while(!k.blatt){const j=kbmHat(m,k.f);p+=j?"j":"n";k=j?k.ja:k.nein}return p};
+  const verteilung=()=>{const v={};dinge.forEach((x,i)=>(v[weg(x.m)]=v[weg(x.m)]||[]).push(i));return v};
+  const gutVon=v=>Object.fromEntries(["jj","jn","nj","nn"].map(p=>[p,(v[p]||[]).length]));
+  const ok=()=>{if(leer("w")||leer("j")||leer("n"))return false;const g=gutVon(verteilung());return Object.values(g).every(n=>n===1)};
+  const zeichne=(drin={},gut={})=>{
+    el.innerHTML=laptop(`<div class="kb-feld kbm bauen"><div class="kbm-oben"><small>Jedes Monster soll in ein eigenes Gehege:</small>${dinge.map(x=>`<span class="kbm-gast" title="${esc(x.name)}">${kiMonster(x.m)}</span>`).join("")}</div>
+      <div class="kbm-flaeche">${kbmBaumHTML(baum(),{drin,dinge,slot:laeuft?null:wahl,gut})}</div>
+      <div class="kbm-unten bauen"><div class="kbm-karten">${fragen.map((f,i)=>`<button class="kbm-karte${[d.w,d.j,d.n].includes(i)?" benutzt":""}" data-fr="${i}" ${laeuft?"disabled":""}>${f.t}</button>`).join("")}</div>
+        <button class="btn kbm-test" id="kbmt" ${laeuft||leer("w")||leer("j")||leer("n")?"disabled":""}>Testen</button></div></div>`,{leiste:"Baum-Werkstatt"});
+    if(laeuft)return;
+    el.querySelectorAll("[data-slot]").forEach(x=>x.onclick=()=>{wahl=x.dataset.slot;zeichne()});
+    el.querySelectorAll("[data-fr]").forEach(x=>x.onclick=()=>{d[wahl]=+x.dataset.fr;wahl=leer("w")?"w":leer("j")?"j":leer("n")?"n":wahl==="w"?"j":wahl==="j"?"n":"w";ctx.speichern();zeichne()});
+    el.querySelector("#kbmt").onclick=testen};
+  function testen(){if(laeuft)return;laeuft=true;zeichne();const fl=el.querySelector(".kbm-flaeche"),fx=lpFx(el),v=verteilung();
+    dinge.forEach((x,i)=>{const t=document.createElement("span");t.className="kbm-token klein";t.innerHTML=kiMonster(x.m);const [x0,y0]=kbmPos("");t.style.left=x0+"%";t.style.top=y0+"%";t.style.opacity="0";fl.append(t);
+      const p=weg(x.m);for(let s=0;s<=p.length;s++)tims.push(setTimeout(()=>{const [a,b]=kbmPos(p.slice(0,s));t.style.opacity="1";t.style.left=(a+(s===p.length?(i%2?3:-3):0))+"%";t.style.top=b+"%"},250+i*300+s*550))});
+    tims.push(setTimeout(()=>{laeuft=false;const drin={};Object.entries(v).forEach(([p,l])=>drin[p]=l);const g=gutVon(v);zeichne(drin,g);
+      if(ok()){d.fertig=true;ctx.speichern();lpSchrei(el,"BAUM FUNKTIONIERT!","Jedes Monster hat sein eigenes Gehege","#19b48f",true);ctx.geschafft(tfStrafe(punkte,d.f*2))}
+      else{d.f++;ctx.speichern();ctx.fehler();const voll=Object.entries(g).find(([,n])=>n>1);
+        agentSag(voll?`Im ${baum()[voll[0][0]==="j"?"ja":"nein"][voll[0][1]==="j"?"ja":"nein"].blatt} sind ${voll[1]} Monster. Für deinen Baum sehen sie gleich aus. Welche Frage trennt sie?`:"Noch nicht ganz. Tausch eine Frage aus.","oops")}},250+dinge.length*300+3*550+400))}
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(d.fertig){ctx.geschafft(tfStrafe(punkte,d.f*2));return true}meldung(el,false,leer("w")||leer("j")||leer("n")?"Setz zuerst in alle drei Felder eine Frage.":"Tipp auf „Testen“.");return false};
+  ctx.loesung=()=>{for(let w=0;w<fragen.length;w++)for(let j=0;j<fragen.length;j++)for(let n=0;n<fragen.length;n++){d.w=w;d.j=j;d.n=n;if(ok()){d.fertig=true;ctx.speichern();zeichne(verteilung(),gutVon(verteilung()));if(!ctx.geloest)ctx.geschafft(punkte);return}}};
+}}}
+
+/* ---------- 4. KI trainieren: Trainings-Karten beschriften, die KI lernt daraus (nächster Nachbar) ----------
+   klassen:[[id,Name,Farbe],…] · beispiele:[{m,ist,start}] (start = falsche Beschriftung am Anfang) · tests:[{m,ist}] */
+function kiTraining({titel,punkte=15,merke,auftrag,klassen,beispiele,tests,regel="",art="KI trainieren"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.tr||(ctx.daten.tr={});if(!d.lab){d.lab=beispiele.map(b=>b.start||b.ist);ctx.speichern()}d.f=d.f||0;
+  const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let laeuft=false;
+  const KEYS=Object.keys(KI_MERKMAL),abst=(a,b)=>KEYS.reduce((s,k)=>s+(!!a[k]!==!!b[k]?1:0),0);
+  const rate=t=>{let bd=1e9;beispiele.forEach(b=>bd=Math.min(bd,abst(t.m,b.m)));const nah=beispiele.map((b,i)=>i).filter(i=>abst(t.m,beispiele[i].m)===bd);
+    const z={};nah.forEach(i=>z[d.lab[i]]=(z[d.lab[i]]||0)+1);const lab=Object.keys(z).sort((a,b)=>z[b]-z[a])[0];return{lab,i:nah.find(i=>d.lab[i]===lab)}};
+  const kl=id=>klassen.find(k=>k[0]===id);
+  const zeichne=(test=false)=>{
+    el.innerHTML=laptop(`<div class="kb-feld ktr"><div class="ktr-links"><p class="ktr-k"><b>Trainings-Karten</b><small>Tipp eine Karte an, um die Beschriftung zu ändern</small></p>
+        <div class="ktr-bsp">${beispiele.map((b,i)=>{const k=kl(d.lab[i]);return`<button class="ktr-karte" data-b="${i}" style="--kf:${k[2]}" ${laeuft?"disabled":""}>${kiMonster(b.m)}<span class="ktr-lab">${k[1]}</span></button>`}).join("")}</div>
+        ${regel?`<p class="ktr-regel">${regel}</p>`:""}</div>
+      <div class="ktr-rechts"><p class="ktr-k"><b>Test: neue Monster</b><small>Die KI hat sie noch nie gesehen</small></p>
+        <div class="ktr-tests">${tests.map((t,j)=>{const r=test?rate(t):null,ok=r&&r.lab===t.ist,k=r&&kl(r.lab);
+          return`<div class="ktr-test${test?(ok?" ok":" no"):""}" style="--v:${j*380}ms${k?";--kf:"+k[2]:""}">${kiMonster(t.m)}<span class="ktr-sagt">${test?`KI sagt: <b>${k[1]}</b>`:"KI sagt: ?"}</span>${test?`<span class="ktr-weil">ähnlich wie ${kiMonster(beispiele[r.i].m,"mini")}</span><i class="ktr-mark">${ok?I7_ICONS.haken:`<svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="#c23b2e" stroke-width="3" stroke-linecap="round"/></svg>`}</i>`:""}</div>`}).join("")}</div>
+        <button class="btn ktr-los" id="ktrl" ${laeuft?"disabled":""}>KI trainieren und testen</button></div>
+      ${laeuft?`<div class="ktr-lernt"><span>${KI_BOT}</span><b>KI lernt aus ${beispiele.length} Beispielen …</b><i class="ktr-bar"><i></i></i></div>`:""}</div>`,{leiste:"KI-Trainings-Labor"});
+    if(laeuft)return;
+    el.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{const i=+x.dataset.b,k=klassen.findIndex(c=>c[0]===d.lab[i]);d.lab[i]=klassen[(k+1)%klassen.length][0];ctx.speichern();zeichne();
+      const n=el.querySelector(`[data-b="${i}"]`);n.classList.add("dreht")});
+    el.querySelector("#ktrl").onclick=()=>{laeuft=true;zeichne();tims.push(setTimeout(()=>{laeuft=false;zeichne(true);const falsch=tests.filter(t=>rate(t).lab!==t.ist).length;
+      tims.push(setTimeout(()=>{if(!falsch){d.ok=true;ctx.speichern();lpSchrei(el,"KI GUT TRAINIERT!","Gute Beispiele, gute KI","#19b48f",true);ctx.geschafft(tfStrafe(punkte,d.f*3))}
+        else{d.f++;ctx.speichern();ctx.fehler();agentSag(`Die KI irrt sich ${falsch}-mal. Sie hat nur von den Karten gelernt. Ist eine Karte falsch beschriftet?`,"oops")}},tests.length*380+500))},1500))}};
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(d.ok){ctx.geschafft(tfStrafe(punkte,d.f*3));return true}meldung(el,false,"Trainier die KI, bis sie alle Test-Monster richtig erkennt.");return false};
+  ctx.loesung=()=>{d.lab=beispiele.map(b=>b.ist);d.ok=true;ctx.speichern();zeichne(true);if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 5. Schnee-Falle: Die KI lernt „Wolf = Schnee“ (echtes Forschungs-Beispiel) und wird repariert ---------- */
+const ksnFoto=(tier,grund,cls="")=>{const schnee=grund==="schnee",wolf=tier==="wolf";
+  return`<svg class="ksn-foto ${cls}" viewBox="0 0 100 70" aria-hidden="true">
+  <rect width="100" height="70" fill="${schnee?"#dbe9f6":"#bfe6ff"}"/>${schnee?"":`<circle cx="84" cy="14" r="7" fill="#ffd23f"/>`}
+  <path d="M0 50c20-6 40-6 60-2s30 2 40-2v24H0z" fill="${schnee?"#fff":"#6cc36a"}"/>
+  ${schnee?`<g fill="#fff"><circle cx="12" cy="12" r="1.6"/><circle cx="30" cy="22" r="1.3"/><circle cx="52" cy="9" r="1.5"/><circle cx="70" cy="25" r="1.2"/><circle cx="88" cy="12" r="1.6"/><circle cx="20" cy="34" r="1.2"/></g>`:`<path d="M8 56l2-6 2 6M80 58l2-6 2 6M44 60l2-5 2 5" stroke="#3f8f3d" stroke-width="1.6" fill="none"/>`}
+  <g transform="translate(26 22)" stroke="#1f2340" stroke-width="1.8" stroke-linejoin="round">
+    ${wolf?`<path d="M4 18c-8-4-10-12-6-16 2 6 6 8 10 9z" fill="#8a8f9c"/>`:`<path d="M5 17c-6-2-8-8-6-11 2 4 4 6 8 7z" fill="#b9773e"/>`}
+    <path d="M6 14c6-4 24-4 30 0l2 12H6z" fill="${wolf?"#8a8f9c":"#b9773e"}"/>
+    <path d="M9 26v8M15 26v8M29 26v8M35 26v8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 14c0-8 4-12 10-12s10 5 9 10c-1 3-4 4-8 4z" fill="${wolf?"#8a8f9c":"#b9773e"}"/>
+    ${wolf?`<path d="M36 4l1-8 5 6z" fill="#8a8f9c"/><path d="M44 3l3-7 3 7z" fill="#8a8f9c"/><path d="M45 13l7-1" stroke-width="1.5"/>`:`<path d="M37 4c-4 2-5 8-3 11l4-3z" fill="#7a4b20"/><path d="M48 12c1 3 0 5-2 5" fill="#e0457b"/>`}
+    <circle cx="44" cy="7" r="1.4" fill="#1f2340" stroke="none"/><circle cx="51" cy="10" r="1.6" fill="#1f2340" stroke="none"/></g></svg>`};
+function schneeFalle({titel,punkte=15,merke,auftrag,art="KI-Falle"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.sn||(ctx.daten.sn={});d.s=d.s||0;d.f=d.f||0;d.neu=d.neu||[];const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let warte=false;
+  const ALBUM=[["wolf","schnee"],["hund","gras"],["wolf","schnee"],["hund","gras"],["wolf","schnee"],["hund","gras"]];
+  const NEU=[["hund","schnee",true],["wolf","schnee",false],["wolf","gras",true],["hund","gras",false]];
+  const ANTW=[["Sie hat auf den Schnee geachtet, nicht auf das Tier.",true],["Der Hund sieht wirklich aus wie ein Wolf.",false],["Die KI ist kaputt und muss neu gekauft werden.",false]];
+  const album=()=>[...ALBUM,...d.neu.map(k=>NEU[k])];
+  const zeichne=()=>{const s=d.s;
+    const links=`<div class="ksn-album"><p class="ktr-k"><b>Trainings-Fotos</b><small>${album().length} Fotos</small></p><div class="ksn-fotos">${album().map(([t,g],i)=>`<figure class="${i>=ALBUM.length?"neu":""}">${ksnFoto(t,g)}<figcaption>${t==="wolf"?"Wolf":"Hund"}</figcaption></figure>`).join("")}</div></div>`;
+    let rechts="";
+    if(s===0)rechts=`<div class="ksn-mitte"><p>Die KI lernt aus diesen Fotos, Wölfe und Hunde zu unterscheiden.</p><button class="btn" id="ksnt">KI trainieren</button></div>`;
+    else if(s===1)rechts=`<div class="ksn-mitte"><p>Fertig trainiert! Jetzt ein neues Foto:</p>${ksnFoto("hund","schnee","gross")}<button class="btn" id="ksnf">Was ist das, KI?</button></div>`;
+    else if(s===2)rechts=`<div class="ksn-mitte"><div class="ksn-zeile">${ksnFoto("hund","schnee","gross")}<div class="ksn-sagt falsch"><span>${KI_BOT}</span><p>Das ist ein <b>Wolf</b>. Ich bin mir zu <b>94 %</b> sicher.</p></div></div>
+      <div class="ksn-frage"><b>Warum irrt sich die KI?</b>${ANTW.map((a,k)=>`<button class="kgg-a" data-a="${k}">${a[0]}</button>`).join("")}</div></div>`;
+    else if(s===3)rechts=`<div class="ksn-mitte"><p class="ksn-auf"><b>Repariere die KI!</b> Welche 2 Fotos zeigen ihr, dass es auf das Tier ankommt?</p><div class="ksn-neu">${NEU.map(([t,g],k)=>`<button class="ksn-nf${d.neu.includes(k)?" drin":""}" data-n="${k}" ${d.neu.includes(k)?"disabled":""}>${ksnFoto(t,g)}<small>${t==="wolf"?"Wolf":"Hund"} im ${g==="schnee"?"Schnee":"Gras"}</small></button>`).join("")}</div>
+      <button class="btn" id="ksnr" ${d.neu.length<2?"disabled":""}>Neu trainieren und testen</button></div>`;
+    else rechts=`<div class="ksn-mitte">${ksnFoto("hund","schnee","gross")}<div class="ksn-sagt gut"><span>${KI_BOT}</span><p>Das ist ein <b>Hund</b>. Ich bin mir zu <b>91 %</b> sicher.</p></div><p class="ksn-ende">Repariert! Mit besseren Beispielen lernt die KI das Richtige.</p></div>`;
+    el.innerHTML=laptop(`<div class="kb-feld ksn">${links}<div class="ksn-rechts">${rechts}</div>${warte?`<div class="ktr-lernt"><span>${KI_BOT}</span><b>KI lernt …</b><i class="ktr-bar"><i></i></i></div>`:""}</div>`,{leiste:"Bilder-KI · Wolf oder Hund?"});
+    if(warte)return;const fx=lpFx(el);
+    const lerne=(dann)=>{warte=true;zeichne();tims.push(setTimeout(()=>{warte=false;dann();ctx.speichern();zeichne()},1500))};
+    el.querySelector("#ksnt")?.addEventListener("click",()=>lerne(()=>d.s=1));
+    el.querySelector("#ksnf")?.addEventListener("click",()=>{d.s=2;ctx.speichern();zeichne();lpSchrei(el,"WOLF?!","Die KI irrt sich, und ist sich trotzdem sicher","#f2643b",true)});
+    el.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=ANTW[+b.dataset.a];
+      if(a[1]){d.s=3;ctx.speichern();zeichne();agentSag("Genau! Auf allen Wolf-Fotos lag Schnee. Die KI hat „Schnee = Wolf“ gelernt.","gut")}
+      else{d.f++;ctx.speichern();ctx.fehler();b.disabled=true;b.classList.add("falsch");fx.popAn(b,"Schau auf den Hintergrund der Fotos!","#c23b2e")}});
+    el.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const k=+b.dataset.n;
+      if(NEU[k][2]){d.neu.push(k);ctx.speichern();zeichne();fx.popAn(el.querySelector(`[data-n="${k}"]`),"Ins Album!","#0f7a5f")}
+      else{d.f++;ctx.speichern();ctx.fehler();b.classList.remove("nein");void b.offsetWidth;b.classList.add("nein");agentSag(`${NEU[k][0]==="wolf"?"Wölfe im Schnee":"Hunde im Gras"} kennt die KI schon. Das bringt ihr nichts Neues bei.`,"oops")}});
+    el.querySelector("#ksnr")?.addEventListener("click",()=>lerne(()=>{d.s=4;tims.push(setTimeout(()=>{lpSchrei(el,"KI REPARIERT!","Gute Beispiele, gute KI","#19b48f",true);ctx.geschafft(tfStrafe(punkte,d.f*3))},400))}));
+  };
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(d.s>=4){ctx.geschafft(tfStrafe(punkte,d.f*3));return true}meldung(el,false,"Trainier die KI, teste sie und repariere sie.");return false};
+  ctx.loesung=()=>{d.s=4;d.neu=[0,2];ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 6. Wisch-Karten ohne Code-Kasten (für KI-Fragen): karten:[[Text,istRechts,Erklärung]] ---------- */
+const kiWisch=({titel,punkte=10,merke,auftrag,karten,links,rechts,leiste="Entscheiden",art="Wischen",oben=null})=>wischSpiel({titel,punkte,merke,auftrag,art,karten,leiste,zeigeMs:0,fertigText:"Alles entschieden!",kls:"kiw-karte",stapelCls:"ww-stapel kiw-stapel",
+  links,rechts,html:k=>`${oben?`<span class="kiw-oben">${oben}</span>`:""}<b class="kiw-text">${k[0]}</b>`,istRechts:k=>k[1],grund:k=>k[2],
+  nachWahl:(el,k,ok)=>{const st=el.querySelector(".dc-stapel");if(!st)return;st.querySelector(".ww-erkl")?.remove();const e=document.createElement("div");
+    e.className="ww-erkl "+(ok?"gut":"bad");e.innerHTML=ok?`<b>${k[1]?rechts[1]:links[1]}</b><span>${k[2]||""}</span>`:`<b>Nicht ganz</b><span>Überleg noch mal.</span>`;
+    st.append(e);requestAnimationFrame(()=>e.classList.add("an"));setTimeout(()=>{e.classList.remove("an");setTimeout(()=>e.remove(),300)},ok?2600:1600)},
+  okText:()=>lpZuf(["Richtig!","Stimmt!","Genau!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Überleg noch mal."});
+
 /* Kursplan Klasse 7 bis 10 (Talib 19.12.2026: „8, 9 und 10 als leere Dinger hinzufügen, Stationen titelmäßig, damit ich weiß, was auf mich zukommt“).
    Nur in der Lehrer-Vorschau sichtbar (Startseite unter #v). gebaut:true = Station gibt es schon in der App.
    Quelle: Kompass „WP Informatik 7 bis 10“ und Jahresplan bis Sommer 2027. Titel sind Arbeitstitel und dürfen sich ändern. */
@@ -10619,7 +11012,7 @@ function wischSpiel(o){const {titel,punkte=10,merke,auftrag,art}=o;return{titel,
     <button class="dc-knopf schwach atmet" data-w="0"><span>${o.links[0]}</span>${o.links[1]}</button>
     <div class="dc-stapel ${o.stapelCls||""}">${karte(d.i+1,"hinten")}${karte(d.i,"vorn")}</div>
     <button class="dc-knopf stark atmet" data-w="1"><span>${o.rechts[0]}</span>${o.rechts[1]}</button></div>
-    <div class="dc-tipp">👆 Karte zur Seite ziehen – oder Knopf drücken</div></div>`,{leiste:o.leiste,fort:[Math.min(d.i,karten.length),karten.length]});
+    <div class="dc-tipp">Karte zur Seite ziehen – oder Knopf drücken</div></div>`,{leiste:o.leiste,fort:[Math.min(d.i,karten.length),karten.length]});
   if(fertig()){tfFertig(el,o.fertigText);return}
   const fx=lpFx(el),stapel=el.querySelector(".dc-stapel"),kn=[...el.querySelectorAll(".dc-knopf")];
   const vorn=()=>stapel.querySelector(".dc-karte.vorn");
@@ -13937,6 +14330,191 @@ station({id:"wdh",nr:22,ico:"🔁",titel:"Wiederholung",kapitel:"wdh",
       gut:"Eine echte kleine Website. Viel Erfolg in der Arbeit!",
       loesung:F=>{F["start.html"]=F["start.html"].replace("</body>",'  <a href="galerie.html">Zur Galerie</a>\n  </body>');F["galerie.html"]=F["galerie.html"].replace("</body>",'  <a href="start.html">Zurück</a>\n  </body>')}}),
   ]});
+}
+
+/* WP7 Block B „KI-Führerschein“ · Stationen 24 und 25 (gebaut 20.12.2026, Entwurf).
+   24 „Was ist eigentlich KI?“: KI im Alltag finden, Regel vs. gelernt, Text-KI rät Wort für Wort, Halluzinieren (Boah-Moment).
+   25 „Wie lernt eine KI?“: Entscheidungsbaum (Kernlehrplan), Trainingsdaten, schlechte Beispiele = schlechte KI (Schnee-Falle, Boah-Moment).
+   Spiele in 00-ki2.js. entwurf:true = Kinder sehen sie noch nicht. */
+{
+const ICO_REGEL=`<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#fff" stroke="#1f2340" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#6b6f88" stroke-width="2" stroke-linecap="round"/></svg>`;
+const ICO_GELERNT=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#bfeee5" stroke="#1f2340" stroke-width="2"/><path d="M8 13c1-4 7-4 8 0M9 9h.01M15 9h.01" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/><path d="M12 3v-1M20 7l1-1M4 7L3 6" stroke="#19b48f" stroke-width="2" stroke-linecap="round"/></svg>`;
+const ICO_NEIN=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffe1dc" stroke="#1f2340" stroke-width="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#c23b2e" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const ICO_MENSCH=`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#ffd9b8" stroke="#1f2340" stroke-width="2"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7" fill="#2f6fd6" stroke="#1f2340" stroke-width="2"/></svg>`;
+const ICO_KI=`<svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="21" rx="8" fill="#eef2fb" stroke="#1f2340" stroke-width="2.4"/><circle cx="15.5" cy="21" r="3" fill="#2f6fd6"/><circle cx="24.5" cy="21" r="3" fill="#2f6fd6"/><path d="M20 11V6" stroke="#1f2340" stroke-width="2.4"/><circle cx="20" cy="5" r="2.4" fill="#f2643b"/></svg>`;
+const ICO_FRAGE=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff1c4" stroke="#1f2340" stroke-width="2"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1 1-1.1 1.9M12 17h.01" stroke="#1f2340" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+
+station({id:"kistart",nr:24,ico:"🤖",titel:"Was ist eigentlich KI?",kapitel:"ki",entwurf:true,
+  kurz:"Wo steckt KI, was unterscheidet sie von einem normalen Programm, und warum rät eine Text-KI nur?",
+  klp:"KI: Anwendungen der KI im Alltag erkennen und beschreiben; KI-Systeme von regelbasierten Programmen unterscheiden; Grenzen von KI (Halluzination) benennen",
+  schritte:[
+    kiSafari({titel:"KI-Safari auf dem Handy",punkte:10,auftrag:"KI versteckt sich überall. Finde die 6 Apps, in denen KI steckt!",
+      merke:"<b>KI</b> (Künstliche Intelligenz) steckt schon in deinem Handy: Gesicht entsperren, Videos vorschlagen, Fotos suchen, übersetzen."}),
+    kiWisch({titel:"Regel oder gelernt?",punkte:10,leiste:"Regel oder KI?",links:[ICO_REGEL,"feste Regel"],rechts:[ICO_GELERNT,"gelernt (KI)"],
+      auftrag:"Folgt das Gerät einer festen Regel, oder hat es aus Beispielen gelernt? Wisch nach links oder rechts.",
+      karten:[["Die Ampel wird alle 40 Sekunden grün.",false,"Eine feste Regel, die ein Mensch programmiert hat."],
+        ["Das Handy erkennt dein Gesicht, auch mit Mütze.",true,"Dafür hat es an vielen Gesichtern gelernt."],
+        ["Der Taschenrechner rechnet 7 mal 8.",false,"Rechnen folgt festen Regeln. 7 mal 8 ist immer 56."],
+        ["Die Video-App weiß, was dich fesselt.",true,"Sie hat aus deinem Verhalten gelernt."],
+        ["Die Mikrowelle stoppt nach 2 Minuten.",false,"Du stellst 2 Minuten ein, sie zählt runter. Eine Regel."],
+        ["Der Übersetzer übersetzt einen Satz ins Türkische.",true,"Er hat an Millionen Texten gelernt."],
+        ["Der Spam-Filter erkennt eine Betrugs-Mail.",true,"Er hat an Millionen Mails gelernt, wie Betrug aussieht."],
+        ["Der Wecker klingelt um 7 Uhr.",false,"Feste Regel: Du hast 7 Uhr eingestellt."]],
+      merke:"Ein normales Programm folgt <b>festen Regeln</b>, die ein Mensch geschrieben hat. Eine KI hat aus <b>Beispielen gelernt</b>."}),
+    wortOrakel({titel:"Das Wort-Orakel",punkte:10,auftrag:"Eine Text-KI schreibt immer nur das nächste Wort. Rate, welches sie wählt!",
+      runden:[{start:"Ich putze mir die",wahl:[["Zähne",81],["Schuhe",9],["Hände",7],["Fenster",3]]},
+        {start:"Im Winter fällt oft",wahl:[["Schnee",74],["Regen",15],["Laub",8],["Käse",3]]},
+        {start:"Alles Gute zum",wahl:[["Geburtstag",88],["Abschied",6],["Glück",4],["Fußball",2]]},
+        {start:"Nach der Schule gehe ich nach",wahl:[["Hause",85],["draußen",7],["Paris",6],["Mathe",2]]},
+        {start:"Elefanten haben einen langen",wahl:[["Rüssel",83],["Schwanz",8],["Hals",6],["Tag",3]]}],
+      merke:"Eine Text-KI wie ChatGPT schreibt <b>Wort für Wort</b>. Sie nimmt jedes Mal das Wort, das in ihren Trainings-Texten am häufigsten danach kam."}),
+    wortOrakel({titel:"Die KI rät auch, wenn sie nichts weiß",punkte:10,auftrag:"Jetzt wird es spannend. Rate wieder das nächste Wort!",
+      runden:[{start:"Die Hauptstadt von Frankreich ist",wahl:[["Paris",96],["Lyon",2],["schön",1],["groß",1]],boah:"Hier ist sich die KI sicher: Das stand in Millionen Texten."},
+        {start:"Herr Gündoğdus Lieblingsessen ist",wahl:[["Pizza",31],["Döner",28],["Lasagne",24],["Sushi",17]],egal:true,boah:"Die KI kennt Herrn Gündoğdu gar nicht. <b>Sie rät trotzdem</b>, und es klingt ganz sicher."},
+        {start:"Das Ergebnis deiner Mathe-Aufgabe 3 ist",wahl:[["42",35],["12",30],["7",20],["100",15]],egal:true,boah:"Die KI hat deine Hausaufgabe nie gesehen. Sie nimmt eine Zahl, die gut klingt. Das nennt man <b>Halluzinieren</b>."}],
+      merke:"<b>Boah:</b> Eine KI sagt nie „Ich weiß es nicht“, wenn sie nur rät. Sie erfindet dann etwas, das gut klingt. Das heißt <b>Halluzinieren</b>."}),
+    kiWisch({titel:"Wissen oder raten?",punkte:10,leiste:"Weiß die KI das?",links:[ICO_FRAGE,"geraten"],rechts:[I7_ICONS.haken,"kann sie wissen"],
+      auftrag:"Kann die KI das wirklich wissen, oder rät sie nur? Wisch die Karte.",
+      karten:[["Der Eiffelturm steht in Paris.",true,"Das steht in Millionen Texten. Das weiß sie."],
+        ["Dein Sitznachbar heißt Jonas.",false,"Die KI kennt deine Klasse nicht. Geraten!"],
+        ["Ein Jahr hat 12 Monate.",true,"Steht überall. Das kann sie wissen."],
+        ["In deiner Klassenarbeit bekommst du eine 2.",false,"Woher denn? Das ist reine Fantasie."],
+        ["Wasser kocht bei 100 Grad.",true,"Allgemeinwissen aus sehr vielen Texten."],
+        ["Was gestern auf eurem Schulhof passiert ist.",false,"Davon stand nirgends etwas. Sie würde es erfinden."]],
+      merke:"Bei Dingen, die nirgends stehen, <b>erfindet</b> die KI eine Antwort. Darum gilt: Was die KI sagt, immer selbst prüfen."}),
+    memoryPaare({titel:"KI-Wörter",punkte:10,auftrag:"Finde die Paare: Wort und Bedeutung.",
+      paare:[["KI","Künstliche Intelligenz","Programme, die aus Beispielen lernen"],["Trainingsdaten","Beispiele zum Lernen","Fotos, Texte, Lieder …"],
+        ["Muster","was sich oft wiederholt","Daran erkennt die KI Dinge wieder"],["Chatbot","KI zum Schreiben","z. B. ChatGPT oder Claude"],
+        ["Halluzinieren","sicher klingen, aber falsch","Die KI erfindet etwas"],["Programm","Befehle mit festen Regeln","z. B. Taschenrechner"]],
+      merke:"KI erkennt <b>Muster</b> in ihren <b>Trainingsdaten</b>. So „lernt“ sie."}),
+    kiWisch({titel:"Kann KI das?",punkte:10,leiste:"Kann KI das?",links:[ICO_NEIN,"kann KI nicht"],rechts:[I7_ICONS.haken,"kann KI"],
+      auftrag:"Kann eine KI das, oder nicht? Wisch die Karte zur richtigen Seite.",
+      karten:[["Ein Gedicht über Pizza schreiben",true,"Texte schreiben kann eine Text-KI sehr gut."],
+        ["Wirklich traurig oder glücklich sein",false,"Eine KI fühlt nichts. Sie schreibt nur Wörter über Gefühle."],
+        ["Auf einem Foto einen Hund erkennen",true,"Bilder-KIs haben an Millionen Fotos gelernt."],
+        ["Sicher wissen, ob ihre Antwort stimmt",false,"Sie rät das wahrscheinlichste Wort. Ob es stimmt, prüfst du."],
+        ["Einen Text ins Arabische übersetzen",true,"Übersetzen kann KI sehr gut."],
+        ["Für deine Hausaufgabe geradestehen",false,"Wer abgibt, ist verantwortlich. Das bist du, nicht die KI."],
+        ["Ein Lied mit Gesang erfinden",true,"Musik-KIs wie Suno können das."],
+        ["Dein echter bester Freund sein",false,"Eine KI ist immer nett, aber sie kennt dich nicht und ist kein Mensch."]],
+      merke:"KI kann viel <b>machen</b>, aber sie <b>fühlt</b> nichts, <b>weiß</b> nicht, ob sie recht hat, und trägt keine Verantwortung."}),
+    kiWisch({titel:"Mensch oder KI?",punkte:10,leiste:"Wer hat das geschrieben?",links:[ICO_MENSCH,"Mensch"],rechts:[ICO_KI,"KI"],
+      auftrag:"Wer hat diese Nachricht geschrieben: ein Mensch oder eine KI?",
+      karten:[["bin gleich da, bus kam nich. sry",false,"Kleine Fehler, Abkürzungen, Eile: typisch Mensch."],
+        ["Gerne! Hier sind 5 Tipps für einen gelungenen Geburtstag: 1. Planung 2. Gäste 3. Essen …",true,"„Gerne!“ und eine ordentliche Liste: typisch Text-KI."],
+        ["hast du mathe? ich check aufgabe 3 nich",false,"Umgangssprache und eine echte Frage: Mensch."],
+        ["Das ist eine großartige Frage! Lass uns das Schritt für Schritt anschauen.",true,"Erst die Frage loben, dann „Schritt für Schritt“: KIs schreiben oft so."],
+        ["Opa hat gestern beim Uno geschummelt, ich schwöre",false,"Eine echte Erinnerung aus dem Leben: Mensch."],
+        ["Als KI habe ich keine eigene Meinung, aber hier sind einige Gesichtspunkte.",true,"So beschreibt sich eine KI oft selbst."]],
+      merke:"KI-Texte klingen oft glatt, höflich und ordentlich. Aber Vorsicht: <b>Ganz sicher erkennen kann man es nie.</b>"}),
+    blitzQuiz({titel:"Was steckt dahinter?",punkte:10,auftrag:"Lies die Hinweise. Was ist gemeint?",
+      fragen:[{hinweise:["Ich habe mir sehr viele Gesichter angesehen.","Ich erkenne dich auch mit Mütze.","Ich entsperre dein Handy."],richtig:"Gesichts-Erkennung",falsch:["Taschenrechner","Wecker"]},
+        {hinweise:["Ich folge einer festen Regel.","Ich lerne nie etwas dazu.","Ich schalte jeden Abend um 18 Uhr das Licht an."],richtig:"Zeitschaltuhr",falsch:["Sprach-Assistent","Spam-Filter"]},
+        {hinweise:["Ich habe sehr viele Texte gelesen.","Ich rate immer das nächste Wort.","Man kann mit mir chatten."],richtig:"Chatbot",falsch:["Stoppuhr","Taschenlampe"]}],
+      merke:"Frag dich immer: <b>Feste Regel oder gelernt?</b> Gelernt heißt KI."}),
+    blitz({titel:"KI-Check",punkte:10,auftrag:"Sechs schnelle Fragen zu KI.",fragen:[
+      ["Wofür steht KI?",["Künstliche Intelligenz","Kluge Idee","Kein Internet"],0],
+      ["Woraus lernt eine KI?",["aus Beispielen","aus Strom","von allein"],0],
+      ["Was ist KEINE KI?",["Taschenrechner","Gesichts-Erkennung","Übersetzer"],0],
+      ["Wie schreibt eine Text-KI?",["Wort für Wort","alles auf einmal","sie kopiert Google"],0],
+      ["Die KI erfindet etwas, das gut klingt. Das heißt …",["Halluzinieren","Programmieren","Streamen"],0],
+      ["Was musst du mit KI-Antworten tun?",["selbst prüfen","immer glauben","auswendig lernen"],0]],
+      merke:"Merksatz: <b>KI erkennt Muster und rät. Sie weiß nichts und fühlt nichts.</b>"}),
+    wortOrakel({titel:"Profi: Das schwere Orakel",punkte:10,auftrag:"Profi-Runde: Hier ist es nicht so leicht. Welches Wort wählt die KI?",
+      runden:[{start:"Wenn es regnet, nehme ich einen",wahl:[["Schirm",79],["Bus",12],["Freund",7],["Keks",2]]},
+        {start:"Ich habe heute keine Lust auf",wahl:[["Schule",44],["Hausaufgaben",31],["Mathe",21],["Pizza",4]]},
+        {start:"Der Ball ist",wahl:[["rund",46],["weg",23],["im",19],["lecker",12]],boah:"Knapp! Hier gibt es viele gute Wörter. Darum klingt eine KI manchmal jedes Mal etwas anders."},
+        {start:"Mein Handy ist schon wieder",wahl:[["leer",58],["kaputt",24],["weg",15],["grün",3]]}],
+      merke:"Wenn viele Wörter passen, würfelt die KI ein bisschen. Darum bekommst du auf dieselbe Frage nicht immer dieselbe Antwort."}),
+    blitzQuiz({titel:"Profi: Wie alt ist KI?",punkte:10,auftrag:"KI ist älter, als du denkst. Welches Jahr ist gemeint?",
+      fragen:[{hinweise:["Das Wort „Künstliche Intelligenz“ wurde erfunden.","Computer waren so groß wie ein Zimmer.","Es war bei einem Treffen von Forschern in den USA."],richtig:"1956",falsch:["1999","2022"]},
+        {hinweise:["Ein Computer namens Deep Blue spielte Schach.","Sein Gegner war Weltmeister Garri Kasparow.","Der Computer gewann."],richtig:"1997",falsch:["1956","2022"]},
+        {hinweise:["ChatGPT kam heraus.","Nach 5 Tagen hatte es 1 Million Nutzer.","Plötzlich redete die ganze Welt über KI."],richtig:"2022",falsch:["1997","2010"]}],
+      merke:"Die Idee KI gibt es seit fast 70 Jahren. Neu ist, dass sie jetzt in jedem Handy steckt."}),
+    kiSafari({titel:"Profi: Schnell-Safari",punkte:10,auftrag:"Profi: Noch einmal, aber ohne einen einzigen Fehltipp!",
+      merke:"Profis wissen: Nicht alles, was schlau wirkt, ist KI. Ein Wecker ist einfach pünktlich."})]});
+
+/* ===== Station 25: Wie lernt eine KI? ===== */
+const MO={
+  drago:{name:"Drago",m:{k:"#e0457b",f:1,h:1,z:1}},flatter:{name:"Flatter",m:{k:"#7fd3f0",f:1,e:1,p:1}},
+  zack:{name:"Zack",m:{k:"#f2643b",z:1,p:1}},knuddel:{name:"Knuddel",m:{k:"#19b48f",h:1}},
+  glupsch:{name:"Glupsch",m:{k:"#ffd23f",e:1}},horni:{name:"Horni",m:{k:"#7a5af5",f:1,h:1}},
+  beiss:{name:"Beiß",m:{k:"#8a8f9c",z:1,e:1,h:1}}};
+const ZOO={t:"Hat es Flügel?",f:"f",ja:{t:"Hat es Hörner?",f:"h",ja:{blatt:"Drachen-Turm",farbe:"#e0457b"},nein:{blatt:"Vogel-Haus",farbe:"#3aa7d8"}},
+  nein:{t:"Hat es spitze Zähne?",f:"z",ja:{blatt:"Raubtier-Höhle",farbe:"#c23b2e"},nein:{blatt:"Streichel-Wiese",farbe:"#19b48f"}}};
+const MAIL=(von,betreff,farbe)=>`<span class="kbm-mail" style="--mf:${farbe}"><small>Von: ${von}</small><b>${betreff}</b></span>`;
+const MAILMINI=f=>`<svg class="kmo mini" viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" rx="3" fill="${f}" stroke="#1f2340" stroke-width="2"/><path d="M5 10l11 8 11-8" fill="none" stroke="#1f2340" stroke-width="2"/></svg>`;
+const SPAM={t:"Kennst du den Absender?",f:"bek",ja:{t:"Will sie Geld oder ein Passwort?",f:"geld",ja:{blatt:"Vorsicht! Nachfragen",farbe:"#e8a21a"},nein:{blatt:"Posteingang",farbe:"#19b48f"}},
+  nein:{t:"Will sie Geld oder ein Passwort?",f:"geld",ja:{blatt:"Spam-Ordner",farbe:"#c23b2e"},nein:{blatt:"Erst prüfen",farbe:"#7a5af5"}}};
+const mail=(von,betreff,bek,geld,farbe,warum)=>({name:betreff,m:{bek,geld},bild:MAIL(von,betreff,farbe),mini:MAILMINI(farbe),warum});
+const T_KL=[["pfl","Pflanzen","#19b48f"],["fle","Fleisch","#c23b2e"]];
+const T_BSP=[{m:{k:"#7a5af5",h:1,z:1},ist:"fle"},{m:{k:"#3aa7d8",f:1,z:1,e:1},ist:"fle",start:"pfl"},{m:{k:"#f2643b",z:1,p:1},ist:"fle"},{m:{k:"#e0457b",f:1,h:1,z:1,p:1},ist:"fle"},
+  {m:{k:"#ffd23f",h:1},ist:"pfl"},{m:{k:"#19b48f",f:1,e:1},ist:"pfl"},{m:{k:"#e8a21a",p:1},ist:"pfl",start:"fle"},{m:{k:"#8a8f9c",f:1,h:1,p:1},ist:"pfl"}];
+const T_TEST=[{m:{k:"#e0457b",f:1,z:1,e:1,p:1},ist:"fle"},{m:{k:"#7fd3f0",e:1,p:1},ist:"pfl"},{m:{k:"#19b48f",h:1,z:1,e:1},ist:"fle"},{m:{k:"#f2643b",f:1,h:1,e:1,p:1},ist:"pfl"}];
+/* Profi: gleiche Monster, Regel „nur ein Auge = Nacht-Monster“ (Zähne und Auge getauscht), andere Karten falsch beschriftet */
+const tausch=m=>({...m,z:m.e,e:m.z});
+const N_KL=[["tag","Tag-Monster","#e8a21a"],["nacht","Nacht-Monster","#2f3a7a"]];
+const N_BSP=T_BSP.map((b,i)=>({m:tausch(b.m),ist:b.ist==="fle"?"nacht":"tag",start:i===0?"tag":i===7?"nacht":undefined}));
+const N_TEST=T_TEST.map(t=>({m:tausch(t.m),ist:t.ist==="fle"?"nacht":"tag"}));
+station({id:"kilernen",nr:25,ico:"🌳",titel:"Wie lernt eine KI?",kapitel:"ki",entwurf:true,
+  kurz:"Entscheidungsbäume bauen, eine KI mit Beispielen trainieren und erleben, wie schlechte Beispiele eine KI dumm machen",
+  klp:"KI: Entscheidungsbäume als einfaches Modell des maschinellen Lernens nutzen und selbst erstellen; Bedeutung von Trainingsdaten erläutern; Verzerrungen durch einseitige Daten erkennen",
+  schritte:[
+    entscheidBaum({titel:"Der Zoo-Roboter",punkte:15,baum:ZOO,dinge:[MO.drago,MO.flatter,MO.zack,MO.knuddel,MO.horni],
+      auftrag:"Der Zoo-Roboter sortiert Monster mit Ja-Nein-Fragen. Beantworte die Fragen für jedes Monster!",
+      merke:"Ein <b>Entscheidungsbaum</b> stellt Ja-Nein-Fragen, eine nach der anderen. Am Ende steht die Antwort. So entscheiden viele Computer."}),
+    entscheidBaum({titel:"Der Spam-Filter",punkte:10,baum:SPAM,leiste:"Spam-Filter · Entscheidungsbaum",fertigText:"Alle Nachrichten sind sortiert!",
+      auftrag:"Auch ein Spam-Filter fragt Ja oder Nein. Schick jede Nachricht durch den Baum!",
+      dinge:[mail("Oma","Fotos vom Wochenende",1,0,"#19b48f",{bek:"Die Mail ist von Oma. Kennst du sie?",geld:"Oma schickt nur Fotos. Will sie Geld?"}),
+        mail("Gewinn-Team","Du hast ein Handy gewonnen! Zahl nur 2 € Versand",0,1,"#c23b2e",{bek:"Kennst du ein „Gewinn-Team“?",geld:"Lies genau: „Zahl nur 2 €“."}),
+        mail("Trainer Ali","Training fällt aus",1,0,"#2f6fd6",{bek:"Deinen Trainer kennst du.",geld:"Will der Trainer Geld oder ein Passwort?"}),
+        mail("Spiele-Support","Bestätige dein Passwort, sonst wird dein Konto gelöscht",0,1,"#e8a21a",{bek:"Kennst du diesen Absender wirklich?",geld:"Hier will jemand dein Passwort."}),
+        mail("Tante Rana","Kannst du mir schnell 50 € leihen? Neue Nummer!",1,1,"#7a5af5",{bek:"Tante Rana kennst du.",geld:"Lies genau: „50 € leihen“."}),
+        mail("Schülerzeitung","Neue Ausgabe ist da",0,0,"#e0457b",{bek:"Kennst du den Absender persönlich?",geld:"Will die Schülerzeitung Geld oder ein Passwort?"})],
+      merke:"Echte Spam-Filter fragen viel mehr als zwei Fragen. Aber das Prinzip ist gleich: <b>Frage für Frage zur Entscheidung.</b>"}),
+    kiWisch({titel:"Gute Frage für den Baum?",punkte:10,leiste:"Baum-Fragen prüfen",links:[ICO_NEIN,"schlechte Frage"],rechts:[I7_ICONS.haken,"gute Frage"],
+      auftrag:"Kann der Roboter die Frage mit Ja oder Nein beantworten, nur durch Hinschauen?",
+      karten:[["Hat es Flügel?",true,"Sieht man sofort, Antwort Ja oder Nein."],["Ist es nett?",false,"Das sieht man nicht. Der Roboter kann das nicht prüfen."],
+        ["Wie heißt es?",false,"Darauf kann man nicht mit Ja oder Nein antworten."],["Hat es nur ein Auge?",true,"Klar zu sehen: Ja oder Nein."],
+        ["Mag es Pizza?",false,"Das sieht man nicht von außen."],["Hat es spitze Zähne?",true,"Hinschauen genügt."]],
+      merke:"Gute Fragen im Entscheidungsbaum sind <b>eindeutig</b>: Ja oder Nein, und man kann es <b>sehen oder messen</b>."}),
+    baumWerkstatt({titel:"Bau deinen eigenen Baum",punkte:20,dinge:[MO.horni,MO.flatter,MO.beiss,MO.zack],
+      fragen:[{t:"Hat es Flügel?",f:"f"},{t:"Hat es Hörner?",f:"h"},{t:"Hat es spitze Zähne?",f:"z"},{t:"Hat es nur ein Auge?",f:"e"},{t:"Hat es Punkte?",f:"p"}],
+      auftrag:"Setz drei Fragen in den Baum. Jedes Monster soll in einem eigenen Gehege landen. Dann: Testen!",
+      merke:"Du hast gerade einen Entscheidungsbaum <b>programmiert</b>. Die richtigen Fragen an der richtigen Stelle trennen alles sauber."}),
+    kiTraining({titel:"Die Futter-KI",punkte:15,klassen:T_KL,beispiele:T_BSP,tests:T_TEST,regel:"Im Zoo gilt: Monster mit <b>spitzen Zähnen</b> fressen Fleisch.",
+      auftrag:"Trainier die KI mit den Karten. Irrt sie sich beim Test? Dann ist eine Karte falsch beschriftet.",
+      merke:"Eine KI lernt nur aus ihren <b>Trainingsdaten</b>. Ist ein Beispiel falsch beschriftet, lernt sie etwas Falsches."}),
+    schneeFalle({titel:"Die Schnee-Falle",punkte:15,auftrag:"Trainier eine Bilder-KI, die Wölfe und Hunde unterscheiden soll. Dann teste sie!",
+      merke:"<b>Boah:</b> Das ist Forschern wirklich passiert! Die KI hatte gelernt: Schnee bedeutet Wolf. <b>Eine KI ist nur so gut wie ihre Beispiele.</b>"}),
+    memoryPaare({titel:"Lern-Wörter",punkte:10,auftrag:"Finde die Paare: Wort und Bedeutung.",
+      paare:[["Entscheidungsbaum","Ja-Nein-Fragen hintereinander","wie beim Zoo-Roboter"],["Merkmal","etwas, das man prüfen kann","z. B. Flügel, Hörner"],
+        ["Trainingsdaten","Beispiele, aus denen die KI lernt","die Trainings-Karten"],["Testen","mit neuen Beispielen prüfen","Monster, die die KI nie sah"],
+        ["Beschriftung","die richtige Antwort am Beispiel","„frisst Fleisch“"],["Verzerrung","einseitige Beispiele, falsches Lernen","Wolf = Schnee"]],
+      merke:"So lernt eine KI: <b>Beispiele sammeln, beschriften, trainieren, testen, verbessern.</b>"}),
+    blitzQuiz({titel:"Was lernt die KI?",punkte:10,auftrag:"Lies die Geschichte. Was passiert mit der KI?",
+      fragen:[{hinweise:["Eine KI soll Äpfel erkennen.","Sie hat nur rote Äpfel gesehen.","Jetzt kommt ein grüner Apfel."],richtig:"Sie erkennt ihn nicht",falsch:["Sie erkennt ihn sicher","Sie färbt ihn rot"]},
+        {hinweise:["Eine Gesichts-KI hat fast nur Erwachsene gesehen.","Jetzt soll sie Kinder erkennen.","Was passiert?"],richtig:"Sie macht mehr Fehler",falsch:["Sie ist bei Kindern besser","Nichts, KI ist immer fair"]},
+        {hinweise:["Eine Musik-KI hat nur Schlager gehört.","Du willst einen Rap.","Was kommt heraus?"],richtig:"Es klingt nach Schlager",falsch:["Ein perfekter Rap","Gar nichts"]}],
+      merke:"Einseitige Beispiele machen eine KI <b>einseitig</b>. Darum brauchen gute KIs viele verschiedene Beispiele."}),
+    blitz({titel:"Lern-Check",punkte:10,auftrag:"Sechs schnelle Fragen: Wie lernt eine KI?",fragen:[
+      ["Welche Fragen stellt ein Entscheidungsbaum?",["Ja-Nein-Fragen","Rätselfragen","gar keine"],0],
+      ["Woraus lernt eine KI?",["aus Trainingsdaten","aus dem Stromnetz","aus Träumen"],0],
+      ["Ein Beispiel ist falsch beschriftet. Was passiert?",["Die KI lernt etwas Falsches","Die KI merkt es sofort","Nichts"],0],
+      ["Warum hielt die KI den Hund für einen Wolf?",["wegen des Schnees","wegen der Farbe","Zufall"],0],
+      ["Wie prüft man, ob eine KI gut gelernt hat?",["mit neuen Beispielen testen","sie fragen, ob sie gut ist","gar nicht"],0],
+      ["Was macht eine KI besser?",["viele verschiedene Beispiele","mehr Strom","ein größerer Bildschirm"],0]],
+      merke:"Merksatz: <b>Eine KI ist nur so gut wie ihre Beispiele.</b>"}),
+    baumWerkstatt({titel:"Profi: Schwerer Baum",punkte:20,dinge:[MO.drago,MO.horni,MO.beiss,MO.flatter],
+      fragen:[{t:"Hat es Flügel?",f:"f"},{t:"Hat es Hörner?",f:"h"},{t:"Hat es spitze Zähne?",f:"z"},{t:"Hat es nur ein Auge?",f:"e"},{t:"Hat es Punkte?",f:"p"}],
+      auftrag:"Profi: Diese vier sehen sich ähnlicher. Finde drei Fragen, die alle trennen!",
+      merke:"Je ähnlicher die Dinge, desto klüger müssen die Fragen sein. KI-Forscher suchen genau solche trennenden Merkmale."}),
+    kiTraining({titel:"Profi: Die Nacht-KI",punkte:15,klassen:N_KL,beispiele:N_BSP,tests:N_TEST,regel:"Neue Regel: Monster mit <b>nur einem Auge</b> sind Nacht-Monster.",
+      auftrag:"Profi: Neue Regel, neue Fehler in den Karten. Trainier die KI, bis jeder Test stimmt.",
+      merke:"Profis prüfen ihre Trainingsdaten, bevor sie trainieren. Fehler in den Daten werden sonst zu Fehlern der KI."}),
+    entscheidBaum({titel:"Profi: Zoo mit Gästen",punkte:10,baum:ZOO,dinge:[MO.beiss,MO.glupsch,MO.horni,MO.drago,MO.zack,MO.flatter],
+      auftrag:"Profi: Neue Monster sind angekommen. Bring sie fehlerfrei durch den Baum!",
+      merke:"Ein Entscheidungsbaum funktioniert auch für Monster, die er noch nie gesehen hat. Das macht ihn nützlich."})]});
 }
 
 /* WP7 Block B „KI-Führerschein“ · Station 26: Die KI-Landkarte (Muster-Station, gebaut 20.12.2026).
