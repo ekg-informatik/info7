@@ -620,6 +620,13 @@ function seiteStation(st){
   if(AG){const art=$(".art i");if(art)art.outerHTML=agentArtIcon(sch.art);
     if(sch.auftrag){document.body.classList.add("ag-spiel");aufraeumListe.push(()=>document.body.classList.remove("ag-spiel"))}
     {const k=sch.labor?["lb-weit","lb-lab"]:["lb-weit"];document.body.classList.add(...k);aufraeumListe.push(()=>document.body.classList.remove(...k))}
+    /* Handy und iPad hoch (Talib 20.12.): Stationen sind für iPad quer/PC gebaut. Auf schmalen Bildschirmen wird die ganze
+       Stationsseite in iPad-quer-Breite (1180px) gebaut und mit zoom verkleinert, Klicks bleiben genau. Hochkant am Handy: Hinweis „Handy drehen“. */
+    {const dreh=document.createElement("div");dreh.className="lp-dreh";dreh.innerHTML=`<svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3" fill="#fff" stroke="#1f2340" stroke-width="2.4"/><circle cx="16" cy="25" r="1.4" fill="#1f2340"/></svg><span>Dreh dein Handy quer, dann ist alles größer.</span>`;
+     document.body.append(dreh);
+     const z=()=>{const w=innerWidth,h=innerHeight,klein=w<1100;document.body.classList.toggle("lp-zoom",klein);
+       document.documentElement.style.setProperty("--lpz",klein?Math.min(w/1180,Math.max(h,360)/600,1).toFixed(3):"1")};
+     z();addEventListener("resize",z);aufraeumListe.push(()=>{removeEventListener("resize",z);document.body.classList.remove("lp-zoom");dreh.remove()})}
     /* Eine Kopfzeile statt zwei: Teil-Punkte rücken in die Leiste – mehr Höhe fürs Aufgabenfeld */
     {const p0=$(".leiste .pts");if(p0&&!st.spiel)p0.insertAdjacentHTML("afterend",noteJetztHTML(st,prog))}
     {const lst=$(".leiste"),stp=$(".steps");if(lst&&stp&&innerWidth>=1000){stp.classList.add("in-leiste");lst.insertBefore(stp,lst.querySelector(".pts"))}}

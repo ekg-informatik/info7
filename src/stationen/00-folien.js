@@ -37,11 +37,15 @@ function folienZeigen(st,art){
 }
 /* Karte für Lehreransicht und Vorschau: nächste Station mit Folien + alle anderen */
 function folienKarte(naechste){const L=STATIONEN.filter(s=>s.folien);if(!L.length)return"";
-  const st=naechste&&naechste.folien?naechste:null;
-  queueMicrotask(()=>document.querySelectorAll("[data-fol]").forEach(b=>b.onclick=e=>{e.stopPropagation();const [id,art]=b.dataset.fol.split(":");folienZeigen(STATIONEN.find(s=>s.id===id),art)}));
-  return`<section class="w-karte w-fol"><div class="w-k-kopf"><h2>Beamer-Folien</h2><span class="w-zusatz">Einstieg und Abschluss, frei besprechen oder ablesen. Weiter mit Pfeiltaste oder Tippen.</span></div>
-    ${st?`<div class="w-fol-jetzt"><span class="w-fol-bild">${FOL_BILD[st.folien.einstieg?.[0]?.bild]||FOL_BILD.plan}</span><div><small>Nächste Stunde</small><b>${esc(st.titel)}</b></div>
-      ${st.folien.einstieg?`<button class="btn" data-fol="${st.id}:einstieg">Einstieg zeigen</button>`:""}${st.folien.abschluss?`<button class="btn ghost" data-fol="${st.id}:abschluss">Abschluss zeigen</button>`:""}</div>`:""}
-    <div class="w-fol-alle">${L.filter(s=>s!==st).map(s=>`<span class="w-fol-z"><b>${esc(s.titel)}</b>${s.folien.einstieg?`<button class="w-fol-mini" data-fol="${s.id}:einstieg">Einstieg</button>`:""}${s.folien.abschluss?`<button class="w-fol-mini" data-fol="${s.id}:abschluss">Abschluss</button>`:""}</span>`).join("")}</div></section>`}
+  /* Aufgeräumt 20.12.: eine Zeile. Auswahl steht auf der nächsten Stunde, andere Stationen über die Auswahlliste. */
+  const st=naechste&&naechste.folien?naechste:L[0];
+  queueMicrotask(()=>{const W=document.querySelector(".w-fol");if(!W)return;const sel=W.querySelector(".w-fol-wahl"),T=W.querySelector(".w-fol-titel"),B=W.querySelector(".w-fol-bild");
+    const akt=()=>STATIONEN.find(s=>s.id===sel.value);
+    sel.onchange=()=>{const x=akt();T.textContent=x.titel;B.innerHTML=FOL_BILD[x.folien.einstieg?.[0]?.bild]||FOL_BILD.plan;W.querySelector("small").textContent=x===naechste?"Nächste Stunde":"Andere Station"};
+    W.querySelectorAll("[data-art]").forEach(b=>b.onclick=e=>{e.stopPropagation();folienZeigen(akt(),b.dataset.art)})});
+  return`<section class="w-karte w-fol"><div class="w-fol-zeile"><span class="w-fol-bild">${FOL_BILD[st.folien.einstieg?.[0]?.bild]||FOL_BILD.plan}</span>
+    <div class="w-fol-text"><small>${st===naechste?"Nächste Stunde":"Beamer-Folien"}</small><b class="w-fol-titel">${esc(st.titel)}</b></div>
+    <label class="w-fol-l"><span>Beamer-Folien für</span><select class="w-fol-wahl">${L.map(s=>`<option value="${s.id}"${s===st?" selected":""}>${s.nr?s.nr+". ":""}${esc(s.titel)}</option>`).join("")}</select></label>
+    <button class="btn" data-art="einstieg">Einstieg</button><button class="btn ghost" data-art="abschluss">Abschluss</button></div></section>`}
 /* Nächste Station mit Datum ab heute für eine Klasse (Lehreransicht) */
 function folienNaechste(kl){try{const r=typeof regelDerKlasse==="function"?regelDerKlasse(kl):regelVon(kl),P=PFAD();if(!r||!r.start)return null;const ab=stAb(r.start),h=isoTag(new Date());const i=ab.findIndex(t=>t>=h);return i>=0?P[i]:null}catch(e){return null}}
