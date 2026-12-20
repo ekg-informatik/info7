@@ -406,6 +406,14 @@ const PIX={
   raetsel:["0111110","1100011","0000110","0001100","0001100","0000000","0001100"],
   zahlen:["0100100","1111111","0100100","0100100","1111111","0100100","0000000"],
 };
+/* Stationen 19–34 (20.12.2026): eigene Pixel-Symbole statt Schachbrett */
+PIX.rakete=["0001000","0011100","0011100","0111110","0110110","1111111","0100010"];
+PIX.code=["0000000","0100010","1000001","1000001","1000001","0100010","0000000"];
+PIX.karte=["1100011","1111011","1011111","1001101","1011101","1111111","1100011"];
+PIX.auge=["0000000","0011100","0100010","1001001","0100010","0011100","0000000"];
+PIX.muenze=["0011100","0111110","1101011","1100111","1101011","0111110","0011100"];
+Object.assign(PIX,{projekt1:PIX.rakete,projekt2:PIX.code,projekt3:PIX.robo,kistart:PIX.ki,kilernen:PIX.robo,kilandkarte:PIX.karte,prompt1:PIX.chat,prompt2:PIX.chat,
+  stimmtdas:PIX.suchen,echtoderki:PIX.auge,kikonto:PIX.passwort,kiturbo:PIX.rakete,kibudget:PIX.muenze,kiwdh:PIX.wdh});
 PIX.robobonus=PIX.robo;PIX.tipprennen=PIX.tippen;PIX.kimalen=PIX.ki;
 PIX.schlange=["0000000","1110000","0010000","0011100","0000100","0100111","0000000"];
 PIX.jagd=["0011100","0100010","1001001","1011101","1001001","0100010","0011100"];
@@ -476,7 +484,7 @@ function seiteStart(){
     </div></section>`;
   const KF={web:"#2f9bd6",projekt:"#f2643b",wdh:"#8a5bd6",ki:"#19b48f"};
   const weg=`<section class="sn-weg sn-weg-gross"><div class="sn-weg-kopf"><h2 class="sn-kopf"><span class="sn-kopf-ic weg">${W_IC.pfad}</span>${VS?"Lernpfad":"Dein Weg"}</h2><span class="sn-fort"><i><u style="width:${Math.round(fertig/pfad.length*100)}%"></u></i><b>${fertig}</b>&nbsp;von ${pfad.length} geschafft</span></div>
-    <ol class="sn-knoten" style="grid-template-columns:repeat(${Math.min(pfad.length,9)},minmax(0,1fr))">${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null;
+    <ol class="sn-knoten" style="--n:${Math.min(pfad.length,9)}">${pfad.map((x,i)=>{const p=s[x.id],stt=status(x),bw=p?.fertig&&!p.gestoppt?bewertung(x,p):null;
       const hier=x===akt&&!heroText;
       const tip=stt==="fertig"?`Note ${bw.z}${bw.stern?" ⭐":""}`:stt==="offen"?(p?"angefangen":"offen"):stt==="vorbei"?(p?"vorbei":"vorbei"):stt==="schluss"?"nächste Stunde":"kommt noch";
       return`<li style="--kf:${KF[x.kapitel]||"#2f9bd6"}"><button class="sn-k ${stt}${hier?" hier":""}" data-id="${x.id}" title="${x.nr||i+1}. ${esc(x.titel)}: ${tip}">
