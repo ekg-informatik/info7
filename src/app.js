@@ -502,7 +502,7 @@ function seiteStart(){
       :`<span class="sn-pill" title="Deine Punkte">${W_IC.stern}<b>${n}</b> Punkte</span>
       <span class="sn-pill sn-ich"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(t.name)}</b> · ${esc(sitzung.klasse)}</span><button class="sn-pill knopf" id="raus">Abmelden</button>`}${meisterPill}</div></header>
   <div class="sn-raster">
-    <div class="sn-links">${hero}${weg}${VS?kursplanKarte():""}</div>
+    <div class="sn-links">${hero}${weg}${VS?kursplanKarte()+(typeof folienKarte==="function"?folienKarte(STATIONEN.find(s=>s.folien)):""):""}</div>
     <div class="sn-rechts zwei">${rangKarte}${spiele}</div>
   </div>
   `;

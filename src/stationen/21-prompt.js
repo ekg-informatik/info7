@@ -16,7 +16,18 @@ const hatW=(F,sel,eig)=>[...pwCss(F[IX]).matchAll(/([^{}]+)\{([^}]*)\}/g)].some(
 const cssLuecke=(F,regel,fertig)=>{if(fertig(F))return;if(!/<\/style>/i.test(F[IX]||""))pwRegelRein(F,IX,"");lbLuecke(F,IX,"      "+regel,{vor:/<\/style>/})};
 const LAB={files:pwNotSeite,erbe:"projekt2",offen:IX,ansicht:IX,assets:()=>[wkDatei(wkMein())]};
 
-station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",kapitel:"projekt",
+const FOLIEN21={einstieg:[
+  {typ:"titel",titel:"Prompt-Werkstatt",unter:"Station 21",bild:"roboter",notiz:"Heute baut eine KI mit. Ihr seid die Chefs und gebt den Auftrag."},
+  {titel:"Was ist ein Prompt?",punkte:["Der Auftrag, den du der KI gibst","Je genauer, desto besser das Ergebnis","Was fehlt, muss die KI raten"],bild:"plan",notiz:"Frage an die Klasse: Wer hat schon mal mit einer KI geschrieben? Wofür?"},
+  {titel:"Wusstet ihr?",boah:"Jede Woche schreiben hunderte Millionen Menschen Prompts. Gut fragen ist eine neue Grundfertigkeit, so wie Lesen und Tippen.",bild:"browser",notiz:"Überleitung: Wer genau fragt, bekommt bessere Antworten. Das üben wir heute."},
+  {titel:"Sechs Bausteine für gute Prompts",punkte:["Ziel und Thema","Aufbau und Aussehen","Zielgruppe und Details"],bild:"bausteine",notiz:"Beispiel vorlesen: „Mach eine Seite über den Mars“ gegen einen Prompt mit allen sechs Bausteinen."},
+  {titel:"Aber Vorsicht",punkte:["Die KI kann sich irren und klingt trotzdem sicher.","Zahlen immer nachprüfen.","Keine Namen, Adressen oder Passwörter in den Chat."],bild:"lupe",notiz:"Die Station enthält einen Teil, in dem die KI eine falsche Zahl liefert. Mal sehen, wer es merkt."},
+  {typ:"los",titel:"Los geht's!",unter:"App öffnen · Station 21",bild:"rakete"}],
+ abschluss:[
+  {titel:"Zeigt her!",punkte:["Wer hat den besten Prompt geschrieben?","Wo hat die KI geschummelt?"],bild:"zeigen",notiz:"Zwei Prompts vorlesen lassen, die Klasse sagt, welche Bausteine drin sind."},
+  {typ:"merke",titel:"Merksatz",boah:"Du gibst den Auftrag, du prüfst das Ergebnis. Die KI ist ein Werkzeug.",bild:"merke"},
+  {titel:"Nächstes Mal",punkte:["Mi 20.01.: Ihr präsentiert eure Planetenseite.","Überlegt euch: Was ist euer schönster Teil?"],bild:"zeigen"}]};
+station({id:"projekt3",nr:21,ico:"🤖",titel:"Projekt III: Prompt-Werkstatt",kapitel:"projekt",folien:FOLIEN21,
   kurz:"Mit einer simulierten KI Planetenseiten bauen: genaue Prompts schreiben, KI-Antworten prüfen und KI-Tipps selbst einbauen",
   klp:"Informatik, Mensch und Gesellschaft: KI-Werkzeuge zielgerichtet nutzen und ihre Ergebnisse kritisch prüfen; Website mit HTML und CSS weiterentwickeln",
   schritte:[
