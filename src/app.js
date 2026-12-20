@@ -493,11 +493,14 @@ function seiteStart(){
     <p class="sn-platz-t">${VS?"Kinder fordern hier andere heraus, sobald ihre Station von heute geschafft ist.":platzFrei&&typeof platzGesperrt==="function"&&platzGesperrt()?"Station geschafft! Herausfordern geht nach der Stunde.":platzFrei?"Station geschafft? Fordere jemanden zum Duell heraus.":"Schaff zuerst deine Station von heute. Dann kannst du andere herausfordern."}</p>
     <div class="sn-platz-arten">${Object.values(KAMPF_ARTEN).slice(0,8).map(x=>`<span style="--f:${x.farbe||"#f2643b"}">${esc(x.titel.charAt(0)+x.titel.slice(1).toLowerCase().replace(/-(.)/g,(m,c)=>"-"+c.toUpperCase()))}</span>`).join("")}</div>
     ${kampfPlatzKarte(platzFrei)}</section>`:"";
+  /* Meister-Zone „Bau deinen Bot“ (bot/, eigenes Abenteuer): offen, sobald die Station von heute geschafft ist. */
+  const meisterOffen=VS||!akt||stAkt==="morgen"||heuteFertig().length>0;
+  const meisterPill=`<button class="sn-pill knopf sn-meister${meisterOffen?"":" zu"}" id="meister" title="${meisterOffen?"Bau deinen Bot: dein Abenteuer in der Meister-Zone":"Öffnet, wenn du deine Station von heute geschafft hast"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2.5"/><circle cx="12" cy="2.5" r="1.3"/><rect x="4" y="5" width="16" height="11" rx="4"/><circle cx="9" cy="10.5" r="1.4"/><circle cx="15" cy="10.5" r="1.4"/><path d="M8 19h8l1 3H7z"/></svg><b>Meister-Zone</b></button>`;
   document.body.classList.add("agent","sn");aufraeumListe.push(()=>document.body.classList.remove("agent","sn"));
   $("#app").innerHTML=`<header class="sn-top noprint"><div class="brand">${LOGO}<span>Informatik 7</span></div>
     <div class="sn-stats">${VS?`${vsLeiste(true)}`
       :`<span class="sn-pill" title="Deine Punkte">${W_IC.stern}<b>${n}</b> Punkte</span>
-      <span class="sn-pill sn-ich"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(t.name)}</b> · ${esc(sitzung.klasse)}</span><button class="sn-pill knopf" id="raus">Abmelden</button>`}</div></header>
+      <span class="sn-pill sn-ich"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(t.name)}</b> · ${esc(sitzung.klasse)}</span><button class="sn-pill knopf" id="raus">Abmelden</button>`}${meisterPill}</div></header>
   <div class="sn-raster">
     <div class="sn-links">${hero}${weg}${VS?kursplanKarte():""}</div>
     <div class="sn-rechts zwei">${rangKarte}${spiele}</div>
@@ -505,6 +508,9 @@ function seiteStart(){
   `;
   if(!VS&&!spOffen&&plusHeute()){const t=setInterval(()=>{if(spielplatzOffen()){clearInterval(t);toast("Der Spielplatz ist jetzt offen.");render()}},20000);aufraeumListe.push(()=>clearInterval(t))}
   kopfAktiv();if(typeof kampfPlatzAktiv==="function")kampfPlatzAktiv(platzFrei);
+  $("#meister").onclick=()=>{if(!meisterOffen)return toast("Die Meister-Zone öffnet, wenn du deine Station von heute geschafft hast.");
+    try{localStorage.setItem("if7-meister",JSON.stringify({t:VS?"vorschau":sitzung.klasse+"-"+sitzung.tier,n:VS?99:fertig,ab:Date.now()}))}catch(e){}
+    location.href="bot/"+(VS?"?vorschau":"")};
   document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const x=STATIONEN.find(y=>y.id===b.dataset.id),stt=status(x);
     if(stt==="zu")return toast("Schaff zuerst die Station davor.");
     if(stt==="vorbei")return toast("Diese Stunde ist vorbei. Jetzt ist eine neue Station dran.");

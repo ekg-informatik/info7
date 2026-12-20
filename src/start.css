@@ -308,6 +308,12 @@ body.sn:has(.sn-spielzeile) #app{padding-top:10px}body.sn:has(.sn-spielzeile) .s
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sn-kopf-ic{border-color:#0b0d1c;box-shadow:0 3px 0 #0b0d1c}}
 :root[data-theme="dark"] .sn-kopf-ic{border-color:#0b0d1c;box-shadow:0 3px 0 #0b0d1c}
 .sn-weg-gross .sn-weg-kopf{margin-bottom:12px!important}
+
+/* Meister-Zone (Bau deinen Bot) */
+.sn-meister{gap:7px;border-color:var(--i7-lila);color:var(--i7-lila-dunkel)}
+.sn-meister svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.sn-meister:hover{background:var(--i7-lila-hell)}
+.sn-meister.zu{border-color:var(--sn-rand);color:var(--i7-grau);opacity:.75}
 /* Kursplan 7–10 in der Lehrer-Vorschau (19.12.2026) */
 .kpl{margin-top:16px}
 .kpl-hinw{font-size:.84rem;color:var(--muted)}
