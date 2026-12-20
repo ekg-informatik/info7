@@ -989,3 +989,15 @@ button.nchip.lehrer{outline:2px solid var(--ink);outline-offset:1px}
 .link.lm{opacity:.3;filter:grayscale(1)}.link.lm.an{opacity:1;filter:none}.nw{white-space:nowrap}
 .note-jetzt{margin-left:10px;white-space:nowrap;font:600 .9rem var(--sans);color:var(--ink);background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:3px 10px}
 .note-jetzt b{font-weight:800}
+/* „Ich hänge“ (19.12.2026) und Hänge-Karte der Lehrkraft */
+.nav .haenge{margin-left:auto;font-size:.95rem;min-height:40px;padding:6px 14px;transition:background .3s,color .3s,transform .2s}
+.nav .haenge.an{background:#fff1c4;color:#7a4b00;border-color:#e8b931}
+.w-haenge{border-left:5px solid #e8b931}
+.w-hg{display:grid;grid-template-columns:minmax(180px,1.2fr) 2fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line);animation:wHgRein .35s ease both}
+.w-hg:first-of-type{border-top:0}
+.w-hg-teil small{display:block;color:var(--muted);font-size:.84rem}
+.w-hg-kinder{display:flex;flex-wrap:wrap;gap:6px}
+.w-hg-kind{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:99px;background:var(--surface-2,#f1f3fb);font-size:.88rem}
+.w-hg-kind.hand{background:#fff1c4;font-weight:700}
+@keyframes wHgRein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.w-hg{grid-template-columns:1fr}}

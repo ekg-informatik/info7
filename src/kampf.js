@@ -1479,8 +1479,8 @@ function abzAlbum(){const s=abzStand(),offen=new Set(abzOffen(s));
    Nur wer seinen Spielplatz offen hat (Station geschafft), erscheint in der Liste. Nur Figuren, keine Namen. */
 const PLATZ={an:null,liste:[],frageId:null,warteBis:0,fehlt:false,laeuft:false,timer:0,offen:false,dlg:null};
 /* Herausfordern während der Stunde (nach geschaffter Station)? Info5: ja, mit Pause zwischen zwei Herausforderungen (Talib 16.12.2026).
-   WP7: erst nach der Stunde (Talib 09.12.2026: 59 Herausforderungen in 30 Minuten). */
-const PLATZ_IN_STUNDE=false,PLATZ_PAUSE=5*60000;
+   WP7: bis 19.12. erst nach der Stunde (09.12.: 59 Herausforderungen in 30 Min.). Seit 19.12.2026 wie Info5: nach geschaffter Station, mit 5 Min. Pause (Talib: Knopf ging nicht). */
+const PLATZ_IN_STUNDE=true,PLATZ_PAUSE=5*60000;
 const platzGesperrt=()=>kampfInStunde()&&!PLATZ_IN_STUNDE;
 const platzPauseRest=()=>kampfInStunde()?Math.max(0,PLATZ_PAUSE-(Date.now()-(lsGet("if7-fz")||0))):0;
 const kampfDuelle=()=>Object.keys(KAMPF_ARTEN).filter(a=>a!=="boss");

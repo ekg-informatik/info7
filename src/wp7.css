@@ -1424,3 +1424,118 @@ button.pw-m{cursor:pointer}button.pw-m:hover{text-decoration:line-through;text-d
 .lb-schritte li.jetzt .lb-sn{background:#fff;color:var(--i7-lila);animation:none;width:28px;height:28px;font-size:.95rem}
 .lb-schritte li.jetzt code,body.lb-weit .lb-schritte li.jetzt code{background:var(--i7-sonne);color:var(--i7-tinte);border-radius:8px;padding:2px 8px;font:700 1.02em "Hyperlegible Mono",monospace;box-shadow:0 2px 0 #c99a00}
 .lb-schritte li.jetzt::after{content:"";position:absolute;left:22px;bottom:-11px;border:8px solid transparent;border-bottom:0;border-top-color:var(--i7-lila-dunkel,#5a3fd6)}
+/* ===== KI-Führerschein (00-ki.js, 20.12.2026) ===== */
+/* KI-Landkarte */
+body.lb-weit .os-schirm .kb-feld.kil,.kb-feld.kil,body.lb-weit .os-schirm .kb-feld.kist,.kb-feld.kist,body.lb-weit .os-schirm .kb-feld.kgg,.kb-feld.kgg{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden}
+.kb-feld.kil{padding:0!important;gap:0!important;border:2.5px solid #1f2340;border-radius:12px;background:#2a86c2}
+.kil-meer{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 40%,#7fd3f0,#3aa7d8 60%,#2a86c2);overflow:hidden;border-radius:10px 10px 0 0}
+.kil-welle{position:absolute;left:-10%;width:120%;height:40px;background:repeating-radial-gradient(ellipse 30px 8px at 30px 20px,rgba(255,255,255,.28) 0 2px,transparent 3px 30px);opacity:.6;animation:kilWelle 9s linear infinite}
+.kil-welle.w1{top:46%}.kil-welle.w2{top:12%;animation-duration:13s;animation-direction:reverse;opacity:.35}
+@keyframes kilWelle{from{transform:translateX(0)}to{transform:translateX(60px)}}
+.kil-insel{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(110px,17%,170px);aspect-ratio:12/8;border:0;background:none;padding:0;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1),filter .3s}
+.kil-insel:hover{transform:translate(-50%,-50%) scale(1.06)}
+.kil-land{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 0 rgba(20,60,100,.35))}
+.kil-ico{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:38%;aspect-ratio:1;background:#fff;border:2.5px solid #1f2340;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 0 #1f2340;transition:transform .3s}
+.kil-ico svg{width:72%;height:72%}
+.kil-insel b{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);background:#1f2340;color:#fff;font:600 .82rem var(--sans);padding:2px 9px;border-radius:99px;white-space:nowrap}
+.kil-insel.besucht .kil-ico,.kil-insel.treffer .kil-ico{background:var(--if)}
+.kil-insel.besucht .kil-ico svg,.kil-insel.treffer .kil-ico svg{filter:drop-shadow(0 0 0 #fff)}
+.kil-insel.treffer{animation:kilJa .6s ease}
+.kil-insel.nein{animation:kilNein .45s ease}
+@keyframes kilJa{40%{transform:translate(-50%,-50%) scale(1.14)}}
+@keyframes kilNein{20%,60%{transform:translate(calc(-50% - 6px),-50%)}40%,80%{transform:translate(calc(-50% + 6px),-50%)}}
+.kil-boot{position:absolute;left:50%;top:52%;width:52px;transform:translate(-50%,-50%);transition:left .85s cubic-bezier(.45,.05,.3,1),top .85s cubic-bezier(.45,.05,.3,1);animation:kilSchauk 2.4s ease-in-out infinite;pointer-events:none;z-index:3}
+.kil-boot.links svg{transform:scaleX(-1)}
+@keyframes kilSchauk{50%{rotate:5deg}}
+.kil-info{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%) scale(.9);opacity:0;pointer-events:none;display:flex;gap:10px;align-items:flex-start;width:min(360px,46%);background:#fff;border:2.5px solid #1f2340;border-top:6px solid var(--if,#2f6fd6);border-radius:14px;padding:10px 12px;box-shadow:0 5px 0 #1f2340;transition:opacity .3s,transform .35s cubic-bezier(.3,1.4,.5,1);z-index:4;color:#1f2340}
+.kil-info.an{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.kil-info p{margin:2px 0;font-size:.88rem;line-height:1.35}
+.kil-i-ico{flex:none;width:40px;height:40px;border-radius:50%;background:var(--if);border:2px solid #1f2340;display:grid;place-items:center}.kil-i-ico svg{width:70%}
+.kil-tools{display:flex;flex-wrap:wrap;gap:4px}.kil-tools span{background:#eef2fb;border-radius:99px;padding:1px 8px;font-weight:700;font-size:.8rem}
+.kil-kosten{display:flex;gap:5px;align-items:center;color:#7a4b00}.kil-kosten svg{width:16px;flex:none}
+.kil-post{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fffaf0;border-top:2px solid #1f2340;animation:kilPost .45s cubic-bezier(.3,1.4,.5,1)}
+.kil-post small{display:block;color:#6b6f88;font-size:.78rem}.kil-post b{font-size:1.02rem}
+.kil-fl{width:46px;flex:none}.kil-fl svg{width:100%}
+.kil-zahl{margin-left:auto;font-size:.95rem}.kil-zahl b{font:400 1.3rem "Lilita One",sans-serif}
+@keyframes kilPost{from{transform:translateY(20px);opacity:0}}
+/* KI-Studio mit Credits */
+.kb-feld.kist{gap:8px!important;padding:10px 14px!important;color:#1f2340;background:rgba(255,255,255,.72);border-radius:12px}
+.kist-kopf{display:flex;gap:10px;align-items:stretch}
+.kist-mission{flex:1;background:#fff;border:2px solid #1f2340;border-radius:12px;padding:6px 12px}.kist-mission small{display:block;color:#6b6f88;font-size:.76rem}.kist-mission b{font-size:.98rem}
+.kist-konto{display:flex;align-items:center;gap:6px;background:#fff1c4;border:2px solid #1f2340;border-radius:12px;padding:4px 12px;box-shadow:0 3px 0 #1f2340}
+.kist-konto svg{width:24px}.kist-konto b{font:400 1.6rem "Lilita One",sans-serif;min-width:1.6em;text-align:right}.kist-konto small{font-size:.75rem;color:#7a4b00}
+.kist-konto.zahlt{animation:kistZahl .6s ease}.kist-konto.leer{animation:kilNein .45s ease;background:#f9bebe}
+@keyframes kistZahl{30%{transform:scale(1.12);background:#ffd23f}}
+.kist-haupt{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+.kist-links{display:flex;flex-direction:column;gap:6px;min-height:0}
+.kist-schritt{margin:0;font-weight:700;font-size:.85rem;display:flex;align-items:center;gap:6px}.kist-schritt i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#1f2340;color:#fff;display:grid;place-items:center;font-size:.75rem}
+.kist-reihe{display:flex;align-items:center;gap:10px}.kist-reihe .kist-schritt{flex:none}
+.kist-tools{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.kist-tool{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:center;text-align:left;background:#fff;border:2px solid #1f2340;border-radius:10px;padding:5px 4px;cursor:pointer;transition:transform .15s,background .25s,box-shadow .2s;box-shadow:0 2px 0 #1f2340;color:#1f2340}
+.kist-tool span{width:26px;height:26px;grid-row:span 2}.kist-tool span svg{width:100%;height:100%}.kist-tool b{font-size:.85rem}.kist-tool small{font-size:.72rem;color:#7a4b00}
+.kist-tool:hover{transform:translateY(-2px)}.kist-tool.an{background:color-mix(in srgb,var(--if) 22%,#fff);box-shadow:0 0 0 3px var(--if),0 2px 0 #1f2340}
+.kist-chips{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;overflow:auto;min-height:0}
+.kist-chip{border:2px solid #1f2340;background:#fff;border-radius:99px;padding:3px 10px;font-size:.82rem;cursor:pointer;transition:background .2s,transform .15s;color:#1f2340}
+.kist-chip:hover{transform:translateY(-1px)}.kist-chip.an{background:#1f2340;color:#fff}
+.kist-chat{background:#f4f6fc;border:2px solid #1f2340;border-radius:12px;padding:8px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.kist-leer{margin:auto;text-align:center;color:#6b6f88;font-size:.88rem}.kist-leer svg{width:46px}
+.kist-msg{display:flex;gap:6px;align-items:flex-end;animation:kilPost .35s ease}.kist-msg.du{justify-content:flex-end}
+.kist-av{width:28px;flex:none}.kist-av svg{width:100%}
+.kist-bl{max-width:88%;background:#fff;border:1.5px solid #c9cfe3;border-radius:12px 12px 12px 4px;padding:6px 10px;font-size:.88rem}
+.kist-msg.du .kist-bl{background:#2f6fd6;color:#fff;border-color:#2f6fd6;border-radius:12px 12px 4px 12px}
+.kist-msg.tippt i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#9aa0b8;animation:kistPunkt 1s infinite}.kist-msg.tippt i:nth-child(2){animation-delay:.15s}.kist-msg.tippt i:nth-child(3){animation-delay:.3s}
+.kist-msg.tippt small{margin-left:6px;color:#6b6f88}
+@keyframes kistPunkt{50%{transform:translateY(-4px);opacity:.5}}
+.kist-krit{margin:4px 0 0;color:#a3341f;font-size:.82rem}.kist-gut{margin:4px 0 0;color:#0f7a5f;font-weight:700}
+.kist-unten{display:flex;gap:8px;align-items:center}
+.kist-prompt{flex:1;min-height:38px;background:#fff;border:2px solid #1f2340;border-radius:10px;padding:6px 10px;font-size:.88rem}.kist-prompt em{color:#9aa0b8}
+.kist-senden{white-space:nowrap}
+/* Ergebnis-Bilder */
+.ki-plakat{width:190px;max-width:100%;aspect-ratio:3/4;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px;background:#e9e9ef;border:2px solid #1f2340;text-align:center}
+.ki-plakat b{font:400 1.05rem "Lilita One",sans-serif}
+.ki-plakat.g1{background:#fff1c4}.ki-plakat.g2,.ki-plakat.g3{background:linear-gradient(160deg,#ffd23f,#f2643b)}.ki-plakat.g3 b{font-size:1.25rem}
+.kip-dinge{display:flex;gap:10px;align-items:center;justify-content:center;flex:1}
+.kip-blob{width:60px;height:46px;border-radius:40% 60% 50% 50%;background:#c98e5a;filter:blur(2px)}.kip-blob.grau{background:#b8bccb}
+.kip-brezel{width:62px;height:50px;border:9px solid #b8692e;border-radius:50% 50% 45% 45%;position:relative}.kip-brezel::after{content:"";position:absolute;left:50%;top:-4px;width:9px;height:44px;background:#b8692e;transform:translateX(-50%) rotate(30deg)}
+.kip-apfel{width:34px;height:32px;border-radius:50%;background:#e0453b;border:2px solid #1f2340}
+.ki-lied{background:#1f2340;color:#fff;border-radius:10px;padding:10px 12px;max-width:260px}.ki-lied b{display:block;margin-bottom:4px}.ki-lied p{margin:0;font-size:.86rem;opacity:.92}
+.kli-wellen{display:flex;gap:3px;height:22px;align-items:flex-end;margin-bottom:6px}.kli-wellen i{width:5px;background:#e0457b;border-radius:3px;animation:kliW 1s ease-in-out infinite}
+.kli-wellen i:nth-child(1){height:40%}.kli-wellen i:nth-child(2){height:90%;animation-delay:.1s}.kli-wellen i:nth-child(3){height:60%;animation-delay:.2s}.kli-wellen i:nth-child(4){height:100%;animation-delay:.3s}.kli-wellen i:nth-child(5){height:50%;animation-delay:.4s}
+@keyframes kliW{50%{transform:scaleY(.4)}}
+.ki-lied.g0 .kli-wellen i{animation:none;opacity:.5}
+/* Gratis-Grenze */
+.kb-feld.kgg{gap:8px!important;padding:10px 14px!important;color:#1f2340}
+.kgg-app{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid #1f2340;border-radius:14px;padding:10px;overflow:hidden}
+.kgg-kopf{display:flex;align-items:center;gap:8px}.kgg-logo{width:28px}.kgg-logo svg{width:100%}
+.kgg-plan{background:#eef2fb;border-radius:99px;padding:1px 9px;font-size:.78rem;font-weight:700}.kgg-rest{margin-left:auto;font-size:.85rem;color:#6b6f88}
+.kgg-galerie{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kgg-platz{border:2px dashed #c9cfe3;border-radius:10px}
+.kgg-bild{margin:0;border:2px solid #1f2340;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;animation:kggRein .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--v)}
+.kgg-bild svg{flex:1;min-height:0;width:100%;background:color-mix(in srgb,var(--gf) 12%,#fff)}.kgg-bild figcaption{font-size:.78rem;padding:3px 6px;border-top:1.5px solid #1f2340}
+@keyframes kggRein{from{opacity:0;transform:scale(.8);filter:blur(6px)}}
+.kgg-eingabe{display:flex;gap:8px;align-items:center}.kgg-eingabe span{flex:1;border:2px solid #c9cfe3;border-radius:10px;padding:6px 10px;font-size:.9rem}
+.kgg-sperre{position:absolute;inset:0;background:rgba(31,35,64,.55);display:grid;place-items:center;animation:kggDunkel .4s ease;backdrop-filter:blur(2px)}
+@keyframes kggDunkel{from{opacity:0}}
+.kgg-s-karte{background:#fff;border:2.5px solid #1f2340;border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 6px 0 #1f2340;animation:kilPost .5s cubic-bezier(.3,1.4,.5,1);max-width:320px}
+.kgg-s-karte p{margin:4px 0 8px}#ggu{font:400 1.2rem "Lilita One",sans-serif}
+.kgg-schloss{display:block;width:34px;margin:0 auto 4px}.kgg-schloss svg{width:100%}
+.kgg-pro{display:flex;flex-direction:column;gap:3px;background:linear-gradient(135deg,#7a5af5,#e0457b);color:#fff;border-radius:12px;padding:8px}.kgg-pro small{opacity:.85;font-size:.72rem}
+.kgg-frage{display:flex;flex-direction:column;gap:6px;animation:kilPost .4s ease}
+.kgg-a{text-align:left;border:2px solid #1f2340;background:#fff;border-radius:10px;padding:6px 12px;font-size:.9rem;cursor:pointer;transition:background .2s;color:#1f2340}
+.kgg-a.falsch{background:#f9bebe;text-decoration:line-through;opacity:.7}.kgg-a.richtig{background:#caecc8;font-weight:700}
+.kgg-erkl{margin:0;font-size:.86rem;min-height:1.2em;color:#7a4b00}
+.kgg-wisch{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #1f2340;border-radius:12px;padding:10px 16px;font-size:1.05rem;color:#1f2340}.kgg-wisch svg{width:28px;flex:none}
+@media (prefers-reduced-motion:reduce){.kil-welle,.kil-boot,.kli-wellen i{animation:none}}
+.kist-mission{padding:3px 12px!important}.kist-mission b{font-size:.92rem!important}.kist-konto b{font-size:1.35rem!important}
+.kist-chat .ki-plakat{width:104px}.kist-chat .ki-plakat b{font-size:.85rem}.kist-chat .kip-brezel{width:44px;height:36px;border-width:7px}.kist-chat .kip-brezel::after{height:32px;width:7px}.kist-chat .kip-apfel{width:24px;height:22px}.kist-chat .ki-plakat small{font-size:.62rem}
+.kist-chat .ki-lied p{font-size:.8rem}
+.kist-tool{padding:3px 6px!important}
+.kist-reveal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;background:#fff;border:3px solid #1f2340;border-radius:18px;padding:12px 22px;box-shadow:0 8px 0 #1f2340,0 20px 40px rgba(31,35,64,.3);display:flex;flex-direction:column;align-items:center;gap:6px;animation:kistReveal .7s cubic-bezier(.3,1.5,.5,1) both}
+.kist-reveal small{font-weight:700;color:#6b6f88;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}.kist-reveal p{margin:0;font-size:.9rem}
+@keyframes kistReveal{from{opacity:0;transform:translate(-50%,-40%) scale(.6) rotate(-4deg)}}
+.kip-brezel{width:70px!important;height:56px!important;border:0!important}.kip-brezel::after{display:none}.kip-brezel svg{width:100%;height:100%}
+.kist-chat .kip-brezel{width:46px!important;height:38px!important}
+.kist-reveal .ki-plakat{width:150px}
+.kb-feld.kgg.mit-frage{flex-direction:row!important;gap:12px!important}
+.kgg.mit-frage .kgg-app{flex:1.2}.kgg.mit-frage .kgg-frage{flex:1;justify-content:center}
+.kgg.mit-frage .kgg-frage b{font:400 1.25rem "Lilita One",sans-serif;margin-bottom:4px}

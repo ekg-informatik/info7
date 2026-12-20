@@ -381,9 +381,10 @@ function heuteZeilen(kl,kinder){const d=lDaten,heute=new Date().toDateString(),z
       const tag=new Date(p.fertig||p.start||0).toDateString();if(tag!==heute)return;
       const bw=bewertung(st,p),pz=bw.pz,f=p.fehler||{},fGes=Object.values(f).reduce((a,b)=>a+b,0),fHier=f[p.schritt||0]||0,min=Math.round((p.aktiv||0)/60000);
       const sk=Object.keys(p.skip||{}).length,n=st.schritte.length,fertig=!unfertig(p);
-      const hinweis=[!p.fertig&&fHier>=3?"hängt an diesem Teil":fertig&&min<15?"sehr schnell fertig":fGes>=12?"viele Fehlversuche":"",sk?`${sk} übersprungen`:""].filter(Boolean).join(" · ");
+      const hinweis=[!p.fertig&&p.hand&&p.hand.teil===(p.schritt||0)&&Date.now()-p.hand.t<30*60000?"drückt „Ich hänge“":!p.fertig&&fHier>=3?"hängt an diesem Teil":fertig&&min<15?"sehr schnell fertig":fGes>=12?"viele Fehlversuche":"",sk?`${sk} übersprungen`:""].filter(Boolean).join(" · ");
       z.push({k,name:namen[k.id]||t.name,z:bw.z,note:bw.note,stern:bw.stern,lehrer:bw.lehrer,kid:k.id,sid:APP.id(st,p),erst:p.erst&&p.erst.pz!==pz?p.erst.pz:null,st:st.titel,pz,fertig,
-        vorl:!!bw.vorl,teil:Math.min(p.schritt||0,n),n,min,fGes,hinweis,da:k.besetzt})})});
+        vorl:!!bw.vorl,teil:Math.min(p.schritt||0,n),n,min,fGes,hinweis,da:k.besetzt,
+        stObj:st,ti:p.schritt||0,haengt:!p.fertig&&(fHier>=3||(p.hand&&p.hand.teil===(p.schritt||0)&&Date.now()-p.hand.t<30*60000)),hand:!p.fertig&&!!(p.hand&&p.hand.teil===(p.schritt||0))})})});
   return z.sort((a,b)=>(b.hinweis?1:0)-(a.hinweis?1:0)||a.name.localeCompare(b.name,"de"))}
 
 /* Stationen öffnen/schließen (Reiter „Stationen“) */
@@ -473,6 +474,16 @@ function lehrerZeigen(){
   const reiter=`<nav class="w-reiter noprint" role="tablist">${L_TABS.map(([t,n])=>`<button role="tab" class="${t===lTab?"an":""}" aria-selected="${t===lTab}" data-tab="${t}">${n}${t==="heute"&&hilfe?`<em>${hilfe}</em>`:""}</button>`).join("")}</nav>`;
   const nk=(x)=>`<button class="w-note ${noteKl(x.note)}${x.lehrer?" lehrer":""}${x.vorl&&!x.lehrer?" vorl":""}" data-ln="${x.kid}|${x.sid}" title="${x.lehrer?"Von dir festgelegt. ":x.vorl?"Nicht fertig: Note nach demselben Maßstab wie alle. Das Kind sieht sie nicht. ":""}Klicken: Note selbst festlegen">${x.note}${x.lehrer?" ✎":""}</button>`;
   let inhalt="";
+  /* Hänge-Karte (19.12.2026): Wo hängen gerade Kinder? Ein Knopf gibt den Teil für alle frei (volle Punkte, z. B. bei einem Fehler in der Aufgabe). */
+  const frei=regelDerKlasse(kl).stationen._frei||{};
+  const haengen={};hz.filter(x=>x.haengt).forEach(x=>{const k=x.stObj.id+"|"+x.ti;(haengen[k]=haengen[k]||{st:x.stObj,ti:x.ti,kinder:[]}).kinder.push(x)});
+  const freiListe=Object.entries(frei).flatMap(([sid,l])=>(Array.isArray(l)?l:[]).map(ti=>({st:STATIONEN.find(s=>s.id===sid),ti}))).filter(x=>x.st);
+  const haengeKarte=Object.keys(haengen).length||freiListe.length?`<section class="w-karte w-haenge"><div class="w-k-kopf"><h2>Hier hängen gerade Kinder</h2><span class="w-zusatz">„Ich hänge“ gedrückt oder 3 Fehlversuche am selben Teil</span></div>
+    ${Object.values(haengen).sort((a,b)=>b.kinder.length-a.kinder.length).map(g=>{const ist=(frei[g.st.id]||[]).includes(g.ti);return`<div class="w-hg"><div class="w-hg-teil"><b>Teil ${g.ti+1}: ${esc(g.st.schritte[g.ti]?.titel||"")}</b><small>${esc(g.st.titel)}</small></div>
+      <div class="w-hg-kinder">${g.kinder.map(x=>`<span class="w-hg-kind${x.hand?" hand":""}" title="${x.hand?"hat „Ich hänge“ gedrückt":"3 oder mehr Fehlversuche"}">${wBild(x.k.tier,22)}${esc(x.name)}</span>`).join("")}</div>
+      <button class="w-btn${ist?" zwei":""} klein" data-frei="${g.st.id}|${g.ti}">${ist?"Freigabe zurücknehmen":"Teil für alle freigeben"}</button></div>`}).join("")}
+    ${freiListe.filter(x=>!haengen[x.st.id+"|"+x.ti]).map(x=>`<div class="w-hg"><div class="w-hg-teil"><b>Teil ${x.ti+1}: ${esc(x.st.schritte[x.ti]?.titel||"")}</b><small>${esc(x.st.titel)} · für alle freigegeben</small></div><div class="w-hg-kinder"></div><button class="w-btn zwei klein" data-frei="${x.st.id}|${x.ti}">Freigabe zurücknehmen</button></div>`).join("")}
+    <p class="w-hinweis" style="margin:8px 0 0">Freigeben heißt: Alle, die an diesem Teil sind oder noch hinkommen, bekommen ihn mit vollen Punkten geschafft. Die Kinder merken es innerhalb einer Minute.</p></section>`:"";
   if(lTab==="heute"){
     inhalt=!hz.length?`<section class="w-karte w-leer"><span class="w-gross">🌤️</span><div><h2>Noch ist es ruhig</h2><p class="muted">Heute hat in ${esc(kl)} noch niemand gearbeitet. Sobald Kinder anfangen, siehst du hier, wer wo ist und wer Hilfe braucht. Die Seite aktualisiert sich alle 20 Sekunden.</p></div></section>`
     :`<section class="w-karte"><div class="w-k-kopf"><h2>Heute in ${esc(kl)}</h2><div class="w-rechts"><span class="w-zusatz">aktualisiert sich alle 20 Sekunden · Kinder mit Hinweis oben</span><button class="w-btn zwei klein" id="kopie">Noten kopieren</button></div></div>
@@ -571,7 +582,7 @@ function lehrerZeigen(){
       </div></div>`;
   }
   const y=scrollY;
-  $("#app").innerHTML=kopfHtml+status+namenBereit+reiter+`<div class="w-seite" id="lb">${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
+  $("#app").innerHTML=kopfHtml+status+namenBereit+reiter+`<div class="w-seite" id="lb">${lTab==="heute"?haengeKarte:""}${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
   if($("#laden2"))$("#laden2").onchange=namenDateiLaden;if($("#ubForm"))$("#ubForm").onsubmit=e=>{e.preventDefault();uebergabeOeffnen($("#ubCode").value)};
   scrollTo(0,y);
   binde();
@@ -579,6 +590,11 @@ function lehrerZeigen(){
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{lTab=b.dataset.tab;lsSet(APP.pre+"-ltab",lTab);lehrerZeigen();const r=$(".w-reiter");if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView({block:"start"})});
   $("#frei").onclick=()=>lAktion(()=>db.lFreigabe(kl,offen?{zu_bis:Date.now()+FREIGABE_MIN*60000}:{offen_bis:Date.now()+FREIGABE_MIN*60000}));
   if($("#plan"))$("#plan").onclick=()=>lAktion(()=>db.lFreigabe(kl,{}));
+  document.querySelectorAll("[data-frei]").forEach(b=>b.onclick=async()=>{const [sid,t]=b.dataset.frei.split("|"),ti=+t,neu={...regelDerKlasse(kl).stationen},f={...(neu._frei||{})};
+    const l=new Set(f[sid]||[]);const an=!l.has(ti);an?l.add(ti):l.delete(ti);if(l.size)f[sid]=[...l].sort((x,y)=>x-y);else delete f[sid];
+    if(Object.keys(f).length)neu._frei=f;else delete neu._frei;b.disabled=true;
+    try{await db.lStationen(kl,neu);if(lDaten?.regeln?.[kl])lDaten.regeln[kl].stationen=neu;toast(an?`Teil ${ti+1} ist für alle freigegeben.`:`Freigabe für Teil ${ti+1} zurückgenommen.`)}catch(e){toast("Hat nicht geklappt: "+(e.message||e))}
+    await lehrerLaden()});
   $("#kaendern").onclick=()=>klasseDialog(kl);if($("#kaendern2"))$("#kaendern2").onclick=()=>klasseDialog(kl);
   document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>kindDialog(b.dataset.kind));
   document.querySelectorAll("[data-ln]").forEach(b=>b.onclick=()=>{const [id,stid]=b.dataset.ln.split("|"),st=STATIONEN.find(x=>x.id===stid),k=kinder.find(x=>x.id===id);
