@@ -320,6 +320,7 @@ function vorschauStart(reset){
         <div class="w-v-zahlen"><span><b>${P.length}</b>Stationen</span>${G.length?`<span><b>${G.length}</b>Spiele</span>`:""}${jetzt>=0?`<span class="jetzt"><b>${APP.nr(P[jetzt],jetzt)}</b>diese Woche</span>`:""}</div></section>
       <section class="w-v-kap"><h2>Lernpfad<span>${gruppen.map(g=>`<i class="w-v-leg" style="--kf:${kFarbe(g.liste[0][0],g.liste[0][1])}">${esc(KAPITEL_NAME[g.kap]||g.kap||"")}</i>`).join("")}</span></h2>
         <div class="w-stk-raster">${P.map((st,i)=>karte(st,i)).join("")}</div></section>
+      ${typeof folienKarte==="function"?folienKarte(P[jetzt]||P.find(s=>s.folien)):""}
       <section class="w-v-kap"><h2>Spielplatz<span>ohne Note</span></h2>
         <div class="w-v-spiele">${typeof kampfPlatzKarte==="function"?kampfPlatzKarte(true):""}${G.map(x=>`<button class="w-v-spiel" data-id="${x.id}">${pix(x.id,24)}<b>${esc(x.titel)}</b></button>`).join("")}</div></section>
       <p class="w-hinweis" style="text-align:center;margin-top:18px">Version ${VERSION}</p>
@@ -582,7 +583,7 @@ function lehrerZeigen(){
       </div></div>`;
   }
   const y=scrollY;
-  $("#app").innerHTML=kopfHtml+status+namenBereit+reiter+`<div class="w-seite" id="lb">${lTab==="heute"?haengeKarte:""}${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
+  $("#app").innerHTML=kopfHtml+status+namenBereit+reiter+`<div class="w-seite" id="lb">${lTab==="heute"?haengeKarte+(typeof folienKarte==="function"?folienKarte(folienNaechste(kl)):""):""}${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
   if($("#laden2"))$("#laden2").onchange=namenDateiLaden;if($("#ubForm"))$("#ubForm").onsubmit=e=>{e.preventDefault();uebergabeOeffnen($("#ubCode").value)};
   scrollTo(0,y);
   binde();

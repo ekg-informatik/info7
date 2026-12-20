@@ -375,7 +375,7 @@ function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Qu
   const serie=()=>{const c=el.querySelector("#bzc");c.querySelector("b").textContent=d.serie;c.classList.toggle("heiss",d.serie>=3);c.classList.remove("plopp");void c.offsetWidth;c.classList.add("plopp")};
   const ende=()=>{clearInterval(tick);el.querySelector(".bz2").classList.add("fertig");el.querySelector("#bzq").innerHTML=`${d.ohne} von ${F.length} ohne Fehler!`;el.querySelector("#bza").innerHTML="";
     el.querySelector("#bzn").innerHTML=d.bonus?`${BL} ${d.bonus}× Blitz-Bonus`:"";el.querySelector("#bzr").style.visibility="hidden";el.querySelector("#bzi").innerHTML=""};
-  const zeig=()=>{if(d.i>=F.length)return ende();const [q,a,r]=F[d.i];t0=Date.now();warte=false;
+  let rJetzt=0;const zeig=()=>{if(d.i>=F.length)return ende();const [q,a0,r0]=F[d.i],ord=lpMisch(a0.map((_,k)=>k)),a=ord.map(k=>a0[k]),r=ord.indexOf(r0);rJetzt=r;/* Antworten gemischt (20.12.), damit die Richtige nicht immer an derselben Stelle steht */t0=Date.now();warte=false;
     el.querySelector("#bzn").textContent=`Frage ${d.i+1} von ${F.length}`;const qq=el.querySelector("#bzq");qq.innerHTML=q;qq.classList.remove("rein");void qq.offsetWidth;qq.classList.add("rein");
     el.querySelector("#bzi").innerHTML=`${BL} Schnell antworten = Blitz-Bonus`;el.querySelector("#bzi").className="bz2-info";
     const A=el.querySelector("#bza");A.innerHTML=a.map((x,k)=>`<button data-k="${k}" style="--v:${k*90}ms"><span class="bz2-bu">${"ABCD"[k]}</span><span class="bz2-t">${x}</span></button>`).join("");A.style.gridTemplateColumns=`repeat(${a.length},1fr)`;
@@ -400,7 +400,7 @@ function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Qu
       setTimeout(()=>{if(d.i>=F.length){ende();const p=Math.max(Math.ceil((o.punkte||10)/2),Math.round((o.punkte||10)*d.ohne/F.length));ctx.daten.letzterFehler=null;ctx.geschafft(p)}else zeig()},+b.dataset.k===r?1100:2600)})};
   if(ctx.geloest)ende();else zeig();
   ctx.pruefer=()=>{if(ctx.geloest)return true;toast("Beantworte erst alle Fragen.");return false};
-  ctx.loesung=()=>{const b=el.querySelectorAll("#bza button")[F[d.i]?.[2]];b&&b.click()};
+  ctx.loesung=()=>{const b=el.querySelectorAll("#bza button")[rJetzt];b&&b.click()};
 }}}
 
 /* ---------- Pflichtliste des Projekts (Blatt 19–21) ---------- */

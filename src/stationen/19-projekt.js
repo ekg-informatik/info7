@@ -57,7 +57,19 @@ BP_REKORDE.loesung=["h1","ul","p","a"];
 const wkCodeSeite=`<h1>Der Saturn</h1>
 <img src="saturn.png" alt="Der Saturn">
 <p>Der Saturn hat Ringe.</p>`;
-station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapitel:"projekt",
+/* Beamer-Folien (00-folien.js), Muster für alle Stationen: Do 07.01. nach der KA-Rückgabe */
+const FOLIEN19={einstieg:[
+  {typ:"titel",titel:"Projekt Weltraum-Agentur",unter:"Station 19",bild:"rakete",notiz:"Willkommen zurück. Die Klassenarbeit ist zurück, jetzt geht es mit dem Website-Projekt weiter."},
+  {titel:"Das könnt ihr schon",unter:"Bausteine einer Website",punkte:["<code>&lt;h1&gt;</code> Überschrift","<code>&lt;p&gt;</code> Absatz","<code>&lt;img&gt;</code> Bild","<code>&lt;a&gt;</code> Link zu einer anderen Seite","<code>&lt;ul&gt;</code> Liste"],bild:"bausteine",notiz:"Kurz durchgehen, die Kinder dürfen reinrufen: Wofür war nochmal …?"},
+  {titel:"Wusstet ihr?",boah:"YouTube, Wikipedia und unsere Schul-Website bestehen aus genau diesen Bausteinen.",bild:"browser",notiz:"Frage an die Klasse: Welche Website benutzt ihr am meisten? Auch die ist aus h1, p, img und a gebaut."},
+  {titel:"Euer Auftrag",unter:"Heute seid ihr Profis",punkte:["Ihr seid eine Web-Agentur.","Euer Kunde: das Weltraum-Museum.","Ihr plant eine Infoseite über einen Planeten."],bild:"agentur",notiz:"Profis planen erst und bauen dann. Heute ist Planungstag."},
+  {titel:"So läuft die Stunde",punkte:["Planet wählen","Bausteine planen","Design wählen","Profi-Teile: Prompt-Duell"],bild:"plan",notiz:"Wer hängt, drückt „Ich hänge“. Nach 3 Fehlversuchen gibt es einen Joker."},
+  {typ:"los",titel:"Los geht's!",unter:"App öffnen · Station 19",bild:"rakete"}],
+ abschluss:[
+  {titel:"Zeigt her!",punkte:["Zwei Agenturen zeigen ihre Planetenseite.","Was war schwer? Was war cool?"],bild:"zeigen",notiz:"Zwei Kinder an den Beamer, je etwa 1 Minute."},
+  {typ:"merke",titel:"Merksatz",boah:"Eine Website ist Inhalt (HTML) plus Aussehen (Design). Erst planen, dann bauen.",bild:"merke"},
+  {titel:"Nächstes Mal",punkte:["Mi 13.01.: Ihr schreibt den Code eurer Seite selbst.","Euer Plan von heute kommt mit."],bild:"code"}]};
+station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapitel:"projekt",folien:FOLIEN19,
   kurz:"Einen Planeten wählen und seine Infoseite aus Bausteinen entwerfen und gestalten",
   klp:"Informatiksysteme: eine Website planen (Aufbau aus Elementen) und gestalten; Inhalt und Darstellung unterscheiden",
   ergebnis:wkErgebnis,

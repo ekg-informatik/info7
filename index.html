@@ -4709,6 +4709,133 @@ body.lb-weit .os-schirm .kb-feld.ksa,.kb-feld.ksa,body.lb-weit .os-schirm .kb-fe
 .ksn-zeile{display:flex;align-items:center;gap:10px;width:100%}.ksn-zeile .ksn-foto.gross{width:42%;flex:none}.ksn-zeile .ksn-sagt{flex:1}
 .dc-reihe:has(.kiw-stapel) .dc-knopf span svg{width:44px;height:44px}
 .dc-karte.kiw-karte b.kiw-text{font-size:clamp(1.15rem,2.2vw,1.45rem)}
+/* ===== KI-Führerschein Teil 3 (00-ki3.js, 20.12.2026): Mischpult, Gespräch, Faktencheck, Bild-Lupe, Anruf ===== */
+body.lb-weit .os-schirm .kb-feld.kpm,.kb-feld.kpm,body.lb-weit .os-schirm .kb-feld.kgs,.kb-feld.kgs,body.lb-weit .os-schirm .kb-feld.khj,.kb-feld.khj,body.lb-weit .os-schirm .kb-feld.klu,.kb-feld.klu,body.lb-weit .os-schirm .kb-feld.kan,.kb-feld.kan{position:absolute!important;inset:72px 14px 38px!important;height:auto!important;display:flex!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden;color:#1f2340}
+/* Prompt-Mischpult */
+.kb-feld.kpm{flex-direction:row!important;gap:14px}
+.kpm-links{flex:1.05;display:flex;flex-direction:column;gap:7px;min-width:0}
+.kpm-rechts{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.kpm-mission{background:#fffaf0;border:2px solid #1f2340;border-radius:12px;padding:6px 12px}.kpm-mission small,.kpm-ziel small,.kpm-prompt small,.kpm-antw>small{display:block;color:#6b6f88;font-size:.74rem}
+.kpm-mission b{font-size:.95rem}
+.kpm-ziel{background:#fff;border:2px solid #1f2340;border-radius:12px;padding:6px 12px;display:flex;flex-direction:column;gap:3px}
+.kpm-z{display:flex;align-items:center;gap:7px;font-size:.88rem;transition:color .3s}
+.kpm-z i{width:18px;height:18px;border-radius:50%;border:2px solid #b9bdd3;flex:none;display:grid;place-items:center;transition:background .3s,border-color .3s}.kpm-z i svg{width:12px;height:12px}
+.kpm-z.ok{color:#0f7a5f;font-weight:700}.kpm-z.ok i{background:#caecc8;border-color:#19b48f;animation:kiPlopp .35s cubic-bezier(.3,1.6,.5,1)}
+.kpm-k{margin:2px 0 0;font-weight:700;font-size:.85rem}
+.kpm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kpm-chip{position:relative;border:2px solid #1f2340;background:#fff;border-radius:10px;padding:5px 10px;font:600 .84rem/1.25 var(--sans);cursor:pointer;color:#1f2340;box-shadow:0 2px 0 #1f2340;transition:transform .15s,background .2s;text-align:left}
+.kpm-chip:hover:not(:disabled){transform:translateY(-2px)}
+.kpm-chip.an{background:#ddd6ff;border-color:#5a3fd6;box-shadow:0 2px 0 #5a3fd6}
+.kpm-chip small{display:block;color:#5a3fd6;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.kpm-prompt{background:#2f3a7a;color:#fff;border-radius:12px;padding:6px 12px;min-height:54px}.kpm-prompt small{color:#b9c3f5!important}.kpm-prompt p{margin:2px 0 0;font-size:.86rem;line-height:1.35}
+.kpm-vorschau{flex:1;min-height:0;display:flex;gap:8px;background:#fff;border:2px solid #1f2340;border-radius:12px;padding:8px 10px;overflow:hidden}
+.kpm-vorschau.neu .kpm-antw{animation:kilPost .4s ease}
+.kpm-av{width:30px;flex:none}
+.kpm-antw{flex:1;min-width:0;font-size:.86rem;line-height:1.4}.kpm-antw p{margin:3px 0}
+.kpm-liste{margin:3px 0;padding-left:18px}.kpm-liste li{margin:1px 0}
+.kpm-mehr{color:#c23b2e;font-weight:700}
+.kpm-gross{font:700 1.15rem var(--sans);color:#5a3fd6}
+.kpm-leer{color:#b9bdd3}
+.kpm-tab{border-collapse:collapse;margin-top:4px;font-size:.84rem}.kpm-tab td{border:1.5px solid #c9cfe3;padding:2px 8px}.kpm-tab td:first-child{font-weight:700;white-space:nowrap}
+.kpm-senden{align-self:flex-end}
+.kpm-steck b{display:block}
+/* KI-Gespräch */
+.kb-feld.kgs{flex-direction:column!important;gap:8px}
+.kgs-chat{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:7px;background:#f4f7ff;border:2px solid #1f2340;border-radius:12px;padding:10px 12px;scroll-behavior:smooth}
+.kgs-chat .kist-bl{font-size:.92rem;line-height:1.4}.kgs-chat .kist-bl ul{margin:2px 0;padding-left:18px}
+.kgs-unten{background:#fff;border:2px solid #1f2340;border-radius:12px;padding:7px 12px;animation:kilPost .35s ease}
+.kgs-frage{margin:0 0 5px;font-weight:700;font-size:.92rem}
+.kgs-opt{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kgs-o{border:2px solid #1f2340;background:#eef2fb;border-radius:10px;padding:6px 10px;font:600 .84rem/1.3 var(--sans);cursor:pointer;color:#1f2340;text-align:left;box-shadow:0 2px 0 #1f2340;transition:transform .15s}
+.kgs-o:hover:not(:disabled){transform:translateY(-2px);background:#ddd6ff}
+.kgs-fertig{display:block;text-align:center;color:#0f7a5f}
+/* Faktencheck */
+.kb-feld.khj{flex-direction:row!important;gap:14px}
+.khj-links{flex:1.25;display:flex;flex-direction:column;gap:8px;min-width:0;background:#f4f7ff;border:2px solid #1f2340;border-radius:12px;padding:10px 12px}
+.khj-antw{max-width:94%!important;line-height:1.9}
+.khj-s{display:inline;border:0;background:#fff1c4;border-radius:6px;padding:2px 5px;font:600 .92rem/1.6 var(--sans);color:#1f2340;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px dashed #e8a21a;transition:background .25s}
+.khj-s:hover{background:#ffe48a}.khj-s.offen{background:#ddd6ff;border-bottom-color:#5a3fd6}
+.khj-s.stimmt{background:#caecc8;border-bottom:2px solid #19b48f;cursor:default}
+.khj-s.falsch{background:#f9bebe;border-bottom:2px solid #c23b2e;text-decoration:line-through;text-decoration-color:#c23b2e;cursor:default}
+.khj-rechts{flex:1;min-width:0;display:flex}
+.khj-tipp,.khj-suche{flex:1;background:#fff;border:2px solid #1f2340;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;animation:kilPost .35s ease}
+.khj-tipp p{margin:0;font-size:.9rem}.khj-stand b{font:400 1.5rem "Lilita One",sans-serif;color:#19b48f}
+.khj-feld{display:flex;align-items:center;gap:8px;border:2px solid #c9cfe3;border-radius:99px;padding:5px 12px;font-size:.88rem}.khj-feld svg{width:20px;flex:none}
+.khj-treffer{border-left:4px solid #2f6fd6;padding:4px 10px;background:#f4f7ff;border-radius:0 8px 8px 0;animation:kilPost .4s ease .3s both}.khj-treffer small{color:#0f7a5f;font-weight:700;font-size:.74rem}.khj-treffer p{margin:2px 0 0;font-size:.88rem;line-height:1.4}
+.khj-fr{margin:0;font-weight:700}
+.khj-knoepfe{display:flex;gap:10px}.khj-knoepfe .kbm-knopf{flex:1;padding:8px 10px;font-size:1rem}
+/* Bild-Lupe */
+.kb-feld.klu{flex-direction:row!important;gap:16px;align-items:center!important}
+.klu-bild{position:relative;flex:none;height:100%;max-height:100%;aspect-ratio:400/250;max-width:66%;border:3px solid #1f2340;border-radius:10px;overflow:hidden;cursor:crosshair;box-shadow:0 5px 0 #1f2340;background:#fff}
+.klu-svg{display:block;width:100%;height:100%}
+.klu-unter{position:absolute;left:8px;bottom:6px;background:rgba(31,35,64,.78);color:#fff;font-size:.74rem;padding:1px 8px;border-radius:99px}
+.klu-kreis{position:absolute;width:calc(var(--r)*2);aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border:3px solid #c23b2e;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.klu-kreis.an{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.klu-lupe{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:3px solid #1f2340;border-radius:50%;background:rgba(255,255,255,.25);opacity:0;pointer-events:none}
+.klu-lupe.an{animation:kluLupe .6s ease forwards}@keyframes kluLupe{0%{opacity:.9;scale:.6}100%{opacity:0;scale:1.4}}
+.klu-seite{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;align-self:stretch}
+.klu-liste{margin:0;padding:8px 12px 8px 30px;background:#fff;border:2px solid #1f2340;border-radius:12px;font-size:.88rem;line-height:1.35;flex:1;min-height:60px;overflow:auto}
+.klu-liste li{margin:2px 0}.klu-liste li.neu{animation:kilPost .4s ease}
+/* Anruf */
+.kb-feld.kan{flex-direction:row!important;gap:22px;align-items:center!important;justify-content:center!important}
+.kan-handy{height:100%;max-height:420px;aspect-ratio:9/16;flex:none;background:linear-gradient(170deg,#2f3a7a,#1f2340);border:4px solid #1f2340;border-radius:28px;display:flex;color:#fff;box-shadow:0 6px 0 #0d1030}
+.kan-ruf{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center}
+.kan-bild{width:76px;height:76px;border-radius:50%;display:block}.kan-bild svg{width:100%;height:100%}
+.kan-bild.klingelt{animation:kanKling 1.4s ease-in-out infinite}@keyframes kanKling{0%,100%{box-shadow:0 0 0 0 rgba(25,180,143,.6)}50%{box-shadow:0 0 0 14px rgba(25,180,143,0)}}
+.kan-ruf b{font-size:1.2rem}.kan-ruf small{opacity:.75;font-size:.78rem}
+.kan-tasten{display:flex;gap:16px;margin-top:22px}
+.kan-t{border:0;border-radius:99px;padding:8px 12px;font:700 .8rem var(--sans);color:#fff;cursor:pointer}.kan-t.ja{background:#19b48f}.kan-t.nein{background:#c23b2e;opacity:.6;cursor:default}
+.kan-welle{display:flex;gap:4px;align-items:center;height:30px;margin-top:10px}.kan-welle i{width:5px;background:#7fd3f0;border-radius:3px;animation:kanWelle .9s ease-in-out infinite}
+.kan-welle i:nth-child(2){animation-delay:.15s}.kan-welle i:nth-child(3){animation-delay:.3s}.kan-welle i:nth-child(4){animation-delay:.45s}.kan-welle i:nth-child(5){animation-delay:.6s}
+@keyframes kanWelle{0%,100%{height:6px}50%{height:28px}}
+.kan-ruf.aus{opacity:.85}
+.kan-seite{width:min(430px,56%);display:flex;flex-direction:column;gap:8px}
+.kan-info,.kan-sagt{background:#fff;border:2px solid #1f2340;border-radius:12px;padding:8px 12px;box-shadow:0 3px 0 #1f2340;animation:kilPost .35s ease}
+.kan-info p,.kan-sagt p{margin:3px 0 0;font-size:.92rem;line-height:1.4}.kan-sagt small{color:#6b6f88;font-size:.76rem}.kan-sagt p{font-style:italic}
+.kan-info.ende{border-color:#19b48f}.kan-boah{background:#fff1c4;border-radius:8px;padding:5px 8px;font-style:normal}
+.kan-fr{margin:2px 0 0;font-weight:700}
+.kan-opt{display:flex;flex-direction:column;gap:5px}
+.kan-erkl{margin:0;min-height:1.3em;font-size:.86rem;color:#5a3fd6;font-weight:600}
+.kpm-ziel{flex-direction:row!important;flex-wrap:wrap;gap:3px 12px!important}.kpm-ziel small{flex-basis:100%}
+.kpm-prompt{min-height:44px}
+.kpm-antw{overflow:auto;max-height:100%}
+/* ===== Beamer-Folien (00-folien.js, 20.12.2026) ===== */
+.fol{position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 30% 20%,#ffffff,#eef2fb 60%,#dfe6fb);color:#1f2340;display:flex;flex-direction:column;cursor:pointer;animation:folRein .35s ease;user-select:none}
+.fol.weg{animation:folRaus .3s ease forwards}@keyframes folRein{from{opacity:0}}@keyframes folRaus{to{opacity:0}}
+.fol-buehne{flex:1;display:flex;align-items:center;justify-content:center;padding:4vh 6vw;overflow:hidden}
+.fol-folie{width:100%;max-width:1500px;display:flex;align-items:center;gap:5vw;animation:folFolie .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes folFolie{from{opacity:0;transform:translateX(calc(var(--r,1)*60px))}}
+.fol-text{flex:1.3;min-width:0}
+.fol-text small{display:block;font:700 clamp(1rem,1.6vw,1.5rem) var(--sans);color:#7a5af5;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6vh}
+.fol-text h1{font:400 clamp(2.4rem,5.2vw,5rem)/1.05 "Lilita One",sans-serif;margin:0 0 3vh;color:#1f2340}
+.fol-text ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2.2vh}
+.fol-text li{font:600 clamp(1.3rem,2.5vw,2.3rem)/1.25 var(--sans);padding-left:1.4em;position:relative;opacity:0;animation:folPunkt .5s cubic-bezier(.3,1.3,.5,1) var(--v) forwards}
+.fol-text li::before{content:"";position:absolute;left:0;top:.38em;width:.55em;height:.55em;border-radius:50%;background:#19b48f;box-shadow:0 0 0 3px #1f2340}
+.fol-text li code{font:700 .9em "Hyperlegible Mono",monospace;background:#1f2340;color:#ffd23f;border-radius:8px;padding:0 .3em}
+@keyframes folPunkt{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.fol-boah{font:600 clamp(1.5rem,3vw,2.8rem)/1.3 var(--sans);background:#fff1c4;border:4px solid #1f2340;border-radius:24px;padding:3vh 2.4vw;box-shadow:0 8px 0 #1f2340;margin:0;opacity:0;animation:folPunkt .6s cubic-bezier(.3,1.3,.5,1) var(--v) forwards}
+.fol-unter{font:600 clamp(1.3rem,2.4vw,2.2rem) var(--sans);color:#6b6f88;margin:0}
+.fol-bild{flex:1;max-width:38vh;min-width:200px}.fol-bild svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 0 rgba(31,35,64,.18))}
+.fol-folie.titel,.fol-folie.los,.fol-folie.merke{flex-direction:column;text-align:center;gap:3vh}
+.fol-folie.titel .fol-bild,.fol-folie.los .fol-bild{max-width:34vh}.fol-folie.merke .fol-bild{max-width:24vh}
+.fol-folie.titel h1,.fol-folie.los h1{font-size:clamp(3rem,7vw,6.5rem);margin-bottom:1vh}
+.fol-folie.merke .fol-text{max-width:1100px}.fol-folie.merke h1{font-size:clamp(1.6rem,3vw,2.6rem);color:#7a5af5}
+.fol-folie.los h1{color:#f2643b}
+.fol-schweb{animation:folSchweb 3s ease-in-out infinite;transform-origin:100px 100px}@keyframes folSchweb{50%{transform:translateY(-8px)}}
+.fol-flamme{animation:folFlamme .5s ease-in-out infinite alternate;transform-origin:100px 124px}@keyframes folFlamme{to{transform:scaleY(1.25)}}
+.fol-strahl{animation:folStrahl 2.4s ease-in-out infinite}@keyframes folStrahl{50%{opacity:.4}}
+.fol-leiste{display:flex;align-items:center;gap:14px;padding:1.2vh 2vw;background:rgba(255,255,255,.7);border-top:2px solid #dfe4f5;cursor:default}
+.fol-st{font-weight:700;color:#6b6f88;font-size:.95rem}
+.fol-punkte{flex:1;display:flex;justify-content:center;gap:8px}.fol-punkte i{width:11px;height:11px;border-radius:50%;background:#dfe4f5;transition:background .3s,transform .3s}.fol-punkte i.war{background:#b9bdd3}.fol-punkte i.an{background:#7a5af5;transform:scale(1.35)}
+.fol-k{border:2px solid #1f2340;background:#fff;border-radius:10px;padding:5px 14px;font:700 .9rem var(--sans);cursor:pointer;color:#1f2340}
+.fol-notiz{position:absolute;left:2vw;right:2vw;bottom:8vh;background:#1f2340;color:#fff;border-radius:14px;padding:12px 18px;font-size:1.05rem;line-height:1.4;cursor:default;animation:kilPost .3s ease}
+/* Karte in Lehreransicht und Vorschau */
+.w-fol .w-fol-jetzt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
+.w-fol-bild{width:54px;height:54px;flex:none}.w-fol-bild svg{width:100%;height:100%}
+.w-fol-jetzt>div{flex:1;min-width:160px}.w-fol-jetzt small{display:block;color:var(--muted,#6b6f88)}
+.w-fol-alle{display:flex;flex-wrap:wrap;gap:8px}
+.w-fol-z{display:flex;align-items:center;gap:6px;border:1.5px solid var(--linie,#dfe4f5);border-radius:10px;padding:4px 8px;font-size:.88rem}
+.w-fol-mini{border:1.5px solid currentColor;background:none;border-radius:8px;padding:2px 8px;font:700 .78rem var(--sans);cursor:pointer;color:inherit}
 /* ---------- Zufallskämpfe (kampf.js) ---------- */
 .kf{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#241a5e;color:#fff;font-family:Fredoka,var(--sans);
   user-select:none;-webkit-user-select:none;touch-action:none;animation:kfRein .25s ease-out both;--kf-tinte:#1f2340}
@@ -6468,7 +6595,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="b630556554";
+const VERSION="1dddb75686";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -7219,7 +7346,7 @@ function seiteStart(){
       :`<span class="sn-pill" title="Deine Punkte">${W_IC.stern}<b>${n}</b> Punkte</span>
       <span class="sn-pill sn-ich"><span class="w-mini">${APP.bild(sitzung.tier,24)}</span><b>${esc(t.name)}</b> · ${esc(sitzung.klasse)}</span><button class="sn-pill knopf" id="raus">Abmelden</button>`}${meisterPill}</div></header>
   <div class="sn-raster">
-    <div class="sn-links">${hero}${weg}${VS?kursplanKarte():""}</div>
+    <div class="sn-links">${hero}${weg}${VS?kursplanKarte()+(typeof folienKarte==="function"?folienKarte(STATIONEN.find(s=>s.folien)):""):""}</div>
     <div class="sn-rechts zwei">${rangKarte}${spiele}</div>
   </div>
   `;
@@ -8513,6 +8640,51 @@ const figurBild=(name,px=48)=>{const f=FIGUREN[name];if(!f)return null;
   return`<svg class="fig-svg" viewBox="0 0 64 64" width="${px}" height="${px}" aria-hidden="true"><defs><clipPath id="fgc"><circle cx="32" cy="32" r="30"/></clipPath></defs>
     <circle cx="32" cy="32" r="30" fill="${f.bg}"/><circle cx="32" cy="26" r="22" fill="#fff" opacity=".12"/><g clip-path="url(#fgc)">${f.svg}</g><circle cx="32" cy="32" r="30" fill="none" stroke="#1f2340" stroke-width="2.5"/></svg>`};
 
+/* ===== Beamer-Folien je Station (Talib 19.12.2026): Einstieg und Abschluss, frei besprechen oder ablesen =====
+   Station: folien:{einstieg:[Folie…],abschluss:[Folie…]}. Folie: {typ:"titel"|"los"|"merke"|"", titel, unter, punkte:[…], boah, bild, notiz}
+   Bedienung: Pfeiltasten, Leertaste, Tippen rechts = weiter, links = zurück, N = Notizen, Esc = schließen. Keine Emojis, eigene Bilder. */
+const FOL_BILD={
+  rakete:`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#2f3a7a"/><g fill="#fff"><circle cx="40" cy="50" r="2.5"/><circle cx="160" cy="40" r="2"/><circle cx="150" cy="150" r="2.5"/><circle cx="50" cy="150" r="2"/><circle cx="170" cy="100" r="1.6"/></g><g class="fol-schweb"><path d="M100 30c26 20 34 56 24 92H76c-10-36-2-72 24-92z" fill="#fff" stroke="#1f2340" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="72" r="13" fill="#7fd3f0" stroke="#1f2340" stroke-width="5"/><path d="M76 108l-20 22 22-2zM124 108l20 22-22-2z" fill="#f2643b" stroke="#1f2340" stroke-width="5" stroke-linejoin="round"/><path d="M86 124c4 18 10 26 14 34 4-8 10-16 14-34z" fill="#ffd23f" class="fol-flamme"/></g></svg>`,
+  bausteine:`<svg viewBox="0 0 200 200"><g stroke="#1f2340" stroke-width="5" stroke-linejoin="round" font-family="monospace" font-weight="700" font-size="22" text-anchor="middle"><rect x="30" y="130" width="140" height="40" rx="8" fill="#2f6fd6"/><rect x="45" y="88" width="110" height="40" rx="8" fill="#19b48f"/><rect x="58" y="46" width="84" height="40" rx="8" fill="#f2643b"/></g><g fill="#fff" font-family="monospace" font-weight="700" font-size="20" text-anchor="middle"><text x="100" y="157">&lt;p&gt;</text><text x="100" y="115">&lt;img&gt;</text><text x="100" y="73">&lt;h1&gt;</text></g></svg>`,
+  browser:`<svg viewBox="0 0 200 200"><rect x="20" y="36" width="160" height="128" rx="12" fill="#fff" stroke="#1f2340" stroke-width="5"/><path d="M20 62h160" stroke="#1f2340" stroke-width="5"/><g fill="#f2643b"><circle cx="36" cy="49" r="5"/></g><circle cx="52" cy="49" r="5" fill="#ffd23f"/><circle cx="68" cy="49" r="5" fill="#19b48f"/><rect x="36" y="76" width="90" height="12" rx="4" fill="#2f6fd6"/><rect x="36" y="98" width="56" height="44" rx="5" fill="#bfe3ff"/><path d="M100 102h62M100 116h50M100 130h58" stroke="#b9bdd3" stroke-width="7" stroke-linecap="round"/></svg>`,
+  agentur:`<svg viewBox="0 0 200 200"><path d="M30 80l70-40 70 40z" fill="#ffd23f" stroke="#1f2340" stroke-width="5" stroke-linejoin="round"/><rect x="38" y="80" width="124" height="80" fill="#fff" stroke="#1f2340" stroke-width="5"/><g fill="#eef2fb" stroke="#1f2340" stroke-width="4"><rect x="52" y="92" width="14" height="56"/><rect x="93" y="92" width="14" height="56"/><rect x="134" y="92" width="14" height="56"/></g><path d="M26 164h148" stroke="#1f2340" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="58" r="11" fill="#e8a21a" stroke="#1f2340" stroke-width="4"/><ellipse cx="100" cy="58" rx="20" ry="5" fill="none" stroke="#1f2340" stroke-width="3"/></svg>`,
+  plan:`<svg viewBox="0 0 200 200"><rect x="44" y="26" width="112" height="150" rx="10" fill="#fff" stroke="#1f2340" stroke-width="5"/><rect x="76" y="18" width="48" height="18" rx="6" fill="#7a5af5" stroke="#1f2340" stroke-width="4"/><g stroke-width="5" stroke-linecap="round"><path d="M62 64l7 7 12-14" stroke="#19b48f" fill="none"/><path d="M62 98l7 7 12-14" stroke="#19b48f" fill="none"/><path d="M92 64h46M92 98h46M92 132h46" stroke="#b9bdd3"/><rect x="62" y="122" width="18" height="18" rx="4" fill="none" stroke="#1f2340" stroke-width="4"/></g></svg>`,
+  zeigen:`<svg viewBox="0 0 200 200"><rect x="30" y="34" width="140" height="90" rx="8" fill="#fff" stroke="#1f2340" stroke-width="5"/><path d="M100 124v26M70 170l30-20 30 20" stroke="#1f2340" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="72" cy="72" r="14" fill="#ffd23f"/><path d="M40 114l34-30 22 18 22-26 42 38z" fill="#19b48f"/></svg>`,
+  merke:`<svg viewBox="0 0 200 200"><circle cx="100" cy="86" r="50" fill="#ffd23f" stroke="#1f2340" stroke-width="5"/><path d="M80 134h40v20a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8z" fill="#eef2fb" stroke="#1f2340" stroke-width="5"/><path d="M86 100l14-22 14 22" fill="none" stroke="#e8a21a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#ffd23f" stroke-width="6" stroke-linecap="round" class="fol-strahl"><path d="M100 16v-6M30 86h-8M170 86h8M48 34l-6-6M152 34l6-6"/></g></svg>`,
+  code:`<svg viewBox="0 0 200 200"><rect x="22" y="40" width="156" height="120" rx="12" fill="#1f2340"/><path d="M70 78l-22 22 22 22M130 78l22 22-22 22" stroke="#19b48f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M110 70l-20 60" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`};
+function folienZeigen(st,art){
+  const F=st?.folien?.[art];if(!F||!F.length)return;
+  document.querySelector(".fol")?.remove();
+  let i=0,notiz=false;const ov=document.createElement("div");ov.className="fol";document.body.append(ov);
+  const folie=(f,k)=>{const cls=f.typ||"";const bild=f.bild&&FOL_BILD[f.bild]?`<div class="fol-bild">${FOL_BILD[f.bild]}</div>`:"";
+    const text=`<div class="fol-text">${f.unter&&!cls?`<small>${f.unter}</small>`:""}<h1>${f.titel||""}</h1>${f.unter&&cls?`<p class="fol-unter">${f.unter}</p>`:""}
+      ${f.punkte?`<ul>${f.punkte.map((p,j)=>`<li style="--v:${300+j*260}ms">${p}</li>`).join("")}</ul>`:""}${f.boah?`<p class="fol-boah" style="--v:400ms">${f.boah}</p>`:""}</div>`;
+    return`<section class="fol-folie ${cls}" data-k="${k}">${cls==="titel"||cls==="los"||cls==="merke"?bild+text:text+bild}</section>`};
+  const zeichne=(richtung=1)=>{const f=F[i];
+    ov.innerHTML=`<div class="fol-buehne" style="--r:${richtung}">${folie(f,i)}</div>
+      <div class="fol-leiste"><span class="fol-st">${esc(st.titel)} · ${art==="einstieg"?"Einstieg":"Abschluss"}</span><span class="fol-punkte">${F.map((_,k)=>`<i class="${k===i?"an":k<i?"war":""}"></i>`).join("")}</span>
+        <button class="fol-k" data-a="notiz" title="Notizen (N)">Notizen</button><button class="fol-k" data-a="zu" title="Schließen (Esc)">Schließen</button></div>
+      ${notiz&&f.notiz?`<div class="fol-notiz">${f.notiz}</div>`:""}`;
+    ov.querySelector('[data-a="zu"]').onclick=e=>{e.stopPropagation();zu()};
+    ov.querySelector('[data-a="notiz"]').onclick=e=>{e.stopPropagation();notiz=!notiz;zeichne(0)}};
+  const geh=r=>{const n=i+r;if(n<0)return;if(n>=F.length){zu();return}i=n;zeichne(r)};
+  const taste=e=>{if(["ArrowRight"," ","PageDown","Enter"].includes(e.key)){e.preventDefault();geh(1)}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();geh(-1)}else if(e.key==="Escape")zu();else if(e.key==="n"||e.key==="N"){notiz=!notiz;zeichne(0)}};
+  const zu=()=>{document.removeEventListener("keydown",taste);ov.classList.add("weg");setTimeout(()=>ov.remove(),300);if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})};
+  ov.onclick=e=>{if(e.target.closest(".fol-leiste,.fol-notiz"))return;geh(e.clientX>innerWidth*.35?1:-1)};
+  document.addEventListener("keydown",taste);zeichne(0);
+  ov.requestFullscreen?.().catch(()=>{});
+}
+/* Karte für Lehreransicht und Vorschau: nächste Station mit Folien + alle anderen */
+function folienKarte(naechste){const L=STATIONEN.filter(s=>s.folien);if(!L.length)return"";
+  const st=naechste&&naechste.folien?naechste:null;
+  queueMicrotask(()=>document.querySelectorAll("[data-fol]").forEach(b=>b.onclick=e=>{e.stopPropagation();const [id,art]=b.dataset.fol.split(":");folienZeigen(STATIONEN.find(s=>s.id===id),art)}));
+  return`<section class="w-karte w-fol"><div class="w-k-kopf"><h2>Beamer-Folien</h2><span class="w-zusatz">Einstieg und Abschluss, frei besprechen oder ablesen. Weiter mit Pfeiltaste oder Tippen.</span></div>
+    ${st?`<div class="w-fol-jetzt"><span class="w-fol-bild">${FOL_BILD[st.folien.einstieg?.[0]?.bild]||FOL_BILD.plan}</span><div><small>Nächste Stunde</small><b>${esc(st.titel)}</b></div>
+      ${st.folien.einstieg?`<button class="btn" data-fol="${st.id}:einstieg">Einstieg zeigen</button>`:""}${st.folien.abschluss?`<button class="btn ghost" data-fol="${st.id}:abschluss">Abschluss zeigen</button>`:""}</div>`:""}
+    <div class="w-fol-alle">${L.filter(s=>s!==st).map(s=>`<span class="w-fol-z"><b>${esc(s.titel)}</b>${s.folien.einstieg?`<button class="w-fol-mini" data-fol="${s.id}:einstieg">Einstieg</button>`:""}${s.folien.abschluss?`<button class="w-fol-mini" data-fol="${s.id}:abschluss">Abschluss</button>`:""}</span>`).join("")}</div></section>`}
+/* Nächste Station mit Datum ab heute für eine Klasse (Lehreransicht) */
+function folienNaechste(kl){try{const r=typeof regelDerKlasse==="function"?regelDerKlasse(kl):regelVon(kl),P=PFAD();if(!r||!r.start)return null;const ab=stAb(r.start),h=isoTag(new Date());const i=ab.findIndex(t=>t>=h);return i>=0?P[i]:null}catch(e){return null}}
+
 /* ===== Eigene Symbole für WP7 (Talib 04.12.: Emojis schöner gestalten) – flach, Palette, dunkle Kontur wie die Maus-Mission ===== */
 const I7_K='stroke="#1f2340" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
 const I7_ICONS={
@@ -8927,6 +9099,128 @@ const kiWisch=({titel,punkte=10,merke,auftrag,karten,links,rechts,leiste="Entsch
     e.className="ww-erkl "+(ok?"gut":"bad");e.innerHTML=ok?`<b>${k[1]?rechts[1]:links[1]}</b><span>${k[2]||""}</span>`:`<b>Nicht ganz</b><span>Überleg noch mal.</span>`;
     st.append(e);requestAnimationFrame(()=>e.classList.add("an"));setTimeout(()=>{e.classList.remove("an");setTimeout(()=>e.remove(),300)},ok?2600:1600)},
   okText:()=>lpZuf(["Richtig!","Stimmt!","Genau!"]),fehlText:k=>k[2]?k[2].replace(/<[^>]+>/g,""):"Überleg noch mal."});
+
+/* ===== KI-Führerschein, Teil 3 (gebaut 20.12.2026): Spiele für Station 27–30 =====
+   kpm- Prompt-Mischpult · kgs- KI-Gespräch · khj- Halluzinations-Jagd · klu- Bild-Lupe · kan- Stimmen-Anruf. Keine Emojis, alles gezeichnet. */
+
+/* ---------- 1. Prompt-Mischpult: Bausteine an/aus, die Antwort der KI ändert sich sofort ----------
+   mission:{text, ziel:[[id,"So soll es sein"]], bausteine:[{t,art,macht:"id"|null,schlecht:"Grund"}], antwort:(an:Set)=>HTML}
+   Senden geht immer; erfüllt = alle Ziele an, kein schlechter Baustein. */
+function promptMischpult({titel,punkte=15,merke,auftrag,mission:Mi,art="Prompt-Mischpult"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.pm||(ctx.daten.pm={});d.an=d.an||[];d.f=d.f||0;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let tippt=false;
+  if(!d.mix){d.mix=lpMisch(Mi.bausteine.map((_,k)=>k));ctx.speichern()}
+  const effekte=()=>new Set(d.an.map(k=>Mi.bausteine[k].macht).filter(Boolean));
+  const schlecht=()=>d.an.filter(k=>Mi.bausteine[k].schlecht);
+  const erfuellt=()=>Mi.ziel.every(([z])=>effekte().has(z))&&!schlecht().length;
+  const zeichne=(neu=false)=>{const e=effekte();
+    el.innerHTML=laptop(`<div class="kb-feld kpm"><div class="kpm-links"><div class="kpm-mission"><small>Dein Auftrag</small><b>${Mi.text}</b></div>
+        <p class="kpm-k">Tipp Bausteine an oder wieder aus:</p>
+        <div class="kpm-chips">${d.mix.map(k=>{const b=Mi.bausteine[k];return`<button class="kpm-chip${d.an.includes(k)?" an":""}" data-k="${k}" ${d.fertig||tippt?"disabled":""}>${b.t}${d.an.includes(k)&&b.art?`<small>${b.art}</small>`:""}</button>`}).join("")}</div></div>
+      <div class="kpm-rechts"><div class="kpm-ziel"><small>So soll die Antwort sein</small>${Mi.ziel.map(([z,t])=>`<span class="kpm-z${e.has(z)?" ok":""}"><i>${e.has(z)?I7_ICONS.haken:""}</i>${t}</span>`).join("")}</div><div class="kpm-prompt"><small>Dein Prompt</small><p>${d.an.length?d.an.map(k=>Mi.bausteine[k].t).join(" "):"<em>noch leer</em>"}</p></div>
+        <div class="kpm-vorschau${neu?" neu":""}"><span class="kpm-av">${KI_BOT}</span><div class="kpm-antw"><small>Vorschau: So würde die KI antworten</small>${d.an.length?Mi.antwort(e,schlecht().map(k=>Mi.bausteine[k])):"<p class='kpm-leer'>…</p>"}</div></div>
+        <button class="btn kpm-senden" id="kpms" ${!d.an.length||d.fertig||tippt?"disabled":""}>${d.fertig?"Gesendet":"Senden"}</button></div></div>`,{leiste:"Prompt-Mischpult"});
+    if(d.fertig)return;
+    el.querySelectorAll(".kpm-chip").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;d.an=d.an.includes(k)?d.an.filter(x=>x!==k):[...d.an,k];ctx.speichern();zeichne(true)});
+    el.querySelector("#kpms").onclick=()=>{if(tippt)return;const fx=lpFx(el);
+      if(erfuellt()){d.fertig=true;ctx.speichern();zeichne();lpSchrei(el,"PERFEKTER PROMPT!","Die KI hat genau verstanden, was du willst","#19b48f",true);tims.push(setTimeout(()=>{if(!ctx.geloest)ctx.geschafft(tfStrafe(punkte,d.f*3))},2600));return}
+      d.f++;ctx.speichern();ctx.fehler();const s=schlecht(),fehlt=Mi.ziel.find(([z])=>!effekte().has(z));
+      fx.popAn(el.querySelector("#kpms"),"Noch nicht ganz","#c23b2e");
+      agentSag(s.length?`Ein Baustein stört: „${Mi.bausteine[s[0]].t}“ ${Mi.bausteine[s[0]].schlecht}`:`Es fehlt noch etwas: ${fehlt[1]}. Welcher Baustein sorgt dafür?`,"oops")}};
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(d.fertig){ctx.geschafft(tfStrafe(punkte,d.f*3));return true}meldung(el,false,"Bau den Prompt so, dass alle Ziele erfüllt sind, und tipp auf „Senden“.");return false};
+  ctx.loesung=()=>{d.an=Mi.bausteine.map((b,k)=>b.macht&&!b.schlecht&&(Mi.ziel.some(([z])=>z===b.macht)||b.pflicht)?k:-1).filter(k=>k>=0);d.fertig=true;ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 2. KI-Gespräch: Runde für Runde die beste nächste Nachricht wählen ----------
+   start:{du,ki} · runden:[{frage:"Was schreibst du jetzt?",optionen:[[Text,gut,KI-Antwort bei Wahl oder Erklärung]],ki:"Antwort bei guter Wahl"}] */
+function kiGespraech({titel,punkte=15,merke,auftrag,start,runden,leiste="Chat mit der KI",art="Chat"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.gs||(ctx.daten.gs={});d.r=d.r||0;d.f=d.f||0;d.verlauf=d.verlauf||[["du",start.du],["ki",start.ki]];const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let tippt=false;
+  const fertig=()=>d.r>=runden.length;
+  const blase=([w,h])=>`<div class="kist-msg ${w}">${w==="ki"?`<span class="kist-av">${KI_BOT}</span>`:""}<div class="kist-bl">${h}</div></div>`;
+  const zeichne=()=>{const r=runden[d.r];if(r&&(!d.mix||d.mix.r!==d.r)){d.mix={r:d.r,o:lpMisch(r.optionen.map((_,k)=>k))};ctx.speichern()}
+    el.innerHTML=laptop(`<div class="kb-feld kgs"><div class="kgs-chat" id="kgsc">${d.verlauf.map(blase).join("")}</div>
+      <div class="kgs-unten">${fertig()?`<b class="kgs-fertig">Das Gespräch hat sich gelohnt!</b>`:`<p class="kgs-frage">${r.frage||"Was schreibst du der KI jetzt?"}</p><div class="kgs-opt">${d.mix.o.map(k=>`<button class="kgs-o" data-k="${k}" ${tippt?"disabled":""}>${r.optionen[k][0]}</button>`).join("")}</div>`}</div></div>`,
+      {leiste,fort:[Math.min(d.r,runden.length),runden.length]});
+    const C=el.querySelector("#kgsc");C.scrollTop=C.scrollHeight;
+    if(fertig())return;
+    el.querySelectorAll(".kgs-o").forEach(b=>b.onclick=()=>{if(tippt)return;const o=r.optionen[+b.dataset.k];tippt=true;
+      d.verlauf.push(["du",o[0]]);ctx.speichern();zeichne();const C=el.querySelector("#kgsc");
+      C.insertAdjacentHTML("beforeend",`<div class="kist-msg ki tippt"><span class="kist-av">${KI_BOT}</span><div class="kist-bl"><i></i><i></i><i></i><small>KI schreibt …</small></div></div>`);C.scrollTop=C.scrollHeight;
+      tims.push(setTimeout(()=>{tippt=false;if(o[1]){d.verlauf.push(["ki",r.ki]);d.r++;ctx.speichern();zeichne();
+          if(fertig()){lpSchrei(el,"STARKES GESPRÄCH!","So holst du das Beste aus der KI","#19b48f",true);ctx.geschafft(tfStrafe(punkte,d.f*3))}}
+        else{d.verlauf.push(["ki",o[2]]);d.f++;ctx.speichern();ctx.fehler();zeichne();agentSag(o[3]||"Das hat nicht geholfen. Probier eine andere Nachricht.","oops")}},1300))});
+  };
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*3));return true}meldung(el,false,"Führ das Gespräch zu Ende.");return false};
+  ctx.loesung=()=>{while(d.r<runden.length){const r=runden[d.r];d.verlauf.push(["du",r.optionen.find(o=>o[1])[0]],["ki",r.ki]);d.r++}ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 3. Halluzinations-Jagd: Satz antippen, nachprüfen, „stimmt“ oder „erfunden“ ----------
+   frage:"Was das Kind gefragt hat" · saetze:[[Satz,stimmt,Quelle-Titel,Quelle-Text]] */
+function halluJagd({titel,punkte=15,merke,auftrag,frage,saetze,art="Faktencheck"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.hj||(ctx.daten.hj={});d.ok=d.ok||{};d.f=d.f||0;let offen=null;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const fertig=()=>saetze.every((_,k)=>d.ok[k]!=null);
+  const zeichne=()=>{
+    el.innerHTML=laptop(`<div class="kb-feld khj"><div class="khj-links"><div class="kist-msg du"><div class="kist-bl">${frage}</div></div>
+        <div class="kist-msg ki"><span class="kist-av">${KI_BOT}</span><div class="kist-bl khj-antw">${saetze.map((s,k)=>`<button class="khj-s${d.ok[k]===true?" stimmt":d.ok[k]===false?" falsch":""}${offen===k?" offen":""}" data-k="${k}">${s[0]}</button>`).join(" ")}</div></div></div>
+      <div class="khj-rechts" id="khjr">${offen==null?`<div class="khj-tipp"><b>Faktencheck</b><p>Tipp einen Satz der KI an. Dann prüfst du ihn mit einer Suche nach.</p><p class="khj-stand"><b>${Object.keys(d.ok).length}</b> von ${saetze.length} Sätzen geprüft</p></div>`
+        :`<div class="khj-suche"><div class="khj-feld">${KI_ICO.suche}<span>${esc(saetze[offen][2])}</span></div><div class="khj-treffer"><small>Quelle: ${saetze[offen][4]||"Lexikon"}</small><p>${saetze[offen][3]}</p></div>
+          <p class="khj-fr">Hat die KI recht?</p><div class="khj-knoepfe"><button class="kbm-knopf ja" data-w="1">Stimmt</button><button class="kbm-knopf nein" data-w="0">Erfunden</button></div></div>`}</div></div>`,{leiste:"Faktencheck",fort:[Object.keys(d.ok).length,saetze.length]});
+    if(fertig())return;
+    el.querySelectorAll(".khj-s").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(d.ok[k]!=null)return;offen=k;zeichne()});
+    el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=b.dataset.w==="1",s=saetze[offen],fx=lpFx(el);
+      if(w===s[1]){d.ok[offen]=w;ctx.speichern();const k=offen;offen=null;zeichne();fx.popAn(el.querySelector(`.khj-s[data-k="${k}"]`),w?"Geprüft: stimmt":"Erwischt: erfunden!",w?"#0f7a5f":"#c23b2e");
+        if(fertig())tims.push(setTimeout(()=>{lpSchrei(el,"ALLES GEPRÜFT!",`${saetze.filter(s=>!s[1]).length} erfundene Sätze entlarvt`,"#19b48f",true);ctx.geschafft(tfStrafe(punkte,d.f*3))},900))}
+      else{d.f++;ctx.speichern();ctx.fehler();b.classList.remove("nein-w");void b.offsetWidth;b.classList.add("nein-w");agentSag("Lies den Suchtreffer noch einmal genau und vergleich ihn mit dem Satz der KI.","oops")}});
+  };
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*3));return true}meldung(el,false,"Prüf zuerst jeden Satz der KI nach.");return false};
+  ctx.loesung=()=>{saetze.forEach((s,k)=>d.ok[k]=s[1]);ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 4. Bild-Lupe: In einem KI-Bild die verräterischen Fehler finden ----------
+   bild: SVG (viewBox 0 0 400 250) · fehler:[[x,y,Radius,"Was ist falsch"]] in Bild-Koordinaten */
+function bildLupe({titel,punkte=15,merke,auftrag,bild,fehler,unter="KI-Bild",art="Bild-Lupe"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.lu||(ctx.daten.lu={});d.ok=d.ok||[];d.f=d.f||0;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));
+  const fertig=()=>d.ok.length>=fehler.length;
+  el.innerHTML=laptop(`<div class="kb-feld klu"><div class="klu-bild" id="klub">${bild}${fehler.map((f,k)=>`<span class="klu-kreis${d.ok.includes(k)?" an":""}" data-k="${k}" style="left:${f[0]/4}%;top:${f[1]/2.5}%;--r:${f[2]/4}%"></span>`).join("")}<span class="klu-lupe" id="klul"></span><small class="klu-unter">${unter}</small></div>
+    <div class="klu-seite"><div class="ksa-zahl"><small>Fehler gefunden</small><b id="kluz">${d.ok.length}</b><span>von ${fehler.length}</span></div>
+      <ol class="klu-liste" id="klue">${d.ok.map(k=>`<li>${fehler[k][3]}</li>`).join("")}</ol></div></div>`,{leiste:"Bild-Lupe",fort:[d.ok.length,fehler.length]});
+  const B=el.querySelector("#klub"),L=el.querySelector("#klul"),fx=lpFx(el);
+  B.onclick=e=>{if(fertig())return;const r=B.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*400,y=(e.clientY-r.top)/r.height*250;
+    L.style.left=(x/4)+"%";L.style.top=(y/2.5)+"%";L.classList.remove("an");void L.offsetWidth;L.classList.add("an");
+    const k=fehler.findIndex((f,i)=>!d.ok.includes(i)&&Math.hypot(f[0]-x,f[1]-y)<=f[2]+8);
+    if(k<0){if(fehler.some((f,i)=>d.ok.includes(i)&&Math.hypot(f[0]-x,f[1]-y)<=f[2]+8))return;d.f++;ctx.speichern();if(d.f%3===0)ctx.fehler();fx.popAn(L,"Sieht normal aus","#6b6f88");return}
+    d.ok.push(k);ctx.speichern();el.querySelector(`.klu-kreis[data-k="${k}"]`).classList.add("an");el.querySelector("#kluz").textContent=d.ok.length;
+    el.querySelector("#klue").insertAdjacentHTML("beforeend",`<li class="neu">${fehler[k][3]}</li>`);fx.popAn(L,"KI-Fehler!","#c23b2e");
+    const dt=el.querySelector(".lp-dots");if(dt)dt.outerHTML=lpDots(d.ok.length,fehler.length);
+    if(fertig())tims.push(setTimeout(()=>{lpSchrei(el,"ENTLARVT!","Dieses Bild hat eine KI gemacht","#19b48f",true);ctx.geschafft(tfStrafe(punkte,Math.floor(d.f/3)))},1200))};
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,Math.floor(d.f/3)));return true}meldung(el,false,`Finde alle ${fehler.length} KI-Fehler im Bild.`);return false};
+  ctx.loesung=()=>{d.ok=fehler.map((_,k)=>k);ctx.speichern();el.querySelectorAll(".klu-kreis").forEach(k=>k.classList.add("an"));el.querySelector("#klue").innerHTML=fehler.map(f=>`<li>${f[3]}</li>`).join("");el.querySelector("#kluz").textContent=fehler.length;if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
+
+/* ---------- 5. Stimmen-Anruf: Ein Anruf mit nachgemachter Stimme. Was tust du? ----------
+   wer:"Mama" · schritte:[{sagt:"…",optionen:[[Text,gut,Erklärung]]}] · ende:"Auflösung" */
+function anrufFalle({titel,punkte=15,merke,auftrag,wer="Mama",schritte,ende,art="Anruf"}){return{titel,punkte,merke,auftrag,art,zeige(el,ctx){
+  const d=ctx.daten.an||(ctx.daten.an={});d.s=d.s??-1;d.f=d.f||0;const tims=[];ctx.beimVerlassen(()=>tims.forEach(clearTimeout));let warte=false;
+  const fertig=()=>d.s>=schritte.length;
+  const PERSON=`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#ffd9b8"/><circle cx="30" cy="24" r="11" fill="#fff1e6" stroke="#1f2340" stroke-width="2"/><path d="M19 22c0-10 22-10 22 0-4-4-18-4-22 0z" fill="#7a4b20"/><path d="M12 54c3-11 10-16 18-16s15 5 18 16" fill="#e0457b" stroke="#1f2340" stroke-width="2"/></svg>`;
+  const zeichne=()=>{const s=schritte[d.s];if(s&&(!d.mix||d.mix.s!==d.s)){d.mix={s:d.s,o:lpMisch(s.optionen.map((_,k)=>k))};ctx.speichern()}
+    const handy=d.s<0?`<div class="kan-ruf"><span class="kan-bild klingelt">${PERSON}</span><b>${esc(wer)}</b><small>ruft an … (unbekannte Nummer)</small><div class="kan-tasten"><button class="kan-t nein" disabled>Ablehnen</button><button class="kan-t ja" id="kana">Annehmen</button></div></div>`
+      :fertig()?`<div class="kan-ruf aus"><span class="kan-bild">${PERSON}</span><b>Anruf beendet</b><small>Das war nicht ${esc(wer)}.</small></div>`
+      :`<div class="kan-ruf laeuft"><span class="kan-bild">${PERSON}</span><b>${esc(wer)}?</b><small class="kan-zeit">00:${String(12+d.s*9).padStart(2,"0")}</small><div class="kan-welle"><i></i><i></i><i></i><i></i><i></i></div></div>`;
+    el.innerHTML=laptop(`<div class="kb-feld kan"><div class="kan-handy">${handy}</div><div class="kan-seite">${d.s<0?`<div class="kan-info"><b>Das Handy klingelt.</b><p>Auf dem Bildschirm steht „${esc(wer)}“, aber die Nummer ist fremd.</p></div>`
+      :fertig()?`<div class="kan-info ende">${ende}</div>`
+      :`<div class="kan-sagt"><small>Die Stimme klingt genau wie ${esc(wer)}:</small><p>„${s.sagt}“</p></div><p class="kan-fr">Was machst du?</p><div class="kan-opt">${d.mix.o.map(k=>`<button class="kgg-a" data-k="${k}">${s.optionen[k][0]}</button>`).join("")}</div><p class="kan-erkl" id="kane"></p>`}</div></div>`,{leiste:"Telefon",fort:[Math.max(0,Math.min(d.s,schritte.length)),schritte.length]});
+    el.querySelector("#kana")?.addEventListener("click",()=>{d.s=0;ctx.speichern();zeichne()});
+    el.querySelectorAll(".kan-opt .kgg-a").forEach(b=>b.onclick=()=>{if(warte)return;const o=s.optionen[+b.dataset.k];
+      if(o[1]){warte=true;b.classList.add("richtig");el.querySelector("#kane").textContent=o[2]||"";tims.push(setTimeout(()=>{warte=false;d.s++;ctx.speichern();zeichne();
+          if(fertig()){lpSchrei(el,"NICHT REINGEFALLEN!","Codewort und Rückruf schützen dich","#19b48f",true);tims.push(setTimeout(()=>{if(!ctx.geloest)ctx.geschafft(tfStrafe(punkte,d.f*4))},4500))}},1800))}
+      else{d.f++;ctx.speichern();ctx.fehler();b.disabled=true;b.classList.add("falsch");el.querySelector("#kane").textContent=o[2]||""}})};
+  zeichne();
+  ctx.pruefer=()=>{if(ctx.geloest)return true;if(fertig()){ctx.geschafft(tfStrafe(punkte,d.f*4));return true}meldung(el,false,d.s<0?"Nimm den Anruf an.":"Entscheide, was du tust.");return false};
+  ctx.loesung=()=>{d.s=schritte.length;ctx.speichern();zeichne();if(!ctx.geloest)ctx.geschafft(punkte)};
+}}}
 
 /* Kursplan Klasse 7 bis 10 (Talib 19.12.2026: „8, 9 und 10 als leere Dinger hinzufügen, Stationen titelmäßig, damit ich weiß, was auf mich zukommt“).
    Nur in der Lehrer-Vorschau sichtbar (Startseite unter #v). gebaut:true = Station gibt es schon in der App.
@@ -9347,7 +9641,7 @@ function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Qu
   const serie=()=>{const c=el.querySelector("#bzc");c.querySelector("b").textContent=d.serie;c.classList.toggle("heiss",d.serie>=3);c.classList.remove("plopp");void c.offsetWidth;c.classList.add("plopp")};
   const ende=()=>{clearInterval(tick);el.querySelector(".bz2").classList.add("fertig");el.querySelector("#bzq").innerHTML=`${d.ohne} von ${F.length} ohne Fehler!`;el.querySelector("#bza").innerHTML="";
     el.querySelector("#bzn").innerHTML=d.bonus?`${BL} ${d.bonus}× Blitz-Bonus`:"";el.querySelector("#bzr").style.visibility="hidden";el.querySelector("#bzi").innerHTML=""};
-  const zeig=()=>{if(d.i>=F.length)return ende();const [q,a,r]=F[d.i];t0=Date.now();warte=false;
+  let rJetzt=0;const zeig=()=>{if(d.i>=F.length)return ende();const [q,a0,r0]=F[d.i],ord=lpMisch(a0.map((_,k)=>k)),a=ord.map(k=>a0[k]),r=ord.indexOf(r0);rJetzt=r;/* Antworten gemischt (20.12.), damit die Richtige nicht immer an derselben Stelle steht */t0=Date.now();warte=false;
     el.querySelector("#bzn").textContent=`Frage ${d.i+1} von ${F.length}`;const qq=el.querySelector("#bzq");qq.innerHTML=q;qq.classList.remove("rein");void qq.offsetWidth;qq.classList.add("rein");
     el.querySelector("#bzi").innerHTML=`${BL} Schnell antworten = Blitz-Bonus`;el.querySelector("#bzi").className="bz2-info";
     const A=el.querySelector("#bza");A.innerHTML=a.map((x,k)=>`<button data-k="${k}" style="--v:${k*90}ms"><span class="bz2-bu">${"ABCD"[k]}</span><span class="bz2-t">${x}</span></button>`).join("");A.style.gridTemplateColumns=`repeat(${a.length},1fr)`;
@@ -9372,7 +9666,7 @@ function blitz(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,art:"Qu
       setTimeout(()=>{if(d.i>=F.length){ende();const p=Math.max(Math.ceil((o.punkte||10)/2),Math.round((o.punkte||10)*d.ohne/F.length));ctx.daten.letzterFehler=null;ctx.geschafft(p)}else zeig()},+b.dataset.k===r?1100:2600)})};
   if(ctx.geloest)ende();else zeig();
   ctx.pruefer=()=>{if(ctx.geloest)return true;toast("Beantworte erst alle Fragen.");return false};
-  ctx.loesung=()=>{const b=el.querySelectorAll("#bza button")[F[d.i]?.[2]];b&&b.click()};
+  ctx.loesung=()=>{const b=el.querySelectorAll("#bza button")[rJetzt];b&&b.click()};
 }}}
 
 /* ---------- Pflichtliste des Projekts (Blatt 19–21) ---------- */
@@ -13759,7 +14053,19 @@ BP_REKORDE.loesung=["h1","ul","p","a"];
 const wkCodeSeite=`<h1>Der Saturn</h1>
 <img src="saturn.png" alt="Der Saturn">
 <p>Der Saturn hat Ringe.</p>`;
-station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapitel:"projekt",
+/* Beamer-Folien (00-folien.js), Muster für alle Stationen: Do 07.01. nach der KA-Rückgabe */
+const FOLIEN19={einstieg:[
+  {typ:"titel",titel:"Projekt Weltraum-Agentur",unter:"Station 19",bild:"rakete",notiz:"Willkommen zurück. Die Klassenarbeit ist zurück, jetzt geht es mit dem Website-Projekt weiter."},
+  {titel:"Das könnt ihr schon",unter:"Bausteine einer Website",punkte:["<code>&lt;h1&gt;</code> Überschrift","<code>&lt;p&gt;</code> Absatz","<code>&lt;img&gt;</code> Bild","<code>&lt;a&gt;</code> Link zu einer anderen Seite","<code>&lt;ul&gt;</code> Liste"],bild:"bausteine",notiz:"Kurz durchgehen, die Kinder dürfen reinrufen: Wofür war nochmal …?"},
+  {titel:"Wusstet ihr?",boah:"YouTube, Wikipedia und unsere Schul-Website bestehen aus genau diesen Bausteinen.",bild:"browser",notiz:"Frage an die Klasse: Welche Website benutzt ihr am meisten? Auch die ist aus h1, p, img und a gebaut."},
+  {titel:"Euer Auftrag",unter:"Heute seid ihr Profis",punkte:["Ihr seid eine Web-Agentur.","Euer Kunde: das Weltraum-Museum.","Ihr plant eine Infoseite über einen Planeten."],bild:"agentur",notiz:"Profis planen erst und bauen dann. Heute ist Planungstag."},
+  {titel:"So läuft die Stunde",punkte:["Planet wählen","Bausteine planen","Design wählen","Profi-Teile: Prompt-Duell"],bild:"plan",notiz:"Wer hängt, drückt „Ich hänge“. Nach 3 Fehlversuchen gibt es einen Joker."},
+  {typ:"los",titel:"Los geht's!",unter:"App öffnen · Station 19",bild:"rakete"}],
+ abschluss:[
+  {titel:"Zeigt her!",punkte:["Zwei Agenturen zeigen ihre Planetenseite.","Was war schwer? Was war cool?"],bild:"zeigen",notiz:"Zwei Kinder an den Beamer, je etwa 1 Minute."},
+  {typ:"merke",titel:"Merksatz",boah:"Eine Website ist Inhalt (HTML) plus Aussehen (Design). Erst planen, dann bauen.",bild:"merke"},
+  {titel:"Nächstes Mal",punkte:["Mi 13.01.: Ihr schreibt den Code eurer Seite selbst.","Euer Plan von heute kommt mit."],bild:"code"}]};
+station({id:"projekt1",nr:19,ico:"🪐",titel:"Projekt I: Weltraum-Agentur",kapitel:"projekt",folien:FOLIEN19,
   kurz:"Einen Planeten wählen und seine Infoseite aus Bausteinen entwerfen und gestalten",
   klp:"Informatiksysteme: eine Website planen (Aufbau aus Elementen) und gestalten; Inhalt und Darstellung unterscheiden",
   ergebnis:wkErgebnis,
@@ -14594,6 +14900,332 @@ station({id:"kilandkarte",nr:26,ico:"🗺️",titel:"Die KI-Landkarte",kapitel:"
       merke:"Ein Werkzeug-Name ist eine Marke. Was dahinter steckt, ist die Art der KI."}),
     kiStudio({titel:"Profi: Knappes Budget",punkte:15,mission:{...SCHULKIOSK,text:"Gleicher Kiosk, aber nur 8 Credits. Ein Fehlversuch und es reicht nicht mehr!",budget:8},auftrag:"Nur 8 Credits. Jetzt muss es sitzen.",
       merke:"Mit wenig Budget lohnt sich ein durchdachter Prompt am meisten."})]});
+}
+
+/* WP7 Block B „KI-Führerschein“ · Station 27 „Prompt-Handwerk 1“ und 28 „Prompt-Handwerk 2“ (gebaut 20.12.2026, Entwurf).
+   27: neue Prompt-Werkzeuge über Station 21 hinaus: Rolle, Format, Länge, Beispiel, Ton (Prompt-Mischpult).
+   28: Gespräch statt Befehl: nachbessern, sich fragen lassen, Schritt für Schritt, abfragen lassen, KI schmeichelt (Boah). Spiele in 00-ki3.js. */
+{
+const ICO_NEIN=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffe1dc" stroke="#1f2340" stroke-width="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#c23b2e" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const ICO_SCHLOSS=`<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#ffd23f" stroke="#1f2340" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1f2340" stroke-width="2"/></svg>`;
+const liste=a=>`<ul class="kpm-liste">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const VOKABELN={text:"Du willst für den Englisch-Test Sport-Vokabeln lernen.",
+  ziel:[["thema","Sport-Vokabeln"],["liste","als Liste mit Übersetzung"],["fuenf","genau 5 Wörter"],["k7","leicht genug für Klasse 7"]],
+  bausteine:[{t:"Gib mir Englisch-Vokabeln zum Thema Sport,",art:"Ziel + Thema",macht:"thema"},{t:"als Liste mit Übersetzung,",art:"Format",macht:"liste"},{t:"genau 5 Wörter,",art:"Länge",macht:"fuenf"},
+    {t:"passend für Klasse 7.",art:"Zielgruppe",macht:"k7"},{t:"Mach so viele wie möglich!",macht:"viele",schlecht:"Dann kommen 80 Wörter, die keiner lernen kann."},{t:"Mach es irgendwie cool.",schlecht:"Was ist „cool“? Die KI muss raten."}],
+  antwort:(e,b)=>{if(!e.has("thema"))return"<p>Gern! Zu welchem Thema? Und in welcher Sprache?</p>";
+    const W=e.has("k7")?[["ball","Ball"],["team","Mannschaft"],["goal","Tor"],["to win","gewinnen"],["coach","Trainer"],["to run","laufen"]]:[["referee","Schiedsrichter"],["tournament","Turnier"],["offside","Abseits"],["substitution","Auswechslung"],["penalty shootout","Elfmeterschießen"],["equaliser","Ausgleichstreffer"]];
+    const n=e.has("fuenf")?5:6,mehr=e.has("fuenf")?"":e.has("viele")?"… und 74 weitere Wörter":"… und 25 weitere Wörter",cool=b.some(x=>/cool/.test(x.t))?"<p>Yo, hier kommen krass coole Vokabeln, Digga!</p>":"";
+    return cool+(e.has("liste")?liste(W.slice(0,n).map(([a,c])=>`<b>${a}</b> – ${c}`)):`<p>Sport-Vokabeln sind zum Beispiel ${W.slice(0,n).map(w=>w[0]).join(", ")}.</p>`)+(mehr?`<p class="kpm-mehr">${mehr}</p>`:"")}};
+const TRAINER={text:"Du verschießt beim Fußball jeden Elfmeter und willst Tipps.",
+  ziel:[["thema","Tipps zum Elfmeter"],["rolle","klingt wie ein Trainer"],["kurz","höchstens 3 Sätze"],["ton","macht dir Mut"]],
+  bausteine:[{t:"Erklär mir, wie ich beim Elfmeter besser treffe.",art:"Ziel",macht:"thema"},{t:"Du bist ein erfahrener Fußballtrainer.",art:"Rolle",macht:"rolle"},{t:"Antworte in höchstens 3 Sätzen.",art:"Länge",macht:"kurz"},
+    {t:"Mach mir Mut.",art:"Ton",macht:"ton"},{t:"Antworte auf Englisch.",schlecht:"Du willst es doch auf Deutsch lesen."},{t:"Schreib alles, was du über Fußball weißt.",macht:"roman",schlecht:"Dann bekommst du einen Roman statt Tipps."}],
+  antwort:(e,b)=>{if(!e.has("thema"))return"<p>Gern! Wobei soll ich dir helfen?</p>";const en=b.some(x=>/Englisch/.test(x.t));
+    const s=en?[e.has("rolle")?"As your coach: pick a corner before you shoot.":"You should pick a corner.","Look at the ball, not at the goalkeeper.","Shoot low and hard."]
+      :[e.has("rolle")?"Als dein Trainer sag ich dir: Such dir vorher eine Ecke aus und bleib dabei.":"Beim Elfmeter sollte man vorher eine Ecke wählen.","Schau auf den Ball, nicht auf den Torwart.","Schieß flach und fest."];
+    if(e.has("ton"))s.push(en?"You can do it!":"Du schaffst das, jeder Profi hat schon mal verschossen!");
+    if(!e.has("kurz"))s.push("Übrigens wurde der Elfmeter 1891 erfunden.","Es gibt auch den Panenka-Elfmeter, den Stutter-Step und den Anlauf mit Pause.","Außerdem sollte man auf die Schuhe achten, auf das Wetter, auf den Rasen …");
+    if(e.has("roman"))s.push("<i>(Es folgen 12 Seiten über die Geschichte des Fußballs.)</i>");
+    return`<p>${(e.has("kurz")&&!e.has("ton")?s.slice(0,3):e.has("kurz")?[s[0],s[2],s[3]]:s).join(" ")}</p>`}};
+const SPRUCH={text:"Du malst ein Plakat für den 13. Geburtstag deines Bruders. Er liebt Gaming.",
+  ziel:[["thema","ein Spruch fürs Plakat"],["gaming","passt zu Gaming"],["stil","so wie dein Beispiel"],["kurz","höchstens 6 Wörter"]],
+  bausteine:[{t:"Schreib einen Spruch für ein Geburtstagsplakat",art:"Ziel",macht:"thema"},{t:"für meinen Bruder (13), der Gaming liebt,",art:"Zielgruppe",macht:"gaming"},{t:"so ähnlich wie: „Level 12 geschafft!“",art:"Beispiel",macht:"stil"},
+    {t:"mit höchstens 6 Wörtern.",art:"Länge",macht:"kurz"},{t:"Lustig, aber nicht zu lustig, und irgendwie besonders.",schlecht:"Das widerspricht sich. Die KI weiß nicht, was du willst."},{t:"Mach 50 Vorschläge.",macht:"viele",schlecht:"Wer soll 50 Sprüche lesen und auswählen?"}],
+  antwort:(e)=>{if(!e.has("thema"))return"<p>Gern! Wofür brauchst du einen Spruch?</p>";
+    const s=e.has("gaming")&&e.has("stil")?(e.has("kurz")?"„Level 13 freigeschaltet!“":"„Herzlichen Glückwunsch, Level 13 ist geschafft, und das nächste große Abenteuer wartet schon auf dich, lieber Bruder!“")
+      :e.has("gaming")?(e.has("kurz")?"„Alles Gute, Zocker!“":"„Alles Gute zum Geburtstag! Viel Spaß beim Zocken mit deinen Freunden heute!“"):e.has("kurz")?"„Alles Gute zum Geburtstag!“":"„Alles Gute zum Geburtstag, bleib so, wie du bist, und genieß deinen Tag!“";
+    return e.has("viele")?`<p>Hier sind 50 Sprüche:</p>${liste([s,"„Happy Birthday!“","„Hoch soll er leben!“"])}<p class="kpm-mehr">… und 47 weitere</p>`:`<p class="kpm-gross">${s}</p>`}};
+const PARTY={text:"Du planst deine Geburtstagsfeier und willst einen Ablaufplan.",
+  ziel:[["thema","ein Plan für die Feier"],["tabelle","als Tabelle"],["zeit","mit Uhrzeiten von 15 bis 18 Uhr"],["gaeste","für 8 Gäste"]],
+  bausteine:[{t:"Mach mir einen Ablaufplan für meine Geburtstagsfeier",art:"Ziel",macht:"thema"},{t:"als Tabelle mit Uhrzeit und Programm,",art:"Format",macht:"tabelle"},{t:"von 15 bis 18 Uhr,",art:"Länge",macht:"zeit"},
+    {t:"für 8 Gäste, alle 13 Jahre alt.",art:"Zielgruppe",macht:"gaeste"},{t:"Mach es episch!!!",schlecht:"„Episch“ heißt alles und nichts."},{t:"Plan es für 200 Leute.",macht:"viele",schlecht:"Du hast 8 Freunde eingeladen, nicht 200."}],
+  antwort:(e)=>{if(!e.has("thema"))return"<p>Gern! Wofür brauchst du einen Plan?</p>";
+    const g=e.has("viele")?"67 große Pizzen für 200 Gäste":e.has("gaeste")?"3 große Pizzen für 8 Gäste":"Pizza für alle";
+    const Z=e.has("zeit")?[["15:00","Ankommen, Geschenke"],["15:30","Spiele-Turnier"],["16:30",g],["17:15","Kuchen und Kerzen"],["17:45","Abschluss-Spiel"]]:[["Nachmittags","Spiele"],["Später",g],["Am Abend","Kuchen, Party bis spät"]];
+    return e.has("tabelle")?`<table class="kpm-tab">${Z.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>`:`<p>${Z.map(([a,b])=>`${a}: ${b}.`).join(" ")}</p>`}};
+const kiSteckbrief=g=>`<div class="kist-erg kpm-steck"><b>Steckbrief: Haie</b>${g>=4?liste(["über 500 Arten","seit 400 Millionen Jahren auf der Erde","Skelett aus Knorpel","Gebiss wächst immer nach","riechen Blut von weit her","meist ungefährlich für Menschen"]):g>=2?"<p>Haie sind Fische. Sie leben im Meer und haben Zähne. Manche sind groß.</p>":"<p>Fische leben im Wasser.</p>"}</div>`;
+const HAI={text:"Ein Steckbrief über Haie für dein Referat in Klasse 7.",bereich:"text",budget:5,kosten:{text:1,bild:4,video:30,musik:10,code:2,suche:1},noetig:4,
+  bausteine:[["Du bist Biologie-Lehrerin.",true],["Schreib einen Steckbrief über Haie",true],["als Liste mit 6 Punkten",true],["für Klasse 7.",true],["Schreib was über Fische.",false],["Mach es lang.",false]],ergebnis:g=>kiSteckbrief(g)};
+
+station({id:"prompt1",nr:27,ico:"🛠️",titel:"Prompt-Handwerk 1",kapitel:"ki",entwurf:true,
+  kurz:"Neue Werkzeuge für bessere Prompts: Rolle, Format, Länge, Beispiel und Ton",
+  klp:"KI: Anfragen an KI-Systeme zielgerichtet formulieren und Ergebnisse durch gezielte Vorgaben steuern",
+  schritte:[
+    blitz({titel:"Prompt-Aufwärmen",punkte:10,auftrag:"Fünf schnelle Fragen. Weißt du noch?",fragen:[
+      ["Was ist ein Prompt?",["der Auftrag an die KI","ein Computerspiel","ein Passwort"],0],
+      ["Wie schreibt eine Text-KI?",["Wort für Wort","alles auf einmal","sie kopiert Google"],0],
+      ["Die KI antwortet schlecht. Was hilft?",["den Prompt genauer machen","lauter tippen","aufgeben"],0],
+      ["Was gehört NIE in einen Prompt?",["dein Passwort","das Thema","die Länge"],0],
+      ["Die KI erfindet etwas. Wie heißt das?",["Halluzinieren","Programmieren","Streamen"],0]],
+      merke:"Ein Prompt ist dein Auftrag. Heute lernst du fünf neue Werkzeuge dafür."}),
+    memoryPaare({titel:"Neue Prompt-Werkzeuge",punkte:10,auftrag:"Finde zu jedem Werkzeug das Beispiel.",
+      paare:[["Rolle","„Du bist ein Trainer.“","Wer soll die KI sein?"],["Format","„als Tabelle“","Wie soll es aussehen?"],["Länge","„in 3 Sätzen“","Wie lang?"],
+        ["Beispiel","„so wie: Level 12 geschafft!“","Zeig, was du meinst"],["Ton","„Mach mir Mut.“","Wie soll es klingen?"],["Zielgruppe","„für Klasse 7“","Für wen?"]],
+      merke:"<b>Rolle, Format, Länge, Beispiel, Ton, Zielgruppe</b>: Damit steuerst du, wie die Antwort aussieht."}),
+    promptMischpult({titel:"Das Prompt-Mischpult",punkte:15,mission:VOKABELN,auftrag:"Schalte Bausteine an und aus. Rechts siehst du sofort, was die KI antworten würde.",
+      merke:"Schon ein Baustein ändert die ganze Antwort. <b>Format</b> und <b>Länge</b> sagen der KI, wie das Ergebnis aussehen soll."}),
+    promptMischpult({titel:"Gib der KI eine Rolle",punkte:15,mission:TRAINER,auftrag:"Bau einen Prompt, damit die KI wie ein Trainer klingt, kurz bleibt und dir Mut macht.",
+      merke:"Mit einer <b>Rolle</b> („Du bist …“) klingt die KI wie ein Profi aus diesem Bereich."}),
+    kiWisch({titel:"Hilft das dem Prompt?",punkte:10,leiste:"Hilft der Baustein?",links:[ICO_NEIN,"hilft nicht"],rechts:[I7_ICONS.haken,"hilft"],
+      auftrag:"Macht dieser Baustein den Prompt besser? Wisch nach links oder rechts.",
+      karten:[["„in 3 Sätzen“",true,"Klare Länge: Die KI weiß, wann sie aufhören soll."],["„!!!!!“",false,"Ausrufezeichen machen nichts genauer."],
+        ["„als Tabelle“",true,"Klares Format."],["„mach es irgendwie gut“",false,"„Gut“ sagt nicht, was du willst."],
+        ["„Du bist Geschichtslehrerin.“",true,"Eine Rolle hilft der KI, passend zu antworten."],["„schnell!!“",false,"Die KI ist sowieso schnell. Es fehlt, was sie tun soll."],
+        ["„für meine Oma, die kein Englisch kann“",true,"Zielgruppe: Die KI vermeidet englische Wörter."],["„egal wie“",false,"Dann ist das Ergebnis auch egal."]],
+      merke:"Gute Bausteine sind <b>genau</b>. Gefühle, Ausrufezeichen und „irgendwie“ helfen der KI nicht."}),
+    promptMischpult({titel:"Zeig ein Beispiel",punkte:15,mission:SPRUCH,auftrag:"Bau den Prompt für einen kurzen Gaming-Spruch. Tipp: Ein Beispiel zeigt der KI den Stil.",
+      merke:"Ein <b>Beispiel</b> sagt mehr als viele Worte: „So ähnlich wie …“"}),
+    blitzQuiz({titel:"Welches Werkzeug fehlte?",punkte:10,auftrag:"Die Antwort war daneben. Welches Werkzeug hätte geholfen?",
+      fragen:[{hinweise:["Du wolltest 3 Sätze.","Die KI schrieb 3 Seiten.","Was hat gefehlt?"],richtig:"Länge",falsch:["Rolle","Ton"]},
+        {hinweise:["Du wolltest einen Plan mit Uhrzeiten.","Die KI schrieb einen langen Fließtext.","Was hat gefehlt?"],richtig:"Format",falsch:["Beispiel","Ton"]},
+        {hinweise:["Die Antwort war für Erwachsene.","Voller Fremdwörter.","Was hat gefehlt?"],richtig:"Zielgruppe",falsch:["Länge","Format"]}],
+      merke:"Wenn die Antwort daneben ist: Frag dich, <b>welches Werkzeug gefehlt hat</b>, und gib es dazu."}),
+    kiStudio({titel:"Auftrag: Hai-Steckbrief",punkte:15,mission:HAI,auftrag:"Nur 5 Credits. Wähl die richtige KI und bau den Prompt mit Rolle, Format und Zielgruppe.",
+      merke:"Ein guter Prompt spart Credits: Ein Versuch, ein Treffer."}),
+    blitz({titel:"Werkzeug-Check",punkte:10,auftrag:"Sechs schnelle Fragen zu den Prompt-Werkzeugen.",fragen:[
+      ["„Du bist ein Koch.“ ist eine …",["Rolle","Länge","Tabelle"],0],
+      ["„als Tabelle“ ist ein …",["Format","Ton","Thema"],0],
+      ["Was sagt „in 3 Sätzen“?",["die Länge","die Rolle","das Thema"],0],
+      ["„So ähnlich wie: …“ ist ein …",["Beispiel","Befehl","Fehler"],0],
+      ["Was hilft der KI nicht?",["„mach es irgendwie cool“","„für Klasse 7“","„als Liste“"],0],
+      ["„Mach mir Mut.“ bestimmt den …",["Ton","Preis","Code"],0]],
+      merke:"Merksatz: <b>Sag der KI, wer sie ist, was sie tun soll und wie die Antwort aussehen soll.</b>"}),
+    promptMischpult({titel:"Profi: Der Party-Plan",punkte:15,mission:PARTY,auftrag:"Profi: Ein Ablaufplan als Tabelle. Achtung, zwei Bausteine sind Fallen!",
+      merke:"Profis prüfen jeden Baustein: Passt er wirklich zu meinem Ziel?"}),
+    blitzQuiz({titel:"Profi: Prompt-Tricks",punkte:10,auftrag:"Welcher Trick ist gemeint?",
+      fragen:[{hinweise:["Ich beginne oft mit „Du bist …“.","Danach klingt die KI wie ein Profi.","Zum Beispiel wie eine Ärztin."],richtig:"Rolle",falsch:["Format","Länge"]},
+        {hinweise:["Ich zeige der KI, was ich meine.","Ich beginne mit „So ähnlich wie …“.","Dann trifft sie den Stil."],richtig:"Beispiel",falsch:["Ton","Zielgruppe"]},
+        {hinweise:["Ich mache Antworten übersichtlich.","Zum Beispiel als Liste.","Oder als Tabelle."],richtig:"Format",falsch:["Rolle","Beispiel"]}],
+      merke:"Mit diesen Tricks schreibst du Prompts wie ein Profi."})]});
+
+/* ===== Station 28: Prompt-Handwerk 2 – im Gespräch mit der KI ===== */
+station({id:"prompt2",nr:28,ico:"💬",titel:"Prompt-Handwerk 2",kapitel:"ki",entwurf:true,
+  kurz:"Mit der KI ein Gespräch führen: nachbessern, sich fragen lassen, Schritt für Schritt lernen, ehrliche Kritik verlangen",
+  klp:"KI: Ergebnisse von KI-Systemen schrittweise verbessern und kritisch reflektieren; KI als Lernwerkzeug verantwortungsvoll einsetzen",
+  schritte:[
+    kiGespraech({titel:"Nachbessern statt neu anfangen",punkte:15,auftrag:"Die erste Antwort ist selten perfekt. Wähl die beste nächste Nachricht!",
+      start:{du:"Schreib mir was über Haie für mein Referat.",ki:"Haie (Selachii) sind eine Teilgruppe der Knorpelfische mit über 500 Arten. Ihre Stammesgeschichte reicht etwa 400 Millionen Jahre zurück. Die Osmoregulation erfolgt über … <i>(noch 3 Seiten)</i>"},
+      runden:[{frage:"Viel zu lang und zu schwer. Was schreibst du?",optionen:[["Kürzer bitte, und so, dass es ein 13-Jähriger versteht.",true],["Nochmal!",false,"Haie sind Knorpelfische mit über 500 Arten, deren Stammesgeschichte … <i>(wieder 3 Seiten)</i>","„Nochmal“ sagt der KI nicht, was anders werden soll."],["Das ist doof.",false,"Das tut mir leid! Was genau soll ich ändern?","Die KI weiß nicht, was dich stört. Sag genau, was anders sein soll."]],
+          ki:"Klar! Haie gibt es seit 400 Millionen Jahren, länger als Bäume. Es gibt über 500 Arten. Die meisten sind für Menschen ungefährlich."},
+        {frage:"Gut! Fürs Plakat brauchst du Stichpunkte.",optionen:[["Mach daraus 4 Stichpunkte für mein Plakat.",true],["Schreib alles neu, aber anders.",false,"Okay, hier ein ganz neuer Text über Wale …","„Anders“ ist zu ungenau. Jetzt hat sie sogar das Thema gewechselt!"],["Plakat",false,"Möchtest du ein Plakat kaufen oder gestalten?","Ein Wort allein ist kein Auftrag."]],
+          ki:"<ul><li>seit 400 Millionen Jahren auf der Erde</li><li>über 500 Arten</li><li>Skelett aus Knorpel</li><li>meist ungefährlich für Menschen</li></ul>"},
+        {frage:"Was ist Knorpel? Du weißt es nicht.",optionen:[["Was bedeutet Knorpel? Erklär es mit einem Beispiel.",true],["Lösch das einfach.",false,"Erledigt, Knorpel ist weg.","Was du nicht verstehst: nachfragen, nicht wegwerfen. Beim Referat musst du es erklären können."],["Egal, passt schon.",false,"Super, viel Erfolg!","Was du präsentierst, musst du verstehen."]],
+          ki:"Knorpel ist biegsam, aber fest. Fass mal deine Nasenspitze oder dein Ohr an: Das ist Knorpel! Das Hai-Skelett besteht ganz daraus."}],
+      merke:"Die erste Antwort ist ein Entwurf. <b>Sag genau, was anders werden soll</b>, Runde für Runde."}),
+    kiWisch({titel:"Hilft diese Nachricht?",punkte:10,leiste:"Gute Nachricht an die KI?",links:[ICO_NEIN,"hilft nicht"],rechts:[I7_ICONS.haken,"hilft"],
+      auftrag:"Die KI hat geantwortet. Hilft diese nächste Nachricht weiter?",
+      karten:[["„Mach es halb so lang.“",true,"Klar und genau."],["„Nee.“",false,"Was soll die KI damit anfangen?"],["„Erklär den zweiten Absatz einfacher.“",true,"Sagt genau, welche Stelle."],
+        ["„Nochmal!!!“",false,"Was soll anders werden?"],["„Gib mir ein Beispiel aus dem Fußball.“",true,"Ein Beispiel aus deiner Welt macht es verständlich."],["„Du bist schlecht.“",false,"Schimpfen verbessert keine Antwort."]],
+      merke:"Gute Rückmeldungen an die KI sind <b>genau</b>: welche Stelle, was anders, wie."}),
+    kiGespraech({titel:"Lass dich fragen",punkte:15,auftrag:"Die KI kennt deinen Papa nicht. Bring sie dazu, die richtigen Fragen zu stellen!",
+      start:{du:"Was soll ich meinem Papa zum Geburtstag schenken?",ki:"Wie wäre es mit einer Krawatte, Socken oder einem Gutschein?"},
+      runden:[{frage:"Langweilig. Was hilft?",optionen:[["Stell mir erst 3 Fragen über meinen Papa, bevor du Ideen gibst.",true],["Nenn mir 100 Geschenke.",false,"1. Krawatte 2. Socken 3. Tasse … <i>(noch 97)</i>","Mehr Ideen sind nicht bessere Ideen. Die KI weiß immer noch nichts über deinen Papa."],["Was schenkst du deinem Papa?",false,"Ich bin eine KI und habe keinen Papa.","Die KI hat kein eigenes Leben. Sie kennt nur, was du ihr sagst."]],
+          ki:"Gute Idee! 1. Was macht dein Papa gern? 2. Wie viel Geld willst du ausgeben? 3. Lieber etwas zum Anfassen oder ein Erlebnis?"},
+        {frage:"Jetzt antwortest du der KI.",optionen:[["Er grillt gern und mag Fußball. Ich habe 15 €. Gern etwas Selbstgemachtes.",true],["Weiß nicht.",false,"Dann kann ich nur raten: Socken?","Ohne Infos kann die KI nur raten."],["Er heißt Max Mustermann und wohnt in der Gartenstraße 5.",false,"Danke! Und was mag er gern?","Name und Adresse braucht die KI nicht. Persönliche Daten gehören nicht in den Chat."]],
+          ki:"Dann misch ihm ein eigenes Grill-Gewürz: Paprika, Salz und Kräuter in ein schönes Glas, Etikett in den Farben seines Lieblingsvereins. Kostet etwa 8 €."}],
+      merke:"Trick: <b>„Stell mir erst Fragen.“</b> So holt sich die KI die Infos, die sie braucht. Aber persönliche Daten bleiben draußen."}),
+    kiGespraech({titel:"Schritt für Schritt",punkte:15,auftrag:"Die KI soll dir beim Lernen helfen, nicht für dich lernen. Führ das Gespräch!",
+      start:{du:"Was ist 3/4 + 1/8?",ki:"7/8."},
+      runden:[{frage:"Stimmt, aber du verstehst es nicht. Was schreibst du?",optionen:[["Erklär es mir Schritt für Schritt, ich will es selbst können.",true],["Danke, ich schreib's ab.",false,"Gern geschehen!","Dann kannst du es in der Arbeit nicht."],["Bist du sicher?",false,"Ja, 7/8.","Das hilft dir nicht beim Verstehen."]],
+          ki:"1. Gleicher Nenner: 3/4 ist dasselbe wie 6/8.<br>2. Jetzt addieren: 6/8 + 1/8 = 7/8.<br>3. Fertig!"},
+        {frage:"Jetzt willst du üben.",optionen:[["Gib mir eine ähnliche Aufgabe, aber noch nicht die Lösung.",true],["Mach mir 20 Aufgaben mit Lösungen.",false,"1. 1/2 + 1/4 = 3/4 … <i>(alle mit Lösung)</i>","Mit der Lösung daneben schaust du nur ab."],["Okay, das reicht.",false,"Viel Erfolg!","Einmal sehen ist nicht können."]],
+          ki:"Probier mal: 1/2 + 1/6 = ? Tipp: Welcher Nenner passt zu beiden?"},
+        {frage:"Du rechnest und bekommst 2/8.",optionen:[["Ich habe 2/8. Stimmt das? Wenn nicht, gib mir einen Tipp.",true],["Sag einfach die Lösung.",false,"2/3.","Jetzt hast du die Lösung, aber nicht den Weg."],["Ich hasse Mathe.",false,"Das verstehe ich. Mathe kann anstrengend sein!","Trösten ist nett, aber du kommst nicht weiter."]],
+          ki:"Fast! Du hast oben und unten einfach addiert. Mach erst den Nenner gleich: 1/2 = 3/6. Dann 3/6 + 1/6 = 4/6 = 2/3."}],
+      merke:"Lass dir den <b>Weg</b> erklären, nicht nur die Lösung. Dann übst du selbst, und die KI gibt Tipps."}),
+    memoryPaare({titel:"Gesprächs-Tricks",punkte:10,auftrag:"Finde die Paare: Trick und Beispiel.",
+      paare:[["Nachbessern","„Mach es halb so lang.“","Antwort verbessern"],["Fragen lassen","„Stell mir erst 3 Fragen.“","KI holt sich Infos"],["Schritt für Schritt","„Erklär mir den Weg.“","Verstehen statt abschreiben"],
+        ["Abfragen lassen","„Frag mich ab, ein Wort nach dem anderen.“","Lernen mit KI"],["Ehrliche Kritik","„Sei streng: Was ist schlecht?“","KI schmeichelt sonst"],["Nachfragen","„Was bedeutet …?“","Nichts übernehmen, was du nicht verstehst"]],
+      merke:"Mit der KI redet man wie mit einer Nachhilfe: <b>fragen, nachbessern, üben</b>."}),
+    kiGespraech({titel:"Die KI als Vokabel-Trainer",punkte:15,auftrag:"Morgen ist der Englisch-Test. Mach die KI zu deinem Trainer!",
+      start:{du:"Hilf mir, für den Englisch-Test zu lernen.",ki:"Gerne! Hier sind alle 40 Vokabeln mit Übersetzung: team – Mannschaft, referee – Schiedsrichter, … <i>(lange Liste)</i>"},
+      runden:[{frage:"Nur lesen bringt wenig. Was ist schlauer?",optionen:[["Frag mich ab: immer ein Wort, und warte auf meine Antwort.",true],["Schreib sie in Schönschrift.",false,"<b>Vokabeln</b> in Schönschrift: …","Schön aussehen hilft nicht beim Merken."],["Lern du sie für mich.",false,"Ich kann sie schon. Aber im Test sitzt du, nicht ich.","Die KI kann nicht für dich lernen."]],
+          ki:"Los geht's! Wort 1: <b>Mannschaft</b> auf Englisch?"},
+        {frage:"Du weißt es. Du antwortest:",optionen:[["team",true],["Sag es mir lieber gleich.",false,"Team.","Erst selbst versuchen, das trainiert dein Gedächtnis."],["Nächstes.",false,"Okay. Wort 2: Schiedsrichter?","Erst raten, dann nachsehen. Auch ein Fehler hilft beim Merken."]],
+          ki:"Richtig! Wort 2: <b>Schiedsrichter</b>?"},
+        {frage:"Das Wort weißt du nicht. Was schreibst du?",optionen:[["Weiß ich nicht. Gib mir eine Eselsbrücke.",true],["Dann hör auf.",false,"Okay, Training beendet.","Gerade die schweren Wörter musst du üben."],["Sag dem Lehrer nichts, ja?",false,"Ich erzähle niemandem etwas. Aber so lernst du das Wort nicht.","Ehrlich lernen bringt mehr."]],
+          ki:"<b>referee</b>: Denk an „Ref“: Der Ref ruft „Stopp!“. Ich frag dich am Ende noch einmal danach."}],
+      merke:"Die stärkste Lern-Hilfe: <b>„Frag mich ab.“</b> Selbst antworten trainiert dein Gedächtnis."}),
+    kiWisch({titel:"Darf das in den Chat?",punkte:10,leiste:"Darf das rein?",links:[ICO_SCHLOSS,"bleibt privat"],rechts:[I7_ICONS.haken,"darf rein"],
+      auftrag:"Was du der KI schreibst, wird gespeichert. Darf das in den Chat?",
+      karten:[["Meine Lieblingsband",true,"Harmlos. Das verrät nicht, wer du bist."],["Meine Adresse",false,"Adressen bleiben privat."],["Ein Foto von meinem Ausweis",false,"Niemals! Damit kann jemand so tun, als wäre er du."],
+        ["„Ich mag Hunde.“",true,"Kein Problem."],["Mein Passwort",false,"Passwörter gehören nirgendwohin, auch nicht in eine KI."],["Ein Geheimnis meines Freundes",false,"Das gehört deinem Freund, nicht der KI."],
+        ["Eine Mathe-Aufgabe",true,"Genau dafür ist die KI gut."]],
+      merke:"Chats mit KIs werden gespeichert. <b>Schreib nichts hinein, was du nicht auch auf ein Plakat schreiben würdest.</b>"}),
+    blitz({titel:"Gesprächs-Check",punkte:10,auftrag:"Sechs schnelle Fragen zum Gespräch mit der KI.",fragen:[
+      ["Die Antwort ist zu lang. Was schreibst du?",["„Mach es halb so lang.“","„Nochmal!“","„Nee.“"],0],
+      ["Die KI kennt dich nicht. Was hilft?",["„Stell mir erst Fragen.“","„Rate einfach.“","„Nenn 100 Ideen.“"],0],
+      ["Beim Lernen ist am besten …",["„Erklär mir den Weg.“","„Sag nur die Lösung.“","„Mach die Hausaufgabe.“"],0],
+      ["Was darf in den Chat?",["eine Mathe-Aufgabe","deine Adresse","dein Passwort"],0],
+      ["Was ist die stärkste Lern-Hilfe?",["„Frag mich ab.“","„Schreib es schön.“","„Lern du es.“"],0],
+      ["Du verstehst ein Wort nicht. Was tust du?",["nachfragen","löschen","ignorieren"],0]],
+      merke:"Merksatz: <b>Ein Gespräch, kein Befehl: nachfragen, nachbessern, nachprüfen.</b>"}),
+    kiGespraech({titel:"Profi: Die KI schmeichelt",punkte:15,auftrag:"Profi: Dein Referat hat Fehler. Bring die KI dazu, ehrlich zu sein!",
+      start:{du:"Mein Referat ist super, oder? (Es hat 3 Rechtschreibfehler und keine Quellen.)",ki:"Wow, dein Referat ist großartig! Toll gemacht!"},
+      runden:[{frage:"Die KI lobt nur. Was schreibst du?",optionen:[["Sei bitte ehrlich und streng: Was ist an meinem Referat schlecht?",true],["Danke, dann gebe ich es so ab.",false,"Viel Erfolg!","Die KI hat nur geschmeichelt. Die Fehler sind noch drin."],["Wirklich super?",false,"Ja, wirklich super!","Viele KIs sagen gern, was du hören willst."]],
+          ki:"Ehrlich gesagt: Es gibt 3 Rechtschreibfehler, und es fehlen Quellen. Woher hast du die Zahlen?"},
+        {frage:"Und jetzt?",optionen:[["Zeig mir die Fehler, ich verbessere sie selbst. Und wie gebe ich Quellen an?",true],["Verbessere alles und denk dir Quellen aus.",false,"Erledigt! Quellen: Meyer 2019, Tierlexikon Seite 45 …","Vorsicht: Die KI hat die Quellen gerade erfunden!"],["Egal, Herr Gündoğdu merkt das eh nicht.",false,"Hm, okay.","Doch, das merkt er. Und du lernst nichts."]],
+          ki:"Fehler 1: „Hai-Fische“ schreibt man „Haifische“. Quellen: Schreib auf, wo du die Info gefunden hast, also Buch und Seite oder die Internet-Adresse."}],
+      merke:"<b>Boah:</b> Viele KIs sind Schmeichler und sagen, was du hören willst. Bitte ausdrücklich um <b>ehrliche Kritik</b>."}),
+    blitzQuiz({titel:"Profi: Was schreibst du?",punkte:10,auftrag:"Welche Nachricht hilft in dieser Lage?",
+      fragen:[{hinweise:["Die KI hat dir ein Gedicht geschrieben.","Es reimt sich nicht.","Du willst Reime."],richtig:"„Bitte mit Reimen.“",falsch:["„Nochmal.“","„Schlecht.“"]},
+        {hinweise:["Die KI erklärt Photosynthese.","Du verstehst nur Bahnhof.","Was hilft?"],richtig:"„Erklär es mit einem Beispiel aus dem Alltag.“",falsch:["„Mach es länger.“","„Auf Englisch bitte.“"]},
+        {hinweise:["Die KI sagt, dein Text ist perfekt.","Du bist unsicher.","Was hilft?"],richtig:"„Sei streng: Was kann besser werden?“",falsch:["„Danke!“","„Echt?“"]}],
+      merke:"Profis steuern das Gespräch: genau sagen, was fehlt."})]});
+}
+
+/* WP7 Block B „KI-Führerschein“ · Station 29 „Stimmt das?“ und 30 „Echt oder KI?“ (gebaut 20.12.2026, Entwurf).
+   29: KI-Antworten nachprüfen, gute Quellen, Fakt oder Meinung, erfundene Quellen (Boah).
+   30: KI-Bilder entlarven, Stimmen-Trick am Telefon mit Familien-Codewort (Boah), Deepfakes von Mitschülern: nicht teilen, melden.
+   Keine echten Personen, keine echten Kinderfotos, alles gezeichnet. Spiele in 00-ki3.js. */
+{
+const ICO_NEIN=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffe1dc" stroke="#1f2340" stroke-width="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#c23b2e" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const ICO_FAKT=`<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#fff" stroke="#1f2340" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#19b48f" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const ICO_MEINUNG=`<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="#fff1c4" stroke="#1f2340" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#e8a21a" stroke-width="2" stroke-linecap="round"/></svg>`;
+const ICO_TEILEN=`<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" fill="#bfeee5" stroke="#1f2340" stroke-width="2"/><circle cx="18" cy="6" r="3" fill="#bfeee5" stroke="#1f2340" stroke-width="2"/><circle cx="18" cy="18" r="3" fill="#bfeee5" stroke="#1f2340" stroke-width="2"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4" stroke="#1f2340" stroke-width="2"/></svg>`;
+/* Gezeichnete KI-Bilder mit eingebauten Fehlern (viewBox 400×250) */
+const BILD_FEST=`<svg class="klu-svg" viewBox="0 0 400 250" aria-hidden="true">
+  <rect width="400" height="250" fill="#cfe9ff"/><rect y="150" width="400" height="100" fill="#8fd18c"/>
+  <rect x="0" y="20" width="400" height="140" fill="#f3e3c8"/><path d="M0 160h400" stroke="#c9b38f" stroke-width="3"/>
+  <g stroke="#1f2340" stroke-width="2.5" fill="#bfe3ff"><rect x="300" y="35" width="80" height="60"/></g><path d="M340 35v60M300 65c15 6 25-8 40 4s25 0 40-4" stroke="#1f2340" stroke-width="2.5" fill="none"/>
+  <circle cx="60" cy="55" r="24" fill="#fff" stroke="#1f2340" stroke-width="3"/><path d="M60 55V38M60 55l10 6" stroke="#1f2340" stroke-width="2.5" stroke-linecap="round"/><text x="60" y="44" font-size="7" text-anchor="middle" font-family="sans-serif" fill="#1f2340">13</text><text x="77" y="58" font-size="6" text-anchor="middle" font-family="sans-serif" fill="#1f2340">4</text><text x="43" y="58" font-size="6" text-anchor="middle" font-family="sans-serif" fill="#1f2340">17</text>
+  <path d="M120 30h160" stroke="#e0457b" stroke-width="2"/><g fill="#ffd23f" stroke="#1f2340" stroke-width="1.2"><path d="M130 30l6 12 6-12z"/><path d="M160 30l6 12 6-12z"/><path d="M190 30l6 12 6-12z"/><path d="M220 30l6 12 6-12z"/><path d="M250 30l6 12 6-12z"/></g>
+  <path d="M170 250c0-40 10-80 30-80s30 40 30 80z" fill="#2f6fd6" stroke="#1f2340" stroke-width="2.5"/>
+  <circle cx="200" cy="138" r="24" fill="#ffd9b8" stroke="#1f2340" stroke-width="2.5"/><path d="M176 132c2-22 46-22 48 0-8-8-38-8-48 0z" fill="#3b2a1a"/>
+  <circle cx="192" cy="138" r="2.5" fill="#1f2340"/><circle cx="208" cy="138" r="2.5" fill="#1f2340"/><path d="M192 150c5 4 11 4 16 0" fill="none" stroke="#1f2340" stroke-width="2" stroke-linecap="round"/>
+  <path d="M178 185l-38-50" stroke="#ffd9b8" stroke-width="10" stroke-linecap="round"/><path d="M178 185l-38-50" stroke="#1f2340" stroke-width="1" stroke-opacity=".3"/>
+  <g stroke="#1f2340" stroke-width="1.8" fill="#ffd9b8"><circle cx="137" cy="128" r="9"/><path d="M128 123l-6-10M132 120l-3-12M137 119l0-13M142 120l3-12M146 123l6-10M146 128l9-4" stroke-width="4.5" stroke="#ffd9b8"/><path d="M128 123l-6-10M132 120l-3-12M137 119l0-13M142 120l3-12M146 123l6-10M146 128l9-4" stroke-width="1" fill="none"/></g>
+  <rect x="215" y="180" width="100" height="40" rx="4" fill="#fff" stroke="#1f2340" stroke-width="2.5"/><text x="265" y="206" font-size="15" font-weight="700" text-anchor="middle" font-family="sans-serif" fill="#e0457b">SOMRFSET</text>
+  <path d="M222 182l-8 0" stroke="#ffd9b8" stroke-width="8" stroke-linecap="round"/>
+  <g transform="translate(345 168)"><path d="M0 0h18v22a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#fff" stroke="#1f2340" stroke-width="2"/><path d="M18 5c8 0 8 12 0 12" fill="none" stroke="#1f2340" stroke-width="2"/><path d="M6-6c0-4 4-4 4-8M12-6c0-4 4-4 4-8" stroke="#9aa" stroke-width="1.5" fill="none"/></g>
+  <ellipse cx="355" cy="242" rx="14" ry="3" fill="#000" opacity="0"/></svg>`;
+const BILD_HUND=`<svg class="klu-svg" viewBox="0 0 400 250" aria-hidden="true">
+  <rect width="400" height="250" fill="#ffe9c4"/><circle cx="70" cy="45" r="20" fill="#ffd23f"/><circle cx="330" cy="40" r="16" fill="#ffd23f"/>
+  <rect y="175" width="400" height="75" fill="#9aa3b5"/><path d="M0 200h400" stroke="#fff" stroke-width="3" stroke-dasharray="20 14"/>
+  <path d="M40 175V80" stroke="#55607a" stroke-width="6"/><path d="M40 80c0-20 30-20 30 0" fill="#55607a"/><circle cx="62" cy="86" r="6" fill="#fff6b0"/>
+  <path d="M300 175v-60" stroke="#7a4b20" stroke-width="10"/><circle cx="300" cy="95" r="30" fill="#4fa64c"/><circle cx="282" cy="108" r="18" fill="#4fa64c"/><path d="M320 105c20-4 30 10 40 0" stroke="#55607a" stroke-width="6" fill="none"/>
+  <rect x="350" y="98" width="40" height="40" rx="4" fill="#c23b2e" stroke="#1f2340" stroke-width="2"/><text x="370" y="123" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif" fill="#fff">SOTP</text><path d="M370 138v37" stroke="#55607a" stroke-width="4"/>
+  <rect x="150" y="185" width="110" height="10" rx="5" fill="#f2643b" stroke="#1f2340" stroke-width="2"/><circle cx="165" cy="200" r="6" fill="#1f2340"/><circle cx="245" cy="200" r="6" fill="#1f2340"/><circle cx="205" cy="222" r="6" fill="#1f2340"/>
+  <ellipse cx="205" cy="160" rx="42" ry="20" fill="#b9773e" stroke="#1f2340" stroke-width="2.5"/>
+  <g stroke="#1f2340" stroke-width="5" stroke-linecap="round"><path d="M175 172v12M190 175v10M205 176v9M220 175v10M235 172v12"/></g>
+  <circle cx="250" cy="140" r="17" fill="#b9773e" stroke="#1f2340" stroke-width="2.5"/><path d="M240 128c-6 4-8 16-3 20" fill="#7a4b20"/><circle cx="256" cy="137" r="2.5" fill="#1f2340"/><circle cx="266" cy="144" r="3" fill="#1f2340"/>
+  <path d="M163 155c-14-6-18-20-12-26" fill="none" stroke="#1f2340" stroke-width="5" stroke-linecap="round"/>
+  <path d="M255 155c3 6 6 8 10 8" stroke="#e0457b" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+station({id:"stimmtdas",nr:29,ico:"🔎",titel:"Stimmt das?",kapitel:"ki",entwurf:true,
+  kurz:"KI-Antworten nachprüfen: Fakten checken, gute Quellen erkennen, Fakt und Meinung trennen",
+  klp:"Informatik, Mensch und Gesellschaft: Informationen aus digitalen Quellen auf Glaubwürdigkeit prüfen; KI: Ergebnisse von KI-Systemen kritisch bewerten",
+  schritte:[
+    halluJagd({titel:"Die Hai-Antwort",punkte:15,auftrag:"Die KI hat 4 Fakten genannt. Prüf jeden Satz mit einer Suche nach!",frage:"Erzähl mir 4 Fakten über Haie.",
+      saetze:[["Haie gibt es seit über 400 Millionen Jahren.",true,"Wie alt sind Haie?","Die ältesten Hai-Fossilien sind etwa 450 Millionen Jahre alt. Haie gab es schon lange vor den Dinosauriern.","Naturkunde-Lexikon"],
+        ["Der Weiße Hai ist der größte Fisch der Welt.",false,"größter Fisch der Welt","Der größte Fisch ist der Walhai. Er wird bis zu 18 Meter lang und frisst winzige Tiere aus dem Wasser.","Tier-Lexikon"],
+        ["Haie haben ein Skelett aus Knorpel.",true,"Hai Skelett","Haie gehören zu den Knorpelfischen. Ihr Skelett hat keine echten Knochen.","Biologie-Schulbuch"],
+        ["Haie müssen alle 10 Minuten auftauchen, um Luft zu holen.",false,"Atmen Haie Luft?","Haie atmen mit Kiemen unter Wasser. Zum Luftholen müssen sie nie auftauchen.","Tier-Lexikon"]],
+      merke:"Die KI mischt Wahres und Falsches, und alles klingt gleich sicher. <b>Jeden wichtigen Satz nachprüfen.</b>"}),
+    kiWisch({titel:"Gute Quelle?",punkte:10,leiste:"Kann ich der Quelle trauen?",links:[ICO_NEIN,"eher nicht"],rechts:[I7_ICONS.haken,"gute Quelle"],
+      auftrag:"Kann man dieser Quelle trauen? Wisch nach links oder rechts.",
+      karten:[["Ein Schulbuch",true,"Von Fachleuten geschrieben und geprüft."],["Ein anonymer Kommentar unter einem Video",false,"Wer hat das geschrieben? Niemand weiß es."],
+        ["Die Internetseite eines Naturkunde-Museums",true,"Fachleute mit Namen stehen dahinter."],["Eine Werbung für Hai-Pillen",false,"Werbung will verkaufen, nicht informieren."],
+        ["Ein Lexikon",true,"Geprüftes Wissen."],["„Hat mir einer im Klassenchat geschickt“",false,"Weitergeleitet heißt nicht geprüft."],
+        ["Die Nachrichten im Fernsehen",true,"Journalisten prüfen ihre Informationen."]],
+      merke:"Gute Quellen haben einen <b>Absender mit Namen</b>, der sich auskennt, und wollen nichts verkaufen."}),
+    halluJagd({titel:"Die Erdkunde-Hausaufgabe",punkte:15,auftrag:"Für Erdkunde fragst du die KI nach dem Rhein. Prüf jeden Satz!",frage:"Erzähl mir etwas über den Rhein.",
+      saetze:[["Der Rhein fließt durch Köln und Düsseldorf.",true,"Rhein Städte","Am Rhein liegen unter anderem Basel, Mainz, Köln, Düsseldorf und Duisburg.","Atlas"],
+        ["Der Rhein mündet in die Ostsee.",false,"Wo mündet der Rhein?","Der Rhein mündet in den Niederlanden in die Nordsee.","Atlas"],
+        ["Der Rhein entspringt in den Alpen.",true,"Rhein Quelle","Der Rhein entspringt in den Schweizer Alpen.","Atlas"],
+        ["Der Rhein ist 5000 Kilometer lang.",false,"Länge Rhein","Der Rhein ist etwa 1230 Kilometer lang.","Lexikon"]],
+      merke:"Für Hausaufgaben gilt: <b>Die KI ist ein Startpunkt, kein Beweis.</b> Prüf Zahlen und Namen immer im Buch oder Atlas."}),
+    memoryPaare({titel:"Prüf-Wörter",punkte:10,auftrag:"Finde die Paare: Wort und Bedeutung.",
+      paare:[["Quelle","woher eine Info kommt","Buch, Seite, Website"],["Faktencheck","eine Behauptung nachprüfen","Stimmt das wirklich?"],["Halluzinieren","die KI erfindet etwas","klingt sicher, ist falsch"],
+        ["Gegenprobe","in einer zweiten Quelle nachsehen","Sagen beide dasselbe?"],["Fakt","kann man prüfen","„Der Rhein ist 1230 km lang.“"],["Meinung","was jemand denkt","„Der Rhein ist schön.“"]],
+      merke:"Eine Quelle ist ein Anfang. <b>Zwei Quellen, die übereinstimmen</b>, sind schon viel besser."}),
+    kiWisch({titel:"Fakt oder Meinung?",punkte:10,leiste:"Fakt oder Meinung?",links:[ICO_MEINUNG,"Meinung"],rechts:[ICO_FAKT,"Fakt"],
+      auftrag:"Kann man es nachprüfen (Fakt) oder denkt das nur jemand (Meinung)?",
+      karten:[["Wasser kocht bei 100 Grad.",true,"Kann man messen."],["Pizza ist das beste Essen der Welt.",false,"Das findet nicht jeder."],["Deutschland hat 16 Bundesländer.",true,"Kann man nachzählen."],
+        ["Mathe ist langweilig.",false,"Für manche spannend, für andere nicht."],["Ein Jahr hat 365 Tage, ein Schaltjahr 366.",true,"Steht in jedem Kalender."],["Diese KI ist die klügste von allen.",false,"Das sagt vor allem die Werbung der Firma."]],
+      merke:"Fakten kann man <b>prüfen</b>. Meinungen kann man <b>begründen</b>. Eine KI vermischt beides manchmal."}),
+    blitzQuiz({titel:"Wie prüfe ich?",punkte:10,auftrag:"Was ist der beste nächste Schritt?",
+      fragen:[{hinweise:["Die KI nennt eine Zahl.","Du brauchst sie fürs Referat.","Was tust du?"],richtig:"in einer zweiten Quelle nachsehen",falsch:["sofort übernehmen","die KI fragen, ob sie sicher ist"]},
+        {hinweise:["Zwei Quellen sagen etwas anderes.","Eine ist ein Schulbuch.","Die andere ein anonymer Kommentar."],richtig:"dem Schulbuch eher trauen",falsch:["dem Kommentar trauen","beides mischen"]},
+        {hinweise:["Die KI sagt: „Laut einer Studie …“","Sie nennt keinen Namen.","Was denkst du?"],richtig:"Vorsicht, vielleicht erfunden",falsch:["Studie heißt: stimmt","egal"]}],
+      merke:"Prüf-Regel: <b>Wer sagt das? Woher weiß er es? Sagt das noch jemand?</b>"}),
+    blitz({titel:"Prüf-Check",punkte:10,auftrag:"Sechs schnelle Fragen zum Nachprüfen.",fragen:[
+      ["Die KI klingt sehr sicher. Heißt das, es stimmt?",["nein","ja","immer"],0],
+      ["Was ist eine gute Quelle?",["ein Lexikon","ein anonymer Kommentar","eine Werbung"],0],
+      ["„Pizza schmeckt am besten.“ ist …",["eine Meinung","ein Fakt","eine Quelle"],0],
+      ["Was ist eine Gegenprobe?",["in einer zweiten Quelle nachsehen","die KI nochmal fragen","raten"],0],
+      ["Wo mündet der Rhein?",["in die Nordsee","in die Ostsee","ins Mittelmeer"],0],
+      ["Wer ist verantwortlich für deine Hausaufgabe?",["du","die KI","niemand"],0]],
+      merke:"Merksatz: <b>Erst prüfen, dann glauben.</b>"}),
+    halluJagd({titel:"Profi: Die erfundenen Quellen",punkte:15,auftrag:"Profi: Die KI nennt sogar Quellen. Aber gibt es die wirklich?",frage:"Was weiß man über Jugendliche und Handys? Mit Quellen bitte.",
+      saetze:[["Laut JIM-Studie haben fast alle Jugendlichen in Deutschland ein eigenes Smartphone.",true,"JIM-Studie Smartphone","Die JIM-Studie fragt jedes Jahr 12- bis 19-Jährige. Über 90 Prozent haben ein eigenes Smartphone.","JIM-Studie (mpfs)"],
+        ["Eine Studie der Universität Homberg von 2019 zeigt: Jugendliche schauen 19 Stunden am Tag aufs Handy.",false,"Universität Homberg Studie 2019","Keine Treffer. Eine Universität Homberg gibt es nicht. Und 19 Stunden am Tag wären fast ohne Schlaf.","Suchmaschine"],
+        ["Das belegt das Buch „Handy-Kinder“ von Prof. Klaus Neumann (2021).",false,"Handy-Kinder Klaus Neumann 2021","Keine Treffer, auch nicht in der Bibliothek. Dieses Buch hat sich die KI ausgedacht.","Suchmaschine, Bibliothek"],
+        ["Viele Handys zeigen an, wie lange man sie benutzt.",true,"Bildschirmzeit anzeigen","iPhones haben die Funktion „Bildschirmzeit“, Android-Handys „Digital Wellbeing“.","Hilfeseiten der Hersteller"]],
+      merke:"<b>Boah:</b> Eine KI erfindet sogar <b>Quellen</b>, mit Namen, Titel und Jahr. Prüf, ob es sie wirklich gibt."}),
+    blitzQuiz({titel:"Profi: Fake-Quelle erkennen",punkte:10,auftrag:"Welche Quelle ist am ehesten erfunden?",
+      fragen:[{hinweise:["Die KI nennt drei Quellen.","Eine davon findet man nirgends.","Welche ist verdächtig?"],richtig:"„Studie, 2018“ ohne Namen",falsch:["Schulbuch mit Titel und Seite","Website eines Museums"]},
+        {hinweise:["Eine Zahl klingt komisch.","Menschen schlafen 8 Stunden.","Die KI sagt: 20 Stunden Handy am Tag."],richtig:"unmöglich, also falsch",falsch:["stimmt bestimmt","normal"]},
+        {hinweise:["Du suchst ein Buch, das die KI nennt.","Keine Suchmaschine kennt es.","Was folgt?"],richtig:"Die KI hat es erfunden.",falsch:["Das Buch ist geheim.","Die Suchmaschine ist kaputt."]}],
+      merke:"Profis prüfen nicht nur Fakten, sondern auch die <b>Quellen</b> selbst."})]});
+
+/* ===== Station 30: Echt oder KI? ===== */
+station({id:"echtoderki",nr:30,ico:"🎭",titel:"Echt oder KI?",kapitel:"ki",entwurf:true,
+  kurz:"KI-Bilder und nachgemachte Stimmen erkennen, sich mit einem Familien-Codewort schützen und richtig handeln",
+  klp:"Informatik, Mensch und Gesellschaft: Manipulation digitaler Medien (Deepfakes) erkennen; Chancen und Risiken von KI für den Einzelnen und die Gesellschaft beurteilen",
+  schritte:[
+    bildLupe({titel:"Finde die KI-Fehler",punkte:15,bild:BILD_FEST,unter:"„Foto“ vom Sommerfest",auftrag:"Dieses Bild hat eine KI gemacht. Tipp auf die 5 Stellen, die nicht stimmen können!",
+      fehler:[[137,118,26,"Die Hand hat sechs Finger."],[265,200,40,"Die Schrift auf dem Schild ist Kauderwelsch."],[60,55,26,"Die Uhr hat die Zahlen 13 und 17."],[355,182,22,"Die Tasse schwebt in der Luft."],[340,65,34,"Das Fenster ist verbogen und schmilzt."]],
+      merke:"KI-Bilder verraten sich oft an <b>Händen, Schrift, Uhren</b> und Dingen, die <b>schweben</b> oder <b>verschmelzen</b>."}),
+    kiWisch({titel:"Gute Spur?",punkte:10,leiste:"Woran erkennt man KI-Bilder?",links:[ICO_NEIN,"keine gute Spur"],rechts:[I7_ICONS.haken,"gute Spur"],
+      auftrag:"Hilft dir dieser Hinweis, ein KI-Bild zu erkennen?",
+      karten:[["Die Finger zählen",true,"KIs malen oft zu viele oder zu wenige Finger."],["Das Bild ist bunt",false,"Echte Fotos sind auch bunt."],["Schrift im Bild lesen",true,"Schrift ist oft Kauderwelsch."],
+        ["Das Bild hat viele Likes",false,"Likes sagen nichts darüber, ob es echt ist."],["Nach dem Bild suchen (Rückwärtssuche)",true,"So findest du, woher es kommt."],["Die Person lächelt",false,"Lächeln können echte Menschen auch."]],
+      merke:"Achtung: KI wird immer besser. <b>Fehler finden hilft, aber es ist keine Garantie.</b> Woher kommt das Bild?"}),
+    anrufFalle({titel:"Mamas Stimme?",punkte:15,wer:"Mama",auftrag:"Dein Handy klingelt. Die Stimme klingt genau wie deine Mama. Was tust du?",
+      schritte:[{sagt:"Schatz, ich bin's! Mein Handy ist kaputt, das ist eine neue Nummer. Kauf schnell zwei Gutscheinkarten für je 100 Euro und schick mir die Codes!",
+          optionen:[["„Wie heißt unser Familien-Codewort?“",true,"Gute Idee: Das Codewort kennt nur deine echte Familie."],["Sofort zum Kiosk gehen und die Karten kaufen.",false,"Stopp! Gutscheinkarten-Codes am Telefon wollen fast nur Betrüger."],["„Okay, ich schick dir auch mein Passwort.“",false,"Passwörter gibt man nie weiter, auch nicht an Mama am Telefon."]]},
+        {sagt:"Codewort? Ach, das hab ich vergessen! Beeil dich, es ist wirklich dringend!",
+          optionen:[["Auflegen und Mama auf ihrer gespeicherten Nummer anrufen.",true,"Genau. Ruf immer selbst die Nummer an, die du kennst."],["Doch kaufen. Klingt ja wirklich wie Mama.",false,"Eine KI kann Stimmen nachmachen. Die Stimme ist kein Beweis."],["Mit dem eigenen Taschengeld überweisen.",false,"Kein Geld, bevor du sicher weißt, wer anruft."]]}],
+      ende:"<b>Du rufst deine Mama auf ihrer echten Nummer an:</b><p>„Was? Ich sitze im Büro, ich habe dich nicht angerufen!“</p><p class='kan-boah'>Mit nur wenigen Sekunden Aufnahme, zum Beispiel aus einem Video im Netz, kann eine KI eine Stimme nachmachen.</p>",
+      merke:"<b>Boah:</b> Eine KI kann Stimmen nachmachen. Darum: <b>Familien-Codewort</b> ausmachen und bei Geld-Anrufen <b>selbst zurückrufen</b>."}),
+    memoryPaare({titel:"Echt-oder-KI-Wörter",punkte:10,auftrag:"Finde die Paare: Wort und Bedeutung.",
+      paare:[["Deepfake","gefälschtes Video oder Bild mit KI","sieht echt aus"],["Stimmen-Klon","nachgemachte Stimme","klingt wie jemand, den du kennst"],["Codewort","geheimes Familien-Wort","Beweis am Telefon"],
+        ["Rückwärtssuche","Bild im Netz suchen","Woher kommt es?"],["Rückruf","selbst die bekannte Nummer anrufen","statt der fremden"],["Manipulation","jemanden gezielt täuschen","damit er etwas tut"]],
+      merke:"Gegen Deepfakes hilft: <b>zweifeln, nachprüfen, nicht weiterleiten</b>."}),
+    bildLupe({titel:"Die Skater-Nachricht",punkte:15,bild:BILD_HUND,unter:"„Sensation: Hund fährt Skateboard!“",auftrag:"Dieses Bild geht gerade herum. Finde die 5 KI-Fehler!",
+      fehler:[[205,180,38,"Der Hund hat fünf Beine."],[370,118,24,"Auf dem Schild steht „SOTP“ statt „STOP“."],[330,40,20,"Am Himmel sind zwei Sonnen."],[205,222,14,"Ein Rad hängt unter dem Brett in der Luft."],[340,105,24,"Der Laternenmast wächst in den Baum."]],
+      merke:"Erst gucken, dann teilen. Wer ein Fake weiterleitet, hilft beim Täuschen, auch ohne es zu wollen."}),
+    blitzQuiz({titel:"Was tust du?",punkte:10,auftrag:"Lies die Lage. Was ist richtig?",
+      fragen:[{hinweise:["Im Klassenchat taucht ein Video auf.","Ein Mitschüler sagt darin peinliche Dinge.","Es ist ein Deepfake."],richtig:"nicht teilen, Erwachsenen Bescheid sagen",falsch:["weiterleiten, ist ja lustig","einen Kommentar dazuschreiben"]},
+        {hinweise:["Jemand macht mit KI ein Bild von dir.","Es ist peinlich.","Es wird verschickt."],richtig:"Screenshot als Beweis, melden, Hilfe holen",falsch:["selbst ein Fake zurückschicken","nichts sagen und hoffen"]},
+        {hinweise:["Ein Promi wirbt im Video für ein Gewinnspiel.","Man soll Bankdaten eingeben.","Der Mund bewegt sich komisch."],richtig:"Fake, keine Daten eingeben",falsch:["schnell mitmachen","Freunden schicken"]}],
+      merke:"Deepfakes von Menschen ohne ihr Einverständnis sind <b>verboten</b> und verletzen. Nicht teilen, melden, Hilfe holen."}),
+    kiWisch({titel:"Teilen oder nicht?",punkte:10,leiste:"Teilen oder nicht?",links:[ICO_NEIN,"nicht teilen"],rechts:[ICO_TEILEN,"teilen okay"],
+      auftrag:"Würdest du das weiterleiten?",
+      karten:[["Ein KI-Bild, das eine Lehrerin lächerlich macht",false,"Das verletzt einen echten Menschen. Nicht teilen."],["Dein selbst gemaltes KI-Bild von einem Drachen",true,"Dein eigenes Bild ohne echte Personen: kein Problem."],
+        ["Ein Video „Promi verschenkt Handys“",false,"Fast sicher ein Fake. Nicht weiterleiten."],["Eine Warnung der Polizei vor Schockanrufen, von ihrer echten Seite",true,"Echte Warnung von einer echten Quelle."],
+        ["Ein Foto von einem Mitschüler, mit KI verändert",false,"Ohne Erlaubnis nie. Das kann sogar strafbar sein."],["Ein Rezept für Pfannkuchen, das die KI geschrieben hat",true,"Harmlos."]],
+      merke:"Vor dem Teilen fragen: <b>Ist das echt? Verletzt es jemanden?</b> Wenn du unsicher bist: nicht teilen."}),
+    blitz({titel:"Echt-Check",punkte:10,auftrag:"Sechs schnelle Fragen zu Deepfakes.",fragen:[
+      ["Was ist ein Deepfake?",["ein mit KI gefälschtes Bild oder Video","ein besonders tiefes Foto","ein Spiel"],0],
+      ["Woran erkennt man KI-Bilder oft?",["Hände und Schrift","an der Farbe Blau","an vielen Likes"],0],
+      ["Mama ruft von fremder Nummer an und will Gutscheinkarten. Was tust du?",["Codewort fragen und zurückrufen","sofort kaufen","Passwort nennen"],0],
+      ["Ist die Stimme ein Beweis?",["nein, KI kann Stimmen nachmachen","ja, immer","nur abends"],0],
+      ["Ein peinliches Fake-Video von einem Mitschüler. Was tust du?",["nicht teilen, Erwachsenen sagen","weiterleiten","liken"],0],
+      ["Was hilft gegen Fakes?",["erst prüfen, dann teilen","schnell teilen","nichts"],0]],
+      merke:"Merksatz: <b>Erst zweifeln, dann teilen. Bei Geld-Anrufen: Codewort und Rückruf.</b>"}),
+    kiGespraech({titel:"Profi: Das Codewort ausmachen",punkte:15,leiste:"Chat mit Mama",auftrag:"Profi: Du willst mit deiner Familie ein Codewort ausmachen. Wie erklärst du es?",
+      start:{du:"Mama, wir brauchen ein Familien-Codewort.",ki:"Ein was? Wozu das denn?"},
+      runden:[{frage:"Mama versteht es nicht. Was schreibst du?",optionen:[["Betrüger können mit KI Stimmen nachmachen. Mit dem Codewort wissen wir am Telefon, dass wirklich wir es sind.",true],["Weil Herr Gündoğdu das sagt.",false,"Aha. Und warum?","Erklär den Grund, dann macht Mama mit."],["Ist halt so.",false,"Dann brauchen wir das nicht.","Ohne Grund überzeugt das niemanden."]],ki:"Oh, das wusste ich nicht! Gute Idee. Welches Wort nehmen wir?"},
+        {frage:"Welches Codewort ist gut?",optionen:[["Ein Wort, das nirgends im Netz steht, z. B. „Kartoffelrakete“.",true],["Mein Name.",false,"Den kennt ja jeder.","Dein Name steht überall. Das errät jeder."],["Unser Hundename, der steht eh in meinem Profil.",false,"Hm, aber dann kann ihn jeder lesen.","Was in Profilen steht, kann ein Betrüger finden."]],ki:"„Kartoffelrakete“, gemerkt! Das sagen wir niemandem und schreiben es nirgends hin."}],
+      merke:"Ein gutes Codewort steht <b>nirgends im Netz</b> und wird nur mündlich ausgemacht."}),
+    blitzQuiz({titel:"Profi: Echt oder KI?",punkte:10,auftrag:"Welche Erklärung passt?",
+      fragen:[{hinweise:["Ein Video zeigt einen Politiker.","Er sagt etwas Unglaubliches.","Keine Nachrichtenseite berichtet darüber."],richtig:"wahrscheinlich ein Deepfake",falsch:["sicher echt","egal"]},
+        {hinweise:["Ein Bild wirkt perfekt.","Keine Fehler zu sehen.","Ist es deshalb echt?"],richtig:"nicht unbedingt, KI wird besser",falsch:["ja, ganz sicher","nur wenn es bunt ist"]},
+        {hinweise:["Manche KI-Bilder haben ein unsichtbares Zeichen.","Es verrät, dass eine KI sie gemacht hat.","Wie heißt das?"],richtig:"Wasserzeichen",falsch:["Fingerabdruck","Stempel"]}],
+      merke:"Je besser KI wird, desto wichtiger wird die Frage: <b>Woher kommt das, und wer sagt das noch?</b>"})]});
 }
 
 /* ---------- Agenten-Stil (Pilot seit 02.12.2026, zuerst nur Station 3) ----------
@@ -16654,6 +17286,7 @@ function vorschauStart(reset){
         <div class="w-v-zahlen"><span><b>${P.length}</b>Stationen</span>${G.length?`<span><b>${G.length}</b>Spiele</span>`:""}${jetzt>=0?`<span class="jetzt"><b>${APP.nr(P[jetzt],jetzt)}</b>diese Woche</span>`:""}</div></section>
       <section class="w-v-kap"><h2>Lernpfad<span>${gruppen.map(g=>`<i class="w-v-leg" style="--kf:${kFarbe(g.liste[0][0],g.liste[0][1])}">${esc(KAPITEL_NAME[g.kap]||g.kap||"")}</i>`).join("")}</span></h2>
         <div class="w-stk-raster">${P.map((st,i)=>karte(st,i)).join("")}</div></section>
+      ${typeof folienKarte==="function"?folienKarte(P[jetzt]||P.find(s=>s.folien)):""}
       <section class="w-v-kap"><h2>Spielplatz<span>ohne Note</span></h2>
         <div class="w-v-spiele">${typeof kampfPlatzKarte==="function"?kampfPlatzKarte(true):""}${G.map(x=>`<button class="w-v-spiel" data-id="${x.id}">${pix(x.id,24)}<b>${esc(x.titel)}</b></button>`).join("")}</div></section>
       <p class="w-hinweis" style="text-align:center;margin-top:18px">Version ${VERSION}</p>
@@ -16916,7 +17549,7 @@ function lehrerZeigen(){
       </div></div>`;
   }
   const y=scrollY;
-  $("#app").innerHTML=kopfHtml+status+namenBereit+reiter+`<div class="w-seite" id="lb">${lTab==="heute"?haengeKarte:""}${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
+  $("#app").innerHTML=kopfHtml+status+namenBereit+reiter+`<div class="w-seite" id="lb">${lTab==="heute"?haengeKarte+(typeof folienKarte==="function"?folienKarte(folienNaechste(kl)):""):""}${inhalt}</div><p class="w-hinweis" style="text-align:right;margin-top:14px">${db.online?"":"Vorschau-Modus: Alles liegt nur in diesem Browser. · "}Version ${VERSION}</p>`;
   if($("#laden2"))$("#laden2").onchange=namenDateiLaden;if($("#ubForm"))$("#ubForm").onsubmit=e=>{e.preventDefault();uebergabeOeffnen($("#ubCode").value)};
   scrollTo(0,y);
   binde();
