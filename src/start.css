@@ -58,7 +58,7 @@ body.sn .btn.sn-start{min-height:56px;padding:0 30px;font:400 1.45rem/1 var(--se
 .sn-weg{background:var(--sn-karte);border:1.5px solid var(--sn-rand);border-radius:22px;padding:12px 18px 12px;box-shadow:var(--sn-schatten)}
 .sn-weg-kopf{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 6px}
 .sn-weg-kopf h2{font-size:1.3rem}.sn-weg-kopf span{font:600 .9rem var(--sans);color:var(--muted)}
-.sn-knoten{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));row-gap:16px;position:relative}
+.sn-knoten{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(var(--n,9),minmax(0,1fr));row-gap:16px;position:relative}
 .sn-knoten li{position:relative;min-width:0}
 /* Verbindungslinie zwischen den Kreisen */
 .sn-knoten li::before{content:"";position:absolute;top:24px;left:-50%;width:100%;height:4px;background:var(--sn-grau);border-radius:4px;z-index:0}
@@ -123,7 +123,7 @@ body.sn .btn.sn-klein{min-height:40px;padding:0 16px;margin-top:8px;font-size:1r
 :root[data-theme="dark"] .sn-lz:not(.fertig){background:linear-gradient(180deg,#3a3320,var(--sn-karte))}
 
 /* Mittlere Breite (iPad quer, kleine Laptops): Weg in 6 Spalten, damit kein Name abgeschnitten wird */
-@media (max-width:1180px) and (min-width:1021px){.sn-knoten{grid-template-columns:repeat(6,minmax(0,1fr))}.sn-knoten li:nth-child(9n+1)::before{display:block}.sn-knoten li:nth-child(6n+1)::before{display:none}.sn-raster{grid-template-columns:minmax(0,1fr) 300px}}
+@media (max-width:1180px) and (min-width:641px){.sn-knoten{grid-template-columns:repeat(6,minmax(0,1fr))}.sn-knoten li:nth-child(9n+1)::before{display:block}.sn-knoten li:nth-child(6n+1)::before{display:none}.sn-raster{grid-template-columns:minmax(0,1fr) 300px}}
 /* Große Bildschirme (Full HD): alles etwas größer und mittig, statt viel leerer Fläche unten */
 @media (min-width:1500px) and (min-height:860px){body.sn #app{max-width:1480px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:20px;padding-bottom:20px}
   body.sn{font-size:19px}.sn-raster{grid-template-columns:minmax(0,1fr) 380px;gap:22px}.sn-links,.sn-rechts{gap:20px}
@@ -332,3 +332,7 @@ body.sn:has(.sn-spielzeile) #app{padding-top:10px}body.sn:has(.sn-spielzeile) .s
 .kpl-fertig{position:absolute;top:8px;right:10px;font-size:.72rem;font-weight:700;background:var(--kf);color:#fff;border-radius:99px;padding:2px 8px}
 @keyframes kplRein{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.kpl-block{animation:none}}
+
+/* Handy schmal: 3 Stationen pro Reihe, kleinere Schrift (Talib 20.12.: Kreise und Titel liefen am iPhone ineinander) */
+@media (max-width:640px){.sn-knoten{row-gap:12px}.sn-k small{font-size:.74rem}.sn-k.hier .sn-kreis{width:54px;height:54px}}
+@media (max-width:440px){.sn-knoten{grid-template-columns:repeat(3,minmax(0,1fr))}.sn-knoten li:nth-child(4n+1)::before{display:block}.sn-knoten li:nth-child(3n+1)::before{display:none}}
