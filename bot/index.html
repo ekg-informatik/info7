@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Bau deinen Bot · Meister-Zone</title>
+<meta name="theme-color" content="#1b1e33">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="bot.css">
+</head>
+<body>
+<!-- Bau deinen Bot: eigenes 2D-Abenteuer für die Meister-Zone von Informatik 7.
+     Alle Grafiken sind selbst gezeichnet (Canvas + SVG im Code), keine fremden Bilder, keine Töne. -->
+<canvas id="welt" aria-label="Spielwelt"></canvas>
+<div id="hud" hidden>
+  <a class="h-zur" href="../" id="zurueck" title="Zurück zur Übersicht"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5M5 8v9h4v-5h2v5h4V8"/></svg><span>Übersicht</span></a>
+  <div class="h-ort" id="ort"></div>
+  <div class="h-mission" id="mission"><i class="h-m-ic"></i><span id="missionT"></span></div>
+  <div class="h-teile" id="teile" aria-label="Bauplan"></div>
+</div>
+<div id="tipp" class="tipp" hidden></div>
+<div id="pad" class="pad" hidden>
+  <button data-d="u" aria-label="hoch"><svg viewBox="0 0 20 20"><path d="M4 13l6-6 6 6"/></svg></button>
+  <button data-d="l" aria-label="links"><svg viewBox="0 0 20 20"><path d="M13 4l-6 6 6 6"/></svg></button>
+  <button data-d="r" aria-label="rechts"><svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></button>
+  <button data-d="d" aria-label="runter"><svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button>
+</div>
+<button id="aKnopf" class="a-knopf" hidden>Los</button>
+<div id="dlg" class="dlg" hidden><div class="dlg-bild" id="dlgBild"></div><div class="dlg-text"><b id="dlgWer"></b><p id="dlgT"></p><div class="dlg-wahl" id="dlgWahl"></div></div><span class="dlg-weiter" id="dlgWeiter"><svg viewBox="0 0 20 20"><path d="M5 7l5 6 5-6"/></svg></span></div>
+<div id="ueber" class="ueber" hidden></div>
+<div id="flug"></div>
+</body>
+<script src="bot.js"></script>
+</html>
