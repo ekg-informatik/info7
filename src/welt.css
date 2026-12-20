@@ -709,3 +709,5 @@ body.welt .kfl2 .kfl-test:hover{border-color:var(--f)}
 /* Leicht-Knopf in der Noten-Tabelle */
 .w-mini-btn svg{width:16px;height:16px}.w-mini-btn.an{color:#0f9a74}
 body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .kfl-arten+.kfl-platz{margin-top:6px}
+/* Handy: Reiter als 3er-Raster statt abgeschnittener Zeile (aufgeräumt 20.12.) */
+@media (max-width:640px){.w-reiter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.w-reiter button{padding:6px 6px;font-size:.86rem;white-space:normal;line-height:1.15;text-align:center}}

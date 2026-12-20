@@ -336,3 +336,10 @@ body.sn:has(.sn-spielzeile) #app{padding-top:10px}body.sn:has(.sn-spielzeile) .s
 /* Handy schmal: 3 Stationen pro Reihe, kleinere Schrift (Talib 20.12.: Kreise und Titel liefen am iPhone ineinander) */
 @media (max-width:640px){.sn-knoten{row-gap:12px}.sn-k small{font-size:.74rem}.sn-k.hier .sn-kreis{width:54px;height:54px}}
 @media (max-width:440px){.sn-knoten{grid-template-columns:repeat(3,minmax(0,1fr))}.sn-knoten li:nth-child(4n+1)::before{display:block}.sn-knoten li:nth-child(3n+1)::before{display:none}}
+/* Handy aufgeräumt (20.12.): Kopf in einer Zeile, Fortschritt unter „Dein Weg“, Status-Zeilen auf gleicher Höhe */
+@media (max-width:640px){
+  .sn-top{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:8px}.sn-top .brand{flex:1 1 100%}
+  .sn-stats{gap:6px!important;flex-wrap:nowrap!important;width:100%;justify-content:space-between!important}.sn-stats>*{font-size:.8rem!important;padding:6px 9px!important;white-space:nowrap}
+  .sn-weg-kopf{flex-wrap:wrap;gap:6px}.sn-weg-kopf .sn-fort{flex:1 1 100%}
+  .sn-k small:not(.sn-k-st){min-height:3.5em}}
+@media (max-width:640px){.sn-stats{display:grid!important;grid-template-columns:1fr 1fr}.sn-stats>*{justify-content:center}}
