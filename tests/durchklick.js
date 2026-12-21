@@ -41,7 +41,7 @@ const SEL='#body button:not([disabled]),#body [data-k],#body [data-i],#body [dat
       const z=`${sid} Teil ${i+1} „${titel}“`;
       if(geloest)durch.push(`${z}: nach ${aktionen+1} wahllosen Klicks gelöst`);
       if(woerter>70)viel.push(`${z}: ${woerter} Wörter`);
-      process.stdout.write(geloest?'X':'.');
+      process.stdout.write(geloest?`\n  X ${z}: nach ${aktionen+1} Klicks gelöst\n`:'.');
     }
     process.stdout.write(' '+sid+'\n');
   }
