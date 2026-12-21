@@ -65,7 +65,7 @@ function tastenMalen({titel,punkte=10,merke,auftrag,art="Finger"}){return{titel,
         const m=t.filter(x=>d.ok.includes(x)).length;el.querySelector(".tm-karte small").textContent=`${m} / ${t.length}`;
         if(m>=t.length){d.r++;ctx.speichern();fx.hopp(el.querySelector(".tm-karte"));agentSag(lpZuf(["Super gemalt!","Fertig – nächste Farbe!","Top!"]),"gut");
           setTimeout(()=>{zeichne();if(d.r>=R.length)ctx.geschafft(punkte)},700)}}
-      else{ctx.fehler();fx.nein(b,"Anderer Finger!")}}));
+      else{ctx.fehler("tempo");fx.nein(b,"Anderer Finger!")}}));
   };
   zeichne();
   ctx.pruefer=()=>{if(d.r>=R.length){ctx.geschafft(punkte);return true}meldung(el,false,"Mal zuerst alle Tasten an.");return false};

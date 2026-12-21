@@ -350,7 +350,7 @@ function agentenParcours({titel,punkte=10,merke,auftrag,aufgaben:A_,art="Maus"})
   const naechste=()=>{if(aus)return;F.innerHTML="";const a=aufgaben[d.i],[ico,txt]=PC_ART[a],B=F.clientWidth,H=F.clientHeight;lpSchrei(el,txt,"","#f2643b",true);
     const x=30+Math.random()*(B-200),y=20+Math.random()*(H-140);
     const z=document.createElement("button");z.className="pc6-ziel "+a;z.style.left=x+"px";z.style.top=y+"px";z.innerHTML=`<span>${ico}</span><small>${txt.replace("!","")}</small>${a==="halten"?'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="sc-ring"/></svg>':""}`;F.append(z);
-    const falsch=t=>{fx.popAn(z,t,"#c23b2e",0,-60);fx.wackel(z);ctx.fehler()};
+    const falsch=t=>{fx.popAn(z,t,"#c23b2e",0,-60);fx.wackel(z);ctx.fehler("tempo")};
     if(a==="klick")z.addEventListener("click",()=>geschafft(z));
     if(a==="doppel")lpDoppel(z,()=>geschafft(z),()=>falsch("Doppelt!"));
     if(a==="rechts"){lpRechts(z,()=>geschafft(z));z.addEventListener("click",()=>falsch("Rechte Taste!"))}
@@ -381,7 +381,7 @@ function laserGang({titel,punkte=15,merke,auftrag,gaenge:G_,art="Maus"}){return{
     svg.addEventListener("pointermove",e=>{const q=pkt(e);
       if(!aktiv){if(nah(q,g.start)){aktiv=true;svg.classList.add("an");info.innerHTML="Langsam zum 🏁!"}return}
       if(nah(q,g.ziel)){aktiv=false;svg.classList.remove("an");lpSchrei(el,"DURCH!","","#19b48f",true);d.g++;ctx.speichern();setTimeout(()=>{zeichne();if(d.g>=gaenge.length)ctx.geschafft(punkte)},900);return}
-      if(!p.isPointInStroke(q)){aktiv=false;svg.classList.remove("an");svg.classList.add("zap");setTimeout(()=>svg.classList.remove("zap"),400);fx.pop(fx.rel(svg).x,fx.rel(svg).y,"ZZZAP! ⚡","#ff4d4d");ctx.fehler();info.innerHTML="Laser berührt! Zurück auf <b>START</b>"}})};
+      if(!p.isPointInStroke(q)){aktiv=false;svg.classList.remove("an");svg.classList.add("zap");setTimeout(()=>svg.classList.remove("zap"),400);fx.pop(fx.rel(svg).x,fx.rel(svg).y,"ZZZAP! ⚡","#ff4d4d");ctx.fehler("tempo");info.innerHTML="Laser berührt! Zurück auf <b>START</b>"}})};
   zeichne();
   ctx.pruefer=()=>{if(d.g>=gaenge.length){ctx.geschafft(punkte);return true}meldung(el,false,"Führ den Zeiger durch alle Gänge.");return false};
   ctx.loesung=()=>{d.g=gaenge.length;zeichne()};

@@ -149,3 +149,14 @@ body.agent .stempel .z{font-family:var(--serif);font-weight:400}
 .wk-balken u{display:block;height:100%;background:var(--mint,#19b48f);transform-origin:left;animation:wk-ab linear forwards}
 @keyframes wk-ab{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.ag-ruf.bleibt,.wk-los{animation:none!important}.wk-balken{display:none}}
+
+/* Rate-Bremse (seit 21.12.2026): sperrt das Spielfeld kurz nach schnellen Fehlklicks. Auftrag bleibt sichtbar. */
+.rb-sperre{position:fixed;z-index:60;background:rgba(20,24,40,.10);cursor:not-allowed;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;animation:rbRein .25s ease-out}
+.rb-sperre.aus{opacity:0;transition:opacity .3s}
+.rb-karte{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 20px 16px;border-radius:16px;background:var(--surface,#fff);color:var(--ink,#1b2033);border:2px solid #f0a23b;box-shadow:0 10px 30px rgba(0,0,0,.22);max-width:min(440px,90%)}
+.rb-karte svg{color:#e08a12;flex:none}
+.rb-karte b{display:block;font-size:1.15rem}
+.rb-karte span{display:block;font-size:.95rem;opacity:.85}
+.rb-balken{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#f0a23b;transform-origin:left;animation:rbBalken linear forwards}
+@keyframes rbBalken{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes rbRein{from{opacity:0}to{opacity:1}}

@@ -655,11 +655,14 @@ function seiteStation(st){
     geloest,
     speichern:()=>speichern(),
     /* Ein falscher Versuch kostet 1 Punkt, aber höchstens die Hälfte der Punkte dieses Teils (bis 18.11.2026: 2 Punkte) */
-    fehler(){fk[i]=(fk[i]||0)+1;speichern();aufgabeZeigen();if(AG)agentFehler();
+    fehler(art){fk[i]=(fk[i]||0)+1;speichern();aufgabeZeigen();if(AG)agentFehler();
       if(fk[i]>=3)hilfeBox(true);
       /* Raten erkennen: zwei falsche Versuche innerhalb weniger Sekunden → kurze Lese-Pause statt weiterem Raten */
-      const jetzt=Date.now();serie=jetzt-letzterFehler<7000?serie+1:1;letzterFehler=jetzt;
-      if(serie>=2&&!frei){serie=0;lesePause(15)}},
+      /* Rate-Bremse (seit 21.12.2026, Talib: Kinder klickten Station 6 mit bis zu 46 Fehlklicks pro Teil in 10 Min. durch):
+         Zwei Fehler in 6 Sekunden sperren das Spielfeld kurz (5, 8, 12, dann 15 s). Der Auftrag bleibt lesbar, nur Klicks gehen nicht.
+         Ein Teil schaltet sie mit bremse:false ab (z. B. reine Tempo-Spiele, bei denen Fehlklicks zum Spiel gehören). */
+      const jetzt=Date.now();serie=jetzt-letzterFehler<6000?serie+1:1;letzterFehler=jetzt;
+      if(serie>=2&&!frei&&sch.bremse!==false&&art!=="tempo"){serie=0;sperren++;rateBremse([5,8,12,15][Math.min(sperren-1,3)])}},
     geschafft(p){if(!erledigt(i)){const f=fk[i]||0;p=Math.max(Math.ceil(p/2),p-f);
         if(vb){vb.punkte[i]=p;if(p>(prog.punkte[i]||0)){prog.punkte[i]=p;if(prog.skip)delete prog.skip[i]}
           prog.erg={...prog.erg,p:summe(prog),z:zeichenAus(prozent(st,prog))}}
@@ -703,7 +706,7 @@ function seiteStation(st){
     else{prog.schritt=i+1;speichern();seiteStation(st)}
     scrollTo(0,0)};
   /* „Weiter“ prüft automatisch: richtig → kurz Erfolg zeigen, dann weiter; falsch → bleiben, Rückmeldung steht da */
-  let sperre=false,pause=0,letzterFehler=0,serie=0,pauseTimer=null;
+  let sperre=false,pause=0,letzterFehler=0,serie=0,sperren=0,pauseTimer=null;
   /* Automatisch weiter (seit 26.11.2026): Ist ein Teil gelöst, zählt „Weiter“ 5 Sekunden herunter und geht dann von selbst weiter.
      Tippt oder klickt das Kind in der Aufgabe, stoppt der Countdown – der Knopf pulsiert aber weiter. */
   /* Seit 09.12.2026 wie Info5: Klicken oder Tippen in der Aufgabe stoppt den Countdown NICHT mehr (Talib: Kinder mussten in Stunde 17
@@ -715,11 +718,21 @@ function seiteStation(st){
     t=setInterval(()=>{if(!w.isConnected){k.remove();return clearInterval(t)}if(w.disabled||(typeof kampfAktiv==="function"&&kampfAktiv()))return;   // Lese-Pause oder Kampf läuft: erst danach zählen
       n--;k.zahl(n);if(n<=0){clearInterval(t);w.textContent=text;w.click()}else w.textContent=`${text} (${n})`},1000);
     aufraeumListe.push(()=>clearInterval(t))}
-  function lesePause(sek){const w=$("#weiter");if(!w)return;pause=Date.now()+sek*1000;const text=w.textContent.replace(/ \(\d+\)$/,"");w.dataset.text=text;w.disabled=true;
+  function lesePause(sek,still){const w=$("#weiter");if(!w)return;pause=Date.now()+sek*1000;const text=w.textContent.replace(/ \(\d+\)$/,"");w.dataset.text=text;w.disabled=true;
     const tick=()=>{const r=Math.ceil((pause-Date.now())/1000);if(r<=0||!w.isConnected){clearInterval(pauseTimer);if(w.isConnected){w.disabled=false;w.textContent=text}return}
       w.textContent=`Erst lesen (${r})`};
     tick();pauseTimer=setInterval(tick,500);aufraeumListe.push(()=>clearInterval(pauseTimer));
-    toast("Nicht raten. Lies die Aufgabe noch einmal in Ruhe.")}
+    if(!still)toast("Nicht raten. Lies die Aufgabe noch einmal in Ruhe.")}
+  function rateBremse(sek){lesePause(sek,true);const b=$("#body");if(!b)return;document.querySelector(".rb-sperre")?.remove();
+    const s=document.createElement("div");s.className="rb-sperre";s.setAttribute("role","status");
+    s.innerHTML=`<div class="rb-karte"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      <div><b>Nicht raten!</b><span>Lies genau hin. Gleich geht es weiter.</span></div><i class="rb-balken" style="animation-duration:${sek}s"></i></div>`;
+    const stopp=e=>{e.stopPropagation();e.preventDefault()};["pointerdown","click","touchstart","keydown"].forEach(t=>s.addEventListener(t,stopp,true));
+    const taste=e=>{if(s.isConnected&&!e.target.closest?.("#weiter,.leiste")){e.stopPropagation();e.preventDefault()}};document.addEventListener("keydown",taste,true);
+    const R=b.getBoundingClientRect(),oben=Math.max(0,R.top),unten=Math.min(innerHeight,R.bottom);
+    Object.assign(s.style,{left:R.left+"px",top:oben+"px",width:R.width+"px",height:Math.max(120,unten-oben)+"px"});
+    document.body.append(s);const t=setTimeout(weg,sek*1000);function weg(){clearTimeout(t);document.removeEventListener("keydown",taste,true);if(s.isConnected){s.classList.add("aus");setTimeout(()=>s.remove(),300)}}
+    aufraeumListe.push(weg)}
   $("#weiter").onclick=()=>{if(sperre)return;
     if(frei||erledigt(i))return vor();
     if(ctx.pruefer){if(ctx.pruefer()){sperre=true;setTimeout(vor,900)}else aufgabeZeigen();return}
