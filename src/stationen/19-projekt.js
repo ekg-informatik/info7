@@ -189,7 +189,7 @@ const mitG20=f=>F=>{g20(F);return f(F)};
 /* 19.12.2026 (Testbot „Problem-Kind“): Fehlt das Grundgerüst (Teile übersprungen, Code gelöscht), legen Lücke und „Lösung zeigen“ es zuerst an.
    Fehlt rekorde.html, kommt sie leer dazu. Sonst findet die Lösung keine Stelle zum Einsetzen und das Kind hängt. */
 const RK_LEER="<!DOCTYPE html>\n<html>\n  <head>\n    <title>Rekorde</title>\n  </head>\n  <body>\n    <h1>Zahlen und Rekorde</h1>\n    <a href=\"index.html\">Zurück</a>\n  </body>\n</html>";
-const wk20=o=>wkLabor({...o,luecke:o.luecke&&mitG20(o.luecke),loesung:o.loesung&&(F=>{g20(F);if(o.offen===RK&&!/<body/i.test(F[RK]||""))F[RK]=RK_LEER;o.loesung(F)})});
+const wk20=o=>wkLabor({...o,/* freie Profi-Teile: nie mit leerer Datei anfangen */sauber:F=>{g20(F);if(!o.luecke&&o.offen===RK&&!/<body/i.test(F[RK]||""))F[RK]=RK_LEER},luecke:o.luecke&&mitG20(o.luecke),loesung:o.loesung&&(F=>{g20(F);if(o.offen===RK&&!/<body/i.test(F[RK]||""))F[RK]=RK_LEER;o.loesung(F)})});
 const GERUEST20=n=>`<!DOCTYPE html>\n<html>\n  <head>\n    <title></title>\n  </head>\n  <body>\n  </body>\n</html>`;
 const seite20=(F,body)=>{F[IX]=`<!DOCTYPE html>\n<html>\n  <head>\n    <title>${W20().P.name}</title>\n  </head>\n  <body>\n${body}\n  </body>\n</html>`};
 const FOLIEN20={einstieg:[

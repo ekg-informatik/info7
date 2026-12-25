@@ -575,6 +575,7 @@ function lernBinden(){
   b.onclick=los;binde();
 }
 
+const VORN_ICO=`<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M6.5 2v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function seiteStation(st){
   if(neuBereit&&!VS){neuLaden();return}
   aufraeumen();
@@ -612,6 +613,7 @@ function seiteStation(st){
   <div class="nav noprint">
     <button class="btn ghost pfeil" id="zur">${vb?"Zum Ergebnis":i===0?"Zum Lernpfad":"Zurück"}</button>
     ${!VS&&!st.spiel&&!geloest?`<button class="btn ghost haenge${prog.hand&&prog.hand.teil===i?" an":""}" id="haenge" type="button">${prog.hand&&prog.hand.teil===i?"Hilfe kommt":"Ich hänge"}</button>`:""}
+    ${!st.spiel&&!geloest?`<button class="btn ghost vorn" id="vorn" type="button" title="Diesen Teil neu anfangen">${VORN_ICO}<span>Von vorn</span></button>`:""}
     <button class="btn pfeil" id="weiter">${(VS||st.spiel?i===st.schritte.length-1:rest===0)?"Fertig":"Weiter"}</button>
   </div>`;
   if(!vb)prog.weitester=Math.max(prog.weitester||0,i);
@@ -639,7 +641,7 @@ function seiteStation(st){
   const JOKER_MAX=3,jokerZahl=()=>Object.keys(prog.joker||{}).filter(k=>+k!==i).length;
   const hilfeBox=mitSkip=>{const h=$("#hilfe");if(!h||VS||erledigt(i))return;
     if(mitSkip&&jokerZahl()>=JOKER_MAX){h.innerHTML=`<div class="hilfe-box"><b>Kurz durchatmen.</b> Du hast deine 3 Joker für diese Station schon benutzt. Tipp auf „Ich hänge“, dann kommt Herr Gündoğdu zu dir.</div>`;return}
-    h.innerHTML=`<div class="hilfe-box"><b>Kurz durchatmen.</b> ${sch.tipp||"Lies die Aufgabe oben noch einmal langsam, Wort für Wort. Schau dir das Beispiel und den Merke-Kasten an."} Kommst du trotzdem nicht weiter? <b>Heb die Hand.</b> Fragen ist schlau, nicht peinlich.
+    h.innerHTML=`<div class="hilfe-box"><b>Kurz durchatmen.</b> ${sch.tipp||"Lies die Aufgabe oben noch einmal langsam, Wort für Wort. Schau dir das Beispiel und den Merke-Kasten an."} Etwas kaputt gemacht? Tipp unten auf <b>Von vorn</b>. Kommst du trotzdem nicht weiter? <b>Heb die Hand.</b> Fragen ist schlau, nicht peinlich.
       ${mitSkip?`<div class="skip-zeile">Du hast es oft versucht. Das ist okay. Du hast noch ${JOKER_MAX-jokerZahl()} ${JOKER_MAX-jokerZahl()===1?"Joker":"Joker"} für diese Station. ${ctx.loesung?`<button class="btn" id="hilfLsg">Lösung zeigen</button>`:""}<button class="btn ghost" id="skip">Diesen Teil überspringen</button><span class="muted small">${ctx.loesung?"Mit Lösung gibt es die halben Punkte, beim Überspringen keine.":"Dafür gibt es keine Punkte. Du kannst den Teil später noch einmal machen."}</span></div>`:""}</div>`;
     /* Kein Teil darf blockieren (Talib 09.12.2026): Lösung ansehen, halbe Punkte, weiter */
     if(mitSkip&&ctx.loesung&&$("#hilfLsg"))$("#hilfLsg").onclick=()=>{if(erledigt(i))return;fk[i]=999;(prog.joker=prog.joker||{})[i]=1;speichern();try{ctx.loesung()}catch(e){}
@@ -664,7 +666,7 @@ function seiteStation(st){
         if(vb){vb.punkte[i]=p;if(p>(prog.punkte[i]||0)){prog.punkte[i]=p;if(prog.skip)delete prog.skip[i]}
           prog.erg={...prog.erg,p:summe(prog),z:zeichenAus(prozent(st,prog))}}
         else prog.punkte[i]=p;
-        if(prog.hand&&prog.hand.teil===i)delete prog.hand;$("#haenge")?.remove();
+        if(prog.hand&&prog.hand.teil===i)delete prog.hand;$("#haenge")?.remove();$("#vorn")?.remove();
         speichern(true);const h=$("#hilfe");if(h)h.innerHTML="";
         if(AG)agentGeschafft(p,sch.auftrag?sch.merke:"");else if(p>0)toast(`Geschafft, +${p} Punkte`);
         $(".pts").textContent=`${summe(prog)} Punkte`;{const nj=$(".note-jetzt");if(nj)nj.outerHTML=noteJetztHTML(st,prog)}
@@ -677,6 +679,14 @@ function seiteStation(st){
     beimVerlassen:f=>aufraeumListe.push(f),
   };
   window._ctx=ctx;   // für automatische Tests
+  /* „Von vorn“ (25.12.2026, Talib: Kinder verändern alles und hängen fest): jeder Teil lässt sich neu anfangen.
+     Fehlversuche zählen weiter (fk und d.f), Neuanfangen bringt also keine Punkte zurück. Labore setzen über ctx.zurueck auch ihre Dateien zurück. */
+  if($("#vorn"))$("#vorn").onclick=()=>{const b=$("#vorn"),t=b.querySelector("span");
+    if(!b.classList.contains("sicher")){b.classList.add("sicher");t.textContent="Wirklich neu anfangen?";
+      const z=setTimeout(()=>{if(b.isConnected){b.classList.remove("sicher");t.textContent="Von vorn"}},4000);aufraeumListe.push(()=>clearTimeout(z));return}
+    if(erledigt(i))return;
+    const alt=ctx.daten,neu=ctx.zurueck?ctx.zurueck():{};if(typeof alt.f==="number")neu.f=alt.f;
+    prog.daten[i]=neu;speichern(true);seiteStation(st);toast("Alles auf Anfang. Los geht's!")};
   /* „Ich hänge“ (19.12.2026): Herr Gündoğdu sieht es sofort auf seiner Hänge-Karte */
   if($("#haenge"))$("#haenge").onclick=()=>{const b=$("#haenge");if(prog.hand&&prog.hand.teil===i){delete prog.hand;b.classList.remove("an");b.textContent="Ich hänge";speichern(true);return}
     prog.hand={teil:i,t:Date.now()};speichern(true);b.classList.add("an");b.textContent="Hilfe kommt";toast("Herr Gündoğdu sieht jetzt, dass du Hilfe brauchst.")};

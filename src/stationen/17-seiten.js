@@ -21,7 +21,7 @@ const START=()=>({
     </ul>
 `)});
 /* Lücke einbauen: halbe/kaputte Link-Zeilen entfernen, dann vor </body> eine Zeile mit leerem href (09.12.2026) */
-const lueckeRein=(F,datei,zeile,fertig)=>{if(F[datei]==null||fertig(F))return;let z=F[datei].split("\n").filter(x=>!(/<a\b/i.test(x)&&!/<\/a>/i.test(x)));
+const lueckeRein=(F,datei,zeile,fertig)=>{if(F[datei]==null||fertig(F)||F[datei].split("\n").some(x=>x.trim()===zeile.trim()))return;let z=F[datei].split("\n").filter(x=>!(/<a\b/i.test(x)&&!/<\/a>/i.test(x)));
   const b=z.findIndex(x=>/<\/body>/i.test(x));if(b<0)return;while(b>0&&z[b-1].trim()===""){z.splice(b-1,1);break}
   const k=z.findIndex(x=>/<\/body>/i.test(x));z.splice(k,0,zeile);F[datei]=z.join("\n")};
 const lueckeZeile=(F,datei)=>{const z=(F[datei]||"").split("\n"),k=z.findIndex(x=>/href=""/.test(x));return k>=0?k+1:Math.max(1,z.findIndex(x=>/<\/body>/i.test(x)))};
@@ -112,7 +112,7 @@ station({
         ['&lt;a href="fotos"&gt;Fotos&lt;/a&gt;',false,"Da fehlt .html am Ende."],['&lt;a href="hobbys.html"&gt;Was ich mag&lt;/a&gt;',true,"Der Linktext ist egal – das Ziel stimmt."],
         ['&lt;a href="meine fotos.html"&gt;Fotos&lt;/a&gt;',false,"So eine Datei gibt es nicht – und Leerzeichen sind verboten."],['&lt;a href="index.html"&gt;Zurück&lt;/a&gt;',true,"Alles richtig."]],
       merke:"Der Dateiname im <b>href</b> muss <b>genau</b> stimmen: jeder Buchstabe, klein, mit <b>.html</b>."}),
-    labor({sauber:sauber17,titel:"Ein Menü für beide Seiten",punkte:15,files:START,offen:"index.html",ansicht:"index.html",zeile:7,
+    labor({sauber:sauber17,titel:"Ein Menü für beide Seiten",punkte:15,fest:true,files:START,offen:"index.html",ansicht:"index.html",zeile:7,
       /* Seit 09.12.2026 (Talib: Kinder wissen nicht, was ein Menü ist): Menü ist fertig eingebaut, die Kinder erleben es im Browser */
       luecke:F=>["index.html","hobbys.html"].forEach(d=>{if(F[d]==null||menueDa(F,d))return;
         if(/<p><a href="[^"]*">Start<\/a> \| <a href="[^"]*">Hobbys<\/a><\/p>/.test(F[d]))F[d]=F[d].replace(/<p><a href="[^"]*">Start<\/a> \| <a href="[^"]*">Hobbys<\/a><\/p>/,MENUE);
@@ -162,7 +162,7 @@ station({
     webSurfer({titel:"Menü-Profi",punkte:10,seiten:NEWS,auftrag:"Die Schülerzeitung hat oben ein Menü. Nutz es!",
       missionen:[{ziel:"witze.html",max:1},{ziel:"musik.html",max:1},{kaputt:true}],
       merke:"Mit einem Menü kommst du von <b>jeder</b> Seite mit einem Klick überall hin. Aber nur, wenn jeder Link stimmt!"}),
-    labor({sauber:sauber17,titel:"Mach es kaputt",punkte:10,files:START,offen:"index.html",ansicht:"index.html",
+    labor({sauber:sauber17,titel:"Mach es kaputt",punkte:10,auch:/hobbys\.html/,luecke:F=>{/* Teile davor übersprungen: ohne Link gibt es nichts kaputt zu machen */if(F["index.html"]&&!lbLink(F,"index.html","hobbys.html"))F["index.html"]=F["index.html"].replace(/<body>[^\n]*\n/,m=>m+"    "+MENUE+"\n")},files:START,offen:"index.html",ansicht:"index.html",
       zeileF:F=>{const z=(F["index.html"]||"").split("\n"),k=z.findIndex(x=>/href\s*=\s*"hobbys?\.html"/.test(x));return k>=0?k+1:null},
       auftrag:"Profis testen, was passiert, wenn etwas schiefgeht.",
       schritte:[["In der gelben Zeile: Lösch bei `hobbys.html` das s – also `hobby.html`",F=>/href\s*=\s*"hobby\.html"/.test(F["index.html"]||"")],["Klick im Browser auf den kaputten Link",(F,s)=>s.geklickt.includes("hobby.html")]],
