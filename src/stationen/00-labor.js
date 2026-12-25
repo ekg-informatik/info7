@@ -51,7 +51,7 @@ const lbDoc=html=>new DOMParser().parseFromString(html||"","text/html");
    lbLuecke(F,datei,zeile,{vor:/<\/body>/ oder nach:/<\/title>/},fertig(F)) – halbe Zeilen mit demselben Tag-Anfang werden vorher entfernt. */
 function lbLuecke(F,datei,zeile,wo,fertig){if(F[datei]==null||(fertig&&fertig(F)))return;const tag=(zeile.trim().match(/^<\w+/)||[""])[0];
   let z=F[datei].split("\n").filter(x=>!(tag&&x.trim().startsWith(tag)&&!/>\s*$/.test(x.trim())));
-  if(z.some(x=>x.trim()===zeile.trim()))return;
+  if(z.some(x=>x.trim()===zeile.trim())||z.join("\n").includes(zeile))return;
   const k=z.findIndex(x=>(wo.vor||wo.nach).test(x));if(k<0)return;z.splice(wo.vor?k:k+1,0,zeile);F[datei]=z.join("\n")}
 /* Menü-Format (Talib 09.12.2026 abends: kein „|“, ein Link pro Zeile, ordentlich untereinander).
    Intern arbeiten luecke/sauber mit der Ein-Zeilen-Form; vor dem Anzeigen klappt lbMenueAuf jede Menüzeile zum Block auf. */
@@ -91,24 +91,58 @@ function lbWeb(start){const p=laufend.prog;
   else if(!start.erbe&&start.files&&typeof start.files!=='function')for(const k in start.files)if(p.web.files[k]==null)p.web.files[k]=start.files[k];
   return p.web}
 
+/* ===== Keine Sackgassen (25.12.2026, Talib: Kinder löschen oder überschreiben den Code und hängen fest) =====
+   1. Schloss: In Lücken-Laboren lässt sich nur in den Lücken schreiben, alles andere bleibt stehen (lbSchloss).
+   2. Rettung: In freien Laboren meldet sich ein Balken, sobald das Grundgerüst kaputt ist, und holt den letzten heilen Stand zurück.
+   3. Heilung: Beim Öffnen eines Teils wird ein kaputtes Grundgerüst still repariert (web.gut = letzter heiler Stand je Datei).
+   4. „Von vorn“ unten in der Leiste (app.js) setzt den ganzen Teil zurück; hier über ctx.zurueck auch alle Dateien. */
+const LB_KERN=[/<html[\s>]/i,/<head[\s>]/i,/<\/head>/i,/<body[\s>]/i,/<\/body>/i,/<\/html>/i];
+const lbZahl=(h,re)=>(h.match(re)||[]).length;
+function lbKaputt(h,gut){if(!gut)return false;h=h||"";if(LB_KERN.some(r=>r.test(gut)&&!r.test(h)))return true;
+  return["style","title"].some(t=>{const zu=new RegExp("</"+t+">","gi"),n=lbZahl(h,zu);return n<lbZahl(gut,zu)&&lbZahl(h,new RegExp("<"+t+"[\\s>]","gi"))>n})}
+const lbKopie=F=>JSON.parse(JSON.stringify(F));
+const lbHash=F=>{let h=0;for(const c of JSON.stringify(Object.keys(F).sort().map(k=>[k,F[k]])))h=(h*31+c.charCodeAt(0))|0;return h};
+const lbGutMerken=web=>{const g=web.gut=web.gut||{};Object.keys(web.files).forEach(n=>{const h=web.files[n];if(typeof h==="string"&&LB_KERN.every(r=>r.test(h))&&!lbKaputt(h,g[n]))g[n]=h})};
+function lbHeilen(web,sf){const g=web.gut||{};let n=0;Object.keys(web.files).forEach(d=>{const basis=g[d]||sf[d];if(basis&&lbKaputt(web.files[d],basis)){web.files[d]=basis;n=Math.max(n,g[d]?1:2)}});return n}
+/* Stellen, an denen geschrieben werden darf: leere Lücken ("" · ": ;" · <p></p> · ": </li>") und alles, was auf o.auch passt */
+function lbStellen(t,auch){const L=[];let m;const lauf=(re,f)=>{re.lastIndex=0;while((m=re.exec(t))){L.push(f(m));if(!m[0])re.lastIndex++}};
+  lauf(/=""/g,m=>[m.index+2,m.index+2]);lauf(/: (?=;|<\/li>)/g,m=>[m.index+2,m.index+2]);
+  lauf(/<(\w+)[^>]*>(?=<\/\1>)/g,m=>[m.index+m[0].length,m.index+m[0].length]);
+  if(auch)lauf(new RegExp(auch.source,"g"),m=>[m.index,m.index+m[0].length]);
+  L.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);return L.filter((x,k)=>!k||x[0]>L[k-1][0]&&x[0]>=L[k-1][1])}
+/* Muster je Datei: feste Stücke wörtlich, Stellen frei (ohne Zeilenumbruch). null = keine Lücke, also kein Schloss */
+function lbSchloss(start,auch,fest){const M={};let n=0;for(const d in start){const t=start[d],S=lbStellen(t,auch),re=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");let a=0,q="^";
+    S.forEach(([x,y])=>{q+="("+re(t.slice(a,x))+")([^\\n]*)";a=y});M[d]=new RegExp(q+"("+re(t.slice(a))+")$");n+=S.length}
+  return n||fest?M:null}
+
 /* ---------- labor ----------
    labor({titel,punkte,auftrag,merke,tipp, files (Startdateien der Station), vorher(web) einmalig beim ersten Öffnen,
           offen, ansicht, pruef(files)→bool, teil(files)→Hinweis, ok:"Hinweis, wenn Code stimmt",
           klick:"ziel.html" (danach anklicken) | tour:true (Menü durchklicken) | frage:{q,a:[...],r} (nach Klick auf kaputten Link),
+          luecke(F): Lücken einbauen (dann ist der Rest des Codes fest), auch:/…/ (darf zusätzlich geändert werden), fest:true (nur ausprobieren, nichts ändern),
           neueDatei:true, geraet:true (PC/Handy umschalten), handyPruef:true (keine Seite breiter als das Handy), mitHandy:true (Prüfung im Handy-Modus)}) */
 function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.tipp,art:o.art||"Code schreiben",auftrag:o.auftrag,labor:true,zeige(el,ctx){
-  const web=lbWeb(o),F=web.files,d=ctx.daten;
-  if(!d.init){d.init=1;if(o.vorher)o.vorher(F);ctx.speichern()}
+  const web=lbWeb(o),F=web.files,d=ctx.daten,sf=(typeof o.files==="function"?o.files():o.files)||{},vorAllem=lbHash(F);
+  /* Hat ein anderes Labor die Dateien seither weitergebaut, gilt ab jetzt der neue Stand als Anfang dieses Teils */
+  if(d.startF&&d.stand!=null&&d.stand!==vorAllem){delete d.startF;delete d.luecke;delete d.init2;d.sOk=[]}
+  const frisch=!d.init||(d.stand!=null&&!d.startF);
+  const heil=lbHeilen(web,sf);if(heil===2)delete d.luecke;/* aus der Startdatei geheilt: Lücke fehlt dort noch */
+  if(heil)setTimeout(()=>{if(el.isConnected)toast("Gelöschter Code ist wieder da.")},600);
+  if(!d.init){d.init=1;if(o.vorher)o.vorher(F)}
   /* Lücken-Vorlage (09.12.2026, Talib: Kinder schaffen es nicht, einen Link frei zu tippen): einmal pro Teil, auch wenn der Teil schon offen war */
   /* sauber(F): läuft bei JEDEM Öffnen (09.12.2026 abends: alte Stände mit doppeltem Menü/kaputtem Link reparieren), muss idempotent sein */
-  {const vor=JSON.stringify(F);lbMenueZu(F);if(o.sauber)o.sauber(F);
-    /* 10.12.2026 (Kind hatte hobbys.html komplett gelöscht): leere Datei aus den Startdateien zurückholen, Lücke neu */
-    let leer=false;{const sf=(typeof o.files==="function"?o.files():o.files)||{};const n=o.offen;if(n&&typeof F[n]==="string"&&!F[n].trim()&&sf[n]){F[n]=sf[n];leer=true}}
-    let neuL=false;if(o.luecke&&(!d.luecke||leer)){if(!d.luecke)neuL=true;d.luecke=1;o.luecke(F);delete d.init2}
-    if(o.sauber)o.sauber(F);lbMenueAuf(F);
-    /* 10.12.2026 (Kinder zerstören die Lückenzeile): Stand beim ersten Öffnen merken, für „Code von vorn“ */
-    if(neuL&&!d.startF)d.startF=JSON.parse(JSON.stringify(F));
-    if(JSON.stringify(F)!==vor)ctx.speichern()}
+  lbMenueZu(F);if(o.sauber)o.sauber(F);
+  /* 10.12.2026 (Kind hatte hobbys.html komplett gelöscht): leere Datei aus den Startdateien zurückholen, Lücke neu */
+  let leer=false;{const n=o.offen;if(n&&typeof F[n]==="string"&&!F[n].trim()&&sf[n]){F[n]=sf[n];leer=true}}
+  if(o.luecke&&(!d.luecke||leer)){d.luecke=1;o.luecke(F);delete d.init2}
+  if(o.sauber)o.sauber(F);lbMenueAuf(F);
+  /* Stand am Anfang des Teils merken: für „Von vorn“ und für das Schloss. d.fest: Anfang ist unberührt, das Schloss passt dazu */
+  if(!d.startF){d.startF=lbKopie(F);if(frisch)d.fest=1;else delete d.fest}
+  lbGutMerken(web);
+  const sichern=()=>{d.stand=lbHash(F);ctx.speichern()};
+  if(d.stand!==lbHash(F)||vorAllem!==lbHash(F))sichern();
+  let schloss=(o.luecke||o.zeileF||o.fest)&&d.fest&&!d.frei?lbSchloss(d.startF,o.auch,o.fest):null,fremd=0;
+  if(schloss&&!Object.keys(schloss).every(n=>F[n]!=null&&schloss[n].test(F[n])))schloss=null;
   if(o.zeileF)o.zeile=o.zeileF(F)||o.zeile;
   let offen=o.offen&&F[o.offen]!=null?o.offen:Object.keys(F)[0],ansicht=o.ansicht&&F[o.ansicht]!=null?o.ansicht:offen,verlauf=[ansicht],geraet="pc",mass=null,tour=[];
   if(o.geraet&&d.geraet)geraet=d.geraet;
@@ -117,7 +151,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
     <div class="lb-fenster lb-editor"><div class="lb-tabs" id="lbtabs"></div>
       <div class="lb-body" id="lbbody"><div class="lb-zeilen" id="lbz"></div><div class="lb-code"><div class="lb-mess" id="lbmess" aria-hidden="true"></div><pre id="lbpre"></pre><textarea id="lbta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML-Code"></textarea></div></div>
       <div class="lb-fuss"><span>📁 meine-seite</span>${o.assets?(Array.isArray(o.assets)?`<button class="lb-bilder" id="lbbild">🖼️ ${o.assets.length} ${o.assets.length===1?"Bild":"Bilder"} im Ordner</button>`:`<span>🖼️ bild.png</span>`):""}<span id="lbst"><b>●</b> gespeichert</span></div></div>
-    <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button>${o.luecke?`<button class="lb-pf lb-vorn" id="lbvorn" title="Code dieser Datei auf den Anfang zurücksetzen">↺ Code von vorn</button>`:""}<div class="lb-adr" id="lbadr"></div>
+    <div class="lb-fenster lb-browser"><div class="lb-bkopf"><button class="lb-pf" id="lbzur" title="Zurück">←</button><button class="lb-pf" id="lbneu" title="Neu laden">⟳</button><div class="lb-adr" id="lbadr"></div>
       ${o.geraet?`<div class="lb-geraet"><button data-g="pc">💻 PC</button><button data-g="handy">📱 Handy</button></div>`:""}</div>
       <div class="lb-bbody" id="lbbb"><div class="lb-handy" id="lbhandy"><iframe id="lbifr" sandbox="allow-scripts" title="Vorschau"></iframe></div><div class="lb-warn" id="lbwarn"></div></div></div>
   </div>${o.pflicht?`<div class="lb-pflicht" id="lbpf"></div>`:""}<div class="lb-hinweis" id="lbh"></div>`);
@@ -176,7 +210,7 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
         if(!/^[a-z0-9_-]+\.html$/.test(v))return hinweis("Eine Webseite braucht am Ende <code>.html</code> – davor nur Buchstaben, Zahlen oder -.","bad");
         if(F[v]!=null)return hinweis("Diese Datei gibt es schon.","bad");
         if(Object.keys(F).length>=6)return hinweis("Mehr Dateien brauchst du nicht.","bad");
-        F[v]=(F[offen]||"").replace(/<title>[\s\S]*?<\/title>/i,"<title>Neue Seite</title>");offen=v;ansicht=v;verlauf.push(v);ctx.speichern();tabs(v);oeffne(v);lade(true);
+        F[v]=(F[offen]||"").replace(/<title>[\s\S]*?<\/title>/i,"<title>Neue Seite</title>");offen=v;ansicht=v;verlauf.push(v);sichern();tabs(v);oeffne(v);lade(true);
         agentSag("Neue Datei: eine Kopie deiner Seite.","gut");hinweis(`Neue Datei <code>${lbEsc(v)}</code> – eine Kopie deiner Seite. Ändere jetzt <code>title</code> und <code>h1</code>.`,"gut")}}};
   let hoehen=[];
   /* Kopf einklappen: Wenn der Code nicht ins Fenster passt und die Aufgabe nichts im <head> verlangt, werden die Zeilen zwischen <head> und </head> versteckt – kein Scrollen. */
@@ -249,27 +283,45 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
       if(o.tour&&o.schritte&&o.schritte.every((_,k)=>d.sOk.includes(k))){ctx.geschafft(o.punkte||10);hinweis(o.gut||"Von überall kommst du jetzt überall hin.","gut");setTimeout(schritteZeigen,60);return}
       hinweis(o.ok||"Der Code stimmt. Jetzt klick ihn im Browser an!","gut")}
     else hinweis(o.teil?o.teil(F,{geraet,mass,hatViewport})||"":"")};
-  let sp=null;
-  ta.addEventListener("input",()=>{if(!markeAus){markeAus=true;d.init2=1;el.querySelector(".lb-marke")?.remove()}F[offen]=vollText(ta.value);zeichne();el.querySelector("#lbst").innerHTML="<b>●</b> gespeichert";
+  let sp=null,pt=0;ctx.beimVerlassen(()=>clearTimeout(pt));
+  /* Schloss: Änderung außerhalb der Lücken zurücknehmen, Cursor in die nächste leere Lücke setzen */
+  const zuLuecke=()=>{const m=schloss[offen]&&schloss[offen].exec(F[offen]);if(!m)return;const alt=ta.selectionStart;let p=0,best=null;
+    for(let k=1;k<m.length-1;k+=2){p+=m[k].length;const l=m[k+1].length,x={p:p+l,leer:!l};p+=l;if(!best||(x.leer&&!best.leer)||(x.leer===best.leer&&Math.abs(x.p-alt)<Math.abs(best.p-alt)))best=x}
+    if(!best)return;let q=best.p;if(zu){const z=F[offen].split("\n"),a=z.slice(0,zu.a+1).join("\n").length+1,h=zu.h.join("\n").length+1;if(q>=a+h)q-=h}
+    ta.setSelectionRange(q,q)};
+  const melder=(id,html,ms)=>{const ed=el.querySelector(".lb-editor");let b=ed.querySelector(".lb-melder");if(!html){b?.remove();return null}
+    if(!b){b=document.createElement("div");b.className="lb-melder";b.setAttribute("role","status");ed.append(b)}
+    if(b.dataset.id!==id||b.innerHTML!==html){b.dataset.id=id;b.innerHTML=html}b.classList.remove("ruckelt");void b.offsetWidth;b.classList.add("ruckelt");clearTimeout(melder.t);if(ms)melder.t=setTimeout(()=>b.remove(),ms);return b};
+  const mitLuecke=n=>!!schloss[n]&&schloss[n].source.includes("([^\\n]*)");
+  const festMelden=()=>{fremd++;const b=melder("fest",`<span>${mitLuecke(offen)?"Dieser Code bleibt so. Schreib nur in die Lücke.":Object.keys(schloss).some(mitLuecke)?"Diese Datei ist fertig. Die Lücke ist in einem anderen Tab.":"Dieser Code ist fertig. Probier ihn rechts im Browser aus."}</span>${fremd>=6?`<button type="button">Trotzdem frei schreiben</button>`:""}`,fremd>=6?9000:3500);
+    /* nie die Lücke verdecken: steht der Cursor unten im Fenster, kommt der Hinweis nach oben */
+    {const bd=el.querySelector("#lbbody"),z=ta.value.slice(0,ta.selectionStart).split("\n").length-1,y=hoehen.slice(0,z).reduce((x,y)=>x+y,0)-bd.scrollTop;b.style.cssText=y>bd.clientHeight*.45?`bottom:auto;top:${bd.offsetTop+8}px`:""}
+    const k=b.querySelector("button");if(k)k.onclick=()=>{schloss=null;d.frei=1;ctx.speichern();melder();ta.focus()}};
+  /* Rettung in freien Laboren: Grundgerüst kaputt → Balken mit „Zurückholen“ (letzter heiler Stand, nichts anderes geht verloren) */
+  let rt=0;const rettung=()=>{clearTimeout(rt);const g=web.gut&&web.gut[offen];
+    if(!lbKaputt(F[offen],g)){if(el.querySelector(".lb-melder")?.dataset.id==="rettung")melder();lbGutMerken(web);return}
+    rt=setTimeout(()=>{if(!el.isConnected||!lbKaputt(F[offen],web.gut[offen]))return;const b=melder("rettung",`<span>Hier fehlt ein wichtiges Stück Code.</span><button type="button">Zurückholen</button>`);
+      b.style.cssText="";b.querySelector("button").onclick=()=>{F[offen]=web.gut[offen];melder();oeffne(offen);lade(true);sichern();pruefen()}},F[offen].length<g.length*.6?150:1800)};
+  ctx.beimVerlassen(()=>{clearTimeout(rt);clearTimeout(melder.t)});
+  ta.addEventListener("compositionend",()=>setTimeout(()=>{if(vollText(ta.value)!==F[offen])ta.dispatchEvent(new Event("input"))}));
+  ta.addEventListener("input",e=>{
+    if(schloss&&schloss[offen]){const za=zu?zu.a:0,neu=vollText(ta.value);if(!schloss[offen].test(neu)){if(e.isComposing)return;if(zu)zu.a=za;const y=el.querySelector("#lbbody").scrollTop;ta.value=zeigText(F[offen]);zuLuecke();el.querySelector("#lbbody").scrollTop=y;festMelden();return}
+      if(neu!==F[offen]&&el.querySelector(".lb-melder")?.dataset.id==="fest")melder()}
+    if(!markeAus){markeAus=true;d.init2=1;el.querySelector(".lb-marke")?.remove()}F[offen]=vollText(ta.value);zeichne();rettung();el.querySelector("#lbst").innerHTML="<b>●</b> gespeichert";
     if(offen===ansicht){clearTimeout(lade.t);lade.t=setTimeout(()=>lade(false),250)}
-    clearTimeout(sp);sp=setTimeout(()=>ctx.speichern(),1500);pruefen()});
+    clearTimeout(sp);sp=setTimeout(sichern,1500);d.stand=lbHash(F);
+    /* 25.12.2026: erst prüfen, wenn das Kind kurz aufhört zu tippen. Sonst galt „Me“ von „Meine Katze“ schon als fertig, der Tab sprang um
+       oder die nächste Leertaste drückte den „Weiter“-Knopf auf der Geschafft-Karte. „Weiter“ prüft sofort. */
+    pflichtZeigen();clearTimeout(pt);pt=setTimeout(()=>{if(el.isConnected)pruefen()},1100)});
   /* iPad: Zeichen-Leiste über dem Code, weil die Bildschirm-Tastatur < > / = " gut versteckt */
   if(typeof CI_TOUCH!=="undefined"&&CI_TOUCH){const ed=el.querySelector(".lb-editor .lb-body");ed.insertAdjacentHTML("beforebegin",`<div class="lb-symbole">${["<",">","/","=",'"',"#","</","\u21b5"].map(c=>`<button data-c="${lbEsc(c)}">${c==="\u21b5"?"↵":lbEsc(c)}</button>`).join("")}</div>`);
     el.querySelectorAll(".lb-symbole button").forEach(b=>b.onpointerdown=e=>{e.preventDefault();const c=b.dataset.c==="\u21b5"?"\n":b.dataset.c;ta.focus();ta.setRangeText(c,ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))})}
   ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("  ",ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}});
   el.querySelector("#lbzur").onclick=()=>{if(verlauf.length>1){verlauf.pop();ansicht=verlauf[verlauf.length-1];lade(true)}};
   el.querySelector("#lbneu").onclick=()=>lade(true);
-  /* 10.12.2026: Rettung, wenn die Lückenzeile kaputt getippt ist: offene Datei auf den Anfang dieses Teils (sonst Startdatei) zurück, Lücke neu */
-  /* Datei auf den Anfang dieses Teils zurück (Knopf „Code von vorn“ und Lösung zeigen nach zerstörtem Code) */
-  const vonVorn=()=>{const sf=(typeof o.files==="function"?o.files():o.files)||{};
-    const basis=d.startF&&d.startF[offen]!=null?d.startF[offen]:sf[offen];if(basis==null)return false;
-    const ausStart=!(d.startF&&d.startF[offen]!=null);F[offen]=basis;lbMenueZu(F);if(o.sauber)o.sauber(F);if(o.luecke&&ausStart)o.luecke(F);if(o.sauber)o.sauber(F);lbMenueAuf(F);
-    if(o.zeileF){o.zeile=o.zeileF(F)||o.zeile;mZeile=o.zeile;mOffen=offen;markeAus=false;delete d.init2;marke.gesetzt=0}
-    return true};
-  const vorn=el.querySelector("#lbvorn");if(vorn)vorn.onclick=()=>{if(!confirmVorn())return;
-    if(!vonVorn())return toast("Diese Datei kann nicht zurückgesetzt werden.");
-    oeffne(offen);lade(true);ctx.speichern();pruefen();toast("Code zurückgesetzt. Tipp nur in die gelbe Lücke.")};
-  const confirmVorn=()=>{if(vorn.dataset.sicher){delete vorn.dataset.sicher;vorn.textContent="↺ Code von vorn";return true}vorn.dataset.sicher=1;vorn.textContent="Wirklich? Nochmal klicken";setTimeout(()=>{if(vorn.isConnected){delete vorn.dataset.sicher;vorn.textContent="↺ Code von vorn"}},3000);return false};
+  /* Alle Dateien auf den Anfang dieses Teils zurück („Von vorn“ in der Leiste und „Lösung zeigen“ nach zerstörtem Code) */
+  const vonVorn=()=>{Object.keys(F).forEach(k=>{if(d.startF[k]==null)delete F[k]});Object.assign(F,lbKopie(d.startF));web.gut={};lbGutMerken(web)};
+  ctx.zurueck=()=>{vonVorn();return d.fest?{init:1,luecke:1,startF:d.startF,fest:1,stand:lbHash(F)}:{}};
   const bb=el.querySelector("#lbbild");if(bb)bb.onclick=()=>{if(!d.galerie){d.galerie=1;ctx.speichern();schritteZeigen()}if(el.querySelector(".lb-galerie"))return el.querySelector(".lb-galerie").remove();
     el.querySelector(".lb-editor").insertAdjacentHTML("beforeend",`<div class="lb-galerie"><div class="lb-gk"><b>Bilder im Ordner meine-seite</b><button class="lb-pf" id="lbgz">✕</button></div><div class="lb-gg">${o.assets.map(n=>`<figure><img src="${LB_ASSETS[n]}" alt=""><figcaption>${n}</figcaption></figure>`).join("")}</div></div>`);
     el.querySelector("#lbgz").onclick=()=>el.querySelector(".lb-galerie").remove()};
@@ -290,9 +342,13 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   addEventListener("message",melde);ctx.beimVerlassen(()=>removeEventListener("message",melde));
   tabs();oeffne(offen);lade(false);
   if(fertig())hinweis("Schon geschafft. Du kannst weiter ausprobieren oder auf „Weiter“ tippen.","gut");else pruefen();
-  ctx.pruefer=()=>{if(fertig())return true;if(o.tour){pruefen();if(fertig())return true}if(o.weiterFrei){ctx.geschafft(o.punkte||10);return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
+  ctx.pruefer=()=>{if(fertig())return true;clearTimeout(pt);if(!o.klick&&!o.frage){pruefen();if(fertig())return true}if(o.tour){pruefen();if(fertig())return true}if(o.weiterFrei){ctx.geschafft(o.punkte||10);return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
   /* 19.12.2026 (Testbot „Problem-Kind“): Hat das Kind den Code zerstört, findet die Lösung keine Lücke mehr → erst zurücksetzen, dann lösen */
-  ctx.loesung=()=>{if(o.loesung){o.loesung(F);if(!o.pruef(F,{geraet,mass,hatViewport})&&vonVorn())o.loesung(F);oeffne(offen);lade(true);ctx.speichern()}if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
+  ctx.loesung=()=>{if(o.loesung){o.loesung(F);if(!o.pruef(F,{geraet,mass,hatViewport})){vonVorn();lbMenueZu(F);if(o.sauber)o.sauber(F);o.loesung(F);lbMenueAuf(F)}lbGutMerken(web);
+    oeffne(offen);lade(true);sichern()}
+    /* Teile mit Handy-Ansicht: gleich umschalten, sonst fehlt der letzte Schritt */
+    if(o.geraet&&geraet!=="handy"&&!o.pruef(F,{geraet,mass,hatViewport})){geraet=d.geraet="handy";setTimeout(()=>{if(el.isConnected)pruefen()},700);lade(true)}
+    if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
 }}}
 
 /* ---------- Bug-Jagd ----------
