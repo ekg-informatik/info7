@@ -6749,7 +6749,7 @@ body.welt .kfl-h,body.welt .w-sp-h{margin:18px 0 8px!important}body.welt .kfl2 .
    Lehrkraft (#lehrer): Stände sehen, Vornamen zuordnen (nur lokal), Klassen von Hand öffnen/schließen.
    Neue Stunde = neue Datei in src/stationen/ (siehe README).
    ===================================================================== */
-const VERSION="e0569d01ca";
+const VERSION="658c92ebb6";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=q=>document.querySelector(q);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -9939,7 +9939,11 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   if(fertig())hinweis("Schon geschafft. Du kannst weiter ausprobieren oder auf „Weiter“ tippen.","gut");else pruefen();
   ctx.pruefer=()=>{if(fertig())return true;clearTimeout(pt);if(!o.klick&&!o.frage){pruefen();if(fertig())return true}if(o.tour){pruefen();if(fertig())return true}if(o.weiterFrei){ctx.geschafft(o.punkte||10);return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
   /* 19.12.2026 (Testbot „Problem-Kind“): Hat das Kind den Code zerstört, findet die Lösung keine Lücke mehr → erst zurücksetzen, dann lösen */
-  ctx.loesung=()=>{if(o.loesung){o.loesung(F);if(!o.pruef(F,{geraet,mass,hatViewport})){vonVorn();lbMenueZu(F);if(o.sauber)o.sauber(F);o.loesung(F);lbMenueAuf(F)}lbGutMerken(web);oeffne(offen);lade(true);sichern()}if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
+  ctx.loesung=()=>{if(o.loesung){o.loesung(F);if(!o.pruef(F,{geraet,mass,hatViewport})){vonVorn();lbMenueZu(F);if(o.sauber)o.sauber(F);o.loesung(F);lbMenueAuf(F)}lbGutMerken(web);
+    oeffne(offen);lade(true);sichern()}
+    /* Teile mit Handy-Ansicht: gleich umschalten, sonst fehlt der letzte Schritt */
+    if(o.geraet&&geraet!=="handy"&&!o.pruef(F,{geraet,mass,hatViewport})){geraet=d.geraet="handy";setTimeout(()=>{if(el.isConnected)pruefen()},700);lade(true)}
+    if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
 }}}
 
 /* ---------- Bug-Jagd ----------
@@ -14551,7 +14555,7 @@ const W20=()=>{const id=wkMein(),P=wkP(id);return{id,P,S:wkSaetze(),D:wkDes(),bi
 const IX="index.html",RK="rekorde.html";
 const d20=F=>lbDoc(F[IX]||"");
 const hatGeruest=h=>{const d=lbDoc(h);return/<!doctype html>/i.test(h)&&/<html/i.test(h)&&/<head/i.test(h)&&/<body/i.test(h)&&!!d.querySelector("title")?.textContent.trim()};
-const h1Ok=F=>{const t=(d20(F).querySelector("h1")?.textContent||"").toLowerCase();return t.includes(W20().P.name.toLowerCase())};
+const h1Ok=F=>[...d20(F).querySelectorAll("h1")].some(h=>h.textContent.toLowerCase().includes(W20().P.name.toLowerCase()));
 const bildOk=(F,alt)=>[...d20(F).querySelectorAll("img")].some(i=>(i.getAttribute("src")||"").trim()===W20().bild&&(!alt||(i.getAttribute("alt")||"").trim().length>1));
 const absaetze=F=>[...d20(F).querySelectorAll("p")].filter(p=>!p.querySelector("a")&&p.textContent.trim().length>=15).length;
 const listeOk=F=>[...d20(F).querySelectorAll("ul")].some(u=>u.querySelectorAll("li").length>=3);

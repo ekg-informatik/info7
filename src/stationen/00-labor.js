@@ -344,7 +344,11 @@ function labor(o){return{titel:o.titel,punkte:o.punkte||10,merke:o.merke,tipp:o.
   if(fertig())hinweis("Schon geschafft. Du kannst weiter ausprobieren oder auf „Weiter“ tippen.","gut");else pruefen();
   ctx.pruefer=()=>{if(fertig())return true;clearTimeout(pt);if(!o.klick&&!o.frage){pruefen();if(fertig())return true}if(o.tour){pruefen();if(fertig())return true}if(o.weiterFrei){ctx.geschafft(o.punkte||10);return true}if(o.pruef(F,{geraet,mass,hatViewport})&&(o.klick||o.tour))hinweis(o.ok||"Jetzt klick deinen Link im Browser an!","gut");else if(o.frage)hinweis("Mach den Link kaputt und klick ihn an.","");else toast("Der Code ist noch nicht fertig.");return false};
   /* 19.12.2026 (Testbot „Problem-Kind“): Hat das Kind den Code zerstört, findet die Lösung keine Lücke mehr → erst zurücksetzen, dann lösen */
-  ctx.loesung=()=>{if(o.loesung){o.loesung(F);if(!o.pruef(F,{geraet,mass,hatViewport})){vonVorn();lbMenueZu(F);if(o.sauber)o.sauber(F);o.loesung(F);lbMenueAuf(F)}lbGutMerken(web);oeffne(offen);lade(true);sichern()}if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
+  ctx.loesung=()=>{if(o.loesung){o.loesung(F);if(!o.pruef(F,{geraet,mass,hatViewport})){vonVorn();lbMenueZu(F);if(o.sauber)o.sauber(F);o.loesung(F);lbMenueAuf(F)}lbGutMerken(web);
+    oeffne(offen);lade(true);sichern()}
+    /* Teile mit Handy-Ansicht: gleich umschalten, sonst fehlt der letzte Schritt */
+    if(o.geraet&&geraet!=="handy"&&!o.pruef(F,{geraet,mass,hatViewport})){geraet=d.geraet="handy";setTimeout(()=>{if(el.isConnected)pruefen()},700);lade(true)}
+    if(o.pruef(F,{geraet,mass,hatViewport})&&!fertig())ctx.geschafft(o.punkte||10)};
 }}}
 
 /* ---------- Bug-Jagd ----------

@@ -173,7 +173,7 @@ const W20=()=>{const id=wkMein(),P=wkP(id);return{id,P,S:wkSaetze(),D:wkDes(),bi
 const IX="index.html",RK="rekorde.html";
 const d20=F=>lbDoc(F[IX]||"");
 const hatGeruest=h=>{const d=lbDoc(h);return/<!doctype html>/i.test(h)&&/<html/i.test(h)&&/<head/i.test(h)&&/<body/i.test(h)&&!!d.querySelector("title")?.textContent.trim()};
-const h1Ok=F=>{const t=(d20(F).querySelector("h1")?.textContent||"").toLowerCase();return t.includes(W20().P.name.toLowerCase())};
+const h1Ok=F=>[...d20(F).querySelectorAll("h1")].some(h=>h.textContent.toLowerCase().includes(W20().P.name.toLowerCase()));
 const bildOk=(F,alt)=>[...d20(F).querySelectorAll("img")].some(i=>(i.getAttribute("src")||"").trim()===W20().bild&&(!alt||(i.getAttribute("alt")||"").trim().length>1));
 const absaetze=F=>[...d20(F).querySelectorAll("p")].filter(p=>!p.querySelector("a")&&p.textContent.trim().length>=15).length;
 const listeOk=F=>[...d20(F).querySelectorAll("ul")].some(u=>u.querySelectorAll("li").length>=3);
